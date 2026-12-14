@@ -1,13 +1,10 @@
 """Port the mock-up's app.js (artifact version) to the live site's app.js.
 
 The artifact ships base64 map tiles and data.js; the live site reads range-requested
-PMTiles and JSON files, and has a footer link to sources.html. Usage:
+PMTiles and JSON files. Usage:
     python3 tools/port_mockup_app.py path/to/mockup/app.js site/app.js
 """
 import sys
-
-SRC_LINK = {'en': 'Sources and method', 'fr': 'Sources et méthode', 'de': 'Quellen und Methode',
-            'lb': 'Quellen a Method', 'zh': '来源与方法'}
 
 TILES = r'''// Vector tiles are static PMTiles files read with HTTP range requests (only the tiles in view are downloaded).
 const BASE=new URL('.',location.href).href;
@@ -70,25 +67,7 @@ def port(s):
     assert old in s, 'tile loader call not found'
     s = s.replace(old, "TILES.t.getHeader().then(()=>{$('load').hidden=true})")
     s = s.replace('const ITEMS=window.LWK_DATA,', 'const ITEMS=window.LWK_DATA||[],')
-    # Add the footer link label to every language block that lacks one.
-    out = []
-    lang = None
-    for line in s.split('\n'):
-        for code in SRC_LINK:
-            if line.startswith(code + ':{') or line.startswith(' ' + code + ':{') or line.startswith('const T={' + code + ':{'):
-                lang = code
-        if line.startswith(' foot:') and lang and 'srcLink' not in block_of(out, lang):
-            line = " srcLink:'" + SRC_LINK[lang] + "'," + line
-        out.append(line)
-    return '\n'.join(out)
-
-
-def block_of(lines, lang):
-    # Text from the start of the current language block to now.
-    for i in range(len(lines) - 1, -1, -1):
-        if (lang + ':{') in lines[i]:
-            return '\n'.join(lines[i:])
-    return ''
+    return s
 
 
 if __name__ == '__main__':

@@ -277,6 +277,11 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 .wd .tp{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .wd .tp i{font-style:normal;font-weight:600;color:var(--mute);margin-left:3px}
 @media(max-width:760px){.wxchip{padding:0;gap:0}.wd{width:38px;padding:2px 0 3px;grid-template-rows:auto 20px auto}.wd svg,.wd.td svg{width:20px;height:20px}.wd small{font-size:10px}.wd .tp{font-size:10.5px}.wd .tp i{margin-left:2px}}
+/* trip slider keeps a usable width; the Car / Public transport toggle drops below it when space is short */
+.f:has(>.trip){flex:1 1 auto}.trip input{min-width:80px}.trip .seg{flex:none}.f:has(.tr){flex:1 1 130px}.trip .seg button{white-space:normal;line-height:1.1;max-width:92px;font-size:13px}
+@media(max-width:760px){.f:has(>.trip){flex:1 1 100%}}
+#cats .ca{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:800}
+#cats .ca:hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -311,7 +316,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
  <div class="ctl" id="ctl">
   <div class="mhead"><b data-t="filters"></b><button type="button" id="mFilX" aria-label="Close">×</button></div>
   <div class="f"><label for="age"><span data-t="age"></span> <b id="ageV"></b></label><input type="range" id="age" min="0" max="144" step="1" value="12"></div>
-  <div class="f"><label for="max"><span data-t="trip"></span> <b id="maxV"></b></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="25"><div class="seg" id="mode"><button type="button" data-v="car" data-t="car"></button><button type="button" data-v="pt" data-t="bus"></button></div></div></div>
+  <div class="f"><label for="max"><span data-t="trip"></span> <b id="maxV"></b></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="30"><div class="seg" id="mode"><button type="button" data-v="car" data-t="car"></button><button type="button" data-v="pt" data-t="bus"></button></div></div></div>
   <div class="f s"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="tm" data-t="tomorrow"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option><option value="cu" data-t="custom"></option></select><span class="cdates" id="cdates" hidden><input type="date" id="cdA"><span aria-hidden="true">–</span><input type="date" id="cdB"></span></div>
   <div class="f s"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
   <div class="f"><span class="t"><span data-t="tod"></span> <b id="trV"></b></span><div class="tr"><div class="rail"><b id="trFill"></b></div><input type="range" id="trA" min="0" max="24" step="0.5" value="0" aria-label="From"><input type="range" id="trB" min="0" max="24" step="0.5" value="24" aria-label="Until"></div></div>
@@ -341,7 +346,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
    <div class="cards" id="cards"></div>
   </section>
  </main>
- <footer><span data-t="foot"></span> <a href="sources.html" data-t="srcLink">Sources and method</a></footer>
+ <footer data-t="foot"></footer>
 </div>
 <script src="lib/maplibre-gl.js?v=__V__"></script>
 <script src="lib/pmtiles.js?v=__V__"></script>
