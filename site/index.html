@@ -191,7 +191,6 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 
  <section class="hero">
   <h1 data-t="h1"></h1>
-  <p id="sub"></p>
   <div class="wxchip" id="wx"></div>
   <svg class="art" viewBox="0 0 340 170" aria-hidden="true"><circle cx="262" cy="54" r="30" fill="#ffc54d"/><path d="M0 170V118c40-26 80-34 124-20s86 8 120-12 66-20 96-6v90z" fill="#9fd8a8"/><path d="M0 170v-28c52-22 104-24 160-8s116 14 180-6v42z" fill="#6cc08a"/><g fill="#2d2420"><circle cx="118" cy="96" r="7"/><path d="M110 106h16l3 30h-22z"/><circle cx="146" cy="110" r="5"/><path d="M140 117h12l2 19h-16z"/></g><path d="M126 112l14 6" stroke="#2d2420" stroke-width="3" stroke-linecap="round"/><path d="M196 130v-30M188 108l8-12 8 12M186 118l10-12 10 12" stroke="#2f8a50" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
  </section>
@@ -223,12 +222,12 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
  </main>
  <footer><span data-t="foot"></span> <a href="sources.html" data-t="srcLink">Sources and method</a></footer>
 </div>
-<script src="lib/maplibre-gl.js"></script>
-<script src="lib/pmtiles.js"></script>
+<script src="lib/maplibre-gl.js?v=__V__"></script>
+<script src="lib/pmtiles.js?v=__V__"></script>
 <script>
 // Listings, organiser logos and card photos live in data/*.json so the scraper can update them without touching code.
-Promise.all(['listings','logos','photos'].map(n=>fetch('data/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
- .then(([d,l,p])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};const s=document.createElement('script');s.src='app.js';document.body.appendChild(s)});
+Promise.all(['listings','logos','photos'].map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
+ .then(([d,l,p])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
 </script>
 </body>
 </html>

@@ -229,8 +229,8 @@ function words(){
  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder='you@example.com');
  const w=WX[0];
- $('wx').innerHTML=WX.slice(0,4).map((d,i)=>{const dt=new Date(TODAY.getTime()+i*864e5);return '<span class="wd'+(i?'':' td')+'" title="'+fmt(dt,{weekday:'long'})+' '+d[0]+'°/'+d[1]+'°">'+ICON[d[2]]+'<small>'+(i?fmt(dt,{weekday:'short'}):t('today'))+'</small></span>'}).join('');$('wx').title=t('sample');
- $('catBtn').textContent=(st.off.length?t('ofc')(CATS.length-st.off.length,CATS.length):t('allc'))+' ▾';
+ $('wx').innerHTML=WX.slice(0,4).map((d,i)=>{const dt=new Date(TODAY.getTime()+i*864e5);return '<span class="wd'+(i?'':' td')+'" title="'+fmt(dt,{weekday:'long'})+' '+d[0]+'°/'+d[1]+'°">'+ICON[d[2]]+'<small>'+(i?fmt(dt,{weekday:'short'}):t('today'))+'</small></span>'}).join('');$('wx').title=WXLIVE?'Forecast: Open-Meteo':t('sample');
+ $('catBtn').textContent=(st.off.length?t('ofc')(CATS.length-st.off.length,CATS.length):t('allc'))+($('cats').hidden?' ▾':' ▴');
  $('cats').innerHTML=CATS.map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+!st.off.includes(c)+'"><i style="--c:'+COL[c]+'"></i>'+esc(t('legend')[c])+'</button>').join('');
  $('dgBtn').title=$('dgBtn').ariaLabel=t('dgB');
  $('legend').innerHTML=Object.entries(t('legend')).map(([c,n])=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(n)+'</span>').join('');
@@ -238,7 +238,6 @@ function words(){
 }
 function render(){
  words();
- $('sub').textContent=t('tag');
  $('ageV').textContent=ageTxt(st.age);$('maxV').textContent=st.max+' '+t('min');
  $('age').value=st.age;$('max').value=st.max;$('when').value=st.when;$('from').value=st.home?'':st.from;
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
@@ -266,13 +265,23 @@ $('max').addEventListener('change',refit);
 $('napOn').addEventListener('change',e=>{st.nap.on=e.target.checked;render()});
 for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='napA'?'a':'b']=e.target.value;render()});
 for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){st[g]=v;render();if(g==='mode')refit()}});
-$('catBtn').addEventListener('click',()=>{const o=$('cats').hidden;$('cats').hidden=!o;$('catBtn').setAttribute('aria-expanded',o)});
+$('catBtn').addEventListener('click',()=>{const o=$('cats').hidden;$('cats').hidden=!o;$('catBtn').setAttribute('aria-expanded',o);words()});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;st.off=st.off.includes(c)?st.off.filter(x=>x!==c):st.off.concat(c);if(st.off.length===CATS.length)st.off=[];render()});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}});
 $('cards').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)selCard(c.dataset.id)}});
 $('dg').addEventListener('submit',e=>{e.preventDefault();$('dgNote').style.fontWeight='800'});
 $('dg').querySelector('.wa').addEventListener('click',()=>{$('dgNote').style.fontWeight='800'});
+/* real forecast (Open-Meteo, no key); falls back to the sample where fetch is blocked */
+let WXLIVE=false;
+function wmo(c){return c<=1?'sun':c<=48?'cloud':(c>=71&&c<=77)||c===85||c===86?'snow':'rain'}
+(function getWx(){const h=home();
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+h.lat.toFixed(2)+'&longitude='+h.lon.toFixed(2)+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FLuxembourg&forecast_days=7')
+ .then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{const d=j.daily;if(!d||!d.time)return;
+  const off=Math.round((new Date(d.time[0]+'T00:00')-TODAY)/864e5);
+  d.time.forEach((_,i)=>{const k=i+off;if(k<0||k>=WX.length)return;WX[k]=[Math.round(d.temperature_2m_max[i]),Math.round(d.temperature_2m_min[i]),wmo(d.weather_code[i]),d.precipitation_probability_max[i]??0]});
+  WXLIVE=true;render()}).catch(()=>{});
+})();
 TILES.t.getHeader().then(()=>{$('load').hidden=true}).catch(e=>{$('load').textContent='Map could not load: '+e.message});
 try{initMap()}catch(e){$('load').textContent='Map could not start: '+e.message}
 render();
