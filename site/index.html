@@ -2,7 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f2604f">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LuxKids">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
 <title>Luxembourg with kids</title>
 <meta name="claude:search" content="A clickable website mock-up for parents in Luxembourg to find things to do with babies and young children. A real, zoomable map shows a home pin, a travel-time circle and round pins carrying each organiser's logo with a ring in the category colour; simple filters for age, trip length by car or bus, dates, indoor or outdoor and the child's nap time update the map and event cards, which show the cost and link to the event page. Includes a compact weather chip, baby-facility placeholders, a weekly digest sign-up placeholder and an EN, FR, DE, LB language switcher. Like a family events finder with a game-style map.">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
@@ -197,6 +206,66 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 @media(max-width:480px){.abtn{padding:0 10px;font-size:12px;min-height:36px}}
 @media(max-width:480px){.logo .lt{display:none}}
 .addr{position:relative}.addrL{position:absolute;top:46px;left:0;min-width:280px;max-width:calc(100vw - 40px);margin:0;padding:6px;list-style:none;background:var(--card);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:5}.addrL[hidden]{display:none}.addrL li{padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}.addrL li:hover{background:var(--soft)}
+/* ---------- phone layout ---------- */
+.mfil,.mmenu,.mhead,.mshow,.grab{display:none}
+.mloc{position:absolute;top:84px;right:10px;z-index:2;width:30px;height:30px;border-radius:6px;border:0;background:var(--card);box-shadow:0 0 0 2px rgba(0,0,0,.1);display:grid;place-items:center;cursor:pointer;padding:0}
+.mloc svg{width:18px;height:18px}.mloc.busy svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+ .wrap{padding:0;max-width:none}
+ .top{position:fixed;top:0;left:0;right:0;height:56px;z-index:20;background:var(--bg);padding:0 8px 0 10px;gap:6px;box-shadow:0 1px 0 var(--line);padding-top:env(safe-area-inset-top)}
+ .logo .lt{display:none}.logo{margin-right:0}
+ .top .abtn,.top .dgbtn,.top .lang{display:none}
+ .mfil{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:0;background:var(--ink);color:var(--bg);border-radius:999px;min-height:42px;padding:0 16px;font-weight:900;font-size:15px;cursor:pointer}
+ .mfil svg{width:18px;height:18px}
+ .mmenu{display:grid;place-items:center;border:0;background:var(--card);border-radius:50%;width:44px;height:44px;box-shadow:var(--shadow);cursor:pointer}
+ .top.open{height:auto;flex-wrap:wrap;padding-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+ .top.open .abtn,.top.open .dgbtn{display:grid;order:9}.top.open .abtn{flex:1;min-height:44px}
+ .top.open .lang{display:flex;order:10;flex-basis:100%;justify-content:space-between}.top.open .lang button{flex:1;min-height:44px;font-size:15px}
+ .top>*{flex:none}
+ .hero{position:fixed;top:6px;left:56px;z-index:21;background:none;padding:0;border-radius:0;max-width:calc(100vw - 230px);overflow:visible}
+ .top.open~.hero{display:none}
+ .hero h1{display:none}
+ .wxchip{margin:0;box-shadow:none;background:none;padding:2px 0;gap:8px}
+ .wd svg{width:20px;height:20px}.wd.td svg{width:26px;height:26px}.wd small{font-size:10px}
+ .ctl{display:none}
+ body.fopen .ctl{display:flex;position:fixed;inset:0;z-index:40;margin:0;border-radius:0;overflow:auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:20px;padding:0 18px 100px;box-shadow:none}
+ body.fopen .ctl .f{flex:none}
+ .mhead{position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:14px 0 8px;margin-bottom:-8px}
+ .mhead b{font-size:22px;font-weight:900}
+ .mhead button{border:0;background:var(--soft);width:44px;height:44px;border-radius:50%;font-size:24px;cursor:pointer}
+ .mshow{display:block;z-index:41;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:54px;border:0;border-radius:999px;background:var(--coral);color:var(--coralink);font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+ body:not(.fopen) .mshow{display:none}
+ .ctl input[type=range]{height:40px}.seg button{min-height:44px;flex:1}.seg{width:100%}
+ .tr,.tr input{height:40px}.tr .rail{top:18px}.tr input::-webkit-slider-thumb{width:28px;height:28px}
+ .catbtn{display:none}.more,.more[hidden]{display:flex;border-top:0;padding-top:0}
+ .trip{flex-wrap:wrap}.trip input{flex:1 1 100%}
+ .top.open .abtn,.top.open .dgbtn{display:flex;align-items:center;justify-content:center}
+ .cats button{min-height:44px;font-size:14px}
+ main{display:block;padding:0}
+ .side{position:fixed;top:56px;left:0;right:0;bottom:0}
+ .mapwrap{border-radius:0;height:100%;box-shadow:none}
+ #map{height:100%!important}
+ .legend{display:none}
+ .mtools{top:8px;left:8px;right:52px;flex-wrap:nowrap}
+ .mtools select,#zme,#zall{display:none}
+ .addr{flex:1}.addr input{width:100%!important;min-height:44px;font-size:16px}
+ .addrL{min-width:0;right:0}
+ .mloc{top:auto;bottom:160px;right:12px;width:48px;height:48px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+ .mloc svg{width:24px;height:24px}
+ .hint{bottom:160px;left:12px;max-width:calc(100% - 90px)}
+ .res{position:fixed;left:0;right:0;bottom:0;top:64px;z-index:10;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.2);overflow:hidden;padding:0 12px calc(24px + env(safe-area-inset-bottom));transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform}
+ .res.full{overflow:auto;overscroll-behavior:contain}
+ .grab{display:block;position:sticky;top:0;z-index:3;height:26px;margin:0 -12px;background:var(--bg);cursor:grab;touch-action:none}
+ .grab::after{content:"";position:absolute;left:50%;top:9px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--line)}
+ .res .sum{touch-action:none;padding-bottom:8px}
+ .res .sum h2{font-size:20px}
+ .card{grid-template-columns:48px minmax(0,1fr) 88px;padding:14px;border-radius:18px}
+ .go{min-height:44px}
+ footer{padding:20px 4px;font-size:12px}
+ #dgPop{inset:64px 12px auto 12px;width:auto}
+ .maplibregl-ctrl-top-right{top:52px}
+}
 </style>
 </head>
 <body>
@@ -205,6 +274,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
   <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f2604f"/><path d="M27.5 6.2c-1-1.4-3.2-1-3.2.8 0 1.5 1.8 2.6 3.2 3.6 1.4-1 3.2-2.1 3.2-3.6 0-1.8-2.2-2.2-3.2-.8z" fill="#ffc54d"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12.5 15v8.5M12.5 23.5l-2.6 6M12.5 23.5l2.6 6M12.5 16.5l-3.5 5M12.5 16.5l5.5 4.2h2.5l3.5-2"/><path d="M23.5 19.5v5M23.5 24.5l-1.8 4.6M23.5 24.5l1.8 4.6M23.5 20l2.6 3.5"/></g><circle cx="12.5" cy="10.6" r="3" fill="#fff"/><circle cx="23.5" cy="15.8" r="2.4" fill="#fff"/></svg><span class="lt">Luxembourg with kids</span></a>
   <button type="button" class="abtn" popovertarget="about" data-t="abT"></button>
   <button type="button" class="dgbtn" id="dgBtn" popovertarget="dgPop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="#fff"/><path d="M8.6 7.8c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.6 1 1.6 2 2.7 2.5.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.3-.9 1.8-.7.4-1.6.6-3.6-.3-2.300-1-3.900-3.400-4.100-3.700-.2-.3-1-1.4-1-2.7 0-.7.2-1.200.4-1.500z" fill="#25a35a"/></svg></button>
+  <button type="button" class="mfil" id="mFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="filters"></span></button><button type="button" class="mmenu" id="mMenu" aria-expanded="false" data-ta="menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LB</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
  </header>
  <div id="about" popover><div class="about"><button type="button" class="x" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
@@ -228,6 +298,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
  </section>
 
  <div class="ctl" id="ctl">
+  <div class="mhead"><b data-t="filters"></b><button type="button" id="mFilX" aria-label="Close">×</button></div>
   <div class="f"><label for="age"><span data-t="age"></span> <b id="ageV"></b></label><input type="range" id="age" min="0" max="144" step="1" value="12"></div>
   <div class="f"><label for="max"><span data-t="trip"></span> <b id="maxV"></b></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="25"><div class="seg" id="mode"><button type="button" data-v="car" data-t="car"></button><button type="button" data-v="pt" data-t="bus"></button></div></div></div>
   <div class="f s"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option></select></div>
@@ -240,18 +311,21 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
   </div>
  </div>
 
+ <button type="button" class="mshow" id="mShow"></button>
  <main>
   <section class="side" aria-label="Map">
    <div class="mapwrap">
     <div id="map" role="region" aria-label="Map of Luxembourg with places you can reach"></div>
     <div class="mtools"><form class="addr" id="addrF" role="search"><input id="addr" type="search" autocomplete="off" aria-label="Address" aria-controls="addrL"><ul class="addrL" id="addrL" role="listbox" hidden></ul></form><select id="from" aria-label="Starting from"></select><button type="button" id="zme" data-t="mine"></button><button type="button" id="zall" data-t="all"></button></div>
+    <button type="button" class="mloc" id="mLoc" aria-label="Near me"><svg viewBox="0 0 24 24" fill="none" stroke="#f2604f" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="#f2604f"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     <div class="hint" id="hint"></div>
     <div class="load" id="load"><span data-t="loading"></span><i><b id="bar"></b></i></div>
    </div>
    <div class="legend" id="legend"></div>
   </section>
 
-  <section class="res" aria-label="Results">
+  <section class="res" id="res" aria-label="Results">
+   <div class="grab" id="grab" aria-hidden="true"></div>
    <div class="sum"><h2 id="count"></h2><p id="hidden"></p></div>
    <div class="cards" id="cards"></div>
   </section>
