@@ -12,7 +12,7 @@ const BABY=[['changing','<rect x="3" y="10" width="18" height="6" rx="2"/><circl
 /* ---------- words ---------- */
 const T={
 en:{h1:'What shall we do today?',tag:'Little trips for little people, near you and right for today’s weather.',age:'Child’s age',trip:'Max trip',car:'Car',bus:'Bus',when:'When',today:'Today',weekend:'This weekend',week:'Next 7 days',month:'Next 30 days',any:'Any time',io:'Inside or out',auto:'Either',in:'Indoor',out:'Outdoor',napT:'Skip nap time',mine:'My area',all:'All Luxembourg',loading:'Loading the map',home:'Home',
- ideas:n=>n===1?'1 idea':n+' ideas',forAge:a=>' for your '+a,mo:'month old',yr:'year old',mos:'months',yrs:'years',hidden:'Hidden',far:'too far',ages:'other ages',dates:'other dates',nap:'during nap',show:'show',hide:'hide',
+ ideas:n=>n===1?'1 activity found':n+' activities found',forAge:a=>' for your '+a,mo:'month old',yr:'year old',mos:'months',yrs:'years',hidden:'Hidden',far:'too far',ages:'other ages',dates:'other dates',nap:'during nap',show:'show',hide:'hide',
  page:'Event page',site:'Website',min:'min',allAges:'All ages',to:'to',baby:'Baby facilities: not checked yet, ask the venue',
  changing:'Changing table',pram:'Pram access',parking:'Parking',feeding:'Feeding spot',highchair:'High chair',
  rain:'Rain likely, indoor ideas first',dry:'Dry today, good for outside',sample:'sample forecast',nothing:'Nothing fits yet. Try a longer trip or more dates.',
@@ -20,7 +20,7 @@ en:{h1:'What shall we do today?',tag:'Little trips for little people, near you a
  legend:{parents:'Parent groups',play:'Play',museum:'Museums',music:'Shows',swim:'Swimming',animals:'Outdoors',xmas:'Christmas',party:'Carnival'},
  foot:'Mock-up. Listings scraped once on 14 December 2026; always check the event page before you go. Travel times are rough estimates. Event text stays in its original language. Map data © OpenStreetMap contributors and Overture Maps Foundation.'},
 fr:{h1:'On fait quoi aujourd’hui ?',tag:'De petites sorties pour les petits, près de chez vous et selon la météo du jour.',age:'Âge de l’enfant',trip:'Trajet max',car:'Voiture',bus:'Bus',when:'Quand',today:'Aujourd’hui',weekend:'Ce week-end',week:'7 prochains jours',month:'30 prochains jours',any:'Toutes dates',io:'Dedans ou dehors',auto:'Les deux',in:'Intérieur',out:'Extérieur',napT:'Éviter la sieste',mine:'Mon coin',all:'Tout le Luxembourg',loading:'Chargement de la carte',home:'Maison',
- ideas:n=>n+(n===1?' idée':' idées'),forAge:a=>' pour votre enfant de '+a,mo:'mois',yr:'ans',mos:'mois',yrs:'ans',hidden:'Masqués',far:'trop loin',ages:'autres âges',dates:'autres dates',nap:'pendant la sieste',show:'afficher',hide:'masquer',
+ ideas:n=>n+(n===1?' activité trouvée':' activités trouvées'),forAge:a=>' pour votre enfant de '+a,mo:'mois',yr:'ans',mos:'mois',yrs:'ans',hidden:'Masqués',far:'trop loin',ages:'autres âges',dates:'autres dates',nap:'pendant la sieste',show:'afficher',hide:'masquer',
  page:'Page de l’événement',site:'Site web',min:'min',allAges:'Tous âges',to:'à',baby:'Équipements bébé : pas encore vérifiés, demandez sur place',
  changing:'Table à langer',pram:'Accès poussette',parking:'Parking',feeding:'Coin allaitement',highchair:'Chaise haute',
  rain:'Pluie probable, idées au sec d’abord',dry:'Temps sec, idéal dehors',sample:'prévision exemple',nothing:'Rien pour l’instant. Essayez un trajet plus long ou plus de dates.',
@@ -28,7 +28,7 @@ fr:{h1:'On fait quoi aujourd’hui ?',tag:'De petites sorties pour les petits, p
  legend:{parents:'Groupes de parents',play:'Jeux',museum:'Musées',music:'Spectacles',swim:'Piscine',animals:'Plein air',xmas:'Noël',party:'Carnaval'},
  foot:'Maquette. Événements collectés le 14 décembre 2026 ; vérifiez toujours la page de l’événement. Temps de trajet approximatifs. Les textes des événements restent dans leur langue d’origine. Données © contributeurs OpenStreetMap et Overture Maps Foundation.'},
 de:{h1:'Was machen wir heute?',tag:'Kleine Ausflüge für Kleine, in deiner Nähe und passend zum Wetter.',age:'Alter des Kindes',trip:'Max. Fahrt',car:'Auto',bus:'Bus',when:'Wann',today:'Heute',weekend:'Dieses Wochenende',week:'Nächste 7 Tage',month:'Nächste 30 Tage',any:'Jederzeit',io:'Drinnen oder draußen',auto:'Egal',in:'Drinnen',out:'Draußen',napT:'Mittagsschlaf aussparen',mine:'Meine Gegend',all:'Ganz Luxemburg',loading:'Karte wird geladen',home:'Zuhause',
- ideas:n=>n+(n===1?' Idee':' Ideen'),forAge:a=>' für dein Kind mit '+a,mo:'Monaten',yr:'Jahren',mos:'Monate',yrs:'Jahre',hidden:'Ausgeblendet',far:'zu weit',ages:'andere Alter',dates:'andere Tage',nap:'während Schlafenszeit',show:'zeigen',hide:'ausblenden',
+ ideas:n=>n+(n===1?' Aktivität gefunden':' Aktivitäten gefunden'),forAge:a=>' für dein Kind mit '+a,mo:'Monaten',yr:'Jahren',mos:'Monate',yrs:'Jahre',hidden:'Ausgeblendet',far:'zu weit',ages:'andere Alter',dates:'andere Tage',nap:'während Schlafenszeit',show:'zeigen',hide:'ausblenden',
  page:'Zur Veranstaltung',site:'Webseite',min:'Min.',allAges:'Alle Alter',to:'bis',baby:'Baby-Ausstattung: noch nicht geprüft, vor Ort fragen',
  changing:'Wickeltisch',pram:'Kinderwagen',parking:'Parken',feeding:'Stillecke',highchair:'Hochstuhl',
  rain:'Regen wahrscheinlich, Drinnen-Ideen zuerst',dry:'Trocken, gut für draußen',sample:'Beispielvorhersage',nothing:'Noch nichts passend. Längere Fahrt oder mehr Tage probieren.',
@@ -36,7 +36,7 @@ de:{h1:'Was machen wir heute?',tag:'Kleine Ausflüge für Kleine, in deiner Näh
  legend:{parents:'Elterntreffs',play:'Spielen',museum:'Museen',music:'Shows',swim:'Schwimmen',animals:'Draußen',xmas:'Weihnachten',party:'Fasching'},
  foot:'Mock-up. Veranstaltungen einmalig am 14. Dezember 2026 gesammelt; bitte immer die Veranstaltungsseite prüfen. Fahrzeiten sind grobe Schätzungen. Veranstaltungstexte bleiben in der Originalsprache. Kartendaten © OpenStreetMap-Mitwirkende und Overture Maps Foundation.'},
 lb:{h1:'Wat maache mir haut?',tag:'Kleng Ausflich fir kleng Leit, no bei dir a passend zum Wieder.',age:'Alter vum Kand',trip:'Max. Rees',car:'Auto',bus:'Bus',when:'Wéini',today:'Haut',weekend:'Dëse Weekend',week:'Nächst 7 Deeg',month:'Nächst 30 Deeg',any:'Ëmmer',io:'Bannen oder dobaussen',auto:'Egal',in:'Bannen',out:'Dobaussen',napT:'Mëttesschlof ausloossen',mine:'Meng Géigend',all:'Ganz Lëtzebuerg',loading:'D’Kaart gëtt gelueden',home:'Doheem',
- ideas:n=>n+(n===1?' Iddi':' Iddien'),forAge:a=>' fir däi Kand vu(n) '+a,mo:'Méint',yr:'Joer',mos:'Méint',yrs:'Joer',hidden:'Verstoppt',far:'ze wäit',ages:'aner Alter',dates:'aner Deeg',nap:'während dem Schlof',show:'weisen',hide:'verstoppen',
+ ideas:n=>n+(n===1?' Aktivitéit fonnt':' Aktivitéite fonnt'),forAge:a=>' fir däi Kand vu(n) '+a,mo:'Méint',yr:'Joer',mos:'Méint',yrs:'Joer',hidden:'Verstoppt',far:'ze wäit',ages:'aner Alter',dates:'aner Deeg',nap:'während dem Schlof',show:'weisen',hide:'verstoppen',
  page:'Op d’Evenement',site:'Websäit',min:'Min.',allAges:'All Alter',to:'bis',baby:'Baby-Equipement: nach net gepréift, frot op der Plaz',
  changing:'Wéckeldësch',pram:'Kannerweenchen',parking:'Parking',feeding:'Stilleck',highchair:'Kannerstull',
  rain:'Wahrscheinlech Reen, bannen Iddien als éischt',dry:'Dréche, gutt fir dobaussen',sample:'Beispillprevisioun',nothing:'Nach näischt. Prob eng méi laang Rees oder méi Deeg.',
@@ -216,7 +216,7 @@ function renderList(){
  ok.sort((p,q)=>sk(p)-sk(q));
  const base=x=>x.occ&&x.ioOk;
  const far=R.filter(x=>base(x)&&!x.napHit&&x.ageOk&&!x.near).length,ag=R.filter(x=>base(x)&&!x.ageOk).length,np=R.filter(x=>base(x)&&x.napHit&&x.ageOk).length;
- $('count').textContent=t('ideas')(ok.length)+t('forAge')(ageTxt(st.age,true));
+ $('count').textContent=t('ideas')(ok.length);
  const bits=[];if(far)bits.push(far+' '+t('far'));if(np)bits.push(np+' '+t('nap'));if(ag)bits.push(ag+' '+t('ages'));
  $('hidden').innerHTML=bits.length?t('hidden')+': '+bits.join(', ')+' · <button class="linkbtn" id="all" type="button">'+t(st.all?'hide':'show')+'</button>':'';
  const list=st.all?ok.concat(R.filter(x=>!x.ok&&x.occ).sort((p,q)=>p.mins-q.mins)):ok;
