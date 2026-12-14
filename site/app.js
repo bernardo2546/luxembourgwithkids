@@ -82,7 +82,10 @@ const bracket=p=>{if(isFree(p))return 0;const n=(p.match(/€\s?\d+(?:[.,]\d+)?/
 const priceTag=p=>{const b=bracket(p);return '<span class="price b'+b+'" title="'+esc(p)+'">'+BR[st.lang][b]+'</span>'};
 const PHOTOS=window.LWK_PHOTOS||{};
 const photo=x=>{const p=PHOTOS[x.id]||(/^ef\d/.test(x.id)&&PHOTOS.ef);return p?'<div class="ph"><img alt="" onerror="this.remove()" loading="lazy" src="'+p+'">'+badge(x,'lg')+'</div>':'<div class="ph none" style="--c:'+COL[x.cat]+'">'+badge(x,'lg')+'</div>'};
-const badge=(x,cls)=>{const c=COL[x.cat],l=x.logo&&LOGOS[x.logo];return '<span class="'+cls+(l?'':' tx')+'" style="--c:'+c+'">'+(l?'<img alt="" onerror="this.remove()" src="'+l+'">':esc(x.venue.replace(/^(Eltereforum|Kulturhaus|Centre|Salle des|Festsall|Al) /,'').replace(/[^A-Za-zÀ-ÿ ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()))+'</span>'};
+// Listing sites (aggregators) are where we found an item, not who runs it, so their logo never stands for a place:
+// pins show the place's own photo instead, and cards fall back to initials.
+const AGG=new Set(['supermiro.lu','luxembourg-city.com','visitluxembourg.com','echo.lu','sitraka.lu']);
+const badge=(x,cls)=>{const c=COL[x.cat],own=x.logo&&!AGG.has(x.logo)&&LOGOS[x.logo],pf=!own&&cls==='bd'&&PHOTOS[x.id],l=own||pf;return '<span class="'+cls+(l?'':' tx')+(pf?' pf':'')+'" style="--c:'+c+'">'+(l?'<img alt="" onerror="this.remove()" src="'+l+'">':esc(x.venue.replace(/^(Eltereforum|Kulturhaus|Centre|Salle des|Festsall|Al) /,'').replace(/[^A-Za-zÀ-ÿ ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()))+'</span>'};
 
 /* nap: parse "HH:MM", "HH:MM to HH:MM", "10:30, 14:30 or 16:30", "From 09:30" */
 const mm=s=>{const m=s.match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
