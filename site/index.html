@@ -268,20 +268,26 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 }
 .cdates{display:flex;gap:6px;align-items:center;margin-top:6px}.cdates[hidden]{display:none}
 .cdates input{min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 6px;font-weight:700;font-size:14px;color:inherit}
-/* weather strip: equal columns, day / icon / max+min temperature */
-.wxchip{gap:2px;padding:5px 8px;align-items:stretch}
-.wd{display:grid;grid-template-rows:auto 26px auto;justify-items:center;align-items:center;gap:1px;width:46px;padding:4px 0 5px;border-radius:14px;line-height:1.15}
-.wd svg,.wd.td svg{width:26px;height:26px}
-.wd small{font-size:11px;font-weight:800;color:var(--mute);text-transform:capitalize;white-space:nowrap}
-.wd.td{background:var(--soft)}.wd.td small{color:var(--ink)}
-.wd .tp{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.wd .tp i{font-style:normal;font-weight:600;color:var(--mute);margin-left:3px}
-@media(max-width:760px){.wxchip{padding:0;gap:0}.wd{width:38px;padding:2px 0 3px;grid-template-rows:auto 20px auto}.wd svg,.wd.td svg{width:20px;height:20px}.wd small{font-size:10px}.wd .tp{font-size:10.5px}.wd .tp i{margin-left:2px}}
+/* weather: today featured on the left, next 3 days as small columns, thin dividers */
+.wxchip{display:inline-flex;align-items:center;gap:0;margin:0 0 0 auto;padding:6px 6px 6px 10px;border-radius:20px;background:var(--card);box-shadow:var(--shadow);font-size:13px;font-weight:700;line-height:1.1}
+.wxchip small{display:block;font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.01em;text-transform:capitalize;white-space:nowrap}
+.wxchip b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wxchip b i{font-style:normal;font-weight:600;color:var(--mute);margin-left:4px}
+.wt{display:flex;align-items:center;gap:6px;padding-right:12px}
+.wt svg{width:38px;height:38px;flex:none}
+.wt b{font-size:20px;letter-spacing:-.01em}.wt b i{font-size:14px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:2px;width:auto;padding:0 10px;border-left:1px solid var(--line);border-radius:0;background:none}
+.wd svg{width:22px;height:22px}
+.wd b{font-size:12px}.wd b i{margin-left:3px}
+@media(max-width:760px){.wxchip{box-shadow:none;background:none;padding:0;margin:0}.wt{padding-right:8px;gap:4px}.wt svg{width:28px;height:28px}.wt b{font-size:16px}.wt b i{font-size:12px}.wt small{font-size:10px}
+ .wd{padding:0 6px}.wd svg{width:18px;height:18px}.wd small{font-size:10px}.wd b{font-size:11px}.wd b i{display:none}}
+@media(max-width:380px){.wd:nth-child(n+3){display:none}.wt small{display:none}.wt svg{width:24px;height:24px}}
 /* trip slider keeps a usable width; the Car / Public transport toggle drops below it when space is short */
 .f:has(>.trip){flex:1 1 auto}.trip input{min-width:80px}.trip .seg{flex:none}.f:has(.tr){flex:1 1 130px}.trip .seg button{white-space:normal;line-height:1.1;max-width:92px;font-size:13px}
 @media(max-width:760px){.f:has(>.trip){flex:1 1 100%}}
 #cats .ca{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:800}
 #cats .ca:hover{color:var(--ink)}
+.abimg{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 0 14px;border:3px solid var(--card);box-shadow:0 0 0 3px var(--coral),var(--shadow)}
 </style>
 </head>
 <body>
@@ -294,8 +300,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
   <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LB</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
  </header>
  <div id="about" popover><div class="about"><button type="button" class="x" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
- <!-- TODO Bernardo: replace this placeholder with your photo, e.g. <img src="bernardo.jpg" alt="Bernardo"> -->
- <div class="abph">📷 Photo</div>
+ <img class="abimg" src="img/bernardo.jpg" alt="Bernardo" width="96" height="96">
  <h3 data-t="abT"></h3><p><b data-t="abH"></b></p><p data-t="ab1"></p><p data-t="ab2"></p><p data-t="ab3"></p>
  <!-- TODO Bernardo: add your contact details here (email, Instagram...) -->
  <p class="abc">✉️ [contact details to add]</p>
