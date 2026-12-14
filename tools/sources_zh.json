@@ -1,0 +1,29 @@
+{
+ "title": "来源与方法",
+ "back": "返回地图",
+ "intro": "Luxembourg with kids 上的每条信息都来自公开来源。下表列出 2026 年 12 月 14 日抓取的内容、每个来源涵盖的范围以及读取方式。",
+ "heads": ["来源", "链接", "涵盖内容", "条目数", "读取方式"],
+ "heads2": ["来源", "链接", "涵盖内容", "新增条目", "读取方式"],
+ "h2": "第二轮抓取新增（2026 年 12 月 14 日下午）",
+ "rows": [
+  ["Eltereforum（10 个家长论坛及合作组织）","https://eltereforum.lu/en/notre-agenda","婴幼儿与家长小组、散步、讲座","119","日程页面（?page=N）和活动详情页；论坛地址来自 /en/nos-adresses"],
+  ["Sitraka 家庭日历","https://sitraka.lu/events/family","圣诞市集、狂欢节舞会和游行、市镇活动、边境地区","71","ICS 日历订阅（/calendars/family.ics），再查看各主办方页面"],
+  ["Supermiro 指南（好去处）","https://www.supermiro.lu","室内游乐场、公园和游乐场、农场、泳池、博物馆","61","精选指南页面和地点页面"],
+  ["卢森堡市旅游局","https://www.luxembourg-city.com/en/what-s-on","首都的演出、音乐会、电影、工作坊","56","活动列表按儿童、家庭和青少年观众筛选；读取每个活动页面的结构化数据（JSON-LD）"],
+  ["Supermiro 儿童活动","https://www.supermiro.lu","工作坊、圣诞老人活动、课程、展览","19","网站地图（sitemap.xml）中筛选“儿童和青少年”栏目"],
+  ["精选常设场所（官方网站）","各场馆自己的网站","泳池、溜冰场、博物馆、城堡、室内游乐场、图书馆、动物园","70","开放时间和价格来自官方页面；坐标来自 Overture Maps"],
+  ["Overture Maps 地点（OpenStreetMap、Meta、Microsoft 等）","https://overturemaps.org","场所的坐标和地址","用于坐标","开放数据文件（Parquet），2026-11-18 版本"],
+  ["Overture Maps 土地利用（OpenStreetMap）","https://overturemaps.org","公共游乐场","1,598（单独文件）","开放数据文件（Parquet），类别为“playground”"],
+  ["官方活动和场馆页面","约 40 个网站，例如 theatre.esch.lu、neimenster.lu、kinneksbond.lu、cape.lu、theater-trier.de、staatstheater.saarland、thionville.fr、saint-nicolas.nancy.fr","照片、价格、时间","用于详情和照片","页面图片和 og:image"]
+ ],
+ "total": "合计：396 项活动和场所，另有 1,598 个游乐场。日期和价格摘自主办方页面，可能会有变动，出发前请务必查看官方页面。",
+ "rows2": [
+  ["ECHO 全国活动日程（受众：儿童）","https://www.echo.lu/en/experiences?audiences[]=kids","主办方发布到全国日程的市镇、场馆、博物馆和图书馆活动：Rotondes、Philharmonie、Kulturhaus Niederanven、Mierscher Theater、CAPE、Kinneksbond、Konschthal Esch、Kannermusée PLOMM、ErwuesseBildung、Diekirch 博物馆、Cinema Paradiso 等","47（去重后）","活动列表页面和每个活动页面的结构化数据（JSON-LD）"],
+  ["visitluxembourg.com（含 Éislek、Mullerthal、Moselle、Minett 和 Guttland 旅游局）","https://www.visitluxembourg.com/experience-luxembourg/activities-with-children","博物馆、农场、泳池、自然中心、攀岩、公园","52 个场所 + 8 项活动（去重后）","列表页面和每个场所及活动页面的结构化数据"],
+  ["Initiativ Liewensufank","https://www.liewensufank.lu/de/our-courses/","婴儿按摩、PEKiP、Pikler、幼儿瑜伽、幼儿小组","6","课程页面"],
+  ["d'Coque 游泳课","https://coque.lu/en/le-centre-aquatique/swimming-lessons","8 周起的婴儿游泳","1","课程页面"],
+  ["购物中心","Overture Maps 地点 + 各购物中心官网","24 个购物中心（新类别）","24","开放数据 + 官方页面"],
+  ["室内游乐场搜索","luxtoday.lu、visitluxembourg.com、官方网站","游乐中心、蹦床公园、亲子咖啡馆（卢森堡及边境地区）","14","指南页面 + 官方网站"]
+ ],
+ "notes": "未抓取：Facebook 和 Instagram（需要登录）。Trifolion 在此期间没有儿童演出。Kannerschlass 和 Natur&Ëmwelt 没有可自动读取的活动日程，它们的家庭活动大多出现在 ECHO 上。"
+}

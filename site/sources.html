@@ -10,6 +10,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-rounded,"S
 .wrap{max-width:1100px;margin:0 auto;padding:24px max(16px,4vw) 48px}
 .back{font-weight:800;color:var(--coral);text-decoration:none}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:18px 0 8px;font-weight:900;letter-spacing:-.02em}
+h2{font-size:22px;margin:36px 0 0;font-weight:900}
 p{color:var(--mute);max-width:70ch}
 .tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;margin-top:20px}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -17,7 +18,7 @@ th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px sol
 thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
 tbody tr:last-child>*{border-bottom:0}
 tbody th{font-weight:800;min-width:180px}
-td:nth-child(4){white-space:nowrap}
+td{overflow-wrap:anywhere}
 a{color:inherit}
 </style>
 </head>
@@ -25,9 +26,9 @@ a{color:inherit}
 <div class="wrap" lang="en" data-l="en">
 <a class="back" href="./">&larr; Back to the map</a>
 <h1>Sources and method</h1>
-<p>Every listing on Luxembourg with kids comes from a public source. This table shows what was crawled on 14 December 2026, what each source covers and how it was read.</p>
+<p>Every listing on Luxembourg with kids comes from a public source. These tables show what was crawled on 14 December 2026, what each source covers and how it was read.</p>
 <div class="tbl"><table>
-<thead><tr><th scope="col">Source</th><th scope="col">Link</th><th scope="col">What it covers</th><th scope="col">Entries</th><th scope="col">How it was read</th></tr></thead>
+<thead><tr><th scope="col">Source</th><th scope="col">URL</th><th scope="col">What it covers</th><th scope="col">Entries</th><th scope="col">How it was read</th></tr></thead>
 <tbody>
 <tr><th scope="row">Eltereforum (10 parents&#x27; forums + partner organisers)</th><td><a href="https://eltereforum.lu/en/notre-agenda" rel="noopener">eltereforum.lu/en/notre-agenda</a></td><td>Baby and parent groups, walks, talks</td><td>119</td><td>Agenda pages (?page=N) and activity detail pages; forum addresses from /en/nos-adresses</td></tr>
 <tr><th scope="row">Sitraka family calendar</th><td><a href="https://sitraka.lu/events/family" rel="noopener">sitraka.lu/events/family</a></td><td>Christmas markets, carnival balls and parades, commune events, border region</td><td>71</td><td>ICS calendar feed (/calendars/family.ics), then each organiser&#x27;s page</td></tr>
@@ -40,6 +41,18 @@ a{color:inherit}
 <tr><th scope="row">Official event and venue pages</th><td>about 40 sites, e.g. theatre.esch.lu, neimenster.lu, kinneksbond.lu, cape.lu, theater-trier.de, staatstheater.saarland, thionville.fr, saint-nicolas.nancy.fr</td><td>Photos, prices, times</td><td>used for detail and photos</td><td>Page images and og:image</td></tr>
 </tbody></table></div>
 <p>Total: 396 events and places plus 1,598 playgrounds. Dates and prices are copied from the organisers&#x27; pages and can change, so always check the official page before going.</p>
+<h2>Added in the second sweep (14 Dec 2026, afternoon)</h2>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Source</th><th scope="col">URL</th><th scope="col">What it covers</th><th scope="col">Entries added</th><th scope="col">How it was read</th></tr></thead>
+<tbody>
+<tr><th scope="row">ECHO national events agenda (audience: kids)</th><td><a href="https://www.echo.lu/en/experiences?audiences[]=kids" rel="noopener">echo.lu/en/experiences?audiences[]=kids</a></td><td>Commune, venue, museum and library events that organisers publish to the national agenda: Rotondes, Philharmonie, Kulturhaus Niederanven, Mierscher Theater, CAPE, Kinneksbond, Konschthal Esch, Kannermusée PLOMM, ErwuesseBildung, Diekirch museum, Cinema Paradiso and more</td><td>47 (after removing duplicates)</td><td>Event listing pages and structured data (JSON-LD) on each event page</td></tr>
+<tr><th scope="row">visitluxembourg.com (incl. Éislek, Mullerthal, Moselle, Minett and Guttland tourist offices)</th><td><a href="https://www.visitluxembourg.com/experience-luxembourg/activities-with-children" rel="noopener">visitluxembourg.com/experience-luxembourg/activities-with-children</a></td><td>Museums, farms, pools, nature centres, climbing, parks</td><td>52 places + 8 events (after removing duplicates)</td><td>Listing pages and structured data on each place and event page</td></tr>
+<tr><th scope="row">Initiativ Liewensufank</th><td><a href="https://www.liewensufank.lu/de/our-courses/" rel="noopener">liewensufank.lu/de/our-courses</a></td><td>Baby massage, PEKiP, Pikler, toddler yoga, toddler groups</td><td>6</td><td>Course pages</td></tr>
+<tr><th scope="row">d&#x27;Coque swimming lessons</th><td><a href="https://coque.lu/en/le-centre-aquatique/swimming-lessons" rel="noopener">coque.lu/en/le-centre-aquatique/swimming-lessons</a></td><td>Baby swimming from 8 weeks</td><td>1</td><td>Course page</td></tr>
+<tr><th scope="row">Shopping centres</th><td>Overture Maps places + centres&#x27; own websites</td><td>24 shopping centres (new category)</td><td>24</td><td>Open data + official pages</td></tr>
+<tr><th scope="row">Indoor play sweep</th><td>luxtoday.lu, visitluxembourg.com, official sites</td><td>Play centres, trampoline parks, play cafés (LU + border)</td><td>14</td><td>Guide pages + official sites</td></tr>
+</tbody></table></div>
+<p>Not crawled: Facebook and Instagram (they need a login). Trifolion had no children&#x27;s shows in this period. Kannerschlass and Natur&amp;Ëmwelt do not publish an agenda that can be read automatically; their family events mostly appear in ECHO.</p>
 </div>
 <div class="wrap" lang="zh-CN" data-l="zh" hidden>
 <a class="back" href="./">&larr; 返回地图</a>
@@ -59,6 +72,18 @@ a{color:inherit}
 <tr><th scope="row">官方活动和场馆页面</th><td>约 40 个网站，例如 theatre.esch.lu、neimenster.lu、kinneksbond.lu、cape.lu、theater-trier.de、staatstheater.saarland、thionville.fr、saint-nicolas.nancy.fr</td><td>照片、价格、时间</td><td>用于详情和照片</td><td>页面图片和 og:image</td></tr>
 </tbody></table></div>
 <p>合计：396 项活动和场所，另有 1,598 个游乐场。日期和价格摘自主办方页面，可能会有变动，出发前请务必查看官方页面。</p>
+<h2>第二轮抓取新增（2026 年 12 月 14 日下午）</h2>
+<div class="tbl"><table>
+<thead><tr><th scope="col">来源</th><th scope="col">链接</th><th scope="col">涵盖内容</th><th scope="col">新增条目</th><th scope="col">读取方式</th></tr></thead>
+<tbody>
+<tr><th scope="row">ECHO 全国活动日程（受众：儿童）</th><td><a href="https://www.echo.lu/en/experiences?audiences[]=kids" rel="noopener">echo.lu/en/experiences?audiences[]=kids</a></td><td>主办方发布到全国日程的市镇、场馆、博物馆和图书馆活动：Rotondes、Philharmonie、Kulturhaus Niederanven、Mierscher Theater、CAPE、Kinneksbond、Konschthal Esch、Kannermusée PLOMM、ErwuesseBildung、Diekirch 博物馆、Cinema Paradiso 等</td><td>47（去重后）</td><td>活动列表页面和每个活动页面的结构化数据（JSON-LD）</td></tr>
+<tr><th scope="row">visitluxembourg.com（含 Éislek、Mullerthal、Moselle、Minett 和 Guttland 旅游局）</th><td><a href="https://www.visitluxembourg.com/experience-luxembourg/activities-with-children" rel="noopener">visitluxembourg.com/experience-luxembourg/activities-with-children</a></td><td>博物馆、农场、泳池、自然中心、攀岩、公园</td><td>52 个场所 + 8 项活动（去重后）</td><td>列表页面和每个场所及活动页面的结构化数据</td></tr>
+<tr><th scope="row">Initiativ Liewensufank</th><td><a href="https://www.liewensufank.lu/de/our-courses/" rel="noopener">liewensufank.lu/de/our-courses</a></td><td>婴儿按摩、PEKiP、Pikler、幼儿瑜伽、幼儿小组</td><td>6</td><td>课程页面</td></tr>
+<tr><th scope="row">d&#x27;Coque 游泳课</th><td><a href="https://coque.lu/en/le-centre-aquatique/swimming-lessons" rel="noopener">coque.lu/en/le-centre-aquatique/swimming-lessons</a></td><td>8 周起的婴儿游泳</td><td>1</td><td>课程页面</td></tr>
+<tr><th scope="row">购物中心</th><td>Overture Maps 地点 + 各购物中心官网</td><td>24 个购物中心（新类别）</td><td>24</td><td>开放数据 + 官方页面</td></tr>
+<tr><th scope="row">室内游乐场搜索</th><td>luxtoday.lu、visitluxembourg.com、官方网站</td><td>游乐中心、蹦床公园、亲子咖啡馆（卢森堡及边境地区）</td><td>14</td><td>指南页面 + 官方网站</td></tr>
+</tbody></table></div>
+<p>未抓取：Facebook 和 Instagram（需要登录）。Trifolion 在此期间没有儿童演出。Kannerschlass 和 Natur&amp;Ëmwelt 没有可自动读取的活动日程，它们的家庭活动大多出现在 ECHO 上。</p>
 </div>
 <script>
 // Show the language picked on the map page (saved there), or ?lang=xx. Languages without a version fall back to English.
