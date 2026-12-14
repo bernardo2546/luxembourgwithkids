@@ -15722,6 +15722,835 @@
   "photos": []
  },
  {
+  "id": "shop-clochedor",
+  "cat": "shopping",
+  "t": "Cloche d’Or Shopping Center",
+  "kind": "place",
+  "venue": "Cloche d’Or Shopping Center",
+  "town": "Luxembourg-Gasperich",
+  "lat": 49.58291,
+  "lon": 6.12399,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Shops 9:00 to 20:00, Auchan 8:00 to 20:00, food court 11:00 to 20:00"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Big mall with Auchan, a food court and family events such as Santa visits and Christmas workshops for kids this month. Large car park.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://www.clochedor-shopping.lu",
+  "lang": "",
+  "logo": "clochedor-shopping.lu",
+  "sub": "shopping centre",
+  "organiser": "Cloche d’Or Shopping Center",
+  "address": "25 boulevard F.W. Raiffeisen, L-2411",
+  "country": "LU",
+  "photos": [
+   "https://www.clochedor-shopping.lu/var/site/storage/images/_aliases/w-800/7/5/4/4/1294457-1-fre-FR/6c11b7d94124-LCO_NOEL_02_WEB_02_ACTU_261104.jpg?format=auto"
+  ]
+ },
+ {
+  "id": "shop-kirchberg",
+  "cat": "shopping",
+  "t": "Kirchberg Shopping Center (Auchan)",
+  "kind": "place",
+  "venue": "Kirchberg Shopping Center (Auchan)",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.63362,
+  "lon": 6.16989,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Auchan Kirchberg with shops and restaurants, and a children’s space where staff look after kids while you shop (check ages and hours). Underground car park.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://kirchberg-shopping.lu/",
+  "lang": "",
+  "logo": "kirchberg-shopping.lu",
+  "sub": "shopping centre",
+  "organiser": "Kirchberg Shopping Center (Auchan)",
+  "address": "5 rue Alphonse Weicker, L-2721",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-infinity",
+  "cat": "shopping",
+  "t": "Infinity Shopping",
+  "kind": "place",
+  "venue": "Infinity Shopping",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.61965,
+  "lon": 6.14203,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Shops and cafés at the foot of the Infinity tower. Parking Place de l’Europe opposite, and the tram stops at Philharmonie/Mudam.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://www.infinity-shopping.eu/",
+  "lang": "",
+  "logo": "infinity-shopping.eu",
+  "sub": "shopping centre",
+  "organiser": "Infinity Shopping",
+  "address": "Avenue John F. Kennedy (foot of the Infinity tower)",
+  "country": "LU",
+  "photos": [
+   "https://infinity-shopping.eu/wp-content/uploads/2023/08/DSC02872-scaled.jpg"
+  ]
+ },
+ {
+  "id": "shop-hamilius",
+  "cat": "shopping",
+  "t": "Royal Hamilius",
+  "kind": "place",
+  "venue": "Royal Hamilius",
+  "town": "Luxembourg City",
+  "lat": 49.6116,
+  "lon": 6.1288,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "City-centre shopping quarter with Monoprix and cafés, right at the Hamilius tram and bus hub. Underground car park.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "",
+  "lang": "",
+  "logo": "",
+  "sub": "shopping centre",
+  "organiser": "Royal Hamilius",
+  "address": "rue Aldringen / boulevard Royal",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-belleetoile",
+  "cat": "shopping",
+  "t": "La Belle Étoile",
+  "kind": "place",
+  "venue": "La Belle Étoile",
+  "town": "Bertrange",
+  "lat": 49.62352,
+  "lon": 6.05077,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Gallery Mon to Fri 9:00 to 20:00, Sat 9:00 to 19:00, Sun 10:00 to 18:00"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "One of the biggest malls, with Cactus, many kids’ shops and a Christmas market this month. Large free car park.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://www.belle-etoile.lu/",
+  "lang": "",
+  "logo": "belle-etoile.lu",
+  "sub": "shopping centre",
+  "organiser": "La Belle Étoile",
+  "address": "route d’Arlon, L-8050",
+  "country": "LU",
+  "photos": [
+   "https://i0.wp.com/www.belle-etoile.lu/wp-content/uploads/2025/02/01-be-events.jpg?fit=2000%2C959&ssl=1"
+  ]
+ },
+ {
+  "id": "shop-concorde",
+  "cat": "shopping",
+  "t": "City Concorde",
+  "kind": "place",
+  "venue": "City Concorde",
+  "town": "Bertrange",
+  "lat": 49.60173,
+  "lon": 6.0649,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Mall with Spilly, a 700 m² role-play mini-city for kids aged 0 to 11, and a kids’ shop section. Car park with EV charging.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://www.concorde.lu/",
+  "lang": "",
+  "logo": "concorde.lu",
+  "sub": "shopping centre",
+  "organiser": "City Concorde",
+  "address": "80 route de Longwy, L-8060",
+  "country": "LU",
+  "photos": [
+   "https://www.concorde.lu/wp-content/uploads/2026/11/MerryMoments_1920x1080-1.jpg"
+  ]
+ },
+ {
+  "id": "shop-boomerang",
+  "cat": "shopping",
+  "t": "Boomerang Shopping Center",
+  "kind": "place",
+  "venue": "Boomerang Shopping Center",
+  "town": "Strassen",
+  "lat": 49.61852,
+  "lon": 6.09539,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Small shopping centre on the route d’Arlon with parking.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "http://boomerangshopping.lu/",
+  "lang": "",
+  "logo": "boomerangshopping.lu",
+  "sub": "shopping centre",
+  "organiser": "Boomerang Shopping Center",
+  "address": "2 route d’Arlon",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-belval",
+  "cat": "shopping",
+  "t": "Belval Plaza",
+  "kind": "place",
+  "venue": "Belval Plaza",
+  "town": "Esch-sur-Alzette (Belval)",
+  "lat": 49.50055,
+  "lon": 5.94585,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Mon to Fri 10:00 to 20:00, Sat 9:00 to 19:00"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Mall with the Hello Kids indoor play centre (by Kouki), a Kinepolis cinema and restaurants, next to the Belval blast furnaces.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "http://www.belval-shopping.lu/",
+  "lang": "",
+  "logo": "belval-shopping.lu",
+  "sub": "shopping centre",
+  "organiser": "Belval Plaza",
+  "address": "7 to 14 avenue du Rock’n’Roll, L-4361",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-eschopping",
+  "cat": "shopping",
+  "t": "Eschopping City",
+  "kind": "place",
+  "venue": "Eschopping City",
+  "town": "Esch-sur-Alzette",
+  "lat": 49.49591,
+  "lon": 5.98503,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Shopping centre in central Esch.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://www.eschopping.lu/",
+  "lang": "",
+  "logo": "eschopping.lu",
+  "sub": "shopping centre",
+  "organiser": "Eschopping City",
+  "address": "11 rue de Luxembourg, L-4220",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-zolwereck",
+  "cat": "shopping",
+  "t": "Zolwereck shopping centre",
+  "kind": "place",
+  "venue": "Zolwereck shopping centre",
+  "town": "Sanem",
+  "lat": 49.52214,
+  "lon": 5.92132,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Local shopping centre with parking.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "http://www.zolwereck.lu/",
+  "lang": "",
+  "logo": "zolwereck.lu",
+  "sub": "shopping centre",
+  "organiser": "Zolwereck shopping centre",
+  "address": "195 rue de Differdange",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-gridx",
+  "cat": "shopping",
+  "t": "GRIDX",
+  "kind": "place",
+  "venue": "GRIDX",
+  "town": "Wickrange",
+  "lat": 49.5397,
+  "lon": 6.022,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Shopping and leisure centre that hosts big family exhibitions (dinosaurs this winter) and kids’ shows. Large car park.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://gridx.lu/",
+  "lang": "",
+  "logo": "gridx",
+  "sub": "shopping centre",
+  "organiser": "GRIDX",
+  "address": "1 rue de la Libération",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-bettembourg",
+  "cat": "shopping",
+  "t": "Shopping Park Bettembourg",
+  "kind": "place",
+  "venue": "Shopping Park Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5311,
+  "lon": 6.10279,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Retail park with free parking.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "http://www.shoppingpark.lu/",
+  "lang": "",
+  "logo": "shoppingpark.lu",
+  "sub": "shopping centre",
+  "organiser": "Shopping Park Bettembourg",
+  "address": "235 route de Luxembourg",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-borders",
+  "cat": "shopping",
+  "t": "Borders Shopping Center",
+  "kind": "place",
+  "venue": "Borders Shopping Center",
+  "town": "Schengen",
+  "lat": 49.48093,
+  "lon": 6.36517,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Gallery Mon to Sat 7:30 to 19:00, Sun 10:00 to 19:00"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Shopping centre at the three-border point with Delhaize, a playground and 210 parking spaces.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "http://www.borders.lu/",
+  "lang": "",
+  "logo": "borders.lu",
+  "sub": "shopping centre",
+  "organiser": "Borders Shopping Center",
+  "address": "6 Schengerwiss, L-5439 Remerschen",
+  "country": "LU",
+  "photos": [
+   "https://borders.lu/cdn.php?thumb=stdIllustration&file=10_e4d31aaeec.jpg",
+   "https://borders.lu/cdn.php?thumb=stdIllustration&file=64_b9df6950ef.jpg"
+  ]
+ },
+ {
+  "id": "shop-pallcenter",
+  "cat": "shopping",
+  "t": "Pall Center Oberpallen",
+  "kind": "place",
+  "venue": "Pall Center Oberpallen",
+  "town": "Beckerich (Oberpallen)",
+  "lat": 49.72874,
+  "lon": 5.84137,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Family shopping centre and supermarket near the Belgian border.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "http://www.pallcenter.lu/",
+  "lang": "",
+  "logo": "pallcenter.lu",
+  "sub": "shopping centre",
+  "organiser": "Pall Center Oberpallen",
+  "address": "2 route d’Arlon",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-walfer",
+  "cat": "shopping",
+  "t": "Walfer Shopping Center",
+  "kind": "place",
+  "venue": "Walfer Shopping Center",
+  "town": "Walferdange",
+  "lat": 49.66748,
+  "lon": 6.13675,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Local shopping centre with parking.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "",
+  "lang": "",
+  "logo": "",
+  "sub": "shopping centre",
+  "organiser": "Walfer Shopping Center",
+  "address": "2 rue des Romains",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-topaze",
+  "cat": "shopping",
+  "t": "Topaze Shopping Center",
+  "kind": "place",
+  "venue": "Topaze Shopping Center",
+  "town": "Mersch",
+  "lat": 49.75767,
+  "lon": 6.09855,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Shopping centre in Mersch with parking.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "",
+  "lang": "",
+  "logo": "",
+  "sub": "shopping centre",
+  "organiser": "Topaze Shopping Center",
+  "address": "rue de Colmar-Berg",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-laangwiss",
+  "cat": "shopping",
+  "t": "Laangwiss shopping centre",
+  "kind": "place",
+  "venue": "Laangwiss shopping centre",
+  "town": "Junglinster",
+  "lat": 49.707,
+  "lon": 6.25388,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Shopping centre in Junglinster.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "http://www.langwies.lu/",
+  "lang": "",
+  "logo": "langwies.lu",
+  "sub": "shopping centre",
+  "organiser": "Laangwiss shopping centre",
+  "address": "31 rue Hiel",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-nonnemillen",
+  "cat": "shopping",
+  "t": "Nonnemillen Center",
+  "kind": "place",
+  "venue": "Nonnemillen Center",
+  "town": "Echternach",
+  "lat": 49.80502,
+  "lon": 6.4046,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Shopping centre at the edge of Echternach.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "http://www.nonnemillen-center.lu/",
+  "lang": "",
+  "logo": "nonnemillen-center.lu",
+  "sub": "shopping centre",
+  "organiser": "Nonnemillen Center",
+  "address": "121 route de Luxembourg",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-pommerloch",
+  "cat": "shopping",
+  "t": "Knauf Shopping Pommerloch",
+  "kind": "place",
+  "venue": "Knauf Shopping Pommerloch",
+  "town": "Pommerloch",
+  "lat": 49.96312,
+  "lon": 5.85758,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Open 7 days, usually 9:00 or 10:00 to 19:00"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Big northern mall open on Sundays, with 1,420 free parking spaces including family spaces.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://knaufshopping-pommerloch.lu/fr",
+  "lang": "",
+  "logo": "knaufshopping-pommerloch.lu",
+  "sub": "shopping centre",
+  "organiser": "Knauf Shopping Pommerloch",
+  "address": "19 route de Bastogne, L-9638",
+  "country": "LU",
+  "photos": [
+   "https://cms.wereldhave.com/api/media/file/Media%20slider%20-%20Homepage%20top%20banner_1920x450-118.jpg?v=2026-10-14T15%3A15%3A00.689Z"
+  ]
+ },
+ {
+  "id": "shop-schmiede",
+  "cat": "shopping",
+  "t": "Knauf Shopping Schmiede",
+  "kind": "place",
+  "venue": "Knauf Shopping Schmiede",
+  "town": "Huldange",
+  "lat": 50.18124,
+  "lon": 6.02362,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Northern mall with the Arkadium leisure centre (bowling, games). Large free car park.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "http://www.knaufshopping.lu/schmiede/",
+  "lang": "",
+  "logo": "knaufshopping.lu",
+  "sub": "shopping centre",
+  "organiser": "Knauf Shopping Schmiede",
+  "address": "3 Op d’Schmett, L-9964",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-massen",
+  "cat": "shopping",
+  "t": "Shopping Center Massen",
+  "kind": "place",
+  "venue": "Shopping Center Massen",
+  "town": "Wemperhardt",
+  "lat": 50.14865,
+  "lon": 6.05743,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Open 362 days a year"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Large shopping centre in the far north with 1,600 free parking spaces and 70 EV chargers.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://www.massen.lu",
+  "lang": "",
+  "logo": "massen.lu",
+  "sub": "shopping centre",
+  "organiser": "Shopping Center Massen",
+  "address": "24 Op der Haart, L-9999",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-nordstrooss",
+  "cat": "shopping",
+  "t": "Nordstrooss shopping mile",
+  "kind": "place",
+  "venue": "Nordstrooss shopping mile",
+  "town": "Marnach (Clervaux)",
+  "lat": 50.05098,
+  "lon": 6.07285,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Row of big shops along the main road in Marnach, with parking.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://nordstrooss.lu/",
+  "lang": "",
+  "logo": "nordstrooss.lu",
+  "sub": "shopping centre",
+  "organiser": "Nordstrooss shopping mile",
+  "address": "2 Marbuergerstrooss",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-copal",
+  "cat": "shopping",
+  "t": "Copal Grevenmacher",
+  "kind": "place",
+  "venue": "Copal Grevenmacher",
+  "town": "Grevenmacher",
+  "lat": 49.67676,
+  "lon": 6.42744,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Shopping centre and supermarket in Grevenmacher.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "https://www.copal.lu",
+  "lang": "",
+  "logo": "copal.lu",
+  "sub": "shopping centre",
+  "organiser": "Copal Grevenmacher",
+  "address": "2 route Nationale 1",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "shop-howald",
+  "cat": "shopping",
+  "t": "Centre commercial Howald (Cactus)",
+  "kind": "place",
+  "venue": "Centre commercial Howald (Cactus)",
+  "town": "Howald",
+  "lat": 49.57893,
+  "lon": 6.1318,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-14",
+    "to": "2027-03-20",
+    "time": "Check opening hours on the website"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Cactus shopping centre with parking, close to Yoyo indoor play.",
+  "src": "Shopping centres sweep 14 Dec 2026: Overture Maps places (coordinates), centres’ own websites, justarrived.lu",
+  "url": "http://www.cactus.lu/",
+  "lang": "",
+  "logo": "cactus.lu",
+  "sub": "shopping centre",
+  "organiser": "Centre commercial Howald (Cactus)",
+  "address": "40 rue des Scillas",
+  "country": "LU",
+  "photos": []
+ },
+ {
   "id": "ef17",
   "cat": "parents",
   "t": "Baby yoga 3 to 9 months",

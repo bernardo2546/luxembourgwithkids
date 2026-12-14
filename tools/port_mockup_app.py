@@ -24,7 +24,9 @@ maplibregl.addProtocol('pm',async(p)=>{
 
 
 EXTRA_CATS = {'library': ('#9a6a2f', {'en': 'Libraries', 'fr': 'Bibliothèques', 'de': 'Bibliotheken', 'lb': 'Bibliothéiken', 'zh': '图书馆'}),
-              'sport': ('#4b5bd6', {'en': 'Sport', 'fr': 'Sport', 'de': 'Sport', 'lb': 'Sport', 'zh': '运动'})}
+              'sport': ('#4b5bd6', {'en': 'Sport', 'fr': 'Sport', 'de': 'Sport', 'lb': 'Sport', 'zh': '运动'}),
+              'shopping': ('#5c6b7a', {'en': 'Shopping centres', 'fr': 'Centres commerciaux', 'de': 'Einkaufszentren',
+                                       'lb': 'Akafszentren', 'zh': '购物中心'})}
 
 
 def add_categories(s):
@@ -52,6 +54,12 @@ def add_categories(s):
 
 def port(s):
     s = add_categories(s)
+    # Hide the event-page button when an item has no verified official URL.
+    old = "'<a class=\"go\" href=\"'+esc(x.url)+'\" target=\"_blank\" rel=\"noopener\">'+t(x.kind==='place'?'site':'page')+' <span aria-hidden=\"true\">→</span></a></div>'"
+    if old in s:
+        s = s.replace(old, "(x.url?'<a class=\"go\" href=\"'+esc(x.url)+'\" target=\"_blank\" rel=\"noopener\">'+t(x.kind==='place'?'site':'page')+' <span aria-hidden=\"true\">→</span></a>':'')+'</div>'")
+    else:
+        print('warning: event-page link pattern not found')
     # Photos and logos are remote URLs on the live site; hide any that fail to load.
     s = s.replace('<img alt="" src=', '<img alt="" onerror="this.remove()" src=')
     s = s.replace('<img alt="" loading="lazy" src=', '<img alt="" onerror="this.remove()" loading="lazy" src=')
