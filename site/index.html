@@ -160,14 +160,34 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 @media(min-width:901px){.side{top:10px}.res{max-height:calc(100vh - 20px);overflow:auto;position:sticky;top:10px;align-self:start;padding-right:6px;scrollbar-width:thin}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){#map{height:62vh}.hero p{display:none}.f{flex-basis:100%}}
+.dgbtn{border:0;width:42px;height:42px;border-radius:50%;background:#25a35a;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+#dgPop{margin:0;position:fixed;inset:64px max(16px,calc(50vw - 830px)) auto auto;width:min(380px,calc(100vw - 32px));border:0;border-radius:22px;padding:0;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--card);color:var(--ink)}
+#dgPop::backdrop{background:rgba(0,0,0,.15)}
+#dgPop .digest{margin:0}
+.wxchip{gap:12px;padding:6px 14px}
+.wd{display:flex;flex-direction:column;align-items:center;line-height:1}.wd svg{width:22px;height:22px}.wd small{font-size:11px;font-weight:800;color:var(--mute);text-transform:capitalize}
+.wd.td svg{width:30px;height:30px}.wd.td small{color:var(--ink)}
+.catbtn{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
+.cats{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.cats[hidden]{display:none}
+.cats button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-weight:800;font-size:13px;cursor:pointer;color:var(--mute)}
+.cats button i{width:12px;height:12px;border-radius:50%;border:3px solid var(--c)}
+.cats button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:transparent}.cats button[aria-pressed=true] i{background:var(--c)}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header class="top">
   <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f2604f"/><path d="M27.5 6.2c-1-1.4-3.2-1-3.2.8 0 1.5 1.8 2.6 3.2 3.6 1.4-1 3.2-2.1 3.2-3.6 0-1.8-2.2-2.2-3.2-.8z" fill="#ffc54d"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12.5 15v8.5M12.5 23.5l-2.6 6M12.5 23.5l2.6 6M12.5 16.5l-3.5 5M12.5 16.5l5.5 4.2h2.5l3.5-2"/><path d="M23.5 19.5v5M23.5 24.5l-1.8 4.6M23.5 24.5l1.8 4.6M23.5 20l2.6 3.5"/></g><circle cx="12.5" cy="10.6" r="3" fill="#fff"/><circle cx="23.5" cy="15.8" r="2.4" fill="#fff"/></svg>Luxembourg with kids</a>
+  <button type="button" class="dgbtn" id="dgBtn" popovertarget="dgPop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="#fff"/><path d="M8.6 7.8c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.6 1 1.6 2 2.7 2.5.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.3-.9 1.8-.7.4-1.6.6-3.6-.3-2.300-1-3.900-3.400-4.100-3.700-.2-.3-1-1.4-1-2.7 0-.7.2-1.200.4-1.500z" fill="#25a35a"/></svg></button>
   <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LB</button></div>
  </header>
+ <div id="dgPop" popover><div class="digest">
+    <h3 data-t="dgT"></h3>
+    <p data-t="dgP"></p>
+    <form id="dg"><input type="email" data-ph="email" aria-label="Email"><button type="submit" data-t="email"></button><button type="button" class="wa" data-t="wa"></button></form>
+    <div class="note" id="dgNote" data-t="soon"></div>
+   </div></div>
 
  <section class="hero">
   <h1 data-t="h1"></h1>
@@ -182,6 +202,8 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
   <div class="f s"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option></select></div>
   <div class="f s"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
   <div class="f s"><span class="t" data-t="napT"></span><div class="nap"><input type="checkbox" id="napOn" aria-label="Skip nap time"><select id="napA" aria-label="Nap starts"></select><span>–</span><select id="napB" aria-label="Nap ends"></select></div></div>
+  <div class="f s"><span class="t" data-t="cats"></span><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="cats"></button></div>
+  <div class="cats" id="cats" hidden></div>
  </div>
 
  <main>
@@ -197,15 +219,9 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
   <section class="res" aria-label="Results">
    <div class="sum"><h2 id="count"></h2><p id="hidden"></p></div>
    <div class="cards" id="cards"></div>
-   <div class="digest">
-    <h3 data-t="dgT"></h3>
-    <p data-t="dgP"></p>
-    <form id="dg"><input type="email" data-ph="email" aria-label="Email"><button type="submit" data-t="email"></button><button type="button" class="wa" data-t="wa"></button></form>
-    <div class="note" id="dgNote" data-t="soon"></div>
-   </div>
   </section>
  </main>
- <footer data-t="foot"></footer>
+ <footer><span data-t="foot"></span> <a href="sources.html" data-t="srcLink">Sources and method</a></footer>
 </div>
 <script src="lib/maplibre-gl.js"></script>
 <script src="lib/pmtiles.js"></script>

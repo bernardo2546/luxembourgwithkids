@@ -1,11 +1,13 @@
 {
 const ITEMS=window.LWK_DATA||[],LOGOS=window.LWK_LOGOS||{};
+const CATS=[...new Set(ITEMS.map(x=>x.cat))].sort((p,q)=>ITEMS.filter(x=>x.cat===q).length-ITEMS.filter(x=>x.cat===p).length);
 const TODAY=(()=>{const n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate());const min=new Date(2026,11,14);return t<min?min:t})();
 const ORIGINS=[['Luxembourg-Gare',49.6000,6.1340],['Kirchberg',49.6278,6.1597],['Strassen',49.6197,6.0721],['Bertrange',49.6106,6.0502],['Hesperange',49.5730,6.1616],['Bettembourg',49.5169,6.1055],['Esch-sur-Alzette',49.4960,5.9850],['Differdange',49.5208,5.8892],['Mersch',49.7490,6.1060],['Ettelbruck',49.8470,6.0985],['Wiltz',49.9667,5.9321]];
 const COL={parents:'#e5508f',play:'#f08a24',museum:'#7b61e0',music:'#e3263a',swim:'#0a96d6',animals:'#2f8a50',xmas:'#b8193a',fair:'#c8930a',party:'#14a3a3'};
-const WX=[[6,2,'rain',80],[5,1,'cloud',30],[3,-1,'sun',5],[4,0,'cloud',20],[7,3,'rain',70],[5,1,'sun',10],[3,-2,'sun',0]];
+const WX=[[6,2,'rain',80],[5,1,'cloud',30],[1,-2,'snow',40],[4,0,'cloud',20],[7,3,'rain',70],[5,1,'sun',10],[3,-2,'sun',0]];
 const ICON={rain:'<svg viewBox="0 0 30 30"><path d="M9 18a6 6 0 0 1 1-12 8 8 0 0 1 14 4 4 4 0 0 1-1 8z" fill="#cfe3ef"/><path d="M11 21l-2 5M17 21l-2 5M23 21l-2 5" stroke="#0b84b8" stroke-width="2.4" stroke-linecap="round"/></svg>',
  cloud:'<svg viewBox="0 0 30 30"><path d="M8 22a6 6 0 0 1 1-12 8 8 0 0 1 15 4 4 4 0 0 1-1 8z" fill="#dde6ec"/></svg>',
+ snow:'<svg viewBox="0 0 30 30"><path d="M9 17a6 6 0 0 1 1-12 8 8 0 0 1 14 4 4 4 0 0 1-1 8z" fill="#dde6ec"/><g stroke="#7fb2d6" stroke-width="2" stroke-linecap="round"><path d="M11 21v5M8.8 22.2l4.4 2.6M13.2 22.2l-4.4 2.6M20 21v5M17.8 22.2l4.4 2.6M22.2 22.2l-4.4 2.6"/></g></svg>',
  sun:'<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="6.5" fill="#ffc53d"/><g stroke="#ffc53d" stroke-width="2.4" stroke-linecap="round"><path d="M15 3v3M15 24v3M3 15h3M24 15h3M6.5 6.5l2 2M21.5 21.5l2 2M6.5 23.5l2-2M21.5 8.5l2-2"/></g></svg>'};
 const BABY=[['changing','<rect x="3" y="10" width="18" height="6" rx="2"/><circle cx="8" cy="7" r="2.5"/>'],['pram','<path d="M4 6h3l2 8h10l2-6H8"/><circle cx="9" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>'],['parking','<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>'],['feeding','<path d="M9 3h6M10 3v3l-2 3v11h8V9l-2-3V3"/>'],['highchair','<path d="M7 3v18M17 3v18M7 11h10M7 15h10"/>']];
 
@@ -17,34 +19,34 @@ en:{h1:'What shall we do today?',tag:'Little trips for little people, near you a
  changing:'Changing table',pram:'Pram access',parking:'Parking',feeding:'Feeding spot',highchair:'High chair',
  rain:'Rain likely, indoor ideas first',dry:'Dry today, good for outside',sample:'sample forecast',nothing:'Nothing fits yet. Try a longer trip or more dates.',
  dgT:'The best ideas, every Friday',dgP:'Five picks for the weekend, matched to your child’s age and where you live.',email:'Email me',wa:'WhatsApp',soon:'Coming soon. This sign-up is a placeholder in the mock-up.',
- legend:{parents:'Parent groups',play:'Play',museum:'Museums',music:'Shows',swim:'Swimming',animals:'Outdoors',xmas:'Christmas',party:'Carnival'},
- foot:'Mock-up. Listings scraped once on 14 December 2026; always check the event page before you go. Travel times are rough estimates. Event text stays in its original language. Map data © OpenStreetMap contributors and Overture Maps Foundation.'},
+ legend:{parents:'Parent groups',play:'Play',museum:'Museums',music:'Shows',swim:'Swimming',animals:'Outdoors',xmas:'Christmas',fair:'Fairs',party:'Carnival'},cats:'Categories',allc:'All',ofc:(n,m)=>n+' of '+m,dgB:'Weekly picks by email or WhatsApp',
+ srcLink:'Sources and method', foot:'Mock-up. Listings scraped once on 14 December 2026; always check the event page before you go. Travel times are rough estimates. Event text stays in its original language. Map data © OpenStreetMap contributors and Overture Maps Foundation.'},
 fr:{h1:'On fait quoi aujourd’hui ?',tag:'De petites sorties pour les petits, près de chez vous et selon la météo du jour.',age:'Âge de l’enfant',trip:'Trajet max',car:'Voiture',bus:'Bus',when:'Quand',today:'Aujourd’hui',weekend:'Ce week-end',week:'7 prochains jours',month:'30 prochains jours',any:'Toutes dates',io:'Dedans ou dehors',auto:'Les deux',in:'Intérieur',out:'Extérieur',napT:'Éviter la sieste',mine:'Mon coin',all:'Tout le Luxembourg',loading:'Chargement de la carte',home:'Maison',
  ideas:n=>n+(n===1?' activité trouvée':' activités trouvées'),forAge:a=>' pour votre enfant de '+a,mo:'mois',yr:'ans',mos:'mois',yrs:'ans',hidden:'Masqués',far:'trop loin',ages:'autres âges',dates:'autres dates',nap:'pendant la sieste',show:'afficher',hide:'masquer',
  page:'Page de l’événement',site:'Site web',min:'min',allAges:'Tous âges',to:'à',baby:'Équipements bébé : pas encore vérifiés, demandez sur place',
  changing:'Table à langer',pram:'Accès poussette',parking:'Parking',feeding:'Coin allaitement',highchair:'Chaise haute',
  rain:'Pluie probable, idées au sec d’abord',dry:'Temps sec, idéal dehors',sample:'prévision exemple',nothing:'Rien pour l’instant. Essayez un trajet plus long ou plus de dates.',
  dgT:'Les meilleures idées, chaque vendredi',dgP:'Cinq idées pour le week-end, selon l’âge de votre enfant et votre commune.',email:'Par e-mail',wa:'WhatsApp',soon:'Bientôt disponible. Inscription factice dans la maquette.',
- legend:{parents:'Groupes de parents',play:'Jeux',museum:'Musées',music:'Spectacles',swim:'Piscine',animals:'Plein air',xmas:'Noël',party:'Carnaval'},
- foot:'Maquette. Événements collectés le 14 décembre 2026 ; vérifiez toujours la page de l’événement. Temps de trajet approximatifs. Les textes des événements restent dans leur langue d’origine. Données © contributeurs OpenStreetMap et Overture Maps Foundation.'},
+ legend:{parents:'Groupes de parents',play:'Jeux',museum:'Musées',music:'Spectacles',swim:'Piscine',animals:'Plein air',xmas:'Noël',fair:'Salons',party:'Carnaval'},cats:'Catégories',allc:'Toutes',ofc:(n,m)=>n+' sur '+m,dgB:'Idées de la semaine par e-mail ou WhatsApp',
+ srcLink:'Sources et méthode', foot:'Maquette. Événements collectés le 14 décembre 2026 ; vérifiez toujours la page de l’événement. Temps de trajet approximatifs. Les textes des événements restent dans leur langue d’origine. Données © contributeurs OpenStreetMap et Overture Maps Foundation.'},
 de:{h1:'Was machen wir heute?',tag:'Kleine Ausflüge für Kleine, in deiner Nähe und passend zum Wetter.',age:'Alter des Kindes',trip:'Max. Fahrt',car:'Auto',bus:'Bus',when:'Wann',today:'Heute',weekend:'Dieses Wochenende',week:'Nächste 7 Tage',month:'Nächste 30 Tage',any:'Jederzeit',io:'Drinnen oder draußen',auto:'Egal',in:'Drinnen',out:'Draußen',napT:'Mittagsschlaf aussparen',mine:'Meine Gegend',all:'Ganz Luxemburg',loading:'Karte wird geladen',home:'Zuhause',
  ideas:n=>n+(n===1?' Aktivität gefunden':' Aktivitäten gefunden'),forAge:a=>' für dein Kind mit '+a,mo:'Monaten',yr:'Jahren',mos:'Monate',yrs:'Jahre',hidden:'Ausgeblendet',far:'zu weit',ages:'andere Alter',dates:'andere Tage',nap:'während Schlafenszeit',show:'zeigen',hide:'ausblenden',
  page:'Zur Veranstaltung',site:'Webseite',min:'Min.',allAges:'Alle Alter',to:'bis',baby:'Baby-Ausstattung: noch nicht geprüft, vor Ort fragen',
  changing:'Wickeltisch',pram:'Kinderwagen',parking:'Parken',feeding:'Stillecke',highchair:'Hochstuhl',
  rain:'Regen wahrscheinlich, Drinnen-Ideen zuerst',dry:'Trocken, gut für draußen',sample:'Beispielvorhersage',nothing:'Noch nichts passend. Längere Fahrt oder mehr Tage probieren.',
  dgT:'Die besten Ideen, jeden Freitag',dgP:'Fünf Tipps fürs Wochenende, passend zum Alter deines Kindes und deinem Wohnort.',email:'Per E-Mail',wa:'WhatsApp',soon:'Kommt bald. Diese Anmeldung ist im Mock-up nur ein Platzhalter.',
- legend:{parents:'Elterntreffs',play:'Spielen',museum:'Museen',music:'Shows',swim:'Schwimmen',animals:'Draußen',xmas:'Weihnachten',party:'Fasching'},
- foot:'Mock-up. Veranstaltungen einmalig am 14. Dezember 2026 gesammelt; bitte immer die Veranstaltungsseite prüfen. Fahrzeiten sind grobe Schätzungen. Veranstaltungstexte bleiben in der Originalsprache. Kartendaten © OpenStreetMap-Mitwirkende und Overture Maps Foundation.'},
+ legend:{parents:'Elterntreffs',play:'Spielen',museum:'Museen',music:'Shows',swim:'Schwimmen',animals:'Draußen',xmas:'Weihnachten',fair:'Messen',party:'Fasching'},cats:'Kategorien',allc:'Alle',ofc:(n,m)=>n+' von '+m,dgB:'Wochentipps per E-Mail oder WhatsApp',
+ srcLink:'Quellen und Methode', foot:'Mock-up. Veranstaltungen einmalig am 14. Dezember 2026 gesammelt; bitte immer die Veranstaltungsseite prüfen. Fahrzeiten sind grobe Schätzungen. Veranstaltungstexte bleiben in der Originalsprache. Kartendaten © OpenStreetMap-Mitwirkende und Overture Maps Foundation.'},
 lb:{h1:'Wat maache mir haut?',tag:'Kleng Ausflich fir kleng Leit, no bei dir a passend zum Wieder.',age:'Alter vum Kand',trip:'Max. Rees',car:'Auto',bus:'Bus',when:'Wéini',today:'Haut',weekend:'Dëse Weekend',week:'Nächst 7 Deeg',month:'Nächst 30 Deeg',any:'Ëmmer',io:'Bannen oder dobaussen',auto:'Egal',in:'Bannen',out:'Dobaussen',napT:'Mëttesschlof ausloossen',mine:'Meng Géigend',all:'Ganz Lëtzebuerg',loading:'D’Kaart gëtt gelueden',home:'Doheem',
  ideas:n=>n+(n===1?' Aktivitéit fonnt':' Aktivitéite fonnt'),forAge:a=>' fir däi Kand vu(n) '+a,mo:'Méint',yr:'Joer',mos:'Méint',yrs:'Joer',hidden:'Verstoppt',far:'ze wäit',ages:'aner Alter',dates:'aner Deeg',nap:'während dem Schlof',show:'weisen',hide:'verstoppen',
  page:'Op d’Evenement',site:'Websäit',min:'Min.',allAges:'All Alter',to:'bis',baby:'Baby-Equipement: nach net gepréift, frot op der Plaz',
  changing:'Wéckeldësch',pram:'Kannerweenchen',parking:'Parking',feeding:'Stilleck',highchair:'Kannerstull',
  rain:'Wahrscheinlech Reen, bannen Iddien als éischt',dry:'Dréche, gutt fir dobaussen',sample:'Beispillprevisioun',nothing:'Nach näischt. Prob eng méi laang Rees oder méi Deeg.',
  dgT:'Déi bescht Iddien, all Freideg',dgP:'Fënnef Tipps fir de Weekend, passend zum Alter vun dengem Kand an zu denger Gemeng.',email:'Per E-Mail',wa:'WhatsApp',soon:'Kënnt geschwënn. Dës Umeldung ass am Mock-up just e Plazhalter.',
- legend:{parents:'Elteren-Treffen',play:'Spillen',museum:'Muséeën',music:'Shows',swim:'Schwammen',animals:'Dobaussen',xmas:'Chrëschtdag',party:'Fuesent'},
- foot:'Mock-up. Evenementer eemol den 14. Dezember 2026 gesammelt; kuck ëmmer op d’Säit vum Evenement. Reeszäiten si just Schätzungen. D’Texter vun den Evenementer bleiwen an hirer Originalsprooch. Kaartendaten © OpenStreetMap a Overture Maps Foundation.'}};
+ legend:{parents:'Elteren-Treffen',play:'Spillen',museum:'Muséeën',music:'Shows',swim:'Schwammen',animals:'Dobaussen',xmas:'Chrëschtdag',fair:'Foiren',party:'Fuesent'},cats:'Kategorien',allc:'All',ofc:(n,m)=>n+' vu '+m,dgB:'Tipps vun der Woch per E-Mail oder WhatsApp',
+ srcLink:'Quellen a Method', foot:'Mock-up. Evenementer eemol den 14. Dezember 2026 gesammelt; kuck ëmmer op d’Säit vum Evenement. Reeszäiten si just Schätzungen. D’Texter vun den Evenementer bleiwen an hirer Originalsprooch. Kaartendaten © OpenStreetMap a Overture Maps Foundation.'}};
 
-const st={from:0,home:null,age:12,mode:'car',io:'auto',max:25,when:'0',all:false,sel:null,lang:'en',nap:{on:true,a:'12:30',b:'14:30'}};
+const st={from:0,home:null,age:12,mode:'car',io:'auto',max:25,when:'0',all:false,sel:null,lang:'en',nap:{on:true,a:'12:30',b:'14:30'},off:[]};
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
 const t=k=>T[st.lang][k]??T.en[k];
 const LOC={en:'en-GB',fr:'fr-LU',de:'de-LU',lb:'lb'};
@@ -61,9 +63,9 @@ const ageTxt=(m,long)=>m<24?m+' '+(long?t('mo'):t('mos')):Math.floor(m/12)+' '+(
 const ageRange=a=>a[1]>=144&&a[0]===0?t('allAges'):(a[0]<24?a[0]+' '+t('mos'):Math.floor(a[0]/12))+' '+t('to')+' '+(a[1]>=144?'12+':a[1]<24?a[1]+' '+t('mos'):Math.floor(a[1]/12))+(a[1]>=24?' '+t('yrs'):'');
 const home=()=>st.home||{name:ORIGINS[st.from][0],lat:ORIGINS[st.from][1],lon:ORIGINS[st.from][2]};
 const isFree=p=>/^free/i.test(p);
-const BR={en:['Free','Under €10','€10 to €20','Over €20','Price on website'],fr:['Gratuit','Moins de 10 €','10 à 20 €','Plus de 20 €','Prix sur le site'],de:['Gratis','Unter 10 €','10 bis 20 €','Über 20 €','Preis auf der Webseite'],lb:['Gratis','Ënner 10 €','10 bis 20 €','Iwwer 20 €','Präis op der Websäit']};
+const BR={en:['Free','0-10 €','10-20 €','20+ €','Price on website'],fr:['Gratuit','0-10 €','10-20 €','20+ €','Prix sur le site'],de:['Gratis','0-10 €','10-20 €','20+ €','Preis auf der Webseite'],lb:['Gratis','0-10 €','10-20 €','20+ €','Präis op der Websäit']};
 const bracket=p=>{if(isFree(p))return 0;const n=(p.match(/€\s?\d+(?:[.,]\d+)?/g)||[]).map(s=>parseFloat(s.replace(/[€\s]/g,'').replace(',','.')));if(!n.length)return 4;const v=Math.max(...n);return v<10?1:v<=20?2:3};
-const priceTag=p=>{const b=bracket(p);return '<span class="price b'+b+'" title="'+esc(p)+'">'+(b>0&&b<4?'<i>'+'€'.repeat(b)+'</i> ':'')+BR[st.lang][b]+'</span>'};
+const priceTag=p=>{const b=bracket(p);return '<span class="price b'+b+'" title="'+esc(p)+'">'+BR[st.lang][b]+'</span>'};
 const PHOTOS=window.LWK_PHOTOS||{};
 const photo=x=>{const p=PHOTOS[x.id]||(/^ef\d/.test(x.id)&&PHOTOS.ef);return p?'<div class="ph"><img alt="" loading="lazy" src="'+p+'">'+badge(x,'lg')+'</div>':'<div class="ph none" style="--c:'+COL[x.cat]+'">'+badge(x,'lg')+'</div>'};
 const badge=(x,cls)=>{const c=COL[x.cat],l=x.logo&&LOGOS[x.logo];return '<span class="'+cls+(l?'':' tx')+'" style="--c:'+c+'">'+(l?'<img alt="" src="'+l+'">':esc(x.venue.replace(/^(Eltereforum|Kulturhaus|Centre|Salle des|Festsall|Al) /,'').replace(/[^A-Za-zÀ-ÿ ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()))+'</span>'};
@@ -90,7 +92,7 @@ function nextOcc(it,a,b,nap){
 const rainy=d=>{const i=Math.round((d-TODAY)/864e5);const w=WX[i];return!!w&&w[3]>=50};
 function compute(){
  const h=home(),[a,b]=win();
- return ITEMS.map(it=>{
+ return ITEMS.filter(it=>!st.off.includes(it.cat)).map(it=>{
   const k=km(h.lat,h.lon,it.lat,it.lon),tt=trip(k),mins=tt[st.mode],occ=nextOcc(it,a,b,true),any=occ||nextOcc(it,a,b,false);
   const ageOk=st.age>=it.a[0]&&st.age<=it.a[1],near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io;
   return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok:!!occ&&ageOk&&near&&ioOk};
@@ -227,7 +229,10 @@ function words(){
  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder='you@example.com');
  const w=WX[0];
- $('wx').innerHTML=ICON[w[2]]+'<span>'+fmt(TODAY,{weekday:'long'})+' '+w[0]+'°/'+w[1]+'° · '+t(rainy(TODAY)?'rain':'dry')+' <small>('+t('sample')+')</small></span>';
+ $('wx').innerHTML=WX.slice(0,4).map((d,i)=>{const dt=new Date(TODAY.getTime()+i*864e5);return '<span class="wd'+(i?'':' td')+'" title="'+fmt(dt,{weekday:'long'})+' '+d[0]+'°/'+d[1]+'°">'+ICON[d[2]]+'<small>'+(i?fmt(dt,{weekday:'short'}):t('today'))+'</small></span>'}).join('');$('wx').title=t('sample');
+ $('catBtn').textContent=(st.off.length?t('ofc')(CATS.length-st.off.length,CATS.length):t('allc'))+' ▾';
+ $('cats').innerHTML=CATS.map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+!st.off.includes(c)+'"><i style="--c:'+COL[c]+'"></i>'+esc(t('legend')[c])+'</button>').join('');
+ $('dgBtn').title=$('dgBtn').ariaLabel=t('dgB');
  $('legend').innerHTML=Object.entries(t('legend')).map(([c,n])=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(n)+'</span>').join('');
  const hl=$('homeL');if(hl)hl.textContent=t('home');
 }
@@ -239,7 +244,7 @@ function render(){
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
  for(const g of['mode','io','lang'])for(const btn of $(g).children)btn.setAttribute('aria-pressed',btn.dataset.v===st[g]);
  LAST=compute();renderList();drawMap(LAST);
- try{localStorage.setItem('lwk4',JSON.stringify({from:st.from,home:st.home,age:st.age,mode:st.mode,io:st.io,max:st.max,when:st.when,lang:st.lang,nap:st.nap}))}catch(e){}
+ try{localStorage.setItem('lwk4',JSON.stringify({from:st.from,home:st.home,age:st.age,mode:st.mode,io:st.io,max:st.max,when:st.when,lang:st.lang,nap:st.nap,off:st.off}))}catch(e){}
 }
 function selCard(id){
  st.sel=st.sel===id?null:id;renderList();drawMap(LAST);
@@ -261,6 +266,8 @@ $('max').addEventListener('change',refit);
 $('napOn').addEventListener('change',e=>{st.nap.on=e.target.checked;render()});
 for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='napA'?'a':'b']=e.target.value;render()});
 for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){st[g]=v;render();if(g==='mode')refit()}});
+$('catBtn').addEventListener('click',()=>{const o=$('cats').hidden;$('cats').hidden=!o;$('catBtn').setAttribute('aria-expanded',o)});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;st.off=st.off.includes(c)?st.off.filter(x=>x!==c):st.off.concat(c);if(st.off.length===CATS.length)st.off=[];render()});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}});
 $('cards').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)selCard(c.dataset.id)}});
