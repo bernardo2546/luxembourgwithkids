@@ -27,6 +27,8 @@ EXTRA_CATS = {'library': ('#9a6a2f', {'en': 'Libraries', 'fr': 'Bibliothèques',
 
 
 def add_categories(s):
+    if 'const GROUP=' in s:  # the mock-up now groups categories itself
+        return s
     # Categories that the crawl has but the mock-up's colour table and legends may lack.
     import re
     for cat, (col, names) in EXTRA_CATS.items():
