@@ -19,7 +19,7 @@ en:{h1:'What shall we do today?',tag:'Little trips for little people, near you a
  changing:'Changing table',pram:'Pram access',parking:'Parking',feeding:'Feeding spot',highchair:'High chair',
  rain:'Rain likely, indoor ideas first',dry:'Dry today, good for outside',sample:'sample forecast',nothing:'Nothing fits yet. Try a longer trip or more dates.',
  dgT:'The best ideas, every Friday',dgP:'Five picks for the weekend, matched to your child’s age and where you live.',email:'Email me',wa:'WhatsApp',soon:'Coming soon. This sign-up is a placeholder in the mock-up.',
- legend:{parents:'Parent groups',play:'Play',museum:'Museums',music:'Shows',swim:'Swimming',animals:'Outdoors',xmas:'Christmas',fair:'Fairs',party:'Carnival'},cats:'Categories',allc:'All',ofc:(n,m)=>n+' of '+m,dgB:'Weekly picks by email or WhatsApp',
+ legend:{parents:'Parent groups',play:'Play',museum:'Museums',music:'Shows',swim:'Swimming',animals:'Outdoors',xmas:'Christmas',fair:'Fairs',party:'Carnival'},more:'More filters',tod:'Time of day',anyT:'Any time',drag:'Tip: drag the home pin, or type your address',addr:'Your address',notF:'Address not found',cats:'Categories',allc:'All',ofc:(n,m)=>n+' of '+m,dgB:'Weekly picks by email or WhatsApp',
  srcLink:'Sources and method', foot:'Mock-up. Listings scraped once on 14 December 2026; always check the event page before you go. Travel times are rough estimates. Event text stays in its original language. Map data © OpenStreetMap contributors and Overture Maps Foundation.'},
 fr:{h1:'On fait quoi aujourd’hui ?',tag:'De petites sorties pour les petits, près de chez vous et selon la météo du jour.',age:'Âge de l’enfant',trip:'Trajet max',car:'Voiture',bus:'Bus',when:'Quand',today:'Aujourd’hui',weekend:'Ce week-end',week:'7 prochains jours',month:'30 prochains jours',any:'Toutes dates',io:'Dedans ou dehors',auto:'Les deux',in:'Intérieur',out:'Extérieur',napT:'Éviter la sieste',mine:'Mon coin',all:'Tout le Luxembourg',loading:'Chargement de la carte',home:'Maison',
  ideas:n=>n+(n===1?' activité trouvée':' activités trouvées'),forAge:a=>' pour votre enfant de '+a,mo:'mois',yr:'ans',mos:'mois',yrs:'ans',hidden:'Masqués',far:'trop loin',ages:'autres âges',dates:'autres dates',nap:'pendant la sieste',show:'afficher',hide:'masquer',
@@ -27,7 +27,7 @@ fr:{h1:'On fait quoi aujourd’hui ?',tag:'De petites sorties pour les petits, p
  changing:'Table à langer',pram:'Accès poussette',parking:'Parking',feeding:'Coin allaitement',highchair:'Chaise haute',
  rain:'Pluie probable, idées au sec d’abord',dry:'Temps sec, idéal dehors',sample:'prévision exemple',nothing:'Rien pour l’instant. Essayez un trajet plus long ou plus de dates.',
  dgT:'Les meilleures idées, chaque vendredi',dgP:'Cinq idées pour le week-end, selon l’âge de votre enfant et votre commune.',email:'Par e-mail',wa:'WhatsApp',soon:'Bientôt disponible. Inscription factice dans la maquette.',
- legend:{parents:'Groupes de parents',play:'Jeux',museum:'Musées',music:'Spectacles',swim:'Piscine',animals:'Plein air',xmas:'Noël',fair:'Salons',party:'Carnaval'},cats:'Catégories',allc:'Toutes',ofc:(n,m)=>n+' sur '+m,dgB:'Idées de la semaine par e-mail ou WhatsApp',
+ legend:{parents:'Groupes de parents',play:'Jeux',museum:'Musées',music:'Spectacles',swim:'Piscine',animals:'Plein air',xmas:'Noël',fair:'Salons',party:'Carnaval'},more:'Plus de filtres',tod:'Heure',anyT:'Toute la journée',drag:'Astuce : déplacez l’épingle maison ou tapez votre adresse',addr:'Votre adresse',notF:'Adresse introuvable',cats:'Catégories',allc:'Toutes',ofc:(n,m)=>n+' sur '+m,dgB:'Idées de la semaine par e-mail ou WhatsApp',
  srcLink:'Sources et méthode', foot:'Maquette. Événements collectés le 14 décembre 2026 ; vérifiez toujours la page de l’événement. Temps de trajet approximatifs. Les textes des événements restent dans leur langue d’origine. Données © contributeurs OpenStreetMap et Overture Maps Foundation.'},
 de:{h1:'Was machen wir heute?',tag:'Kleine Ausflüge für Kleine, in deiner Nähe und passend zum Wetter.',age:'Alter des Kindes',trip:'Max. Fahrt',car:'Auto',bus:'Bus',when:'Wann',today:'Heute',weekend:'Dieses Wochenende',week:'Nächste 7 Tage',month:'Nächste 30 Tage',any:'Jederzeit',io:'Drinnen oder draußen',auto:'Egal',in:'Drinnen',out:'Draußen',napT:'Mittagsschlaf aussparen',mine:'Meine Gegend',all:'Ganz Luxemburg',loading:'Karte wird geladen',home:'Zuhause',
  ideas:n=>n+(n===1?' Aktivität gefunden':' Aktivitäten gefunden'),forAge:a=>' für dein Kind mit '+a,mo:'Monaten',yr:'Jahren',mos:'Monate',yrs:'Jahre',hidden:'Ausgeblendet',far:'zu weit',ages:'andere Alter',dates:'andere Tage',nap:'während Schlafenszeit',show:'zeigen',hide:'ausblenden',
@@ -35,7 +35,7 @@ de:{h1:'Was machen wir heute?',tag:'Kleine Ausflüge für Kleine, in deiner Näh
  changing:'Wickeltisch',pram:'Kinderwagen',parking:'Parken',feeding:'Stillecke',highchair:'Hochstuhl',
  rain:'Regen wahrscheinlich, Drinnen-Ideen zuerst',dry:'Trocken, gut für draußen',sample:'Beispielvorhersage',nothing:'Noch nichts passend. Längere Fahrt oder mehr Tage probieren.',
  dgT:'Die besten Ideen, jeden Freitag',dgP:'Fünf Tipps fürs Wochenende, passend zum Alter deines Kindes und deinem Wohnort.',email:'Per E-Mail',wa:'WhatsApp',soon:'Kommt bald. Diese Anmeldung ist im Mock-up nur ein Platzhalter.',
- legend:{parents:'Elterntreffs',play:'Spielen',museum:'Museen',music:'Shows',swim:'Schwimmen',animals:'Draußen',xmas:'Weihnachten',fair:'Messen',party:'Fasching'},cats:'Kategorien',allc:'Alle',ofc:(n,m)=>n+' von '+m,dgB:'Wochentipps per E-Mail oder WhatsApp',
+ legend:{parents:'Elterntreffs',play:'Spielen',museum:'Museen',music:'Shows',swim:'Schwimmen',animals:'Draußen',xmas:'Weihnachten',fair:'Messen',party:'Fasching'},more:'Weitere Filter',tod:'Tageszeit',anyT:'Ganztägig',drag:'Tipp: Haus-Pin verschieben oder Adresse eingeben',addr:'Deine Adresse',notF:'Adresse nicht gefunden',cats:'Kategorien',allc:'Alle',ofc:(n,m)=>n+' von '+m,dgB:'Wochentipps per E-Mail oder WhatsApp',
  srcLink:'Quellen und Methode', foot:'Mock-up. Veranstaltungen einmalig am 14. Dezember 2026 gesammelt; bitte immer die Veranstaltungsseite prüfen. Fahrzeiten sind grobe Schätzungen. Veranstaltungstexte bleiben in der Originalsprache. Kartendaten © OpenStreetMap-Mitwirkende und Overture Maps Foundation.'},
 lb:{h1:'Wat maache mir haut?',tag:'Kleng Ausflich fir kleng Leit, no bei dir a passend zum Wieder.',age:'Alter vum Kand',trip:'Max. Rees',car:'Auto',bus:'Bus',when:'Wéini',today:'Haut',weekend:'Dëse Weekend',week:'Nächst 7 Deeg',month:'Nächst 30 Deeg',any:'Ëmmer',io:'Bannen oder dobaussen',auto:'Egal',in:'Bannen',out:'Dobaussen',napT:'Mëttesschlof ausloossen',mine:'Meng Géigend',all:'Ganz Lëtzebuerg',loading:'D’Kaart gëtt gelueden',home:'Doheem',
  ideas:n=>n+(n===1?' Aktivitéit fonnt':' Aktivitéite fonnt'),forAge:a=>' fir däi Kand vu(n) '+a,mo:'Méint',yr:'Joer',mos:'Méint',yrs:'Joer',hidden:'Verstoppt',far:'ze wäit',ages:'aner Alter',dates:'aner Deeg',nap:'während dem Schlof',show:'weisen',hide:'verstoppen',
@@ -43,10 +43,10 @@ lb:{h1:'Wat maache mir haut?',tag:'Kleng Ausflich fir kleng Leit, no bei dir a p
  changing:'Wéckeldësch',pram:'Kannerweenchen',parking:'Parking',feeding:'Stilleck',highchair:'Kannerstull',
  rain:'Wahrscheinlech Reen, bannen Iddien als éischt',dry:'Dréche, gutt fir dobaussen',sample:'Beispillprevisioun',nothing:'Nach näischt. Prob eng méi laang Rees oder méi Deeg.',
  dgT:'Déi bescht Iddien, all Freideg',dgP:'Fënnef Tipps fir de Weekend, passend zum Alter vun dengem Kand an zu denger Gemeng.',email:'Per E-Mail',wa:'WhatsApp',soon:'Kënnt geschwënn. Dës Umeldung ass am Mock-up just e Plazhalter.',
- legend:{parents:'Elteren-Treffen',play:'Spillen',museum:'Muséeën',music:'Shows',swim:'Schwammen',animals:'Dobaussen',xmas:'Chrëschtdag',fair:'Foiren',party:'Fuesent'},cats:'Kategorien',allc:'All',ofc:(n,m)=>n+' vu '+m,dgB:'Tipps vun der Woch per E-Mail oder WhatsApp',
+ legend:{parents:'Elteren-Treffen',play:'Spillen',museum:'Muséeën',music:'Shows',swim:'Schwammen',animals:'Dobaussen',xmas:'Chrëschtdag',fair:'Foiren',party:'Fuesent'},more:'Méi Filteren',tod:'Zäit',anyT:'Ganzen Dag',drag:'Tipp: Haus-Pin réckelen oder Adress aginn',addr:'Deng Adress',notF:'Adress net fonnt',cats:'Kategorien',allc:'All',ofc:(n,m)=>n+' vu '+m,dgB:'Tipps vun der Woch per E-Mail oder WhatsApp',
  srcLink:'Quellen a Method', foot:'Mock-up. Evenementer eemol den 14. Dezember 2026 gesammelt; kuck ëmmer op d’Säit vum Evenement. Reeszäiten si just Schätzungen. D’Texter vun den Evenementer bleiwen an hirer Originalsprooch. Kaartendaten © OpenStreetMap a Overture Maps Foundation.'}};
 
-const st={from:0,home:null,age:12,mode:'car',io:'auto',max:25,when:'0',all:false,sel:null,lang:'en',nap:{on:true,a:'12:30',b:'14:30'},off:[]};
+const st={from:0,home:null,age:12,mode:'car',io:'auto',max:25,when:'0',all:false,sel:null,lang:'en',nap:{on:true,a:'12:30',b:'14:30'},off:[],tr:[0,24]};
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
 const t=k=>T[st.lang][k]??T.en[k];
 const LOC={en:'en-GB',fr:'fr-LU',de:'de-LU',lb:'lb'};
@@ -83,10 +83,13 @@ function napOk(time){
  return opts.some(([s,e])=>{const len=Math.min(60,e-s);return e<=na||s>=nb||Math.min(e,na)-s>=len&&len>=60||e-Math.max(s,nb)>=len&&len>=60});
 }
 function win(){if(st.when==='we'){const s=addD(TODAY,(6-TODAY.getDay()+7)%7);return[s,addD(s,1)]}return[TODAY,addD(TODAY,+st.when)]}
+function wins(time){const r=time.match(/(\d{1,2}:\d{2})\s*to\s*(\d{1,2}:\d{2})/);if(r)return[[mm(r[1]),mm(r[2])]];
+ const all=time.match(/\d{1,2}:\d{2}/g);if(!all)return null;if(/^from/i.test(time))return[[mm(all[0]),mm(all[0])+240]];return all.map(s=>[mm(s),mm(s)+60])}
+function timeOk(time){const a=st.tr[0]*60,b=st.tr[1]*60;if(a<=0&&b>=1440)return true;const w=wins(time);if(!w)return true;return w.some(([s,e])=>s>=a&&s<b)}
 function nextOcc(it,a,b,nap){
  for(let d=a;d<=b;d=addD(d,1)){const k=key(d);
   for(const s of it.s){if(k<s.from||k>s.to)continue;if(s.dow&&!s.dow.includes(d.getDay()))continue;if(s.except&&s.except.includes(k))continue;
-   if(nap&&it.kind==='event'&&!napOk(s.time))continue;return{d,time:s.time}}}
+   if(it.kind==='event'&&!timeOk(s.time))continue;if(nap&&it.kind==='event'&&!napOk(s.time))continue;return{d,time:s.time}}}
  return null;
 }
 const rainy=d=>{const i=Math.round((d-TODAY)/864e5);const w=WX[i];return!!w&&w[3]>=50};
@@ -230,7 +233,10 @@ function words(){
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder='you@example.com');
  const w=WX[0];
  $('wx').innerHTML=WX.slice(0,4).map((d,i)=>{const dt=new Date(TODAY.getTime()+i*864e5);return '<span class="wd'+(i?'':' td')+'" title="'+fmt(dt,{weekday:'long'})+' '+d[0]+'°/'+d[1]+'°">'+ICON[d[2]]+'<small>'+(i?fmt(dt,{weekday:'short'}):t('today'))+'</small></span>'}).join('');$('wx').title=WXLIVE?'Forecast: Open-Meteo':t('sample');
- $('catBtn').textContent=(st.off.length?t('ofc')(CATS.length-st.off.length,CATS.length):t('allc'))+($('cats').hidden?' ▾':' ▴');
+ $('catBtn').textContent=t('more')+(st.off.length?' ('+t('ofc')(CATS.length-st.off.length,CATS.length)+')':'')+($('more').hidden?' ▾':' ▴');
+ $('catsL').textContent=t('cats');
+ const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');$('trA').value=st.tr[0];$('trB').value=st.tr[1];$('trV').textContent=st.tr[0]<=0&&st.tr[1]>=24?t('anyT'):hm(st.tr[0])+'–'+hm(st.tr[1]);$('trFill').style.cssText='left:'+(st.tr[0]/24*100)+'%;right:'+(100-st.tr[1]/24*100)+'%';
+ $('hint').textContent=t('drag');$('addr').placeholder=t('addr');
  $('cats').innerHTML=CATS.map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+!st.off.includes(c)+'"><i style="--c:'+COL[c]+'"></i>'+esc(t('legend')[c])+'</button>').join('');
  $('dgBtn').title=$('dgBtn').ariaLabel=t('dgB');
  $('legend').innerHTML=Object.entries(t('legend')).map(([c,n])=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(n)+'</span>').join('');
@@ -243,7 +249,7 @@ function render(){
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
  for(const g of['mode','io','lang'])for(const btn of $(g).children)btn.setAttribute('aria-pressed',btn.dataset.v===st[g]);
  LAST=compute();renderList();drawMap(LAST);
- try{localStorage.setItem('lwk4',JSON.stringify({from:st.from,home:st.home,age:st.age,mode:st.mode,io:st.io,max:st.max,when:st.when,lang:st.lang,nap:st.nap,off:st.off}))}catch(e){}
+ try{localStorage.setItem('lwk4',JSON.stringify({from:st.from,home:st.home,age:st.age,mode:st.mode,io:st.io,max:st.max,when:st.when,lang:st.lang,nap:st.nap,off:st.off,tr:st.tr}))}catch(e){}
 }
 function selCard(id){
  st.sel=st.sel===id?null:id;renderList();drawMap(LAST);
@@ -265,7 +271,12 @@ $('max').addEventListener('change',refit);
 $('napOn').addEventListener('change',e=>{st.nap.on=e.target.checked;render()});
 for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='napA'?'a':'b']=e.target.value;render()});
 for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){st[g]=v;render();if(g==='mode')refit()}});
-$('catBtn').addEventListener('click',()=>{const o=$('cats').hidden;$('cats').hidden=!o;$('catBtn').setAttribute('aria-expanded',o);words()});
+$('catBtn').addEventListener('click',()=>{const o=$('more').hidden;$('more').hidden=!o;$('catBtn').setAttribute('aria-expanded',o);words()});
+for(const id of['trA','trB'])$(id).addEventListener('input',e=>{let v=+e.target.value;if(id==='trA'){v=Math.min(v,st.tr[1]-1);st.tr=[v,st.tr[1]]}else{v=Math.max(v,st.tr[0]+1);st.tr=[st.tr[0],v]}e.target.value=v;render()});
+$('addrF').addEventListener('submit',e=>{e.preventDefault();const q=$('addr').value.trim();if(!q)return;$('addr').classList.remove('bad');
+ fetch('https://photon.komoot.io/api/?limit=1&bbox=5.2,49.2,7.1,50.45&q='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{const f=j.features&&j.features[0];if(!f)throw 0;const[lon,lat]=f.geometry.coordinates;const p=f.properties||{};
+  st.home={name:[p.street&&(p.street+(p.housenumber?' '+p.housenumber:'')),p.name,p.city].filter(Boolean)[0]||q,lat,lon};render();if(map)map.easeTo({center:[lon,lat],zoom:Math.max(map.getZoom(),10)})})
+ .catch(()=>{$('addr').classList.add('bad');$('addr').value='';$('addr').placeholder=t('notF')})});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;st.off=st.off.includes(c)?st.off.filter(x=>x!==c):st.off.concat(c);if(st.off.length===CATS.length)st.off=[];render()});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}});
 $('cards').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});

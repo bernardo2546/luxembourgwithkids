@@ -173,6 +173,19 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 .cats button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-weight:800;font-size:13px;cursor:pointer;color:var(--mute)}
 .cats button i{width:12px;height:12px;border-radius:50%;border:3px solid var(--c)}
 .cats button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:transparent}.cats button[aria-pressed=true] i{background:var(--c)}
+.more{flex-basis:100%;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.more[hidden]{display:none}
+.more .t{font-weight:800;font-size:13px;color:var(--mute)}
+.tr{position:relative;height:30px}
+.tr input{position:absolute;inset:0;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:30px}
+.tr input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}
+.tr input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}
+.tr .rail{position:absolute;left:0;right:0;top:13px;height:5px;border-radius:3px;background:var(--line)}
+.tr .rail b{position:absolute;top:0;bottom:0;background:var(--coral);border-radius:3px}
+.hint{position:absolute;left:10px;bottom:10px;z-index:2;font-size:12px;font-weight:700;color:var(--mute);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:999px;padding:4px 10px;pointer-events:none}
+.addr{display:flex}.addr input{font-weight:700;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.18);width:190px}
+.addr input.bad{outline:2px solid var(--coral)}
+@media(max-width:480px){.top{gap:8px}.logo{font-size:14px}.logo svg{width:32px;height:32px}.dgbtn{width:36px;height:36px}.lang button{min-width:30px}.addr input{width:150px}}
 </style>
 </head>
 <body>
@@ -200,16 +213,20 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
   <div class="f"><label for="max"><span data-t="trip"></span> <b id="maxV"></b></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="25"><div class="seg" id="mode"><button type="button" data-v="car" data-t="car"></button><button type="button" data-v="pt" data-t="bus"></button></div></div></div>
   <div class="f s"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option></select></div>
   <div class="f s"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
-  <div class="f s"><span class="t" data-t="napT"></span><div class="nap"><input type="checkbox" id="napOn" aria-label="Skip nap time"><select id="napA" aria-label="Nap starts"></select><span>–</span><select id="napB" aria-label="Nap ends"></select></div></div>
-  <div class="f s"><span class="t" data-t="cats"></span><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="cats"></button></div>
-  <div class="cats" id="cats" hidden></div>
+  <div class="f"><span class="t"><span data-t="tod"></span> <b id="trV"></b></span><div class="tr"><div class="rail"><b id="trFill"></b></div><input type="range" id="trA" min="0" max="24" step="0.5" value="0" aria-label="From"><input type="range" id="trB" min="0" max="24" step="0.5" value="24" aria-label="Until"></div></div>
+  <div class="f s"><span class="t">&nbsp;</span><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="more"></button></div>
+  <div class="more" id="more" hidden>
+  <div class="f s napf"><span class="t" data-t="napT"></span><div class="nap"><input type="checkbox" id="napOn" aria-label="Skip nap time"><select id="napA" aria-label="Nap starts"></select><span>–</span><select id="napB" aria-label="Nap ends"></select></div></div>
+   <div><span class="t" id="catsL"></span><div class="cats" id="cats"></div></div>
+  </div>
  </div>
 
  <main>
   <section class="side" aria-label="Map">
    <div class="mapwrap">
     <div id="map" role="region" aria-label="Map of Luxembourg with places you can reach"></div>
-    <div class="mtools"><select id="from" aria-label="Starting from"></select><button type="button" id="zme" data-t="mine"></button><button type="button" id="zall" data-t="all"></button></div>
+    <div class="mtools"><form class="addr" id="addrF" role="search"><input id="addr" type="search" autocomplete="street-address" aria-label="Address"></form><select id="from" aria-label="Starting from"></select><button type="button" id="zme" data-t="mine"></button><button type="button" id="zall" data-t="all"></button></div>
+    <div class="hint" id="hint"></div>
     <div class="load" id="load"><span data-t="loading"></span><i><b id="bar"></b></i></div>
    </div>
    <div class="legend" id="legend"></div>
