@@ -1,0 +1,272 @@
+{
+const ITEMS=window.LWK_DATA||[],LOGOS=window.LWK_LOGOS||{};
+const TODAY=(()=>{const n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate());const min=new Date(2026,11,14);return t<min?min:t})();
+const ORIGINS=[['Luxembourg-Gare',49.6000,6.1340],['Kirchberg',49.6278,6.1597],['Strassen',49.6197,6.0721],['Bertrange',49.6106,6.0502],['Hesperange',49.5730,6.1616],['Bettembourg',49.5169,6.1055],['Esch-sur-Alzette',49.4960,5.9850],['Differdange',49.5208,5.8892],['Mersch',49.7490,6.1060],['Ettelbruck',49.8470,6.0985],['Wiltz',49.9667,5.9321]];
+const COL={parents:'#e5508f',play:'#f08a24',museum:'#7b61e0',music:'#e3263a',swim:'#0a96d6',animals:'#2f8a50',xmas:'#b8193a',fair:'#c8930a',party:'#14a3a3'};
+const WX=[[6,2,'rain',80],[5,1,'cloud',30],[3,-1,'sun',5],[4,0,'cloud',20],[7,3,'rain',70],[5,1,'sun',10],[3,-2,'sun',0]];
+const ICON={rain:'<svg viewBox="0 0 30 30"><path d="M9 18a6 6 0 0 1 1-12 8 8 0 0 1 14 4 4 4 0 0 1-1 8z" fill="#cfe3ef"/><path d="M11 21l-2 5M17 21l-2 5M23 21l-2 5" stroke="#0b84b8" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ cloud:'<svg viewBox="0 0 30 30"><path d="M8 22a6 6 0 0 1 1-12 8 8 0 0 1 15 4 4 4 0 0 1-1 8z" fill="#dde6ec"/></svg>',
+ sun:'<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="6.5" fill="#ffc53d"/><g stroke="#ffc53d" stroke-width="2.4" stroke-linecap="round"><path d="M15 3v3M15 24v3M3 15h3M24 15h3M6.5 6.5l2 2M21.5 21.5l2 2M6.5 23.5l2-2M21.5 8.5l2-2"/></g></svg>'};
+const BABY=[['changing','<rect x="3" y="10" width="18" height="6" rx="2"/><circle cx="8" cy="7" r="2.5"/>'],['pram','<path d="M4 6h3l2 8h10l2-6H8"/><circle cx="9" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>'],['parking','<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>'],['feeding','<path d="M9 3h6M10 3v3l-2 3v11h8V9l-2-3V3"/>'],['highchair','<path d="M7 3v18M17 3v18M7 11h10M7 15h10"/>']];
+
+/* ---------- words ---------- */
+const T={
+en:{h1:'What shall we do today?',tag:'Little trips for little people, near you and right for today’s weather.',age:'Child’s age',trip:'Max trip',car:'Car',bus:'Bus',when:'When',today:'Today',weekend:'This weekend',week:'Next 7 days',month:'Next 30 days',any:'Any time',io:'Inside or out',auto:'Either',in:'Indoor',out:'Outdoor',napT:'Skip nap time',mine:'My area',all:'All Luxembourg',loading:'Loading the map',home:'Home',
+ ideas:n=>n===1?'1 idea':n+' ideas',forAge:a=>' for your '+a,mo:'month old',yr:'year old',mos:'months',yrs:'years',hidden:'Hidden',far:'too far',ages:'other ages',dates:'other dates',nap:'during nap',show:'show',hide:'hide',
+ page:'Event page',site:'Website',min:'min',allAges:'All ages',to:'to',baby:'Baby facilities: not checked yet, ask the venue',
+ changing:'Changing table',pram:'Pram access',parking:'Parking',feeding:'Feeding spot',highchair:'High chair',
+ rain:'Rain likely, indoor ideas first',dry:'Dry today, good for outside',sample:'sample forecast',nothing:'Nothing fits yet. Try a longer trip or more dates.',
+ dgT:'The best ideas, every Friday',dgP:'Five picks for the weekend, matched to your child’s age and where you live.',email:'Email me',wa:'WhatsApp',soon:'Coming soon. This sign-up is a placeholder in the mock-up.',
+ legend:{parents:'Parent groups',play:'Play',museum:'Museums',music:'Shows',swim:'Swimming',animals:'Outdoors',xmas:'Christmas',party:'Carnival'},
+ foot:'Mock-up. Listings scraped once on 14 December 2026; always check the event page before you go. Travel times are rough estimates. Event text stays in its original language. Map data © OpenStreetMap contributors and Overture Maps Foundation.'},
+fr:{h1:'On fait quoi aujourd’hui ?',tag:'De petites sorties pour les petits, près de chez vous et selon la météo du jour.',age:'Âge de l’enfant',trip:'Trajet max',car:'Voiture',bus:'Bus',when:'Quand',today:'Aujourd’hui',weekend:'Ce week-end',week:'7 prochains jours',month:'30 prochains jours',any:'Toutes dates',io:'Dedans ou dehors',auto:'Les deux',in:'Intérieur',out:'Extérieur',napT:'Éviter la sieste',mine:'Mon coin',all:'Tout le Luxembourg',loading:'Chargement de la carte',home:'Maison',
+ ideas:n=>n+(n===1?' idée':' idées'),forAge:a=>' pour votre enfant de '+a,mo:'mois',yr:'ans',mos:'mois',yrs:'ans',hidden:'Masqués',far:'trop loin',ages:'autres âges',dates:'autres dates',nap:'pendant la sieste',show:'afficher',hide:'masquer',
+ page:'Page de l’événement',site:'Site web',min:'min',allAges:'Tous âges',to:'à',baby:'Équipements bébé : pas encore vérifiés, demandez sur place',
+ changing:'Table à langer',pram:'Accès poussette',parking:'Parking',feeding:'Coin allaitement',highchair:'Chaise haute',
+ rain:'Pluie probable, idées au sec d’abord',dry:'Temps sec, idéal dehors',sample:'prévision exemple',nothing:'Rien pour l’instant. Essayez un trajet plus long ou plus de dates.',
+ dgT:'Les meilleures idées, chaque vendredi',dgP:'Cinq idées pour le week-end, selon l’âge de votre enfant et votre commune.',email:'Par e-mail',wa:'WhatsApp',soon:'Bientôt disponible. Inscription factice dans la maquette.',
+ legend:{parents:'Groupes de parents',play:'Jeux',museum:'Musées',music:'Spectacles',swim:'Piscine',animals:'Plein air',xmas:'Noël',party:'Carnaval'},
+ foot:'Maquette. Événements collectés le 14 décembre 2026 ; vérifiez toujours la page de l’événement. Temps de trajet approximatifs. Les textes des événements restent dans leur langue d’origine. Données © contributeurs OpenStreetMap et Overture Maps Foundation.'},
+de:{h1:'Was machen wir heute?',tag:'Kleine Ausflüge für Kleine, in deiner Nähe und passend zum Wetter.',age:'Alter des Kindes',trip:'Max. Fahrt',car:'Auto',bus:'Bus',when:'Wann',today:'Heute',weekend:'Dieses Wochenende',week:'Nächste 7 Tage',month:'Nächste 30 Tage',any:'Jederzeit',io:'Drinnen oder draußen',auto:'Egal',in:'Drinnen',out:'Draußen',napT:'Mittagsschlaf aussparen',mine:'Meine Gegend',all:'Ganz Luxemburg',loading:'Karte wird geladen',home:'Zuhause',
+ ideas:n=>n+(n===1?' Idee':' Ideen'),forAge:a=>' für dein Kind mit '+a,mo:'Monaten',yr:'Jahren',mos:'Monate',yrs:'Jahre',hidden:'Ausgeblendet',far:'zu weit',ages:'andere Alter',dates:'andere Tage',nap:'während Schlafenszeit',show:'zeigen',hide:'ausblenden',
+ page:'Zur Veranstaltung',site:'Webseite',min:'Min.',allAges:'Alle Alter',to:'bis',baby:'Baby-Ausstattung: noch nicht geprüft, vor Ort fragen',
+ changing:'Wickeltisch',pram:'Kinderwagen',parking:'Parken',feeding:'Stillecke',highchair:'Hochstuhl',
+ rain:'Regen wahrscheinlich, Drinnen-Ideen zuerst',dry:'Trocken, gut für draußen',sample:'Beispielvorhersage',nothing:'Noch nichts passend. Längere Fahrt oder mehr Tage probieren.',
+ dgT:'Die besten Ideen, jeden Freitag',dgP:'Fünf Tipps fürs Wochenende, passend zum Alter deines Kindes und deinem Wohnort.',email:'Per E-Mail',wa:'WhatsApp',soon:'Kommt bald. Diese Anmeldung ist im Mock-up nur ein Platzhalter.',
+ legend:{parents:'Elterntreffs',play:'Spielen',museum:'Museen',music:'Shows',swim:'Schwimmen',animals:'Draußen',xmas:'Weihnachten',party:'Fasching'},
+ foot:'Mock-up. Veranstaltungen einmalig am 14. Dezember 2026 gesammelt; bitte immer die Veranstaltungsseite prüfen. Fahrzeiten sind grobe Schätzungen. Veranstaltungstexte bleiben in der Originalsprache. Kartendaten © OpenStreetMap-Mitwirkende und Overture Maps Foundation.'},
+lb:{h1:'Wat maache mir haut?',tag:'Kleng Ausflich fir kleng Leit, no bei dir a passend zum Wieder.',age:'Alter vum Kand',trip:'Max. Rees',car:'Auto',bus:'Bus',when:'Wéini',today:'Haut',weekend:'Dëse Weekend',week:'Nächst 7 Deeg',month:'Nächst 30 Deeg',any:'Ëmmer',io:'Bannen oder dobaussen',auto:'Egal',in:'Bannen',out:'Dobaussen',napT:'Mëttesschlof ausloossen',mine:'Meng Géigend',all:'Ganz Lëtzebuerg',loading:'D’Kaart gëtt gelueden',home:'Doheem',
+ ideas:n=>n+(n===1?' Iddi':' Iddien'),forAge:a=>' fir däi Kand vu(n) '+a,mo:'Méint',yr:'Joer',mos:'Méint',yrs:'Joer',hidden:'Verstoppt',far:'ze wäit',ages:'aner Alter',dates:'aner Deeg',nap:'während dem Schlof',show:'weisen',hide:'verstoppen',
+ page:'Op d’Evenement',site:'Websäit',min:'Min.',allAges:'All Alter',to:'bis',baby:'Baby-Equipement: nach net gepréift, frot op der Plaz',
+ changing:'Wéckeldësch',pram:'Kannerweenchen',parking:'Parking',feeding:'Stilleck',highchair:'Kannerstull',
+ rain:'Wahrscheinlech Reen, bannen Iddien als éischt',dry:'Dréche, gutt fir dobaussen',sample:'Beispillprevisioun',nothing:'Nach näischt. Prob eng méi laang Rees oder méi Deeg.',
+ dgT:'Déi bescht Iddien, all Freideg',dgP:'Fënnef Tipps fir de Weekend, passend zum Alter vun dengem Kand an zu denger Gemeng.',email:'Per E-Mail',wa:'WhatsApp',soon:'Kënnt geschwënn. Dës Umeldung ass am Mock-up just e Plazhalter.',
+ legend:{parents:'Elteren-Treffen',play:'Spillen',museum:'Muséeën',music:'Shows',swim:'Schwammen',animals:'Dobaussen',xmas:'Chrëschtdag',party:'Fuesent'},
+ foot:'Mock-up. Evenementer eemol den 14. Dezember 2026 gesammelt; kuck ëmmer op d’Säit vum Evenement. Reeszäiten si just Schätzungen. D’Texter vun den Evenementer bleiwen an hirer Originalsprooch. Kaartendaten © OpenStreetMap a Overture Maps Foundation.'}};
+
+const st={from:0,home:null,age:12,mode:'car',io:'auto',max:25,when:'0',all:false,sel:null,lang:'en',nap:{on:true,a:'12:30',b:'14:30'}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
+const t=k=>T[st.lang][k]??T.en[k];
+const LOC={en:'en-GB',fr:'fr-LU',de:'de-LU',lb:'lb'};
+const fmt=(d,o)=>{try{return d.toLocaleDateString(LOC[st.lang],o)}catch(e){return d.toLocaleDateString('en-GB',o)}};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return 6371*Math.hypot(x,y)};
+const trip=k=>({car:Math.round(k*1.3/45*60+4),pt:Math.round(k*1.45/24*60+9)});
+const kmFor=(min,m)=>m==='car'?Math.max(0,(min-4)*45/60/1.3):Math.max(0,(min-9)*24/60/1.45);
+const ageTxt=(m,long)=>m<24?m+' '+(long?t('mo'):t('mos')):Math.floor(m/12)+' '+(long?t('yr'):t('yrs'));
+const ageRange=a=>a[1]>=144&&a[0]===0?t('allAges'):(a[0]<24?a[0]+' '+t('mos'):Math.floor(a[0]/12))+' '+t('to')+' '+(a[1]>=144?'12+':a[1]<24?a[1]+' '+t('mos'):Math.floor(a[1]/12))+(a[1]>=24?' '+t('yrs'):'');
+const home=()=>st.home||{name:ORIGINS[st.from][0],lat:ORIGINS[st.from][1],lon:ORIGINS[st.from][2]};
+const isFree=p=>/^free/i.test(p);
+const BR={en:['Free','Under €10','€10 to €20','Over €20','Price on website'],fr:['Gratuit','Moins de 10 €','10 à 20 €','Plus de 20 €','Prix sur le site'],de:['Gratis','Unter 10 €','10 bis 20 €','Über 20 €','Preis auf der Webseite'],lb:['Gratis','Ënner 10 €','10 bis 20 €','Iwwer 20 €','Präis op der Websäit']};
+const bracket=p=>{if(isFree(p))return 0;const n=(p.match(/€\s?\d+(?:[.,]\d+)?/g)||[]).map(s=>parseFloat(s.replace(/[€\s]/g,'').replace(',','.')));if(!n.length)return 4;const v=Math.max(...n);return v<10?1:v<=20?2:3};
+const priceTag=p=>{const b=bracket(p);return '<span class="price b'+b+'" title="'+esc(p)+'">'+(b>0&&b<4?'<i>'+'€'.repeat(b)+'</i> ':'')+BR[st.lang][b]+'</span>'};
+const PHOTOS=window.LWK_PHOTOS||{};
+const photo=x=>{const p=PHOTOS[x.id]||(/^ef\d/.test(x.id)&&PHOTOS.ef);return p?'<div class="ph"><img alt="" loading="lazy" src="'+p+'">'+badge(x,'lg')+'</div>':'<div class="ph none" style="--c:'+COL[x.cat]+'">'+badge(x,'lg')+'</div>'};
+const badge=(x,cls)=>{const c=COL[x.cat],l=x.logo&&LOGOS[x.logo];return '<span class="'+cls+(l?'':' tx')+'" style="--c:'+c+'">'+(l?'<img alt="" src="'+l+'">':esc(x.venue.replace(/^(Eltereforum|Kulturhaus|Centre|Salle des|Festsall|Al) /,'').replace(/[^A-Za-zÀ-ÿ ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()))+'</span>'};
+
+/* nap: parse "HH:MM", "HH:MM to HH:MM", "10:30, 14:30 or 16:30", "From 09:30" */
+const mm=s=>{const m=s.match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
+function napOk(time){
+ if(!st.nap.on)return true;
+ const na=mm(st.nap.a),nb=mm(st.nap.b);if(na==null||nb==null||nb<=na)return true;
+ const opts=[];
+ const r=time.match(/(\d{1,2}:\d{2})\s*to\s*(\d{1,2}:\d{2})/);
+ if(r)opts.push([mm(r[1]),mm(r[2])]);
+ else{const all=time.match(/\d{1,2}:\d{2}/g);if(!all)return true;
+  if(/^from/i.test(time))opts.push([mm(all[0]),mm(all[0])+240]);else all.forEach(s=>opts.push([mm(s),mm(s)+60]))}
+ return opts.some(([s,e])=>{const len=Math.min(60,e-s);return e<=na||s>=nb||Math.min(e,na)-s>=len&&len>=60||e-Math.max(s,nb)>=len&&len>=60});
+}
+function win(){if(st.when==='we'){const s=addD(TODAY,(6-TODAY.getDay()+7)%7);return[s,addD(s,1)]}return[TODAY,addD(TODAY,+st.when)]}
+function nextOcc(it,a,b,nap){
+ for(let d=a;d<=b;d=addD(d,1)){const k=key(d);
+  for(const s of it.s){if(k<s.from||k>s.to)continue;if(s.dow&&!s.dow.includes(d.getDay()))continue;if(s.except&&s.except.includes(k))continue;
+   if(nap&&it.kind==='event'&&!napOk(s.time))continue;return{d,time:s.time}}}
+ return null;
+}
+const rainy=d=>{const i=Math.round((d-TODAY)/864e5);const w=WX[i];return!!w&&w[3]>=50};
+function compute(){
+ const h=home(),[a,b]=win();
+ return ITEMS.map(it=>{
+  const k=km(h.lat,h.lon,it.lat,it.lon),tt=trip(k),mins=tt[st.mode],occ=nextOcc(it,a,b,true),any=occ||nextOcc(it,a,b,false);
+  const ageOk=st.age>=it.a[0]&&st.age<=it.a[1],near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io;
+  return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok:!!occ&&ageOk&&near&&ioOk};
+ });
+}
+/* ---------- map ---------- */
+let map,popup,homeMk,markers={};
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const PAL={
+ light:{abroad:'#dfe5e9',land:'#f4f1e8',forest:'#c5dcb0',grass:'#dbe9c9',park:'#bfe0a5',urban:'#ece4d6',ind:'#e4dde6',water:'#86cdef',wline:'#5cb8e6',road:'#ffffff',casing:'#cfc6b6',minor:'#ffffff',major:'#ffe08a',majorC:'#e0b24c',mway:'#f6a93b',mwayC:'#c57d1d',rail:'#a59fa8',bld:'#e2d9cc',bldO:'#d3c8b8',label:'#3a454d',halo:'#ffffff',border:'#8a6f9e',town:'#20282e'},
+ dark:{abroad:'#0d1419',land:'#1b2620',forest:'#1f3a28',grass:'#1e3124',park:'#21452b',urban:'#26282a',ind:'#2a2630',water:'#1b4a6b',wline:'#2a6f9b',road:'#3d4a54',casing:'#11181d',minor:'#323e47',major:'#8b6d2c',majorC:'#11181d',mway:'#d1882a',mwayC:'#11181d',rail:'#5a5560',bld:'#2c3338',bldO:'#3a434a',label:'#c8d3da',halo:'#0d1419',border:'#b493d1',town:'#eef4f8'}};
+function style(){
+ const c=PAL[isDark()?'dark':'light'];
+ const w=(a,b,cz)=>['interpolate',['exponential',1.6],['zoom'],8,a,16,b];
+ const R=(k)=>['==',['get','k'],k];
+ const L=[
+  {id:'bg',type:'background',paint:{'background-color':c.abroad}},
+  {id:'lux',type:'fill',source:'t','source-layer':'lux',paint:{'fill-color':c.land}},
+  {id:'lc',type:'fill',source:'t','source-layer':'landcover',paint:{'fill-color':['match',['get','k'],'forest',c.forest,c.grass],'fill-opacity':['match',['get','k'],'forest',.9,.45]}},
+  {id:'lu',type:'fill',source:'t','source-layer':'landuse',paint:{'fill-color':['match',['get','k'],['park','recreation_ground','playground','garden','zoo','theme_park','nature_reserve','golf_course','pitch','grass','meadow'],c.park,['forest','wood'],c.forest,'residential',c.urban,['industrial','commercial','retail'],c.ind,c.urban],'fill-opacity':['match',['get','k'],['farmland'],0,.85]}},
+  {id:'water',type:'fill',source:'t','source-layer':'water',paint:{'fill-color':c.water}},
+  {id:'wway',type:'line',source:'t','source-layer':'waterway',paint:{'line-color':c.wline,'line-width':['interpolate',['linear'],['zoom'],8,['match',['get','k'],'river',1.6,.4],14,['match',['get','k'],'river',6,2]]}},
+  {id:'bld',type:'fill',source:'b','source-layer':'building',minzoom:14,paint:{'fill-color':c.bld,'fill-outline-color':c.bldO}},
+  {id:'rail',type:'line',source:'t','source-layer':'rail',paint:{'line-color':c.rail,'line-width':['interpolate',['linear'],['zoom'],9,.8,15,2.5],'line-dasharray':[3,2]}},
+  {id:'minorC',type:'line',source:'t','source-layer':'road',filter:['in',['get','k'],['literal',['residential','living_street','unclassified']]],minzoom:12,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c.casing,'line-width':w(.5,14)}},
+  {id:'minor',type:'line',source:'t','source-layer':'road',filter:['in',['get','k'],['literal',['residential','living_street','unclassified']]],minzoom:12,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c.minor,'line-width':w(.3,11)}},
+  {id:'majC',type:'line',source:'t','source-layer':'road',filter:['in',['get','k'],['literal',['trunk','primary','secondary','tertiary']]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c.majorC,'line-width':w(1.4,20)}},
+  {id:'maj',type:'line',source:'t','source-layer':'road',filter:['in',['get','k'],['literal',['trunk','primary','secondary','tertiary']]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','k'],['trunk','primary'],c.major,c.road],'line-width':w(.8,16)}},
+  {id:'mwC',type:'line',source:'t','source-layer':'road',filter:R('motorway'),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c.mwayC,'line-width':w(2.6,24)}},
+  {id:'mw',type:'line',source:'t','source-layer':'road',filter:R('motorway'),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c.mway,'line-width':w(1.6,18)}},
+  {id:'border',type:'line',source:'t','source-layer':'border',paint:{'line-color':c.border,'line-width':['interpolate',['linear'],['zoom'],7,1.5,14,4],'line-dasharray':[2,2],'line-opacity':.7}},
+  {id:'reach',type:'fill',source:'reach',paint:{'fill-color':'#178f86','fill-opacity':.1}},
+  {id:'reachL',type:'line',source:'reach',paint:{'line-color':'#178f86','line-width':3,'line-dasharray':[2,1.5]}},
+  {id:'rlabel',type:'symbol',source:'t','source-layer':'road',minzoom:13,filter:['has','n'],layout:{'symbol-placement':'line','text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':c.label,'text-halo-color':c.halo,'text-halo-width':1.6}},
+  {id:'wlabel',type:'symbol',source:'t','source-layer':'waterway',minzoom:11,filter:['all',['has','n'],['==',['get','k'],'river']],layout:{'symbol-placement':'line','text-field':['get','n'],'text-font':['Noto Sans Italic'],'text-size':13,'text-letter-spacing':.1},paint:{'text-color':c.wline,'text-halo-color':c.halo,'text-halo-width':1.5}},
+  {id:'places',type:'symbol',source:'t','source-layer':'place',filter:['all',['has','n'],['>',['get','r'],0]],layout:{'text-field':['get','n'],'text-font':['Noto Sans Medium'],'text-size':['match',['get','r'],1,18,2,15,3,14,4,12,11],'symbol-sort-key':['get','r'],'text-padding':4},paint:{'text-color':c.town,'text-halo-color':c.halo,'text-halo-width':2}}
+ ];
+ return{version:8,glyphs:'pm://fonts/{fontstack}/{range}',
+  sources:{t:{type:'vector',tiles:['pm://t/{z}/{x}/{y}'],minzoom:5,maxzoom:13,attribution:'© OpenStreetMap contributors, Overture Maps'},b:{type:'vector',tiles:['pm://b/{z}/{x}/{y}'],minzoom:14,maxzoom:14},reach:{type:'geojson',data:reachGeo()}},layers:L};
+}
+function reachGeo(){const h=home(),r=kmFor(st.max,st.mode),pts=[];for(let i=0;i<=72;i++){const a=i/72*2*Math.PI;pts.push([h.lon+r*Math.cos(a)/(111.32*Math.cos(h.lat*Math.PI/180)),h.lat+r*Math.sin(a)/110.57])}return{type:'Feature',geometry:{type:'Polygon',coordinates:[pts]}}}
+
+// Vector tiles are static PMTiles files read with HTTP range requests (only the tiles in view are downloaded).
+const BASE=new URL('.',location.href).href;
+const TILES={t:new pmtiles.PMTiles(BASE+'tiles/t.pmtiles'),b:new pmtiles.PMTiles(BASE+'tiles/b.pmtiles')};
+maplibregl.addProtocol('pm',async(p)=>{
+ const u=p.url;
+ if(u.startsWith('pm://fonts/')){const k=u.slice(11).split('/').map(decodeURIComponent).join('/').split(',')[0].replace(/ /g,'-');const r=await fetch(BASE+'fonts/'+k+'.pbf');return{data:r.ok?await r.arrayBuffer():new ArrayBuffer(0)}}
+ const m=u.match(/^pm:\/\/(\w+)\/(\d+)\/(\d+)\/(\d+)/);
+ const t=await TILES[m[1]].getZxy(+m[2],+m[3],+m[4]);
+ return{data:t?t.data:new ArrayBuffer(0)};
+});
+
+function initMap(){
+ map=new maplibregl.Map({container:'map',style:style(),bounds:boundsFor(),fitBoundsOptions:{padding:40},maxBounds:[[5.2,49.2],[7.1,50.45]],minZoom:7,maxZoom:17,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+ map.touchZoomRotate.disableRotation();
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+ popup=new maplibregl.Popup({offset:[0,-50],maxWidth:'300px',closeButton:true});
+ popup.on('close',()=>{if(st.sel){st.sel=null;renderList()}});
+ const el=document.createElement('div');el.className='home';el.setAttribute('aria-label','Your starting point, drag to move');
+ el.innerHTML='<svg width="50" height="60" viewBox="-21 -51 42 52"><path d="M0 0C-4-7-20-14-20-31A20 20 0 1 1 20-31C20-14 4-7 0 0z" fill="#f2604f" stroke="#fff" stroke-width="3"/><path d="M-10-29l10-9 10 9v10h-20z" fill="#fff"/><rect x="-3" y="-27" width="6" height="8" fill="#f2604f"/></svg><span id="homeL"></span>';
+ homeMk=new maplibregl.Marker({element:el,anchor:'bottom',draggable:true}).setLngLat([home().lon,home().lat]).addTo(map);
+ homeMk.on('dragend',()=>{const p=homeMk.getLngLat();st.home={name:'',lat:p.lat,lon:p.lng};render()});
+ const mo=new MutationObserver(()=>{map.setStyle(style())});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>map.setStyle(style()));
+ $('zme').onclick=()=>map.fitBounds(boundsFor(),{padding:40});
+ $('zall').onclick=()=>map.fitBounds([[5.73,49.44],[6.53,50.19]],{padding:20});
+}
+function boundsFor(){const h=home(),r=Math.max(4,kmFor(st.max,st.mode))*1.08,dx=r/(111.32*Math.cos(h.lat*Math.PI/180)),dy=r/110.57;return[[h.lon-dx,h.lat-dy],[h.lon+dx,h.lat+dy]]}
+
+function drawMap(R){
+ if(!map)return;
+ const src=map.getSource('reach');if(src)src.setData(reachGeo());
+ homeMk.setLngLat([home().lon,home().lat]);
+ const vis=R.filter(x=>x.occ&&!x.napHit&&x.ageOk&&x.ioOk);
+ const groups={};vis.forEach(x=>{const k=x.lat.toFixed(4)+','+x.lon.toFixed(4);(groups[k]=groups[k]||[]).push(x)});
+ for(const k in markers){if(!groups[k]){markers[k].remove();delete markers[k]}}
+ for(const k in groups){
+  const g=groups[k].sort((a,b)=>a.occ.d-b.occ.d),x=g[0],near=g.some(i=>i.near);
+  let m=markers[k];
+  if(!m){const el=document.createElement('div');m=markers[k]=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([x.lon,x.lat]).addTo(map);
+   el.addEventListener('click',ev=>{ev.stopPropagation();openPop(k)})}
+  const el=m.getElement();
+  el.innerHTML=badge(x,'bd')+'<i class="tp" style="border-top-color:'+COL[x.cat]+'"></i>'+(g.length>1?'<b>'+g.length+'</b>':'');
+  el.classList.add('pin');el.classList.toggle('far',!near);el.classList.toggle('on',g.some(i=>i.id===st.sel));
+  el.title=g.map(i=>i.t).join(', ');
+  m._items=g;
+ }
+ if(popup.isOpen()&&popup._key&&!groups[popup._key])popup.remove();
+ else if(popup.isOpen()&&popup._key)popup.setHTML(popHtml(markers[popup._key]._items));
+}
+const babyRow=()=>'<div class="baby" title="'+esc(t('baby'))+'">'+BABY.map(b=>'<i title="'+esc(t(b[0]))+'"><svg viewBox="0 0 24 24">'+b[1]+'</svg></i>').join('')+'<span>'+esc(t('baby'))+'</span></div>';
+function popHtml(g){
+ const x=g[0];
+ return '<div class="pp"><h4>'+esc(x.venue)+'</h4><div class="tn">'+esc(x.town)+'</div>'+
+ g.slice(0,5).map(i=>'<button class="it" type="button" data-id="'+i.id+'"><b>'+esc(i.t)+'</b><span>'+dayTxt(i.occ.d)+', '+esc(i.occ.time)+' · '+esc(i.price)+'</span></button>').join('')+
+ (g.length>5?'<div class="tn">+'+(g.length-5)+'</div>':'')+
+ '<div class="tr">'+t('car')+' '+x.tt.car+' '+t('min')+' · '+t('bus')+' '+x.tt.pt+' '+t('min')+'</div></div>';
+}
+function openPop(k){const m=markers[k];if(!m)return;popup._key=k;popup.setLngLat(m.getLngLat()).setHTML(popHtml(m._items)).addTo(map)}
+document.addEventListener('click',e=>{const b=e.target.closest('.pp .it');if(!b)return;st.sel=b.dataset.id;renderList();const c=document.querySelector('.card[data-id="'+b.dataset.id+'"]');if(c)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+
+/* ---------- list ---------- */
+const dayTxt=d=>key(d)===key(TODAY)?t('today'):fmt(d,{weekday:'short',day:'numeric',month:'short'});
+function card(x){
+ const d=x.occ?x.occ.d:null,over=!x.near;
+ return '<article class="card'+(x.id===st.sel?' sel':'')+(x.ok?'':' dim')+'" data-id="'+x.id+'" tabindex="0">'+
+ '<div class="date'+(d&&key(d)===key(TODAY)?' now':'')+'">'+(d?'<span>'+fmt(d,{weekday:'short'})+'</span><b>'+d.getDate()+'</b><span>'+fmt(d,{month:'short'})+'</span>':'')+'</div>'+
+ '<div class="ttl"><h3>'+esc(x.t)+'</h3></div>'+photo(x)+
+ '<div class="meta">'+esc(x.occ?x.occ.time:'')+' <span>· '+esc(x.venue)+', '+esc(x.town)+'</span></div>'+
+ '<p class="desc">'+esc(x.d)+'</p>'+
+ '<div class="row">'+priceTag(x.price)+
+ '<span class="chip'+(over?' over':'')+'">'+(st.mode==='car'?t('car')+' '+x.tt.car:t('bus')+' '+x.tt.pt)+' '+t('min')+'</span>'+
+ '<span class="chip">'+t(x.io)+'</span><span class="chip">'+ageRange(x.a)+'</span>'+
+ '<a class="go" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t(x.kind==='place'?'site':'page')+' <span aria-hidden="true">→</span></a></div>'+
+ (x.kind==='place'?babyRow():'')+'</article>';
+}
+let LAST=[];
+function renderList(){
+ const R=LAST,h=home();
+ let ok=R.filter(x=>x.ok);
+ const sk=x=>(x.occ?x.occ.d.getTime():9e15)+(st.io==='auto'&&x.occ&&rainy(x.occ.d)&&x.io==='out'?432e5:0)+x.mins*6e4+(x.kind==='place'?432e5:0);
+ ok.sort((p,q)=>sk(p)-sk(q));
+ const base=x=>x.occ&&x.ioOk;
+ const far=R.filter(x=>base(x)&&!x.napHit&&x.ageOk&&!x.near).length,ag=R.filter(x=>base(x)&&!x.ageOk).length,np=R.filter(x=>base(x)&&x.napHit&&x.ageOk).length;
+ $('count').textContent=t('ideas')(ok.length)+t('forAge')(ageTxt(st.age,true));
+ const bits=[];if(far)bits.push(far+' '+t('far'));if(np)bits.push(np+' '+t('nap'));if(ag)bits.push(ag+' '+t('ages'));
+ $('hidden').innerHTML=bits.length?t('hidden')+': '+bits.join(', ')+' · <button class="linkbtn" id="all" type="button">'+t(st.all?'hide':'show')+'</button>':'';
+ const list=st.all?ok.concat(R.filter(x=>!x.ok&&x.occ).sort((p,q)=>p.mins-q.mins)):ok;
+ $('cards').innerHTML=list.length?list.map(card).join(''):'<div class="empty">'+t('nothing')+'</div>';
+}
+function words(){
+ document.documentElement.lang=st.lang==='lb'?'lb':st.lang;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder='you@example.com');
+ const w=WX[0];
+ $('wx').innerHTML=ICON[w[2]]+'<span>'+fmt(TODAY,{weekday:'long'})+' '+w[0]+'°/'+w[1]+'° · '+t(rainy(TODAY)?'rain':'dry')+' <small>('+t('sample')+')</small></span>';
+ $('legend').innerHTML=Object.entries(t('legend')).map(([c,n])=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(n)+'</span>').join('');
+ const hl=$('homeL');if(hl)hl.textContent=t('home');
+}
+function render(){
+ words();
+ $('sub').textContent=t('tag');
+ $('ageV').textContent=ageTxt(st.age);$('maxV').textContent=st.max+' '+t('min');
+ $('age').value=st.age;$('max').value=st.max;$('when').value=st.when;$('from').value=st.home?'':st.from;
+ $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
+ for(const g of['mode','io','lang'])for(const btn of $(g).children)btn.setAttribute('aria-pressed',btn.dataset.v===st[g]);
+ LAST=compute();renderList();drawMap(LAST);
+ try{localStorage.setItem('lwk4',JSON.stringify({from:st.from,home:st.home,age:st.age,mode:st.mode,io:st.io,max:st.max,when:st.when,lang:st.lang,nap:st.nap}))}catch(e){}
+}
+function selCard(id){
+ st.sel=st.sel===id?null:id;renderList();drawMap(LAST);
+ if(!st.sel||!map)return;
+ const x=LAST.find(i=>i.id===id);if(!x)return;
+ map.flyTo({center:[x.lon,x.lat],zoom:Math.max(map.getZoom(),13),essential:true});
+ const k=x.lat.toFixed(4)+','+x.lon.toFixed(4);if(markers[k])openPop(k);
+ $('map').scrollIntoView({block:'nearest'});
+}
+
+{const o=[];for(let m=9*60;m<=17*60;m+=30)o.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));for(const id of['napA','napB'])$(id).innerHTML=o.map(v=>'<option>'+v+'</option>').join('')}
+$('from').innerHTML=ORIGINS.map((o,i)=>'<option value="'+i+'">'+o[0]+'</option>').join('')+'<option value="" hidden>Pin</option>';
+const refit=()=>{if(map)map.fitBounds(boundsFor(),{padding:40})};
+$('from').addEventListener('change',e=>{if(e.target.value==='')return;st.from=+e.target.value;st.home=null;render();refit()});
+$('when').addEventListener('change',e=>{st.when=e.target.value;render()});
+$('age').addEventListener('input',e=>{st.age=+e.target.value;render()});
+$('max').addEventListener('input',e=>{st.max=+e.target.value;render()});
+$('max').addEventListener('change',refit);
+$('napOn').addEventListener('change',e=>{st.nap.on=e.target.checked;render()});
+for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='napA'?'a':'b']=e.target.value;render()});
+for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){st[g]=v;render();if(g==='mode')refit()}});
+$('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}});
+$('cards').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
+$('cards').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)selCard(c.dataset.id)}});
+$('dg').addEventListener('submit',e=>{e.preventDefault();$('dgNote').style.fontWeight='800'});
+$('dg').querySelector('.wa').addEventListener('click',()=>{$('dgNote').style.fontWeight='800'});
+TILES.t.getHeader().then(()=>{$('load').hidden=true}).catch(e=>{$('load').textContent='Map could not load: '+e.message});
+try{initMap()}catch(e){$('load').textContent='Map could not start: '+e.message}
+render();
+}
