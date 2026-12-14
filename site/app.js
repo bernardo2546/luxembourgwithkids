@@ -281,9 +281,20 @@ for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='
 for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){st[g]=v;render();if(g==='mode')refit()}});
 $('catBtn').addEventListener('click',()=>{const o=$('more').hidden;$('more').hidden=!o;$('catBtn').setAttribute('aria-expanded',o);words()});
 for(const id of['trA','trB'])$(id).addEventListener('input',e=>{let v=+e.target.value;if(id==='trA'){v=Math.min(v,st.tr[1]-1);st.tr=[v,st.tr[1]]}else{v=Math.max(v,st.tr[0]+1);st.tr=[st.tr[0],v]}e.target.value=v;render()});
-$('addrF').addEventListener('submit',e=>{e.preventDefault();const q=$('addr').value.trim();if(!q)return;$('addr').classList.remove('bad');
- fetch('https://photon.komoot.io/api/?limit=1&bbox=5.2,49.2,7.1,50.45&q='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{const f=j.features&&j.features[0];if(!f)throw 0;const[lon,lat]=f.geometry.coordinates;const p=f.properties||{};
-  st.home={name:[p.street&&(p.street+(p.housenumber?' '+p.housenumber:'')),p.name,p.city].filter(Boolean)[0]||q,lat,lon};render();if(map)map.easeTo({center:[lon,lat],zoom:Math.max(map.getZoom(),10)})})
+/* address search: Photon, limited to LU + border bbox, Luxembourg results first, pick from suggestions */
+let geoT=0,geoRes=[],geoSeq=0;
+const geoLabel=p=>[[p.street||p.name,p.housenumber].filter(Boolean).join(' '),[p.postcode,p.city||p.district||p.county].filter(Boolean).join(' '),p.countrycode&&p.countrycode!=='LU'?p.countrycode:''].filter(Boolean).join(', ');
+function geoSearch(q){const my=++geoSeq;
+ return fetch('https://photon.komoot.io/api/?limit=10&lat=49.61&lon=6.13&location_bias_scale=0.6&bbox=5.6,49.3,6.7,50.25&q='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{if(my!==geoSeq)return geoRes;
+  const seen=new Set();geoRes=(j.features||[]).map(f=>({lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],p:f.properties||{}})).filter(x=>{const k=geoLabel(x.p);if(!k||seen.has(k))return false;seen.add(k);return true})
+   .map(x=>(x.s=(x.p.countrycode==='LU'?0:1000)+((x.p.name||'').toLowerCase()===q.toLowerCase()?0:100)+km(49.61,6.13,x.lat,x.lon),x)).sort((x,y)=>x.s-y.s).slice(0,5);return geoRes})}
+function geoShow(){const L=$('addrL');L.innerHTML=geoRes.map((r,i)=>'<li role="option" data-i="'+i+'">'+esc(geoLabel(r.p))+'</li>').join('');L.hidden=!geoRes.length}
+function geoPick(r){$('addrL').hidden=true;$('addr').value='';$('addr').placeholder=geoLabel(r.p);st.home={name:geoLabel(r.p),lat:r.lat,lon:r.lon};render();if(map)map.easeTo({center:[r.lon,r.lat],zoom:Math.max(map.getZoom(),10)})}
+$('addr').addEventListener('input',()=>{clearTimeout(geoT);$('addr').classList.remove('bad');const q=$('addr').value.trim();if(q.length<3){$('addrL').hidden=true;return}geoT=setTimeout(()=>geoSearch(q).then(geoShow).catch(()=>{}),300)});
+$('addrL').addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();geoPick(geoRes[+li.dataset.i])}});
+$('addr').addEventListener('blur',()=>setTimeout(()=>{$('addrL').hidden=true},150));
+$('addrF').addEventListener('submit',e=>{e.preventDefault();const q=$('addr').value.trim();if(!q)return;clearTimeout(geoT);
+ geoSearch(q).then(r=>{if(!r.length)throw 0;if(r.length>1&&r[0].p.countrycode===r[1].p.countrycode&&geoLabel(r[0].p).split(',')[0]===geoLabel(r[1].p).split(',')[0]&&geoLabel(r[0].p)!==geoLabel(r[1].p)){geoShow();return}geoPick(r[0])})
  .catch(()=>{$('addr').classList.add('bad');$('addr').value='';$('addr').placeholder=t('notF')})});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;st.off=st.off.includes(c)?st.off.filter(x=>x!==c):st.off.concat(c);if(st.off.length===CATS.length)st.off=[];render()});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}});

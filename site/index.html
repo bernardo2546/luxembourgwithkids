@@ -196,6 +196,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 .abc{color:var(--mute);font-weight:700}
 @media(max-width:480px){.abtn{padding:0 10px;font-size:12px;min-height:36px}}
 @media(max-width:480px){.logo .lt{display:none}}
+.addr{position:relative}.addrL{position:absolute;top:46px;left:0;min-width:280px;max-width:calc(100vw - 40px);margin:0;padding:6px;list-style:none;background:var(--card);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:5}.addrL[hidden]{display:none}.addrL li{padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}.addrL li:hover{background:var(--soft)}
 </style>
 </head>
 <body>
@@ -243,7 +244,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
   <section class="side" aria-label="Map">
    <div class="mapwrap">
     <div id="map" role="region" aria-label="Map of Luxembourg with places you can reach"></div>
-    <div class="mtools"><form class="addr" id="addrF" role="search"><input id="addr" type="search" autocomplete="street-address" aria-label="Address"></form><select id="from" aria-label="Starting from"></select><button type="button" id="zme" data-t="mine"></button><button type="button" id="zall" data-t="all"></button></div>
+    <div class="mtools"><form class="addr" id="addrF" role="search"><input id="addr" type="search" autocomplete="off" aria-label="Address" aria-controls="addrL"><ul class="addrL" id="addrL" role="listbox" hidden></ul></form><select id="from" aria-label="Starting from"></select><button type="button" id="zme" data-t="mine"></button><button type="button" id="zall" data-t="all"></button></div>
     <div class="hint" id="hint"></div>
     <div class="load" id="load"><span data-t="loading"></span><i><b id="bar"></b></i></div>
    </div>
