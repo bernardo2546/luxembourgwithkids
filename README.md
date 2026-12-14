@@ -36,3 +36,8 @@ The map tiles need a server that supports range requests, for example:
 ```
 npx http-server site -p 8080
 ```
+
+## Tools
+
+- `tools/merge_site_data.py <export dir> [keep ids...]` merges a crawl export (listings.json, photos-add.json, logos-add.json) into `site/data/`.
+- `tools/port_mockup_app.py <mock-up app.js> site/app.js` converts the design mock-up's app.js to the live site's (PMTiles loading, Sources link, extra categories, image fallbacks).

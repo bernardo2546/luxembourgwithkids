@@ -23,7 +23,38 @@ maplibregl.addProtocol('pm',async(p)=>{
 '''
 
 
+EXTRA_CATS = {'library': ('#9a6a2f', {'en': 'Libraries', 'fr': 'Bibliothèques', 'de': 'Bibliotheken', 'lb': 'Bibliothéiken', 'zh': '图书馆'}),
+              'sport': ('#4b5bd6', {'en': 'Sport', 'fr': 'Sport', 'de': 'Sport', 'lb': 'Sport', 'zh': '运动'})}
+
+
+def add_categories(s):
+    # Categories that the crawl has but the mock-up's colour table and legends may lack.
+    import re
+    for cat, (col, names) in EXTRA_CATS.items():
+        m = re.search(r"const COL=\{[^}]*\}", s)
+        if cat + ':' not in m.group(0):
+            s = s[:m.end() - 1] + ",%s:'%s'" % (cat, col) + s[m.end() - 1:]
+        lang = None
+        lines = s.split('\n')
+        for i, line in enumerate(lines):
+            m2 = re.match(r"(?:const T=\{)?\s*(en|fr|de|lb|zh):\{", line)
+            if m2:
+                lang = m2.group(1)
+            j = line.find('legend:{')
+            if j >= 0 and lang in names:
+                k = line.index('}', j)
+                if (cat + ':') not in line[j:k]:
+                    line = line[:k] + ",%s:'%s'" % (cat, names[lang]) + line[k:]
+                lines[i] = line
+        s = '\n'.join(lines)
+    return s
+
+
 def port(s):
+    s = add_categories(s)
+    # Photos and logos are remote URLs on the live site; hide any that fail to load.
+    s = s.replace('<img alt="" src=', '<img alt="" onerror="this.remove()" src=')
+    s = s.replace('<img alt="" loading="lazy" src=', '<img alt="" onerror="this.remove()" loading="lazy" src=')
     a = s.index('const FILES={},SIZES=')
     b = s.index('function initMap(){')
     s = s[:a] + TILES + s[b:]
