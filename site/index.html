@@ -288,6 +288,19 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 #cats .ca{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:800}
 #cats .ca:hover{color:var(--ink)}
 .abimg{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 0 14px;border:3px solid var(--card);box-shadow:0 0 0 3px var(--coral),var(--shadow)}
+/* desktop filter bar: one label row, one 40px control row, everything lined up */
+@media(min-width:761px){
+ .ctl{align-items:end;row-gap:12px;padding-block:14px}
+ .ctl>.f{gap:6px;justify-content:flex-end;flex:1 1 110px}
+ .ctl>.f.s{flex:0 0 auto}
+ .ctl>.f:has(>.trip){flex:1.6 1 230px}
+ .ctl>.f>label,.ctl>.f>.t{display:flex;align-items:center;gap:4px;height:18px;line-height:1;white-space:nowrap}
+ .ctl>.f>[data-t=io]{display:none}
+ #age,.trip,#when,#io,#catBtn{height:40px;box-sizing:border-box}
+ #age{margin:0}
+ #io,.trip .seg{align-items:stretch}
+ .tr{margin-block:5px}
+}
 </style>
 </head>
 <body>
