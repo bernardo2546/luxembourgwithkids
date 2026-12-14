@@ -22,7 +22,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" lang="en" data-l="en">
 <a class="back" href="./">&larr; Back to the map</a>
 <h1>Sources and method</h1>
 <p>Every listing on Luxembourg with kids comes from a public source. This table shows what was crawled on 14 December 2026, what each source covers and how it was read.</p>
@@ -41,5 +41,30 @@ a{color:inherit}
 </tbody></table></div>
 <p>Total: 396 events and places plus 1,598 playgrounds. Dates and prices are copied from the organisers&#x27; pages and can change, so always check the official page before going.</p>
 </div>
+<div class="wrap" lang="zh-CN" data-l="zh" hidden>
+<a class="back" href="./">&larr; 返回地图</a>
+<h1>来源与方法</h1>
+<p>Luxembourg with kids 上的每条信息都来自公开来源。下表列出 2026 年 12 月 14 日抓取的内容、每个来源涵盖的范围以及读取方式。</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">来源</th><th scope="col">链接</th><th scope="col">涵盖内容</th><th scope="col">条目数</th><th scope="col">读取方式</th></tr></thead>
+<tbody>
+<tr><th scope="row">Eltereforum（10 个家长论坛及合作组织）</th><td><a href="https://eltereforum.lu/en/notre-agenda" rel="noopener">eltereforum.lu/en/notre-agenda</a></td><td>婴幼儿与家长小组、散步、讲座</td><td>119</td><td>日程页面（?page=N）和活动详情页；论坛地址来自 /en/nos-adresses</td></tr>
+<tr><th scope="row">Sitraka 家庭日历</th><td><a href="https://sitraka.lu/events/family" rel="noopener">sitraka.lu/events/family</a></td><td>圣诞市集、狂欢节舞会和游行、市镇活动、边境地区</td><td>71</td><td>ICS 日历订阅（/calendars/family.ics），再查看各主办方页面</td></tr>
+<tr><th scope="row">Supermiro 指南（好去处）</th><td><a href="https://www.supermiro.lu" rel="noopener">supermiro.lu</a></td><td>室内游乐场、公园和游乐场、农场、泳池、博物馆</td><td>61</td><td>精选指南页面和地点页面</td></tr>
+<tr><th scope="row">卢森堡市旅游局</th><td><a href="https://www.luxembourg-city.com/en/what-s-on" rel="noopener">luxembourg-city.com/en/what-s-on</a></td><td>首都的演出、音乐会、电影、工作坊</td><td>56</td><td>活动列表按儿童、家庭和青少年观众筛选；读取每个活动页面的结构化数据（JSON-LD）</td></tr>
+<tr><th scope="row">Supermiro 儿童活动</th><td><a href="https://www.supermiro.lu" rel="noopener">supermiro.lu</a></td><td>工作坊、圣诞老人活动、课程、展览</td><td>19</td><td>网站地图（sitemap.xml）中筛选“儿童和青少年”栏目</td></tr>
+<tr><th scope="row">精选常设场所（官方网站）</th><td>各场馆自己的网站</td><td>泳池、溜冰场、博物馆、城堡、室内游乐场、图书馆、动物园</td><td>70</td><td>开放时间和价格来自官方页面；坐标来自 Overture Maps</td></tr>
+<tr><th scope="row">Overture Maps 地点（OpenStreetMap、Meta、Microsoft 等）</th><td><a href="https://overturemaps.org" rel="noopener">overturemaps.org</a></td><td>场所的坐标和地址</td><td>用于坐标</td><td>开放数据文件（Parquet），2026-11-18 版本</td></tr>
+<tr><th scope="row">Overture Maps 土地利用（OpenStreetMap）</th><td><a href="https://overturemaps.org" rel="noopener">overturemaps.org</a></td><td>公共游乐场</td><td>1,598（单独文件）</td><td>开放数据文件（Parquet），类别为“playground”</td></tr>
+<tr><th scope="row">官方活动和场馆页面</th><td>约 40 个网站，例如 theatre.esch.lu、neimenster.lu、kinneksbond.lu、cape.lu、theater-trier.de、staatstheater.saarland、thionville.fr、saint-nicolas.nancy.fr</td><td>照片、价格、时间</td><td>用于详情和照片</td><td>页面图片和 og:image</td></tr>
+</tbody></table></div>
+<p>合计：396 项活动和场所，另有 1,598 个游乐场。日期和价格摘自主办方页面，可能会有变动，出发前请务必查看官方页面。</p>
+</div>
+<script>
+// Show the language picked on the map page (saved there), or ?lang=xx. Languages without a version fall back to English.
+(()=>{let l=new URLSearchParams(location.search).get('lang');try{l=l||JSON.parse(localStorage.getItem('lwk4')||'{}').lang}catch(e){}
+const pick=document.querySelector('[data-l="'+l+'"]');if(!pick)return;
+document.querySelectorAll('[data-l]').forEach(e=>e.hidden=e!==pick);document.documentElement.lang=pick.lang;document.title=pick.querySelector('h1').textContent+' · Luxembourg with kids'})();
+</script>
 </body>
 </html>

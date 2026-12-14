@@ -185,16 +185,34 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 .hint{position:absolute;left:10px;bottom:10px;z-index:2;font-size:12px;font-weight:700;color:var(--mute);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:999px;padding:4px 10px;pointer-events:none}
 .addr{display:flex}.addr input{font-weight:700;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.18);width:190px}
 .addr input.bad{outline:2px solid var(--coral)}
-@media(max-width:480px){.top{gap:8px}.logo{font-size:14px}.logo svg{width:32px;height:32px}.dgbtn{width:36px;height:36px}.lang button{min-width:30px}.addr input{width:150px}}
+@media(max-width:480px){.top{gap:8px}.logo{font-size:14px}.logo svg{width:32px;height:32px}.dgbtn{width:36px;height:36px}.lang button{min-width:27px;font-size:12px;padding:0 3px}.logo{font-size:13px;gap:6px}.addr input{width:150px}}
+.wxchip{margin-left:auto}
+.abtn{border:0;background:var(--card);border-radius:999px;min-height:42px;padding:0 14px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+#about{margin:auto;border:0;border-radius:24px;padding:0;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--card);color:var(--ink)}
+#about::backdrop{background:rgba(0,0,0,.3)}
+.about{padding:24px;position:relative}.about h3{margin:6px 0 10px;font-size:22px;font-weight:900}.about p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.about .x{position:absolute;top:12px;right:12px;border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.abph{width:84px;height:84px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mute);border:2px dashed var(--line)}
+.abc{color:var(--mute);font-weight:700}
+@media(max-width:480px){.abtn{padding:0 10px;font-size:12px;min-height:36px}}
+@media(max-width:480px){.logo .lt{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header class="top">
-  <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f2604f"/><path d="M27.5 6.2c-1-1.4-3.2-1-3.2.8 0 1.5 1.8 2.6 3.2 3.6 1.4-1 3.2-2.1 3.2-3.6 0-1.8-2.2-2.2-3.2-.8z" fill="#ffc54d"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12.5 15v8.5M12.5 23.5l-2.6 6M12.5 23.5l2.6 6M12.5 16.5l-3.5 5M12.5 16.5l5.5 4.2h2.5l3.5-2"/><path d="M23.5 19.5v5M23.5 24.5l-1.8 4.6M23.5 24.5l1.8 4.6M23.5 20l2.6 3.5"/></g><circle cx="12.5" cy="10.6" r="3" fill="#fff"/><circle cx="23.5" cy="15.8" r="2.4" fill="#fff"/></svg>Luxembourg with kids</a>
+  <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f2604f"/><path d="M27.5 6.2c-1-1.4-3.2-1-3.2.8 0 1.5 1.8 2.6 3.2 3.6 1.4-1 3.2-2.1 3.2-3.6 0-1.8-2.2-2.2-3.2-.8z" fill="#ffc54d"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12.5 15v8.5M12.5 23.5l-2.6 6M12.5 23.5l2.6 6M12.5 16.5l-3.5 5M12.5 16.5l5.5 4.2h2.5l3.5-2"/><path d="M23.5 19.5v5M23.5 24.5l-1.8 4.6M23.5 24.5l1.8 4.6M23.5 20l2.6 3.5"/></g><circle cx="12.5" cy="10.6" r="3" fill="#fff"/><circle cx="23.5" cy="15.8" r="2.4" fill="#fff"/></svg><span class="lt">Luxembourg with kids</span></a>
+  <button type="button" class="abtn" popovertarget="about" data-t="abT"></button>
   <button type="button" class="dgbtn" id="dgBtn" popovertarget="dgPop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="#fff"/><path d="M8.6 7.8c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.6 1 1.6 2 2.7 2.5.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.3-.9 1.8-.7.4-1.6.6-3.6-.3-2.300-1-3.900-3.400-4.100-3.700-.2-.3-1-1.4-1-2.7 0-.7.2-1.200.4-1.500z" fill="#25a35a"/></svg></button>
-  <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LB</button></div>
+  <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LB</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
  </header>
+ <div id="about" popover><div class="about"><button type="button" class="x" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
+ <!-- TODO Bernardo: replace this placeholder with your photo, e.g. <img src="bernardo.jpg" alt="Bernardo"> -->
+ <div class="abph">📷 Photo</div>
+ <h3 data-t="abT"></h3><p><b data-t="abH"></b></p><p data-t="ab1"></p><p data-t="ab2"></p><p data-t="ab3"></p>
+ <!-- TODO Bernardo: add your contact details here (email, Instagram...) -->
+ <p class="abc">✉️ [contact details to add]</p>
+</div></div>
  <div id="dgPop" popover><div class="digest">
     <h3 data-t="dgT"></h3>
     <p data-t="dgP"></p>
