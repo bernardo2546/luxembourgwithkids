@@ -266,6 +266,17 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
  #dgPop{inset:64px 12px auto 12px;width:auto}
  .maplibregl-ctrl-top-right{top:52px}
 }
+.cdates{display:flex;gap:6px;align-items:center;margin-top:6px}.cdates[hidden]{display:none}
+.cdates input{min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 6px;font-weight:700;font-size:14px;color:inherit}
+/* weather strip: equal columns, day / icon / max+min temperature */
+.wxchip{gap:2px;padding:5px 8px;align-items:stretch}
+.wd{display:grid;grid-template-rows:auto 26px auto;justify-items:center;align-items:center;gap:1px;width:46px;padding:4px 0 5px;border-radius:14px;line-height:1.15}
+.wd svg,.wd.td svg{width:26px;height:26px}
+.wd small{font-size:11px;font-weight:800;color:var(--mute);text-transform:capitalize;white-space:nowrap}
+.wd.td{background:var(--soft)}.wd.td small{color:var(--ink)}
+.wd .tp{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wd .tp i{font-style:normal;font-weight:600;color:var(--mute);margin-left:3px}
+@media(max-width:760px){.wxchip{padding:0;gap:0}.wd{width:38px;padding:2px 0 3px;grid-template-rows:auto 20px auto}.wd svg,.wd.td svg{width:20px;height:20px}.wd small{font-size:10px}.wd .tp{font-size:10.5px}.wd .tp i{margin-left:2px}}
 </style>
 </head>
 <body>
@@ -301,7 +312,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
   <div class="mhead"><b data-t="filters"></b><button type="button" id="mFilX" aria-label="Close">×</button></div>
   <div class="f"><label for="age"><span data-t="age"></span> <b id="ageV"></b></label><input type="range" id="age" min="0" max="144" step="1" value="12"></div>
   <div class="f"><label for="max"><span data-t="trip"></span> <b id="maxV"></b></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="25"><div class="seg" id="mode"><button type="button" data-v="car" data-t="car"></button><button type="button" data-v="pt" data-t="bus"></button></div></div></div>
-  <div class="f s"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option></select></div>
+  <div class="f s"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="tm" data-t="tomorrow"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option><option value="cu" data-t="custom"></option></select><span class="cdates" id="cdates" hidden><input type="date" id="cdA"><span aria-hidden="true">–</span><input type="date" id="cdB"></span></div>
   <div class="f s"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
   <div class="f"><span class="t"><span data-t="tod"></span> <b id="trV"></b></span><div class="tr"><div class="rail"><b id="trFill"></b></div><input type="range" id="trA" min="0" max="24" step="0.5" value="0" aria-label="From"><input type="range" id="trB" min="0" max="24" step="0.5" value="24" aria-label="Until"></div></div>
   <div class="f s"><span class="t">&nbsp;</span><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="more"></button></div>
