@@ -397,48 +397,6 @@
   ]
  },
  {
-  "id": "ef-790874b9",
-  "cat": "parents",
-  "t": "Play group",
-  "kind": "event",
-  "venue": "Eltereforum Hesperange",
-  "town": "Hesperange",
-  "lat": 49.5756099,
-  "lon": 6.136728,
-  "a": [
-   0,
-   48
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "09:30 to 11:30"
-   },
-   {
-    "from": "2026-12-22",
-    "to": "2026-12-22",
-    "time": "09:30 to 11:30"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "src": "eltereforum.lu agenda, crawled 14 Dec 2026",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=790874b9-2e49-4cad-b2ed-a5daeb26b95b",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "33 rue de Gasperich, L-5826",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
- },
- {
   "id": "ef-0939b004",
   "cat": "parents",
   "t": "Meet and play, baby edition 0 to 12 months",
@@ -8778,7 +8736,9 @@
   "organiser": "Ville d’Ettelbruck",
   "address": "Ettelbruck",
   "country": "LU",
-  "photos": []
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/QgBAuQ8y019eJABuKeEL/kannerfuesbal-zu-ettelbreck-BiDl4M/shutterstock_2437211135_main.jpg"
+  ]
  },
  {
   "id": "sit-berdorf",
@@ -10762,7 +10722,7 @@
  {
   "id": "pl-mnha",
   "cat": "museum",
-  "t": "Nationalmusée um Fëschmaart (MNHA)",
+  "t": "Nationalmusée um Fëschmaart (National Museum of Archaeology, History and Art)",
   "kind": "place",
   "venue": "Nationalmusée um Fëschmaart",
   "town": "Luxembourg City",
@@ -10791,7 +10751,11 @@
   "organiser": "MNHA",
   "address": "Marché-aux-Poissons, L-2345",
   "country": "LU",
-  "photos": []
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/mha5981.jpg",
+   "https://www.visitluxembourg.com/images/_l7pg5gF9LM/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvbWhhNjAyOC5qcGc",
+   "https://www.visitluxembourg.com/images/kz1llRF-jTw/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvbWhhNjA2Mi5qcGc"
+  ]
  },
  {
   "id": "pl-citym",
@@ -10832,7 +10796,7 @@
  {
   "id": "pl-vauban",
   "cat": "museum",
-  "t": "Villa Vauban",
+  "t": "Villa Vauban, Luxembourg City Art Museum",
   "kind": "place",
   "venue": "Villa Vauban",
   "town": "Luxembourg City",
@@ -10862,7 +10826,9 @@
   "address": "18 avenue Émile Reuter, L-2420",
   "country": "LU",
   "photos": [
-   "https://medias.supermiro.com/images/good-spots/sq_ins_2155_1761925464@2x.jpg"
+   "https://medias.supermiro.com/images/good-spots/sq_ins_2155_1761925464@2x.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/villa-vauban-neumannconsult_01.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/villa-vauban-3.jpg"
   ]
  },
  {
@@ -17021,43 +16987,6 @@
   ]
  },
  {
-  "id": "vl-luxembourg-city-art-museum",
-  "cat": "museum",
-  "t": "Villa Vauban, Luxembourg City Art Museum",
-  "kind": "place",
-  "venue": "Villa Vauban, Luxembourg City Art Museum",
-  "town": "Luxembourg City",
-  "lat": 49.6130203,
-  "lon": 6.1224732,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Wed to Mon 10:00 to 18:00, Fri to 21:00"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Art museum in a villa surrounded by a park, with family workshops.",
-  "src": "visitluxembourg.com (activities with children and events, incl. regional tourist offices), crawled 14 Dec 2026",
-  "url": "https://www.visitluxembourg.com/place/luxembourg-city-art-museum",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "museum",
-  "organiser": "Villa Vauban, Luxembourg City Art Museum",
-  "address": "18 avenue Emile Reuter",
-  "country": "LU",
-  "photos": [
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/villa-vauban-neumannconsult_01.jpg",
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/villa-vauban-3.jpg"
-  ]
- },
- {
   "id": "vl-kalborn-mill",
   "cat": "animals",
   "t": "Kalborn Mill nature centre",
@@ -17808,44 +17737,6 @@
   ]
  },
  {
-  "id": "vl-mnaha-nationalmusee-um-feschmaart",
-  "cat": "museum",
-  "t": "MNAHA, National Museum of Archaeology, History and Art",
-  "kind": "place",
-  "venue": "MNAHA, National Museum of Archaeology, History and Art",
-  "town": "Luxembourg City",
-  "lat": 49.61164,
-  "lon": 6.13385,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Tue to Sun 10:00 to 18:00, Thu to 20:00"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "National museum with Roman mosaics, armour and family trails. Free entry.",
-  "src": "visitluxembourg.com (activities with children and events, incl. regional tourist offices), crawled 14 Dec 2026",
-  "url": "https://www.visitluxembourg.com/place/mnaha-nationalmusee-um-feschmaart",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "museum",
-  "organiser": "MNAHA, National Museum of Archaeology, History and Art",
-  "address": "Marché-aux-Poissons",
-  "country": "LU",
-  "photos": [
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/mha5981.jpg",
-   "https://www.visitluxembourg.com/images/_l7pg5gF9LM/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvbWhhNjAyOC5qcGc",
-   "https://www.visitluxembourg.com/images/kz1llRF-jTw/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvbWhhNjA2Mi5qcGc"
-  ]
- },
- {
   "id": "vl-cdmh-dudelange",
   "cat": "museum",
   "t": "Documentation Centre for Human Migrations",
@@ -18101,42 +17992,6 @@
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/atalenadexphotography_4.jpg",
    "https://www.visitluxembourg.com/images/gBTxhQCnraQ/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvYXRhbGVuYWRleHBob3RvZ3JhcGh5XzYtMi5qcGc",
    "https://www.visitluxembourg.com/images/KaOI2A3dTH0/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvYXRhbGVuYWRleHBob3RvZ3JhcGh5XzE1LmpwZw"
-  ]
- },
- {
-  "id": "vl-ball-run-construction-maartbesch",
-  "cat": "animals",
-  "t": "Ball run Maartbësch",
-  "kind": "place",
-  "venue": "Ball run Maartbësch",
-  "town": "Berdorf",
-  "lat": 49.82722,
-  "lon": 6.34181,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Open all year"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Giant wooden ball run in the forest.",
-  "src": "visitluxembourg.com (activities with children and events, incl. regional tourist offices), crawled 14 Dec 2026",
-  "url": "https://www.visitluxembourg.com/place/ball-run-construction-maartbesch",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "outdoors",
-  "organiser": "Ball run Maartbësch",
-  "address": "",
-  "country": "LU",
-  "photos": [
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2026_05_28-ort_mullerthal_jour_2_export_1_-low-027_pk38682-gross.jpg"
   ]
  },
  {
@@ -18647,40 +18502,6 @@
   "logo": "visitluxembourg.com",
   "sub": "",
   "organiser": "Robbesscheier",
-  "address": "",
-  "country": "LU",
-  "photos": []
- },
- {
-  "id": "vle-free-kids-craft-workshop-7",
-  "cat": "xmas",
-  "t": "Free kids' craft workshop",
-  "kind": "event",
-  "venue": "Place Benelux",
-  "town": "Clervaux",
-  "lat": 50.05541,
-  "lon": 6.03105,
-  "a": [
-   36,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "15:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Free Christmas crafts for children in the town centre.",
-  "src": "visitluxembourg.com (activities with children and events, incl. regional tourist offices), crawled 14 Dec 2026",
-  "url": "https://www.visitluxembourg.com/event/free-kids-craft-workshop-7",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "",
-  "organiser": "Place Benelux",
   "address": "",
   "country": "LU",
   "photos": []
@@ -20512,42 +20333,6 @@
   ]
  },
  {
-  "id": "echo-children-s-carnival-party-in-ettelbruck-i5_Gs4",
-  "cat": "party",
-  "t": "Children's carnival party in Ettelbruck",
-  "kind": "event",
-  "venue": "Däichhal",
-  "town": "Ettelbruck",
-  "lat": 49.846,
-  "lon": 6.0995,
-  "a": [
-   24,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2027-02-27",
-    "to": "2027-02-27",
-    "time": "14:00"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Costumes, music, dancing and games.",
-  "src": "echo.lu national events agenda (audience: kids), crawled 14 Dec 2026",
-  "url": "https://www.echo.lu/en/experiences/children-s-carnival-party-in-ettelbruck-i5_Gs4",
-  "lang": "",
-  "logo": "echo.lu",
-  "sub": "",
-  "organiser": "Däichhal",
-  "address": "",
-  "country": "LU",
-  "photos": [
-   "https://storage.googleapis.com/lu-echo-prod-experiences/QgBAuQ8y019eJABuKeEL/kannerfuesbal-zu-ettelbreck-BiDl4M/shutterstock_2437211135_main.jpg"
-  ]
- },
- {
   "id": "lu-babymassage",
   "cat": "parents",
   "t": "Baby massage course",
@@ -21494,34 +21279,6 @@
   "photos": []
  },
  {
-  "id": "ef17",
-  "cat": "parents",
-  "t": "Baby yoga 3 to 9 months",
-  "kind": "event",
-  "venue": "Eltereforum Lorentzweiler",
-  "town": "Lorentzweiler",
-  "lat": 49.7012,
-  "lon": 6.144,
-  "a": [
-   3,
-   9
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-17",
-    "to": "2026-12-17",
-    "time": "09:30 to 11:00"
-   }
-  ],
-  "price": "Free, waiting list",
-  "d": "Gentle yoga for parents with babies. In English.",
-  "src": "Eltereforum",
-  "url": "https://eltereforum.lu/en/notre-agenda",
-  "lang": "EN",
-  "logo": "eltereforum"
- },
- {
   "id": "wkids",
   "cat": "xmas",
   "t": "Winterkids village",
@@ -21899,7 +21656,7 @@
  {
   "id": "pk-martbusch",
   "cat": "animals",
-  "t": "Forest adventure playground Martbusch, Berdorf",
+  "t": "Forest adventure playground and ball run, Martbusch (Berdorf)",
   "kind": "place",
   "venue": "Martbusch Center",
   "town": "Berdorf",
@@ -21919,7 +21676,7 @@
   ],
   "price": "Free",
   "priceBand": "free",
-  "d": "Shady adventure playground in the forest at the Martbusch centre, with climbing for all sizes. Picnic spots and snacks nearby, parking on site.",
+  "d": "Shady adventure playground in the forest at the Martbusch centre, with climbing for all sizes. Picnic spots and snacks nearby, parking on site. Includes the Maartbësch ball run.",
   "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
   "url": "https://visitluxembourg.com/place/adventure-playground-martbusch",
   "lang": "",
@@ -21928,7 +21685,9 @@
   "organiser": "Commune de Berdorf",
   "address": "3 beim Martbusch, L-6552",
   "country": "LU",
-  "photos": []
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2026_05_28-ort_mullerthal_jour_2_export_1_-low-027_pk38682-gross.jpg"
+  ]
  },
  {
   "id": "pk-bech",
