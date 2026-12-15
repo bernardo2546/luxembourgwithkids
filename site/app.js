@@ -16,7 +16,7 @@ const SUBG={},SUBI={};GROUPS.forEach(([g,,ss])=>ss.forEach(([k,i,n])=>{SUBG[k]=g
 function classify(x){
  const c=x.c0,s=(x.sub||'').toLowerCase(),tt=(x.t||'').toLowerCase(),d=(x.d||'').toLowerCase(),has=r=>r.test(tt);
  if(c==='swim')return s==='baby swimming'?'babyswim':'pool';
- if(has(/water play|waasserspill/)||(c==='animals'&&/\bswimming\b/.test(d)))return 'waterplay';
+ if(has(/water play|waasserspill/)||(c==='animals'&&s==='lake'&&/\bswimming\b/.test(d)))return 'waterplay';
  if(s==='ice rink')return 'ice';
  if(c==='sport')return s==='climbing'?'climb':'smore';
  if(c==='party'&&s==='sport')return 'smore';
