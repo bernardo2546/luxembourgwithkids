@@ -21577,5 +21577,1461 @@
   "src": "Visit Luxembourg",
   "url": "https://www.visitluxembourg.com/event/museum-break-snowy-fingertips",
   "logo": "citymuseum"
+ },
+ {
+  "id": "pk-kirchberg",
+  "cat": "animals",
+  "t": "Parc Central, hedge maze and playgrounds, Kirchberg",
+  "kind": "place",
+  "venue": "Parc Central Kirchberg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.62501,
+  "lon": 6.156449,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Big park next to d’Coque with a hedge maze and a climbable yellow lookout sculpture in the middle. Behind the maze, a playground of balancing and climbing challenges ends in a long covered slide. A second small playground, pétanque, picnic tables, a lake and the Kyosk café.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with the Luxembourg City Tourist Office",
+  "url": "https://luxembourg-city.com/en/things-to-do/city-adventures/spotted-by-local/fiche/42907/labyrinthe-vegetal-central-park",
+  "lang": "",
+  "logo": "luxembourg-city.com",
+  "sub": "park and playground",
+  "organiser": "Fonds Kirchberg",
+  "address": "Near d’Coque, rue Léon Hengen, L-1745",
+  "country": "LU",
+  "photos": [
+   "https://fondskirchberg.public.lu/en/vivre-kirchberg/espaces-verts/parcs/_jcr_content/root/root-responsivegrid/content-container/content-responsivegrid/sections-responsivegrid/section/col1/image_938696035.coreimg.jpeg/1793082478653/kirchberg20180511-1p4a9464.jpeg"
+  ]
+ },
+ {
+  "id": "pk-kaltreis",
+  "cat": "animals",
+  "t": "Space playground, Parc Kaltreis",
+  "kind": "place",
+  "venue": "Parc Kaltreis",
+  "town": "Luxembourg-Bonnevoie",
+  "lat": 49.59366,
+  "lon": 6.15296,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Space-themed playground where the slide comes out of a planet, with water play in summer, an open-air gym, two small ponds and a big dog area.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/space-playground-kaltreis",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Ville de Luxembourg",
+  "address": "60 boulevard Kaltreis, L-1881",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/gStdU7mj8Sg/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9sdXhlbWJvdXJnLXBhcmMta2FsdHJlaXNfLV92aXNpdC1sdXhlbWJvdXJnLmpwZw",
+   "https://www.visitluxembourg.com/images/DwEietcX78g/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvbHV4ZW1ib3VyZy1wYXJrLWthbHRyZWlzLTAxLWxmdC5qcGc"
+  ]
+ },
+ {
+  "id": "pk-limpertsberg",
+  "cat": "animals",
+  "t": "Climbing and jumping playground, Limpertsberg",
+  "kind": "place",
+  "venue": "Rue de l’Avenir playground",
+  "town": "Luxembourg-Limpertsberg",
+  "lat": 49.62567,
+  "lon": 6.11955,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Newer themed playground with futuristic climbing and jumping structures, a big sand pit with running water, swings including a parent-and-baby swing, toilets and shaded benches. A paved path suits buggies.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with the Luxembourg City Tourist Office",
+  "url": "https://www.luxembourg-city.com/en/place/parc/themed-playground-limpertsberg-with-climbing-and-jumping-theme",
+  "lang": "",
+  "logo": "luxembourg-city.com",
+  "sub": "playground",
+  "organiser": "Ville de Luxembourg",
+  "address": "Rue de l’Avenir, Limpertsberg",
+  "country": "LU",
+  "photos": [
+   "https://assets.app.luxembourg-city.com/data/thumbs/063c7dc0-ef48-11ed-9ea5-fdd4e64bd5e4.jpeg",
+   "https://assets.app.luxembourg-city.com/data/thumbs/1af5fc40-ef48-11ed-8f06-09cf5a21aaf1.jpeg"
+  ]
+ },
+ {
+  "id": "pk-hautcharage",
+  "cat": "animals",
+  "t": "Playground Um Päsch, Hautcharage",
+  "kind": "place",
+  "venue": "Spillplaz Um Päsch",
+  "town": "Hautcharage",
+  "lat": 49.574275,
+  "lon": 5.909881,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Big village playground with a zip line, water play, swings, slides, carousels, a climbing frame, a sandbox and a playhouse, plus a football pitch and basketball court.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-um-pasch-hautcharage",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Käerjeng",
+  "address": "Rue de Schouweiler, L-4945",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/rj_zlONKlJ0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9odHRwc2FwcHZpc2l0bHV4ZW1ib3VyZ2NvbWltYWdlczMxMDcyLXJlc2l6ZS0xNjgweDEwNTB4MTAwLmpwZw"
+  ]
+ },
+ {
+  "id": "pk-petange",
+  "cat": "animals",
+  "t": "Playground Bei der Bréck, Pétange",
+  "kind": "place",
+  "venue": "Spillplaz Bei der Bréck",
+  "town": "Pétange",
+  "lat": 49.560101,
+  "lon": 5.875189,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Central playground with a climbing tower and slide for older kids and a corner for the youngest, next to football and basketball courts, a skate track and a graffiti wall.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-petange",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Pétange",
+  "address": "Rue de l’Eglise, L-4732",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-walferdange",
+  "cat": "animals",
+  "t": "Walferdange playground, Helmsange",
+  "kind": "place",
+  "venue": "Walferdange playground",
+  "town": "Helmsange",
+  "lat": 49.661623,
+  "lon": 6.130166,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Popular playground with a futuristic slide, a ground trampoline, sandpit, swings and picnic tables, plus free drinking water and sun cream dispensers.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/walferdange-playground",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Walferdange",
+  "address": "17 rue de l’Alzette, L-7210 Helmsange",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-ehnen",
+  "cat": "animals",
+  "t": "Wine barrel playground, Ehnen",
+  "kind": "place",
+  "venue": "Ehnen wine barrel playground",
+  "town": "Ehnen",
+  "lat": 49.600446,
+  "lon": 6.387912,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Moselle-side playground built from big wooden wine barrels, with water play and a bike park nearby.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with discoverlux.net",
+  "url": "https://www.discoverlux.net/playgrounds-luxembourg/",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "playground",
+  "organiser": "Commune de Wormeldange",
+  "address": "Route du Vin, Ehnen",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-martbusch",
+  "cat": "animals",
+  "t": "Forest adventure playground Martbusch, Berdorf",
+  "kind": "place",
+  "venue": "Martbusch Center",
+  "town": "Berdorf",
+  "lat": 49.8262,
+  "lon": 6.343,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Shady adventure playground in the forest at the Martbusch centre, with climbing for all sizes. Picnic spots and snacks nearby, parking on site.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://visitluxembourg.com/place/adventure-playground-martbusch",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Berdorf",
+  "address": "3 beim Martbusch, L-6552",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-bech",
+  "cat": "animals",
+  "t": "Playground and forest bowling slope, Bech",
+  "kind": "place",
+  "venue": "Becher Gare",
+  "town": "Bech",
+  "lat": 49.7537,
+  "lon": 6.35493,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Playground by the old Bech railway station with a bowling alley in the forest, a pétanque slope and a small amphitheatre with a barbecue area.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-and-bowling-slope",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Bech",
+  "address": "Becher Gare, L-6230",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-kaalebierg",
+  "cat": "animals",
+  "t": "Playground Kaalebierg, Echternach",
+  "kind": "place",
+  "venue": "Spillplaz Kaalebierg",
+  "town": "Echternach",
+  "lat": 49.80646,
+  "lon": 6.42934,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Neighbourhood playground with a swing, seesaw, sandpit, a playhouse with climbing frame and a toddler corner.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-kaalebierg",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Ville d’Echternach",
+  "address": "Rue Kahlenbeerch, L-6452",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/fc_m1XLOt_A/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9zcGlsbHBsYXpfa2FhbGViaWVyZy1jLW15a3l0YS10aGlsbC5qcGVn"
+  ]
+ },
+ {
+  "id": "pk-larochette",
+  "cat": "animals",
+  "t": "Playground Um Daeich, Larochette",
+  "kind": "place",
+  "venue": "Spillplaz Um Daeich",
+  "town": "Larochette",
+  "lat": 49.78018,
+  "lon": 6.2184,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Public playground in Larochette, listed by the Mullerthal tourist office. Handy before or after a visit to the castle.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-larochette-um-daeich",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Larochette",
+  "address": "1 um Daeich, L-7612",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/2KYMsMmcfLE/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9pbWdfNDEwNy5qcGVn"
+  ]
+ },
+ {
+  "id": "pk-junglinster",
+  "cat": "animals",
+  "t": "Water play playground, Junglinster",
+  "kind": "place",
+  "venue": "Playground water game",
+  "town": "Junglinster",
+  "lat": 49.713129,
+  "lon": 6.251995,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Outdoor playground with water play for ages 0 to 12, parking nearby.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-water-game",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Junglinster",
+  "address": "Rue du Village, L-6144",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/ykOgXaIrsc8/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9odHRwc2FwcHZpc2l0bHV4ZW1ib3VyZ2NvbWltYWdlczMxNDEzLXJlc2l6ZS0xNjgweDEwNTB4MTAwLmpwZw"
+  ]
+ },
+ {
+  "id": "pk-waldbillig",
+  "cat": "animals",
+  "t": "Playground Waldbillig",
+  "kind": "place",
+  "venue": "Spillplaz Waldbillig",
+  "town": "Waldbillig",
+  "lat": 49.796264,
+  "lon": 6.278225,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Village playground next to the school in Waldbillig, close to the Mullerthal trails.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-waldbillig",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Waldbillig",
+  "address": "A Kilker, L-7680",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/BoIr0yvSIcA/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9odHRwc2FwcHZpc2l0bHV4ZW1ib3VyZ2NvbWltYWdlczIxMjcwLXJlc2l6ZS0xNjgweDEwNTB4MTAwLmpwZw"
+  ]
+ },
+ {
+  "id": "pk-steinsel",
+  "cat": "animals",
+  "t": "Play area Bei der Antenn, Steinsel",
+  "kind": "place",
+  "venue": "Spillplaz Bei der Antenn",
+  "town": "Steinsel",
+  "lat": 49.6761,
+  "lon": 6.1191,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Public play area in Steinsel, listed by the regional tourist office.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/play-area-bei-der-antenn",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Steinsel",
+  "address": "L-7322 Steinsel",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/6G3hQianlOQ/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9kc2NmMjc5My5qcGc"
+  ]
+ },
+ {
+  "id": "pk-belvaux",
+  "cat": "animals",
+  "t": "Playground Gaalgebierg, Belvaux",
+  "kind": "place",
+  "venue": "Spillplaz Gaalgebierg Belvaux",
+  "town": "Belvaux",
+  "lat": 49.507972,
+  "lon": 5.916035,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Public playground in Belvaux, run by the commune of Sanem.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-belvaux-gaalgebierg",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Sanem",
+  "address": "Rue de Hussigny, L-4461",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/DVtDg5qyzBo/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9iZWx2YXV4X2dhYWxnZWJpZXJnXzIwMjEtMDctMjBfLW9ydC1zdWQtOS5qcGc"
+  ]
+ },
+ {
+  "id": "pk-rumelange",
+  "cat": "animals",
+  "t": "Playground L’Aventure de la Mine, Rumelange",
+  "kind": "place",
+  "venue": "Spillplaz L’Aventure de la Mine",
+  "town": "Rumelange",
+  "lat": 49.461202,
+  "lon": 6.022311,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Public playground in Rumelange, the old mining town that is home to the National Mining Museum.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-rumelange",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Ville de Rumelange",
+  "address": "Rue de la Bruyère, L-3714",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/f4VFQplDu7Y/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9odHRwc2FwcHZpc2l0bHV4ZW1ib3VyZ2NvbWltYWdlczIyNTEwLXJlc2l6ZS0xNjgweDEwNTB4MTAwLmpwZw"
+  ]
+ },
+ {
+  "id": "pk-bissen",
+  "cat": "animals",
+  "t": "Playground Um Maart, Bissen",
+  "kind": "place",
+  "venue": "Spillplaz Um Maart",
+  "town": "Bissen",
+  "lat": 49.79724,
+  "lon": 6.05274,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Public playground in the centre of Bissen, near the town hall.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-bissen",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Bissen",
+  "address": "Rue de la Chapelle, L-7784",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/8IPM5RFOcms/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9kc2NmMjk0MC5qcGc"
+  ]
+ },
+ {
+  "id": "pk-ellergronn",
+  "cat": "animals",
+  "t": "Playground at the Ellergronn nature centre, Esch",
+  "kind": "place",
+  "venue": "Centre nature et forêt Ellergronn",
+  "town": "Esch-sur-Alzette",
+  "lat": 49.474328,
+  "lon": 5.975747,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Playground at the Ellergronn nature and forest centre, at the start of forest walks on the edge of Esch.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-ellergronn-esch-sur-alzette",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Ville d’Esch-sur-Alzette",
+  "address": "Rue Jean-Pierre Bausch, L-4114",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/Z54GlPwJOGc/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9wbGF5Z3JvdW5kZWxsZXJncm9ubl83MmRwaS5qcGc"
+  ]
+ },
+ {
+  "id": "pk-mondercange",
+  "cat": "animals",
+  "t": "Playground Am Rousegäertchen, Mondercange",
+  "kind": "place",
+  "venue": "Spillplaz Mondercange",
+  "town": "Mondercange",
+  "lat": 49.527838,
+  "lon": 5.987356,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Public playground in Mondercange, listed by the Minett tourist office.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/fr/attraction/aire-de-jeux-mondercange",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Mondercange",
+  "address": "Am Rousegäertchen, L-3924",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-nonnewisen",
+  "cat": "animals",
+  "t": "Playground Nonnewisen Op der Knupp, Esch",
+  "kind": "place",
+  "venue": "Spillplaz Op der Knupp",
+  "town": "Esch-sur-Alzette",
+  "lat": 49.509547,
+  "lon": 5.974173,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Neighbourhood playground in the Nonnewisen district of Esch.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/fr/attraction/aire-de-jeux-nonnewisen-op-der-knupp",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Ville d’Esch-sur-Alzette",
+  "address": "Rue Sophie Germain, L-4143",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-aspelt",
+  "cat": "animals",
+  "t": "Playground Op der Gare, Aspelt",
+  "kind": "place",
+  "venue": "Spillplaz Op der Gare",
+  "town": "Aspelt",
+  "lat": 49.520058,
+  "lon": 6.226357,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Village playground in Aspelt, listed by the Minett tourist office.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-op-der-gare-aspelt",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Frisange",
+  "address": "Op der Gare, L-5730",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-limpach",
+  "cat": "animals",
+  "t": "Playground Limpach",
+  "kind": "place",
+  "venue": "Spillplaz Limpach",
+  "town": "Limpach",
+  "lat": 49.558791,
+  "lon": 5.978959,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Village playground in Limpach, listed by the Minett tourist office.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with visitluxembourg.com",
+  "url": "https://www.visitluxembourg.com/place/playground-limpach",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "playground",
+  "organiser": "Commune de Reckange-sur-Mess",
+  "address": "Rue du Ruisseau, L-4499",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-differdange-gerlache",
+  "cat": "animals",
+  "t": "Parc Gerlache, Differdange",
+  "kind": "place",
+  "venue": "Parc Gerlache",
+  "town": "Differdange",
+  "lat": 49.52382,
+  "lon": 5.89019,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Town park with modern play areas for children and benches for parents.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap play areas (via Overture Maps) cross-checked with differdange.lu",
+  "url": "https://differdange.lu/en/discover/leisure-nature/parcs/",
+  "lang": "",
+  "logo": "differdange.lu",
+  "sub": "park and playground",
+  "organiser": "Ville de Differdange",
+  "address": "Rue du Parc Gerlache, L-4574",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-chiers",
+  "cat": "animals",
+  "t": "Parc de la Chiers, Differdange",
+  "kind": "place",
+  "venue": "Parc de la Chiers",
+  "town": "Differdange",
+  "lat": 49.516375,
+  "lon": 5.891488,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Large park (about 5 ha) along the renatured Chiers stream with walking and bike trails. OpenStreetMap shows three play areas.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://differdange.lu/en/discover/leisure-nature/parcs/",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Ville de Differdange",
+  "address": "Avenue Charlotte, L-4530",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-umbelval",
+  "cat": "animals",
+  "t": "Park Um Belval, Belvaux",
+  "kind": "place",
+  "venue": "Park Um Belval",
+  "town": "Belvaux",
+  "lat": 49.505268,
+  "lon": 5.937673,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Green park linking Belvaux and the Belval district (about 6 ha), with four play areas mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.505268&mlon=5.937673#map=18/49.505268/5.937673",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Sanem",
+  "address": "Passage Pablo Picasso, L-4457",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-lei",
+  "cat": "animals",
+  "t": "Parc Léi and Parc Le’h Adventures, Dudelange",
+  "kind": "place",
+  "venue": "Parc Léi and Parc Le’h Adventures",
+  "town": "Dudelange",
+  "lat": 49.487925,
+  "lon": 6.102164,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Park free; treetop climbing paid",
+  "priceBand": "free",
+  "d": "Big wooded park (over 20 ha) above Dudelange with two play areas and a children’s walking trail. Parc Le’h Adventures, a paid treetop climbing park with routes for young children, is in the same park.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://visitluxembourg.com/tour/parc-leh-kinderwanderweg",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Ville de Dudelange",
+  "address": "Rue du Parc, L-3542",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-krakelshaff",
+  "cat": "animals",
+  "t": "Krakelshaff park, Bettembourg",
+  "kind": "place",
+  "venue": "Krakelshaff park",
+  "town": "Bettembourg",
+  "lat": 49.512228,
+  "lon": 6.106703,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Large green park (about 12 ha) in the Krakelshaff district with a playground mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.512228&mlon=6.106703#map=18/49.512228/6.106703",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Bettembourg",
+  "address": "Rue Nicolas Biever, L-3210",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-jacquinot",
+  "cat": "animals",
+  "t": "Parc Jacquinot, Bettembourg",
+  "kind": "place",
+  "venue": "Parc Jacquinot",
+  "town": "Bettembourg",
+  "lat": 49.514199,
+  "lon": 6.103742,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Town park in Bettembourg with two play areas mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.514199&mlon=6.103742#map=18/49.514199/6.103742",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Bettembourg",
+  "address": "Rue Charles Jacquinot, L-3241",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-kolla",
+  "cat": "animals",
+  "t": "Park Kolla playground, Crauthem",
+  "kind": "place",
+  "venue": "Park Kolla playground",
+  "town": "Crauthem",
+  "lat": 49.539671,
+  "lon": 6.146338,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "One of the largest playgrounds mapped in Luxembourg (about 7,500 m²), on the Roeser commune side of Crauthem.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.539671&mlon=6.146338#map=18/49.539671/6.146338",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Roeser",
+  "address": "Rue Alexandre Schintgen, L-3330",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-lentz",
+  "cat": "animals",
+  "t": "Parc Lentz, Bertrange",
+  "kind": "place",
+  "venue": "Parc Lentz",
+  "town": "Bertrange",
+  "lat": 49.605318,
+  "lon": 6.073183,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Town park in Bertrange (about 4 ha) with two play areas mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.605318&mlon=6.073183#map=18/49.605318/6.073183",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Bertrange",
+  "address": "Rue de Luxembourg, L-8077",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-laval",
+  "cat": "animals",
+  "t": "Parc Laval, Luxembourg-Eich",
+  "kind": "place",
+  "venue": "Parc Laval",
+  "town": "Luxembourg-Eich",
+  "lat": 49.626839,
+  "lon": 6.131596,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Neighbourhood park (about 2 ha) with two play areas mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.626839&mlon=6.131596#map=18/49.626839/6.131596",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Ville de Luxembourg",
+  "address": "Rue de Stavelot, L-2553",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-brill",
+  "cat": "animals",
+  "t": "Park Brill, Mamer",
+  "kind": "place",
+  "venue": "Park Brill",
+  "town": "Mamer",
+  "lat": 49.625036,
+  "lon": 6.025764,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Big park (over 9 ha) in Mamer with three play areas mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.625036&mlon=6.025764#map=18/49.625036/6.025764",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Mamer",
+  "address": "Rue Bellevue, L-8215",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-colmarberg",
+  "cat": "animals",
+  "t": "Parc communal, Colmar-Berg",
+  "kind": "place",
+  "venue": "Parc communal",
+  "town": "Colmar-Berg",
+  "lat": 49.809957,
+  "lon": 6.09239,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Municipal park (about 5 ha) with three play areas mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.809957&mlon=6.09239#map=18/49.809957/6.09239",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Colmar-Berg",
+  "address": "Rue de l’Ecole, L-7730",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-hummerland",
+  "cat": "animals",
+  "t": "Parc Hummerland, Tétange",
+  "kind": "place",
+  "venue": "Parc Hummerland",
+  "town": "Tétange",
+  "lat": 49.475031,
+  "lon": 6.03668,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Neighbourhood park with three play areas mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.475031&mlon=6.03668#map=18/49.475031/6.03668",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Kayl",
+  "address": "Rue des Légionnaires, L-3780",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-ouerbett",
+  "cat": "animals",
+  "t": "Park Ouerbett, Kayl",
+  "kind": "place",
+  "venue": "Park Ouerbett",
+  "town": "Kayl",
+  "lat": 49.483852,
+  "lon": 6.040751,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Park of about 2.4 ha along the Kayl stream with a playground mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.483852&mlon=6.040751#map=18/49.483852/6.040751",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Kayl",
+  "address": "Rue du Moulin, L-3660",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-worre",
+  "cat": "animals",
+  "t": "Park Worré, Redange",
+  "kind": "place",
+  "venue": "Park Worré",
+  "town": "Redange-sur-Attert",
+  "lat": 49.764425,
+  "lon": 5.890641,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Town park in Redange with two play areas mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.764425&mlon=5.890641#map=18/49.764425/5.890641",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Redange",
+  "address": "Rue de Niederpallen, L-8506",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-europe",
+  "cat": "animals",
+  "t": "Parc de l’Europe, Oberanven",
+  "kind": "place",
+  "venue": "Parc de l’Europe",
+  "town": "Oberanven",
+  "lat": 49.658765,
+  "lon": 6.242887,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Park of about 2 ha in Oberanven with a playground mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.658765&mlon=6.242887#map=18/49.658765/6.242887",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Niederanven",
+  "address": "Rue d’Ernster, L-6977",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-princecharles",
+  "cat": "animals",
+  "t": "Parc Prince Charles, Oetrange",
+  "kind": "place",
+  "venue": "Parc Prince Charles",
+  "town": "Oetrange",
+  "lat": 49.59988,
+  "lon": 6.260379,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Small park in Oetrange with a sizeable playground (about 1,700 m²) mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.59988&mlon=6.260379#map=18/49.59988/6.260379",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Contern",
+  "address": "Im Medenpoull, L-5355",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-marienthal",
+  "cat": "animals",
+  "t": "Adventure playground (Abenteuerspielplatz), Marienthal",
+  "kind": "place",
+  "venue": "Adventure playground (Abenteuerspielplatz)",
+  "town": "Marienthal",
+  "lat": 49.710794,
+  "lon": 6.063385,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Large adventure playground (over 4,000 m²) mapped on OpenStreetMap near the Marienthal youth centre.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.710794&mlon=6.063385#map=18/49.710794/6.063385",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Helperknapp",
+  "address": "Rue de Keispelt, L-7411",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-zauberschoul",
+  "cat": "animals",
+  "t": "Playground Zauberschoul, Rodange",
+  "kind": "place",
+  "venue": "Playground Zauberschoul",
+  "town": "Rodange",
+  "lat": 49.5471,
+  "lon": 5.83811,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Large playground (about 2,900 m²) mapped on OpenStreetMap in Rodange.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.5471&mlon=5.83811#map=18/49.5471/5.83811",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Commune de Pétange",
+  "address": "Rue de la Gendarmerie, L-4819",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-diekirch",
+  "cat": "animals",
+  "t": "Parc municipal, Diekirch",
+  "kind": "place",
+  "venue": "Parc municipal",
+  "town": "Diekirch",
+  "lat": 49.864816,
+  "lon": 6.157942,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Town park by Diekirch station with a playground mapped on OpenStreetMap.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.864816&mlon=6.157942#map=18/49.864816/6.157942",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Ville de Diekirch",
+  "address": "Avenue de la Gare, L-9233",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "pk-grevenmacher",
+  "cat": "animals",
+  "t": "Big playground at Kuerzaacht, Grevenmacher",
+  "kind": "place",
+  "venue": "Big playground at Kuerzaacht",
+  "town": "Grevenmacher",
+  "lat": 49.680186,
+  "lon": 6.447729,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Large playground (about 4,000 m²) mapped on OpenStreetMap, near the swimming pool and the butterfly garden.",
+  "src": "Parks sweep 15 Dec 2026: OpenStreetMap parks and play areas (via Overture Maps, Nov 2026)",
+  "url": "https://www.openstreetmap.org/?mlat=49.680186&mlon=6.447729#map=18/49.680186/6.447729",
+  "lang": "",
+  "logo": "openstreetmap.org",
+  "sub": "park and playground",
+  "organiser": "Ville de Grevenmacher",
+  "address": "Kuerzaacht, L-6740",
+  "country": "LU",
+  "photos": []
  }
 ]
