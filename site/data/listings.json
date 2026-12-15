@@ -20632,6 +20632,652 @@
   "photos": []
  },
  {
+  "id": "wd-chreschtmaart",
+  "cat": "xmas",
+  "t": "Lëtzebuerger Chrëschtmaart (Place d’Armes)",
+  "kind": "event",
+  "venue": "Place d’Armes",
+  "town": "Luxembourg",
+  "lat": 49.6111,
+  "lon": 6.1298,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-01-03",
+    "time": "Daily, see Winterlights hours (closed 25 Dec)"
+   }
+  ],
+  "price": "Free entry (rides paid)",
+  "priceBand": "free",
+  "d": "The traditional Christmas market with a big tree, nativity scene and two carousels.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/letzebuerger-chreschtmaart",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "christmas market",
+  "organiser": "Ville de Luxembourg",
+  "address": "Place d’Armes, L-1136",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/3tDDvAmitmM/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvY2hyaXN0bWFzbWFya2V0X3BsYWNlZGFybWVzX2x1eGVtYm91cmdjaXR5XzhsZnRfYWxmb25zb3NhbGd1ZWlyby5qcGc"
+  ]
+ },
+ {
+  "id": "wd-niklosmaart",
+  "cat": "xmas",
+  "t": "Niklosmaart (Place de Paris)",
+  "kind": "event",
+  "venue": "Place de Paris",
+  "town": "Luxembourg",
+  "lat": 49.6039,
+  "lon": 6.1306,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-01-03",
+    "time": "Daily, see Winterlights hours (closed 25 Dec)"
+   }
+  ],
+  "price": "Free entry (ride paid)",
+  "priceBand": "free",
+  "d": "St Nicholas market with a children’s ride and, on some days, a visit to St Nicholas’ cottage.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/niklosmaart",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "christmas market",
+  "organiser": "Ville de Luxembourg",
+  "address": "Place de Paris, L-1930",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/YqF1QQekty8/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvMjAyMV8xMl8wNC1tYXJjaGUtZGUtbm9lbC1tdWxsZXJ0aGFsLTAwNC1wYW5jYWtlLXBob3RvZ3JhcGh5LV91MDBhMGxmdF8yLmpwZw"
+  ]
+ },
+ {
+  "id": "wd-wantermaart",
+  "cat": "xmas",
+  "t": "Wantermaart (Place de la Constitution)",
+  "kind": "event",
+  "venue": "Place de la Constitution",
+  "town": "Luxembourg",
+  "lat": 49.6093,
+  "lon": 6.1293,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2027-01-03",
+    "time": "Daily, see Winterlights hours (closed 25 Dec)"
+   }
+  ],
+  "price": "Free entry (rides and trampolines paid)",
+  "priceBand": "free",
+  "d": "41 chalets around a tree above the Pétrusse valley, with rides and trampolines.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/wantermaart",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "christmas market",
+  "organiser": "Ville de Luxembourg",
+  "address": "Place de la Constitution, L-1144",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/uV8MHyZNGaU/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvd2ludGVybGlnaHRzMjAyMF9sdXhjaXR5bGZ0X2FsZm9uc29zYWxndWllcm9fMS5qcGc"
+  ]
+ },
+ {
+  "id": "wd-remich",
+  "cat": "xmas",
+  "t": "Wanterfestival and ice rink, Remich",
+  "kind": "event",
+  "venue": "Place Dr F. Kons",
+  "town": "Remich",
+  "lat": 49.5446,
+  "lon": 6.3683,
+  "a": [
+   24,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "time": "Festival 14:00 to 21:00"
+   },
+   {
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "time": "Festival 14:00 to 20:00"
+   },
+   {
+    "from": "2026-12-15",
+    "to": "2027-01-15",
+    "dow": [
+     2,
+     4
+    ],
+    "time": "Ice rink 14:00 to 18:00",
+    "except": [
+     "2026-12-24",
+     "2026-12-25",
+     "2026-12-26",
+     "2026-12-31",
+     "2027-01-01"
+    ]
+   },
+   {
+    "from": "2026-12-15",
+    "to": "2027-01-15",
+    "dow": [
+     5,
+     6,
+     0
+    ],
+    "time": "Ice rink 14:00 to 20:00",
+    "except": [
+     "2026-12-24",
+     "2026-12-25",
+     "2026-12-26",
+     "2026-12-31",
+     "2027-01-01"
+    ]
+   }
+  ],
+  "price": "Check prices on the website",
+  "priceBand": "unknown",
+  "d": "Winter festival on the Moselle promenade with concerts and food, plus a synthetic ice rink for all ages.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/wanterfestival-remich",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "christmas market",
+  "organiser": "Ville de Remich",
+  "address": "Quai de la Moselle, L-5553",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/843F7FHvLM8/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9jX3ZpbGxlLWRlLXJlbWljaC01LndlYnA"
+  ]
+ },
+ {
+  "id": "wd-topaze",
+  "cat": "xmas",
+  "t": "Hobby Christmas market at Topaze",
+  "kind": "event",
+  "venue": "Topaze Shopping Center",
+  "town": "Mersch",
+  "lat": 49.7577,
+  "lon": 6.0986,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-15",
+    "to": "2026-12-24",
+    "time": "09:00 to 19:00 (Sun 20 Dec 14:00 to 18:00)"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "About 40 hobby makers selling handmade gifts and decorations in wooden chalets inside the mall.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/christmas-market-at-topaze-2026",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "christmas market",
+  "organiser": "Hobbykënschtler Lëtzebuerg",
+  "address": "route de Colmar-Berg, L-7525",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/w8gw8CktP9Y/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9KUWUxbmlmaUlza0FwV0ZkSGNoZS9jaHJpc3RtYXMtbWFya2V0LWF0LXRvcGF6ZS0yMDI2LVFqeUc3aC9GbHllci0yLVRPUC1DLTIwMjZfbWFpbi5qcGc"
+  ]
+ },
+ {
+  "id": "wd-supermaart",
+  "cat": "xmas",
+  "t": "Super Maart Christmas edition",
+  "kind": "event",
+  "venue": "Rotondes",
+  "town": "Luxembourg-Bonnevoie",
+  "lat": 49.6014,
+  "lon": 6.1367,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-20",
+    "time": "10:00 to 18:00"
+   }
+  ],
+  "price": "Check prices on the website",
+  "priceBand": "unknown",
+  "d": "Weekend makers’ market with handmade gifts and art, in Rotondes’ family-friendly halls.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/super-maart-christmas-edition",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "makers market",
+  "organiser": "Rotondes",
+  "address": "3 Place des Rotondes, L-2448",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/yS4rXDOXhSw/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9wSU51NG1TTURPM25weDlEZXJYUi9zdXBlci1tYWFydC1jaHJpc3RtYXMtZWRpdGlvbi1mS3N3d0IvU3VwZXItTWFhcnQtMS1waG90b19FcmljX0VuZ2VsX1dFQl9tYWluLmpwZw"
+  ]
+ },
+ {
+  "id": "wd-artvent",
+  "cat": "xmas",
+  "t": "ARTvent winter art weekends",
+  "kind": "event",
+  "venue": "neimënster",
+  "town": "Luxembourg-Grund",
+  "lat": 49.6101,
+  "lon": 6.1365,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-20",
+    "time": "10:00 to 18:00"
+   }
+  ],
+  "price": "Check prices on the website",
+  "priceBand": "unknown",
+  "d": "Artists show winter-themed work (art, music, theatre) in the abbey studios; easy pram stroll in the Grund.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/artvent",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "art market",
+  "organiser": "neimënster",
+  "address": "28 rue Münster, L-2160",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/x2LFUXD596Q/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9jQTM1RnZLamR4ZkJnTTJHeVlqOXphL2FydHZlbnQtdDNHM3hSLzI3MDYxX21haW4uanBn"
+  ]
+ },
+ {
+  "id": "wd-videdressing",
+  "cat": "fair",
+  "t": "Christmas vide-dressing, Dudelange",
+  "kind": "event",
+  "venue": "Centre Hild",
+  "town": "Dudelange",
+  "lat": 49.4807,
+  "lon": 6.0857,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "time": "10:00 to 17:00"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Indoor second-hand clothes market, including kids’ clothes and shoes.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/chreschtlechen-vide-dressing-diddeleng",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "flea market",
+  "organiser": "Floumaart.lu",
+  "address": "11 avenue Grande-Duchesse Charlotte, L-3441",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/3-v0urX4qho/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9jeFdHajNBTUxjYVhxR2hid1liLS9jaHJlc2NodGxlY2hlbi12aWRlLWRyZXNzaW5nLWRpZGRlbGVuZy00ckNfTFkvZmxvdW1hYXJ0LTU2LTU4LTlkOTQ5NWRkX21haW4uanBn"
+  ]
+ },
+ {
+  "id": "wd-brocpetange",
+  "cat": "fair",
+  "t": "Grande Brocante Péiteng (indoor flea market)",
+  "kind": "event",
+  "venue": "Maison de la Culture A Rousen",
+  "town": "Pétange",
+  "lat": 49.5569,
+  "lon": 5.8775,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-27",
+    "time": "09:00 to 17:00"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Big indoor flea market between the holidays; good for second-hand toys and books.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/grande-brocante-peiteng",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "flea market",
+  "organiser": "Floumaart.lu",
+  "address": "Place du Marché, L-4756",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/8eXS0Hc5My0/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9jeFdHajNBTUxjYVhxR2hid1liLS9ncmFuZGUtYnJvY2FudGUtcGVpdGVuZy0ycmhMWUYvZmxvdW1hYXJ0LTU0LTU5LWRjZGY3M2EyX21haW4uanBn"
+  ]
+ },
+ {
+  "id": "wd-brocschiff",
+  "cat": "fair",
+  "t": "New Year flea market, Schifflange",
+  "kind": "event",
+  "venue": "Hall Polyvalent Schifflange",
+  "town": "Schifflange",
+  "lat": 49.5113,
+  "lon": 6.0165,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-03",
+    "to": "2027-01-03",
+    "time": "09:00 to 17:00"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Indoor flea market with about 50 stands.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/brocante-du-nouvel-an-scheffleng-1",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "flea market",
+  "organiser": "Dart Club Mc Libre",
+  "address": "rue Denis Netgen, L-3858",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/w4aXFh5EAd8/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9NT01mYWpka2J1d1NpV0JiNzVBSS9icm9jYW50ZS1kdS1ub3V2ZWwtYW4tc2NoZWZmbGVuZy1WOFFPdUwvZmxvdW1hYXJ0LTU1LTM2LTEzOWUxZGY3X21haW4uanBn"
+  ]
+ },
+ {
+  "id": "wd-floumschiff",
+  "cat": "fair",
+  "t": "Floumaart and vide-dressing, Schifflange",
+  "kind": "event",
+  "venue": "Hall Polyvalent Schifflange",
+  "town": "Schifflange",
+  "lat": 49.5113,
+  "lon": 6.0165,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-21",
+    "to": "2027-03-21",
+    "time": "09:00 to 17:00"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Indoor flea market and second-hand clothes sale.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/floumaart-vide-dressing-scheffleng",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "flea market",
+  "organiser": "Floumaart.lu",
+  "address": "rue Denis Netgen, L-3858",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/JB2DgfjmACg/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9jeFdHajNBTUxjYVhxR2hid1liLS9mbG91bWFhcnQtdmlkZS1kcmVzc2luZy1zY2hlZmZsZW5nLWJHbVU2Qi9mbG91bWFhcnQtNTMtNjQtZGJjYmQ1MjRfbWFpbi5qcGc"
+  ]
+ },
+ {
+  "id": "wd-petangecav",
+  "cat": "party",
+  "t": "Pétange carnival parade (Cavalcade)",
+  "kind": "event",
+  "venue": "Place du Marché",
+  "town": "Pétange",
+  "lat": 49.5569,
+  "lon": 5.8775,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-07",
+    "to": "2027-03-07",
+    "time": "14:11"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "The oldest and biggest carnival parade in Luxembourg: floats, bands, sweets and confetti.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/carnival-parade-petange",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "carnival",
+  "organiser": "Commune de Pétange",
+  "address": "Place du Marché, L-4756",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/pTKWExL5Hqs/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9odHRwc2FwcHZpc2l0bHV4ZW1ib3VyZ2NvbWltYWdlczQ1OTUtcmVzaXplLTE2ODB4MTA1MHgxMDAuanBn"
+  ]
+ },
+ {
+  "id": "wd-buergbrennen",
+  "cat": "party",
+  "t": "Buergbrennen bonfire, Grevenmacher",
+  "kind": "event",
+  "venue": "An der Hiel",
+  "town": "Grevenmacher",
+  "lat": 49.6795,
+  "lon": 6.441,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "time": "Torch walk 18:00, bonfire 18:30"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Traditional end-of-winter bonfire with a torch procession; free shuttle from the town hall, no parking on site.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/de/veranstaltung/buergbrennen-1",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "tradition",
+  "organiser": "Grevenmacher",
+  "address": "rue Hiel, L-6736",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/s-POg9qOfiw/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy82dHMydHpHT3llOHBEeGtKbzl4LS9idWVyZ2JyZW5uZW4tYjVGYlh6L0J1ZXJnYnJlbm5lbl9FY2hvX21haW4uanBn"
+  ]
+ },
+ {
+  "id": "wd-eimaischen",
+  "cat": "fair",
+  "t": "Éimaischen Easter Monday market (clay bird whistles)",
+  "kind": "event",
+  "venue": "Marché-aux-Poissons",
+  "town": "Luxembourg",
+  "lat": 49.6113,
+  "lon": 6.1336,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-29",
+    "to": "2027-03-29",
+    "time": "All day (traditional date, confirm nearer the time)"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Traditional Easter Monday market in the old town (and in Nospelt) selling Péckvillercher, the clay bird whistles kids love.",
+  "src": "Web search (traditions), wide sweep 15 Dec 2026",
+  "url": "https://chronicle.lu/event/14140-eimaischen-in-luxembourg-city-nospelt",
+  "lang": "",
+  "logo": "chronicle.lu",
+  "sub": "tradition",
+  "organiser": "Ville de Luxembourg",
+  "address": "Marché-aux-Poissons, L-1936",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "wd-newbornyoga",
+  "cat": "parents",
+  "t": "New Born Yoga (mother and baby)",
+  "kind": "event",
+  "venue": "Kulturhaus Niederanven",
+  "town": "Niederanven",
+  "lat": 49.6556,
+  "lon": 6.2433,
+  "a": [
+   1,
+   9
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "time": "09:15 to 10:00"
+   }
+  ],
+  "price": "From €2",
+  "priceBand": "under €10",
+  "d": "Gentle postnatal yoga for mums with their babies; check with your doctor or physio first.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/new-born-yoga",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "baby yoga",
+  "organiser": "Kulturhaus Niederanven",
+  "address": "145 route de Trèves, L-6940",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/DRTGMPDd-zs/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9WeG9UQThmaFQtVVhkYTRTN2Vmdi9uZXctYm9ybi15b2dhLWptb09Vci9wcmVnbmFudC13b21lbi0yMjYyMjExXzEyODBfTkVXLUJPUk5fbWFpbi5qcGc"
+  ]
+ },
+ {
+  "id": "wd-schlange",
+  "cat": "museum",
+  "t": "Schlange: make a snake (kids’ craft workshop)",
+  "kind": "event",
+  "venue": "Kulturhaus Niederanven",
+  "town": "Niederanven",
+  "lat": 49.6556,
+  "lon": 6.2433,
+  "a": [
+   48,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-23",
+    "to": "2027-01-23",
+    "time": "10:30 to 12:00"
+   }
+  ],
+  "price": "From €1",
+  "priceBand": "under €10",
+  "d": "Creative workshop with Sophie Dewalque where children make cuddly (or scary) snakes.",
+  "src": "visitluxembourg.com events (markets, traditions, shows, sport), wide sweep 15 Dec 2026",
+  "url": "https://www.visitluxembourg.com/event/schlange-snake",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "workshop",
+  "organiser": "Kulturhaus Niederanven",
+  "address": "145 route de Trèves, L-6940",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/TbDmOdGPasc/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9WeG9UQThmaFQtVVhkYTRTN2Vmdi9zY2hsYW5nZS1zbmFrZS04Wmd3bVIvMTVfV1NfU0NITEFOR0VfU29waGllLURld2FscXVlX21haW4uanBn"
+  ]
+ },
+ {
+  "id": "wd-familljefestival",
+  "cat": "music",
+  "t": "Familljefestival “Dreams” at the Philharmonie",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-24",
+    "to": "2027-04-25",
+    "time": "Shows from 10:15 (free “Great Big Bed” for 0+ on Sat 10:15)"
+   }
+  ],
+  "price": "Check prices on the website (some shows free)",
+  "priceBand": "unknown",
+  "d": "Family music weekend on dreams: free baby-friendly “Great Big Bed”, Ida and the flying whale (2 to 4), song workshops and more.",
+  "src": "philharmonie.lu programme, wide sweep 15 Dec 2026",
+  "url": "https://www.philharmonie.lu/en/programme/2026-27/festival/familljefestival-dreams-0000013e00000590",
+  "lang": "multilingual",
+  "logo": "philharmonie",
+  "sub": "family festival",
+  "organiser": "Philharmonie Luxembourg",
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "photos": []
+ },
+ {
   "id": "ef17",
   "cat": "parents",
   "t": "Baby yoga 3 to 9 months",
