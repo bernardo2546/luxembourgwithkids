@@ -1,12 +1,48 @@
 {
 const ITEMS=window.LWK_DATA||[],LOGOS=window.LWK_LOGOS||{};
-// Six simple groups instead of a dozen detailed categories (the detailed category stays in x.c0).
-const GROUP={parents:'parents',play:'play',animals:'out',museum:'culture',music:'culture',library:'culture',xmas:'culture',fair:'culture',party:'culture',swim:'active',sport:'active',shopping:'shopping'};
-ITEMS.forEach(x=>{if(!x.c0){x.c0=x.cat;x.cat=GROUP[x.cat]||'culture'}});
-const CATS=['parents','play','out','culture','active','shopping'].filter(c=>ITEMS.some(x=>x.cat===c));
+// Categories: 8 groups, each split into finer types. Every listing gets a group (x.cat) and a type (x.sc),
+// worked out from the listing's own category, sub-type and title (never guessed beyond that).
+const CAT_UI=(new URLSearchParams(location.search).get('cats')||'a').toLowerCase();  // prototype switch: a, b or c
+const GROUPS=[
+ ['parents','Baby & parents',[['playsess','🧸','Play sessions'],['meet','☕','Parents’ meet-ups'],['classes','🤸','Baby & toddler classes'],['talks','💬','Talks for parents']]],
+ ['play','Indoor play',[['indoor','🏠','Indoor playgrounds'],['jump','🤾','Trampolines & adventure'],['games','🎳','Bowling & games'],['plmore','🧩','Workshops & more']]],
+ ['out','Outdoors & animals',[['playg','🛝','Playgrounds & parks'],['nature','🌳','Nature & walks'],['farm','🐐','Farms & animals']]],
+ ['water','Water & swimming',[['pool','🏊','Swimming pools'],['babyswim','👶','Baby swimming'],['waterplay','💦','Lakes & water play']]],
+ ['sport','Sport',[['climb','🧗','Climbing'],['ice','⛸️','Ice skating'],['smore','⚽','More sports']]],
+ ['culture','Culture & shows',[['museum','🏛️','Museums & castles'],['workshop','🎨','Kids’ workshops'],['books','📚','Libraries & stories'],['shows','🎭','Shows & concerts'],['cinema','🎬','Cinema']]],
+ ['season','Festivals & seasonal',[['xmas','🎄','Christmas'],['carnival','🎉','Carnival'],['markets','🎪','Markets & traditions']]],
+ ['shopping','Shopping centres',[['mall','🏬','Shopping centres']]]];
+const SUBG={},SUBI={};GROUPS.forEach(([g,,ss])=>ss.forEach(([k,i,n])=>{SUBG[k]=g;SUBI[k]={i,n}}));
+function classify(x){
+ const c=x.c0,s=(x.sub||'').toLowerCase(),tt=(x.t||'').toLowerCase(),d=(x.d||'').toLowerCase(),has=r=>r.test(tt);
+ if(c==='swim')return s==='baby swimming'?'babyswim':'pool';
+ if(has(/water play|waasserspill/)||(c==='animals'&&/\bswimming\b/.test(d)))return 'waterplay';
+ if(s==='ice rink')return 'ice';
+ if(c==='sport')return s==='climbing'?'climb':'smore';
+ if(c==='party'&&s==='sport')return 'smore';
+ if(c==='shopping')return 'mall';
+ if(c==='parents'){if(s==='play'||s==='baby group')return 'playsess';if(s==="parents' meeting"||s==='parent talk')return 'meet';
+  if(/becoming|health|nutrition|sleep|finance|education|transition|media|emotion|well-being/.test(s))return 'talks';return 'classes'}
+ if(c==='play'){if(/indoor|play café|baby gym|role-play/.test(s))return 'indoor';if(/trampoline|adventure/.test(s))return 'jump';
+  if(/bowling|arcade|escape|immersive/.test(s)||has(/escape game/))return 'games';return 'plmore'}
+ if(c==='animals'){if(/playground/.test(s))return 'playg';if(/farm|animal|butterfly|nature centre/.test(s))return 'farm';return 'nature'}
+ if(c==='xmas')return 'xmas';
+ if(c==='party'){if(s==='show')return 'shows';if(s==='tradition')return 'markets';return 'carnival'}
+ if(c==='fair')return 'markets';
+ if(s==='cinema'||has(/\bkino|cinema\b/))return 'cinema';
+ if(/workshop|course/.test(s)||has(/workshop|atelier|class\b|labo?\b|\blabs\b|camp\b|kids. day|make your|paint your|piñata/))return 'workshop';
+ if(c==='library'||s==='story time'||has(/storytell|reading|read to/))return 'books';
+ if(c==='music')return 'shows';
+ return 'museum';
+}
+ITEMS.forEach(x=>{if(!x.c0){x.c0=x.cat;x.sc=classify(x);x.cat=SUBG[x.sc]}});
+const CATS=GROUPS.map(g=>g[0]).filter(c=>ITEMS.some(x=>x.cat===c));
+const SUBS=GROUPS.flatMap(([g,,ss])=>ss.map(s=>s[0])).filter(k=>ITEMS.some(x=>x.sc===k));
+const subsOf=g=>SUBS.filter(k=>SUBG[k]===g);
+let CNT={};  // how many listings of each type match the other filters (shown next to each type)
 const TODAY=(()=>{const n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate());const min=new Date(2026,11,14);return t<min?min:t})();
 const ORIGINS=[['Luxembourg-Gare',49.6000,6.1340],['Kirchberg',49.6278,6.1597],['Strassen',49.6197,6.0721],['Bertrange',49.6106,6.0502],['Hesperange',49.5730,6.1616],['Bettembourg',49.5169,6.1055],['Esch-sur-Alzette',49.4960,5.9850],['Differdange',49.5208,5.8892],['Mersch',49.7490,6.1060],['Ettelbruck',49.8470,6.0985],['Wiltz',49.9667,5.9321]];
-const COL={parents:'#e5508f',play:'#f08a24',out:'#2f8a50',culture:'#7b61e0',active:'#0a96d6',shopping:'#5c6b7a'};
+const COL={parents:'#e5508f',play:'#f08a24',out:'#2f8a50',water:'#0a96d6',sport:'#14a38b',culture:'#7b61e0',season:'#d6453d',shopping:'#5c6b7a'};
 const WX=[[6,2,'rain',80],[5,1,'cloud',30],[1,-2,'snow',40],[4,0,'cloud',20],[7,3,'rain',70],[5,1,'sun',10],[3,-2,'sun',0]];
 const ICON={sun:'<svg viewBox="0 0 30 30" aria-hidden="true"><g stroke="#ffaa1d" stroke-width="2.2" stroke-linecap="round"><path d="M15 3.5v2.4M15 24.1v2.4M3.5 15h2.4M24.1 15h2.4M6.9 6.9l1.7 1.7M21.4 21.4l1.7 1.7M6.9 23.1l1.7-1.7M21.4 8.6l1.7-1.7"/></g><circle cx="15" cy="15" r="6" fill="#ffbd2e"/></svg>',
  part:'<svg viewBox="0 0 30 30" aria-hidden="true"><g stroke="#ffaa1d" stroke-width="2" stroke-linecap="round"><path d="M11 2.8v2.2M2.8 11H5M5.2 5.2l1.5 1.5M16.8 5.2l-1.5 1.5"/></g><circle cx="11" cy="11" r="5" fill="#ffbd2e"/><path d="M11 25h12a4 4 0 0 0 .4-8 6.2 6.2 0 0 0-12-1.4A4.7 4.7 0 0 0 11 25z" fill="#c3cfd9" stroke="#fff" stroke-width="1.5"/></svg>',
@@ -62,7 +98,7 @@ const st={from:0,home:null,age:12,mode:'car',io:'auto',max:30,when:'0',cd:[],all
 const DEF=Object.assign(JSON.parse(JSON.stringify(st)),{pg:false});  // the default view, for "Reset to default"
 const VIEWK=['from','home','age','mode','io','max','when','cd','nap','off','tr','pg'];  // what "Save my view" keeps (not language or pin grouping)
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
-st.off=(st.off||[]).filter(c=>CATS.includes(c));
+st.off=(st.off||[]).filter(c=>SUBS.includes(c));  // st.off = hidden types
 if(!st.v){if(st.max===25)st.max=30;st.v=2}
 if(st.v<3){st.nap.on=false;st.v=3}  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
 const t=k=>T[st.lang][k]??T.en[k];
@@ -126,13 +162,15 @@ const rainy=d=>{const i=Math.round((d-TODAY)/864e5);const w=WX[i];return!!w&&w[3
 function compute(){
  if(st.mode==='car')crRequest();
  const h=home(),[a,b]=win();
- return ITEMS.filter(it=>!st.off.includes(it.cat)).map(it=>{
+ CNT={};
+ return ITEMS.map(it=>{
   const k=km(h.lat,h.lon,it.lat,it.lon),tt=trip(k),occ=nextOcc(it,a,b,true),any=occ||nextOcc(it,a,b,false);
   let mins=tt[st.mode];
   if(crReady()){let m=crAt(it.lat,it.lon);if(m!=null&&m>=900)m=null;tt.car=m==null?'90+':Math.round(m);if(st.mode==='car')mins=m==null?999:m}  // real driving time from the road network
   const ageOk=st.age>=it.a[0]&&st.age<=it.a[1],near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io;
-  return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok:!!occ&&ageOk&&near&&ioOk};
- });
+  const ok=!!occ&&ageOk&&near&&ioOk;if(ok)CNT[it.sc]=(CNT[it.sc]||0)+1;
+  return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok};
+ }).filter(it=>!st.off.includes(it.sc));
 }
 /* ---------- map ---------- */
 let map,popup,homeMk,markers={};
@@ -439,9 +477,7 @@ function words(){
  {let sv=null;try{sv=localStorage.getItem('lwk4view')}catch(e){}$('vLoad').hidden=!sv;$('vLoad').textContent='↺ '+t('vLoad');if(!$('vSave').dataset.flash)$('vSave').textContent='💾 '+t('vSave');$('vReset').textContent=t('vReset')}
  const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');$('trA').value=st.tr[0];$('trB').value=st.tr[1];$('trV').textContent=st.tr[0]<=0&&st.tr[1]>=24?t('anyT'):hm(st.tr[0])+'–'+hm(st.tr[1]);$('trFill').style.cssText='left:'+(st.tr[0]/24*100)+'%;right:'+(100-st.tr[1]/24*100)+'%';
  $('hint').textContent=t('drag');$('addr').placeholder=t('addr');
- $('cats').innerHTML='<button type="button" class="ca" data-all="1">'+esc(t('selAll'))+'</button><button type="button" class="ca" data-all="0">'+esc(t('selNone'))+'</button>'+CATS.map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+!st.off.includes(c)+'"><i style="--c:'+COL[c]+'"></i>'+esc(t('legend')[c])+'</button>').join('')+'<button type="button" data-c="pg" aria-pressed="'+!!st.pg+'"><i style="--c:#2e9e5b"></i>'+esc(pgt(4))+'</button>';
  $('dgBtn').title=$('dgBtn').ariaLabel=t('dgB');
- $('legend').innerHTML=Object.entries(t('legend')).map(([c,n])=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(n)+'</span>').join('');
  const hl=$('homeL');if(hl)hl.textContent=st.home?t('home'):ORIGINS[0][0];  // default start point is Luxembourg-Gare, labelled as such
 }
 function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
@@ -450,7 +486,7 @@ function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
  $('age').value=st.age;$('max').value=st.max;$('when').value=st.when;{const cu=st.when==='cu';$('cdates').hidden=!cu;$('cdA').setAttribute('aria-label',t('cdA'));$('cdB').setAttribute('aria-label',t('cdB'));if(cu){const[s,e]=win();$('cdA').value=key(s);$('cdB').value=key(e);$('cdA').min=key(TODAY);$('cdB').min=key(s)}}if($('from'))$('from').value=st.home?'':st.from;
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
  for(const g of['mode','io','lang'])for(const btn of $(g).children)btn.setAttribute('aria-pressed',btn.dataset.v===st[g]);if($('langSel'))$('langSel').value=st.lang;
- LAST=compute();renderList();drawMap(LAST);
+ LAST=compute();renderCats();renderList();drawMap(LAST);
  try{localStorage.setItem('lwk4',JSON.stringify({from:st.from,home:st.home,age:st.age,mode:st.mode,io:st.io,max:st.max,when:st.when,cd:st.cd,v:st.v,lang:st.lang,nap:st.nap,off:st.off,tr:st.tr,pg:st.pg,ng:st.ng}))}catch(e){}
 }
 function selCard(id){
@@ -499,7 +535,50 @@ $('addr').addEventListener('blur',()=>setTimeout(()=>{$('addrL').hidden=true},15
 $('addrF').addEventListener('submit',e=>{e.preventDefault();const q=$('addr').value.trim();if(!q)return;clearTimeout(geoT);
  geoSearch(q).then(r=>{if(!r.length)throw 0;if(r.length>1&&r[0].p.countrycode===r[1].p.countrycode&&geoLabel(r[0].p).split(',')[0]===geoLabel(r[1].p).split(',')[0]&&geoLabel(r[0].p)!==geoLabel(r[1].p)){geoShow();return}geoPick(r[0])})
  .catch(()=>{$('addr').classList.add('bad');$('addr').value='';$('addr').placeholder=t('notF')})});
-$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){st.off=b.dataset.all==='1'?[]:CATS.slice();pgSet(b.dataset.all==='1');render();return}const c=b.dataset.c;if(c==='pg'){pgSet(!st.pg);render();return}st.off=st.off.includes(c)?st.off.filter(x=>x!==c):st.off.concat(c);render()});
+/* ---------- categories picker (three prototype styles: ?cats=a | b | c) ---------- */
+const catUI={tray:null,open:false,exp:new Set(['water'])};
+const gName=g=>GROUPS.find(x=>x[0]===g)[1];
+const gState=g=>{const ss=subsOf(g),n=ss.filter(k=>!st.off.includes(k)).length;return n===ss.length?'on':n?'mixed':'off'};
+const gCnt=g=>subsOf(g).reduce((a,k)=>a+(CNT[k]||0),0);
+const cnt=n=>'<b class="n">'+n+'</b>';
+const subBtn=(k,cls)=>'<button type="button" class="'+(cls||'sb')+(CNT[k]?'':' z')+'" data-s="'+k+'" aria-pressed="'+!st.off.includes(k)+'"><span class="em">'+SUBI[k].i+'</span>'+esc(SUBI[k].n)+cnt(CNT[k]||0)+'</button>';
+const pgBtn=cls=>'<button type="button" class="'+(cls||'sb')+'" data-c="pg" aria-pressed="'+!!st.pg+'"><span class="em">📍</span>'+esc(pgt(4))+' <small>(map)</small></button>';
+const allBtns='<button type="button" class="ca" data-all="1">'+esc(t('selAll'))+'</button><button type="button" class="ca" data-all="0">'+esc(t('selNone'))+'</button>';
+function renderCats(){
+ const el=$('cats');el.className='cats cv-'+CAT_UI;let h='';
+ if(CAT_UI==='b'){
+  const on=SUBS.filter(k=>!st.off.includes(k)).length,gOn=CATS.filter(g=>gState(g)!=='off').length;
+  h='<button type="button" class="bsum" data-pop="1" aria-expanded="'+catUI.open+'"><span class="dots">'+CATS.map(g=>'<i style="--c:'+COL[g]+'" class="'+gState(g)+'"></i>').join('')+'</span><span>'+(on===SUBS.length?'All '+SUBS.length+' types':gOn+' of '+CATS.length+' groups · '+on+' of '+SUBS.length+' types')+'</span><span class="cv">'+(catUI.open?'▴':'▾')+'</span></button>';
+  if(catUI.open){h+='<div class="blist"><div class="bhd">'+allBtns+'<span class="tip">Tip: “only” shows just that</span></div>';
+   for(const g of CATS){const s=gState(g),x=catUI.exp.has(g);
+    h+='<div class="brow g" style="--c:'+COL[g]+'"><button type="button" class="chk" data-g="'+g+'" aria-pressed="'+(s==='on'?'true':s==='mixed'?'mixed':'false')+'"><i></i><span>'+esc(gName(g))+'</span></button>'+cnt(gCnt(g))+'<button type="button" class="only" data-only="'+g+'">only</button>'+(subsOf(g).length>1||g==='out'?'<button type="button" class="exp" data-exp="'+g+'" aria-expanded="'+x+'">'+(x?'▴':'▾')+'</button>':'<span class="exp"></span>')+'</div>';
+    if(x&&(subsOf(g).length>1||g==='out')){for(const k of subsOf(g))h+='<div class="brow s'+(CNT[k]?'':' z')+'" style="--c:'+COL[g]+'"><button type="button" class="chk" data-s="'+k+'" aria-pressed="'+!st.off.includes(k)+'"><i></i><span class="em">'+SUBI[k].i+'</span><span>'+esc(SUBI[k].n)+'</span></button>'+cnt(CNT[k]||0)+'<button type="button" class="only" data-only="'+k+'">only</button><span class="exp"></span></div>';
+     if(g==='out')h+='<div class="brow s" style="--c:#2e9e5b"><button type="button" class="chk" data-c="pg" aria-pressed="'+!!st.pg+'"><i></i><span class="em">📍</span><span>'+esc(pgt(4))+' <small>(map layer)</small></span></button><span class="n"></span><span class="only"></span><span class="exp"></span></div>'}}
+   h+='</div>'}
+ }else if(CAT_UI==='c'){
+  h=allBtns+CATS.map(g=>{const s=gState(g);return '<button type="button" class="gc '+s+'" data-g="'+g+'" aria-pressed="'+(s!=='off')+'"><i style="--c:'+COL[g]+'"></i>'+esc(gName(g))+'</button>'}).join('');
+  const all=SUBS.every(k=>!st.off.includes(k)),qs=SUBS.filter(k=>CNT[k]||!st.off.includes(k)&&!all).sort((x,y)=>(!all&&!st.off.includes(y))-(!all&&!st.off.includes(x))||(CNT[y]||0)-(CNT[x]||0));
+  h+='<div class="qp"><span class="tl">Quick pick <small>· tap one to see just that, busiest first</small></span><div class="qs">'+qs.map(k=>'<button type="button" class="tile" data-q="'+k+'" aria-pressed="'+(!all&&!st.off.includes(k))+'" style="--c:'+COL[SUBG[k]]+'"><span class="em">'+SUBI[k].i+'</span>'+esc(SUBI[k].n)+cnt(CNT[k]||0)+'</button>').join('')+'</div></div>';
+ }else{
+  h=allBtns;
+  for(const g of CATS){const s=gState(g),ss=subsOf(g),multi=ss.length>1||g==='out',on=ss.filter(k=>!st.off.includes(k)).length;
+   h+='<span class="gch '+s+(catUI.tray===g?' open':'')+'" style="--c:'+COL[g]+'"><button type="button" data-g="'+g+'" aria-pressed="'+(s!=='off')+'"><i></i>'+esc(gName(g))+(s==='mixed'?'<small>'+on+'/'+ss.length+'</small>':'')+'</button>'+(multi?'<button type="button" class="car" data-tray="'+g+'" aria-expanded="'+(catUI.tray===g)+'" aria-label="Choose types">'+(catUI.tray===g?'▴':'▾')+'</button>':'')+'</span>'}
+  if(catUI.tray){const g=catUI.tray;h+='<div class="tray" style="--c:'+COL[g]+'"><span class="tl">'+esc(gName(g))+':</span>'+subsOf(g).map(k=>subBtn(k)).join('')+(g==='out'?pgBtn():'')+'</div>'}
+ }
+ el.innerHTML=h;
+ $('legend').innerHTML=CATS.map(c=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(gName(c))+'</span>').join('');
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.pop){catUI.open=!catUI.open;renderCats();return}
+ if(d.tray){catUI.tray=catUI.tray===d.tray?null:d.tray;renderCats();return}
+ if(d.exp){catUI.exp.has(d.exp)?catUI.exp.delete(d.exp):catUI.exp.add(d.exp);renderCats();return}
+ if(d.all){st.off=d.all==='1'?[]:SUBS.slice();pgSet(d.all==='1');render();return}
+ if(d.c==='pg'){pgSet(!st.pg);render();return}
+ if(d.only){const keep=SUBG[d.only]?[d.only]:subsOf(d.only);st.off=SUBS.filter(k=>!keep.includes(k));render();return}
+ if(d.g){const ss=subsOf(d.g),turnOn=gState(d.g)!=='on';st.off=st.off.filter(k=>!ss.includes(k));if(!turnOn)st.off=st.off.concat(ss);
+  if(CAT_UI==='a'&&turnOn&&(ss.length>1||d.g==='out'))catUI.tray=d.g;render();return}
+ if(d.q){const all=SUBS.every(k=>!st.off.includes(k));if(all)st.off=SUBS.filter(k=>k!==d.q);else{st.off=st.off.includes(d.q)?st.off.filter(x=>x!==d.q):st.off.concat(d.q);if(st.off.length===SUBS.length)st.off=[]}render();return}
+ if(d.s){st.off=st.off.includes(d.s)?st.off.filter(x=>x!==d.s):st.off.concat(d.s);render()}});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}});
 $('cards').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)selCard(c.dataset.id)}});
