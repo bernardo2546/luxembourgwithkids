@@ -93,8 +93,19 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .home span{position:absolute;left:50%;top:62px;transform:translateX(-50%);font-weight:900;font-size:13px;color:#fff;background:var(--coral);border-radius:999px;padding:1px 9px;white-space:nowrap}
 .maplibregl-popup-content{background:var(--card);color:var(--ink);border-radius:18px;padding:14px;box-shadow:var(--shadow);font:14px/1.45 inherit;max-width:300px}
 .maplibregl-popup-tip{border-top-color:var(--card)!important;border-bottom-color:var(--card)!important}
-.maplibregl-popup-close-button{font-size:22px;width:32px;height:32px;color:var(--mute)}
+.maplibregl-popup-close-button{font-size:22px;width:30px;height:30px;color:var(--ink);background:rgba(255,255,255,.92);border-radius:50%;top:14px;right:14px;z-index:2;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .pp h4{margin:0;font-size:16px;padding-right:24px}
+.upd{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:6px}
+.upd::before{content:'';width:8px;height:8px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 3px rgba(47,179,107,.2)}
+.upd[hidden]{display:none}
+.pg{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-4px -4px 10px;border-radius:12px;scrollbar-width:none}
+.pg::-webkit-scrollbar{display:none}
+.pg img.p{flex:0 0 100%;height:150px;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--soft)}
+.pg.many img.p{flex-basis:86%}
+.pg0{display:none;flex:0 0 100%;height:110px;border-radius:12px;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.pg:not(:has(img.p)) .pg0{display:flex}
+.pg0 img{width:64px;height:64px;border-radius:50%;background:#fff;object-fit:contain;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pg0 b{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;font-size:28px}
 .pp .tn{color:var(--mute);font-size:13px}
 .pp .it{display:block;width:100%;text-align:left;background:var(--soft);border:0;border-radius:12px;padding:8px 10px;margin-top:6px;cursor:pointer}
 .pp .it b{display:block;font-size:14px;line-height:1.25}
@@ -361,7 +372,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 
   <section class="res" id="res" aria-label="Results">
    <div class="grab" id="grab" aria-hidden="true"></div>
-   <div class="sum"><h2 id="count"></h2><p id="hidden"></p></div>
+   <div class="sum"><h2 id="count"></h2><p class="upd" id="upd" hidden></p><p id="hidden"></p></div>
    <div class="cards" id="cards"></div>
   </section>
  </main>
@@ -372,7 +383,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 <script>
 // Listings, organiser logos and card photos live in data/*.json so the scraper can update them without touching code.
 Promise.all(['listings','logos','photos'].map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
- .then(([d,l,p])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
+ .then(([d,l,p])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};window.LWK_UPDATED='__UPD__';const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
 </script>
 </body>
 </html>

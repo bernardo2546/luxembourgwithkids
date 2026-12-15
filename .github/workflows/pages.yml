@@ -22,8 +22,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - name: Stamp cache-busting version
-        run: sed -i "s/__V__/${GITHUB_SHA::7}/g" site/index.html
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - name: Stamp cache-busting version and data update time
+        run: |
+          sed -i "s/__V__/${GITHUB_SHA::7}/g" site/index.html
+          UPD=$(git log -1 --format=%ct -- site/data)
+          sed -i "s/__UPD__/${UPD}/g" site/index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
