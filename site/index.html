@@ -12,7 +12,15 @@
 <meta name="apple-mobile-web-app-title" content="LuxKids">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-<title>Luxembourg with kids</title>
+<title>Luxembourg with kids: things to do with children today, on a map</title>
+<meta name="description" content="Find things to do with babies, toddlers and children in Luxembourg today, this weekend or this month: playgroups, swimming pools, indoor play, museums, farms and family events, on a map with travel time from home. In English, French, German and Luxembourgish.">
+<link rel="canonical" href="https://luxembourgwithkids.lu/">
+<link rel="alternate" hreflang="x-default" href="https://luxembourgwithkids.lu/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Luxembourg with kids">
+<meta property="og:title" content="Luxembourg with kids: things to do with children today, on a map">
+<meta property="og:description" content="Playgroups, swimming pools, indoor play, museums, farms and family events in Luxembourg, filtered by your child's age and travel time from home.">
+<meta property="og:url" content="https://luxembourgwithkids.lu/"><meta property="og:image" content="https://luxembourgwithkids.lu/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Luxembourg with kids","alternateName":"LuxembourgWithKids","url":"https://luxembourgwithkids.lu/","inLanguage":["en","fr","de","lb"]},{"@type":"WebApplication","name":"Luxembourg with kids","url":"https://luxembourgwithkids.lu/","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"description":"Map of things to do with babies, toddlers and children in Luxembourg, filtered by age, date and travel time from home."}]}</script>
 <link rel="stylesheet" href="fonts/nunito/nunito.css">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
@@ -216,6 +224,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 @media(max-width:480px){.top{gap:8px}.logo{font-size:14px}.logo svg{width:32px;height:32px}.dgbtn{width:36px;height:36px}.lang button{min-width:27px;font-size:12px;padding:0 3px}.logo{font-size:13px;gap:6px}.addr input{width:150px}}
 .wxchip{margin-left:auto}
 footer a{color:inherit;font-weight:800}
+footer .browse{margin-bottom:8px;line-height:1.9}
 @media(max-width:480px){.logo .lt{display:none}}
 .addr{position:relative}.addrL{position:absolute;top:46px;left:0;min-width:280px;max-width:calc(100vw - 40px);margin:0;padding:6px;list-style:none;background:var(--card);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:5}.addrL[hidden]{display:none}.addrL li{padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}.addrL li:hover{background:var(--soft)}
 /* ---------- phone layout ---------- */
@@ -472,7 +481,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
    </div></div>
 
  <section class="hero">
-  <h1 data-t="h1"></h1>
+  <h1 data-t="h1">What shall we do today?</h1>
   <div class="wxchip" id="wx"></div>
   <svg class="art" viewBox="0 0 340 170" aria-hidden="true"><circle cx="262" cy="54" r="30" fill="#ffc54d"/><path d="M0 170V118c40-26 80-34 124-20s86 8 120-12 66-20 96-6v90z" fill="#9fd8a8"/><path d="M0 170v-28c52-22 104-24 160-8s116 14 180-6v42z" fill="#6cc08a"/><g fill="#2d2420"><circle cx="118" cy="96" r="7"/><path d="M110 106h16l3 30h-22z"/><circle cx="146" cy="110" r="5"/><path d="M140 117h12l2 19h-16z"/></g><path d="M126 112l14 6" stroke="#2d2420" stroke-width="3" stroke-linecap="round"/><path d="M196 130v-30M188 108l8-12 8 12M186 118l10-12 10 12" stroke="#2f8a50" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
  </section>
@@ -510,7 +519,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
    <div class="cards" id="cards"></div>
   </section>
  </main>
- <footer><span data-t="foot"></span> <a href="legal.html#imprint" data-t="imprint"></a> · <a href="legal.html#privacy" data-t="privacy"></a></footer>
+ <footer><nav class="browse" aria-label="Browse all activities"><a href="en/" hreflang="en">Things to do with kids in Luxembourg</a> · <a href="fr/" hreflang="fr">Sorties en famille au Luxembourg</a> · <a href="de/" hreflang="de">Ausflüge mit Kindern in Luxemburg</a> · <a href="lb/" hreflang="lb">Mat Kanner zu Lëtzebuerg</a></nav><noscript><p>The map needs JavaScript. You can browse every activity as a list instead: <a href="en/">English</a>, <a href="fr/">Français</a>, <a href="de/">Deutsch</a>, <a href="lb/">Lëtzebuergesch</a>.</p></noscript><span data-t="foot"></span> <a href="legal.html#imprint" data-t="imprint"></a> · <a href="legal.html#privacy" data-t="privacy"></a></footer>
 </div>
 <script src="lib/maplibre-gl.js?v=__V__"></script>
 <script src="lib/pmtiles.js?v=__V__"></script>
