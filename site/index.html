@@ -73,6 +73,7 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 #map{width:100%;height:clamp(380px,calc(100vh - 120px),760px)}
 @media(max-width:640px){#map{height:62vh}}
 .mtools{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;align-items:center}
+.grp{display:inline-flex;align-items:center;gap:6px}.grp[aria-pressed=false]{color:var(--mute)}.grp[aria-pressed=true]{color:#1f7a45}
 .mtools button,.mtools select{font-weight:800;font-size:14px;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer}
 .load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);border-radius:16px;padding:12px 16px;font-weight:800;font-size:14px;box-shadow:var(--shadow);z-index:3;text-align:center;min-width:200px}
 .load i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.load i b{display:block;height:100%;width:0;background:var(--coral)}
@@ -226,6 +227,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 .addr{position:relative}.addrL{position:absolute;top:46px;left:0;min-width:280px;max-width:calc(100vw - 40px);margin:0;padding:6px;list-style:none;background:var(--card);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:5}.addrL[hidden]{display:none}.addrL li{padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}.addrL li:hover{background:var(--soft)}
 /* ---------- phone layout ---------- */
 .mfil,.mmenu,.mhead,.mshow,.grab{display:none}
+.lsel{display:none}
 .mloc{position:absolute;top:84px;right:10px;z-index:2;width:30px;height:30px;border-radius:6px;border:0;background:var(--card);box-shadow:0 0 0 2px rgba(0,0,0,.1);display:grid;place-items:center;cursor:pointer;padding:0}
 .mloc svg{width:18px;height:18px}.mloc.busy svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:760px){
@@ -234,6 +236,8 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
  .top{position:fixed;top:0;left:0;right:0;height:56px;z-index:20;background:var(--bg);padding:0 8px 0 10px;gap:6px;box-shadow:0 1px 0 var(--line);padding-top:env(safe-area-inset-top)}
  .logo .lt{display:none}.logo{margin-right:0}
  .top .abtn,.top .dgbtn,.top .lang{display:none}
+ .mfil span{display:none}.mfil{padding:0;width:44px;justify-content:center}
+ .lsel{display:block;flex:none;height:42px;border:0;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font:900 14px/1 inherit;color:var(--ink);padding:0 4px 0 10px;margin-left:4px}
  .mfil{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:0;background:var(--ink);color:var(--bg);border-radius:999px;min-height:42px;padding:0 16px;font-weight:900;font-size:15px;cursor:pointer}
  .mfil svg{width:18px;height:18px}
  .mmenu{display:grid;place-items:center;border:0;background:var(--card);border-radius:50%;width:44px;height:44px;box-shadow:var(--shadow);cursor:pointer}
@@ -267,6 +271,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
  .legend{display:none}
  .mtools{top:8px;left:8px;right:52px;flex-wrap:nowrap}
  .mtools select,#zme,#zall{display:none}
+ .grp span{display:none}.mtools .grp{flex:none;width:44px;padding:0;justify-content:center}
  .addr{flex:1}.addr input{width:100%!important;min-height:44px;font-size:16px}
  .addrL{min-width:0;right:0}
  .mloc{top:auto;bottom:160px;right:12px;width:48px;height:48px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.25)}
@@ -301,7 +306,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
  .wd{padding:0 6px}.wd svg{width:18px;height:18px}.wd small{font-size:10px}.wd b{font-size:11px}.wd b i{display:none}}
 @media(max-width:380px){.wd:nth-child(n+3){display:none}.wt small{display:none}.wt svg{width:24px;height:24px}}
 /* trip slider keeps a usable width; the Car / Public transport toggle drops below it when space is short */
-.f:has(>.trip){flex:1 1 auto}.trip input{min-width:80px}.trip .seg{flex:none}.f:has(.tr){flex:1 1 130px}.trip .seg button{white-space:normal;line-height:1.1;max-width:92px;font-size:13px}
+.f:has(>.trip){flex:1 1 auto}.trip input{min-width:80px}.trip .seg{flex:none}.f:has(.tr){flex:1 1 130px}.trip{flex-wrap:wrap;row-gap:6px}.trip input{flex:1 1 100%}.trip .seg{flex:1 1 100%}.trip .seg button{flex:1 1 auto;white-space:nowrap;font-size:12.5px;padding:0 7px}
 @media(max-width:760px){.f:has(>.trip){flex:1 1 100%}}
 #cats .ca{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:800}
 #cats .ca:hover{color:var(--ink)}
@@ -352,7 +357,9 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .lwpanel .card{grid-template-columns:52px minmax(0,1fr) 96px}
  .lwpanel .ph{width:96px;height:76px}
  .lwpanel .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
- .lang.flang{position:fixed;bottom:34px;right:14px;z-index:31;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+ .lang.flang{position:fixed;top:20px;right:20px;z-index:31;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+ .maplibregl-ctrl-top-right{top:62px!important}
+ .mloc{top:150px}
  .mtools{left:540px;top:22px}
  .hint{left:540px}
  #dgPop{inset:80px auto auto 40px}
@@ -385,7 +392,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
   <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f2604f"/><path d="M27.5 6.2c-1-1.4-3.2-1-3.2.8 0 1.5 1.8 2.6 3.2 3.6 1.4-1 3.2-2.1 3.2-3.6 0-1.8-2.2-2.2-3.2-.8z" fill="#ffc54d"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12.5 15v8.5M12.5 23.5l-2.6 6M12.5 23.5l2.6 6M12.5 16.5l-3.5 5M12.5 16.5l5.5 4.2h2.5l3.5-2"/><path d="M23.5 19.5v5M23.5 24.5l-1.8 4.6M23.5 24.5l1.8 4.6M23.5 20l2.6 3.5"/></g><circle cx="12.5" cy="10.6" r="3" fill="#fff"/><circle cx="23.5" cy="15.8" r="2.4" fill="#fff"/></svg><span class="lt">Luxembourg with kids</span></a>
   <button type="button" class="abtn" popovertarget="about" data-t="abT"></button>
   <button type="button" class="dgbtn" id="dgBtn" popovertarget="dgPop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="#fff"/><path d="M8.6 7.8c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.6 1 1.6 2 2.7 2.5.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.3-.9 1.8-.7.4-1.6.6-3.6-.3-2.300-1-3.900-3.400-4.100-3.700-.2-.3-1-1.4-1-2.7 0-.7.2-1.200.4-1.500z" fill="#25a35a"/></svg></button>
-  <button type="button" class="mfil" id="mFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="filters"></span></button><button type="button" class="mmenu" id="mMenu" aria-expanded="false" data-ta="menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button type="button" class="mfil" id="mFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="filters"></span></button><select id="langSel" class="lsel" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="lb">LB</option><option value="zh">中文</option></select><button type="button" class="mmenu" id="mMenu" aria-expanded="false" data-ta="menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LB</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
  </header>
  <div id="about" popover><div class="about"><button type="button" class="x" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
@@ -409,7 +416,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  <div class="ctl" id="ctl">
   <div class="mhead"><b data-t="filters"></b><button type="button" id="mFilX" aria-label="Close">×</button></div>
   <div class="f"><label for="age"><span data-t="age"></span> <b id="ageV"></b></label><input type="range" id="age" min="0" max="144" step="1" value="12"></div>
-  <div class="f"><label for="max"><span data-t="trip"></span> <b id="maxV"></b></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="30"><div class="seg" id="mode"><button type="button" data-v="car" data-t="car"></button><button type="button" data-v="pt" data-t="bus"></button></div></div></div>
+  <div class="f"><label for="max"><span data-t="trip"></span> <b id="maxV"></b></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="30"><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div></div>
   <div class="f s"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="tm" data-t="tomorrow"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option><option value="cu" data-t="custom"></option></select><span class="cdates" id="cdates" hidden><input type="date" id="cdA"><span aria-hidden="true">–</span><input type="date" id="cdB"></span></div>
   <div class="f s"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
   <div class="f"><span class="t"><span data-t="tod"></span> <b id="trV"></b></span><div class="tr"><div class="rail"><b id="trFill"></b></div><input type="range" id="trA" min="0" max="24" step="0.5" value="0" aria-label="From"><input type="range" id="trB" min="0" max="24" step="0.5" value="24" aria-label="Until"></div></div>
@@ -425,7 +432,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
   <section class="side" aria-label="Map">
    <div class="mapwrap">
     <div id="map" role="region" aria-label="Map of Luxembourg with places you can reach"></div>
-    <div class="mtools"><form class="addr" id="addrF" role="search"><input id="addr" type="search" autocomplete="off" aria-label="Address" aria-controls="addrL"><ul class="addrL" id="addrL" role="listbox" hidden></ul></form><button type="button" id="zme" data-t="mine"></button><button type="button" id="zall" data-t="all"></button></div>
+    <div class="mtools"><form class="addr" id="addrF" role="search"><input id="addr" type="search" autocomplete="off" aria-label="Address" aria-controls="addrL"><ul class="addrL" id="addrL" role="listbox" hidden></ul></form><button type="button" id="grp" class="grp" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="10" r="5"/><circle cx="16" cy="14" r="4"/></svg><span></span></button></div>
     <button type="button" class="mloc" id="mLoc" aria-label="Near me"><svg viewBox="0 0 24 24" fill="none" stroke="#f2604f" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="#f2604f"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     <div class="hint" id="hint"></div>
     <div class="load" id="load"><span data-t="loading"></span><i><b id="bar"></b></i></div>
