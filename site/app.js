@@ -24,7 +24,7 @@ en:{carS:'🚗 Car',busS:'🚌 Public transport',grp:'Group pins',grp1:'Grouped:
  rain:'Rain likely, indoor ideas first',dry:'Dry today, good for outside',sample:'sample forecast',nothing:'Nothing fits yet. Try a longer trip or more dates.',
  dgT:'WhatsApp summaries: coming soon',dgP:'We’re working on a weekly WhatsApp summary: five picks for the weekend, matched to your child’s age and where you live.',email:'Email me',wa:'WhatsApp',soon:'Coming soon.',
  legend:{parents:'Playgroups & classes',play:'Play centres',out:'Outdoors & animals',culture:'Culture & events',active:'Swim & sport',shopping:'Shopping centres'},more:'More filters',tod:'Time of day',anyT:'Any time',drag:'Tip: drag the home pin, or type your address',addr:'Your address',notF:'Address not found',cats:'Categories',selAll:'Select all',selNone:'Unselect all',untilD:'until ',nDates:n=>n+' dates until ',allc:'All',ofc:(n,m)=>n+' of '+m,dgB:'WhatsApp summaries, coming soon',
- foot:'Listings come from public event agendas and official venue websites; always check the event page before you go. Car times are worked out on the road network (speed limits, no traffic); public transport times are rough estimates. Event text stays in its original language. Map data © OpenStreetMap contributors and Overture Maps Foundation.'},
+ foot:'Listings come from public event agendas and official venue websites; always check the event page before you go. Car times are worked out on the road network (speed limits, no traffic); public transport times are rough estimates. Descriptions, hours and prices are translated; names of places, events and organisers stay as they are. Map data © OpenStreetMap contributors and Overture Maps Foundation.'},
 fr:{carS:'🚗 Voiture',busS:'🚌 Transports',grp:'Regrouper',grp1:'Repères regroupés : touchez pour tout afficher',grp0:'Tous les repères affichés : touchez pour regrouper',imprint:'Mentions légales',privacy:'Confidentialité',upd:'Mis à jour le',filters:'Filtres',see:n=>'Voir '+n+(n===1?' activité':' activités'),near:'Autour de moi',menu:'Menu',abT:'Qui suis-je',abH:'Bonjour, je suis Bernardo.',ab1:'Je suis papa au Luxembourg, en congé parental avec mon petit. Chaque matin, je me posais la même question : que faire aujourd’hui, pas trop loin, adapté à un tout-petit et sans long trajet en voiture ?',ab2:'Les réponses étaient éparpillées entre sites des communes, forums de parents et réseaux sociaux. J’ai donc créé Luxembourg with kids : une carte simple de ce qui se passe près de chez vous, selon l’âge de votre enfant et la distance que vous voulez parcourir.',ab3:'C’est un petit projet fait avec amour. Il manque un lieu ou un événement ? Écrivez-moi.',h1:'On fait quoi aujourd’hui ?',tag:'De petites sorties pour les petits, près de chez vous et selon la météo du jour.',age:'Âge de l’enfant',trip:'Trajet max',car:'Voiture',bus:'Transports en commun',when:'Quand',today:'Aujourd’hui',tomorrow:'Demain',custom:'Choisir des dates',cdA:'Du',cdB:'Au',weekend:'Ce week-end',week:'7 prochains jours',month:'30 prochains jours',any:'Toutes dates',io:'Dedans ou dehors',auto:'Les deux',in:'Intérieur',out:'Extérieur',napT:'Éviter la sieste',mine:'Mon coin',all:'Tout le Luxembourg',loading:'Chargement de la carte',home:'Maison',
  ideas:n=>n+(n===1?' activité trouvée':' activités trouvées'),forAge:a=>' pour votre enfant de '+a,mo:'mois',yr:'ans',mos:'mois',yrs:'ans',hidden:'Masqués',far:'trop loin',ages:'autres âges',dates:'autres dates',nap:'pendant la sieste',show:'afficher',hide:'masquer',
  page:'Page de l’événement',site:'Site web',min:'min',allAges:'Pas de limite d’âge indiquée',to:'à',baby:'Équipements bébé non confirmés, demandez sur place',
@@ -32,7 +32,7 @@ fr:{carS:'🚗 Voiture',busS:'🚌 Transports',grp:'Regrouper',grp1:'Repères re
  rain:'Pluie probable, idées au sec d’abord',dry:'Temps sec, idéal dehors',sample:'prévision exemple',nothing:'Rien pour l’instant. Essayez un trajet plus long ou plus de dates.',
  dgT:'Résumés WhatsApp : bientôt disponibles',dgP:'Nous préparons un résumé WhatsApp hebdomadaire : cinq idées pour le week-end, selon l’âge de votre enfant et votre commune.',email:'Par e-mail',wa:'WhatsApp',soon:'Bientôt disponible.',
  legend:{parents:'Groupes de jeu & cours',play:'Aires de jeux couvertes',out:'Nature & animaux',culture:'Culture & événements',active:'Piscine & sport',shopping:'Centres commerciaux'},more:'Plus de filtres',tod:'Heure',anyT:'Toute la journée',drag:'Astuce : déplacez l’épingle maison ou tapez votre adresse',addr:'Votre adresse',notF:'Adresse introuvable',cats:'Catégories',selAll:'Tout sélectionner',selNone:'Tout désélectionner',untilD:'jusqu’au ',nDates:n=>n+' dates jusqu’au ',allc:'Toutes',ofc:(n,m)=>n+' sur '+m,dgB:'Résumés WhatsApp, bientôt disponibles',
- foot:'Les fiches proviennent d’agendas publics et des sites officiels des lieux ; vérifiez toujours la page de l’événement avant de partir. Temps en voiture calculés sur le réseau routier (limitations de vitesse, sans trafic) ; temps en transports en commun approximatifs. Les textes des événements restent dans leur langue d’origine. Données © contributeurs OpenStreetMap et Overture Maps Foundation.'},
+ foot:'Les fiches proviennent d’agendas publics et des sites officiels des lieux ; vérifiez toujours la page de l’événement avant de partir. Temps en voiture calculés sur le réseau routier (limitations de vitesse, sans trafic) ; temps en transports en commun approximatifs. Descriptions, horaires et prix sont traduits ; les noms des lieux, des événements et des organisateurs restent tels quels. Données © contributeurs OpenStreetMap et Overture Maps Foundation.'},
 de:{carS:'🚗 Auto',busS:'🚌 Bus & Bahn',grp:'Gruppieren',grp1:'Gruppiert: tippen, um alle Pins zu zeigen',grp0:'Alle Pins sichtbar: tippen, um zu gruppieren',imprint:'Impressum',privacy:'Datenschutz',upd:'Aktualisiert am',filters:'Filter',see:n=>n+(n===1?' Aktivität':' Aktivitäten')+' zeigen',near:'In meiner Nähe',menu:'Menü',abT:'Wer bin ich',abH:'Hallo, ich bin Bernardo.',ab1:'Ich bin Papa in Luxemburg und gerade in Elternzeit mit meinem Kleinen. Jeden Morgen stellte ich mir dieselbe Frage: Was können wir heute machen, in der Nähe, passend für ein Kleinkind und ohne lange Autofahrt?',ab2:'Die Antworten waren über Gemeinde-Websites, Elternforen und soziale Medien verstreut. Also habe ich Luxembourg with kids gebaut: eine einfache Karte mit allem, was in deiner Nähe los ist, passend zum Alter deines Kindes und zur gewünschten Entfernung.',ab3:'Ein kleines Herzensprojekt. Fehlt ein Ort oder eine Veranstaltung? Ich freue mich über deine Nachricht.',h1:'Was machen wir heute?',tag:'Kleine Ausflüge für Kleine, in deiner Nähe und passend zum Wetter.',age:'Alter des Kindes',trip:'Max. Fahrt',car:'Auto',bus:'Öffentlicher Verkehr',when:'Wann',today:'Heute',tomorrow:'Morgen',custom:'Daten wählen',cdA:'Von',cdB:'Bis',weekend:'Dieses Wochenende',week:'Nächste 7 Tage',month:'Nächste 30 Tage',any:'Jederzeit',io:'Drinnen oder draußen',auto:'Egal',in:'Drinnen',out:'Draußen',napT:'Mittagsschlaf aussparen',mine:'Meine Gegend',all:'Ganz Luxemburg',loading:'Karte wird geladen',home:'Zuhause',
  ideas:n=>n+(n===1?' Aktivität gefunden':' Aktivitäten gefunden'),forAge:a=>' für dein Kind mit '+a,mo:'Monaten',yr:'Jahren',mos:'Monate',yrs:'Jahre',hidden:'Ausgeblendet',far:'zu weit',ages:'andere Alter',dates:'andere Tage',nap:'während Schlafenszeit',show:'zeigen',hide:'ausblenden',
  page:'Zur Veranstaltung',site:'Webseite',min:'Min.',allAges:'Keine Altersangabe',to:'bis',baby:'Baby-Ausstattung nicht bestätigt, vor Ort fragen',
@@ -40,7 +40,7 @@ de:{carS:'🚗 Auto',busS:'🚌 Bus & Bahn',grp:'Gruppieren',grp1:'Gruppiert: ti
  rain:'Regen wahrscheinlich, Drinnen-Ideen zuerst',dry:'Trocken, gut für draußen',sample:'Beispielvorhersage',nothing:'Noch nichts passend. Längere Fahrt oder mehr Tage probieren.',
  dgT:'WhatsApp-Zusammenfassungen: kommen bald',dgP:'Wir arbeiten an einer wöchentlichen WhatsApp-Zusammenfassung: fünf Tipps fürs Wochenende, passend zum Alter deines Kindes und deinem Wohnort.',email:'Per E-Mail',wa:'WhatsApp',soon:'Kommt bald.',
  legend:{parents:'Spielgruppen & Kurse',play:'Indoor-Spielplätze',out:'Natur & Tiere',culture:'Kultur & Events',active:'Schwimmen & Sport',shopping:'Einkaufszentren'},more:'Weitere Filter',tod:'Tageszeit',anyT:'Ganztägig',drag:'Tipp: Haus-Pin verschieben oder Adresse eingeben',addr:'Deine Adresse',notF:'Adresse nicht gefunden',cats:'Kategorien',selAll:'Alle auswählen',selNone:'Alle abwählen',untilD:'bis ',nDates:n=>n+' Termine bis ',allc:'Alle',ofc:(n,m)=>n+' von '+m,dgB:'WhatsApp-Zusammenfassungen, kommen bald',
- foot:'Die Einträge stammen aus öffentlichen Veranstaltungskalendern und offiziellen Websites der Orte; bitte vor dem Besuch immer die Veranstaltungsseite prüfen. Autozeiten werden über das Straßennetz berechnet (Tempolimits, ohne Verkehr); ÖPNV-Zeiten sind grobe Schätzungen. Veranstaltungstexte bleiben in der Originalsprache. Kartendaten © OpenStreetMap-Mitwirkende und Overture Maps Foundation.'},
+ foot:'Die Einträge stammen aus öffentlichen Veranstaltungskalendern und offiziellen Websites der Orte; bitte vor dem Besuch immer die Veranstaltungsseite prüfen. Autozeiten werden über das Straßennetz berechnet (Tempolimits, ohne Verkehr); ÖPNV-Zeiten sind grobe Schätzungen. Beschreibungen, Öffnungszeiten und Preise sind übersetzt; Namen von Orten, Veranstaltungen und Veranstaltern bleiben im Original. Kartendaten © OpenStreetMap-Mitwirkende und Overture Maps Foundation.'},
 lb:{carS:'🚗 Auto',busS:'🚌 Bus & Zuch',grp:'Gruppéieren',grp1:'Gruppéiert: tippen, fir all Pin ze weisen',grp0:'All Pins siichtbar: tippen, fir ze gruppéieren',imprint:'Impressum',privacy:'Dateschutz',upd:'Aktualiséiert den',filters:'Filteren',see:n=>n+(n===1?' Aktivitéit':' Aktivitéiten')+' weisen',near:'Bei mir',menu:'Menü',abT:'Wien sinn ech',abH:'Moien, ech sinn de Bernardo.',ab1:'Ech sinn e Papp zu Lëtzebuerg, am Congé parental mat mengem Klengen. All Moie stoung ech virun der selwechter Fro: wat kënne mir haut maachen, net ze wäit, passend fir e Klengkand an ouni laang Autosfahrt?',ab2:'D’Äntwerte waren iwwer Gemengewebsäiten, Elterenforen a sozial Medien verstreet. Dofir hunn ech Luxembourg with kids gebaut: eng einfach Kaart mat allem wat bei dir lass ass, passend zum Alter vun dengem Kand an zur Distanz déi s du fuere wëlls.',ab3:'E klengt Häerzensprojet. Feelt eng Plaz oder en Event? Schreif mir gär.',h1:'Wat maache mir haut?',tag:'Kleng Ausflich fir kleng Leit, no bei dir a passend zum Wieder.',age:'Alter vum Kand',trip:'Max. Rees',car:'Auto',bus:'Ëffentlechen Transport',when:'Wéini',today:'Haut',tomorrow:'Muer',custom:'Datumer wielen',cdA:'Vum',cdB:'Bis',weekend:'Dëse Weekend',week:'Nächst 7 Deeg',month:'Nächst 30 Deeg',any:'Ëmmer',io:'Bannen oder dobaussen',auto:'Egal',in:'Bannen',out:'Dobaussen',napT:'Mëttesschlof ausloossen',mine:'Meng Géigend',all:'Ganz Lëtzebuerg',loading:'D’Kaart gëtt gelueden',home:'Doheem',
  ideas:n=>n+(n===1?' Aktivitéit fonnt':' Aktivitéite fonnt'),forAge:a=>' fir däi Kand vu(n) '+a,mo:'Méint',yr:'Joer',mos:'Méint',yrs:'Joer',hidden:'Verstoppt',far:'ze wäit',ages:'aner Alter',dates:'aner Deeg',nap:'während dem Schlof',show:'weisen',hide:'verstoppen',
  page:'Op d’Evenement',site:'Websäit',min:'Min.',allAges:'Keng Altersgrenz uginn',to:'bis',baby:'Baby-Equipement net confirméiert, frot op der Plaz',
@@ -48,7 +48,7 @@ lb:{carS:'🚗 Auto',busS:'🚌 Bus & Zuch',grp:'Gruppéieren',grp1:'Gruppéiert
  rain:'Wahrscheinlech Reen, bannen Iddien als éischt',dry:'Dréche, gutt fir dobaussen',sample:'Beispillprevisioun',nothing:'Nach näischt. Prob eng méi laang Rees oder méi Deeg.',
  dgT:'WhatsApp-Resuméen: kommen geschwënn',dgP:'Mir schaffen un engem wöchentleche WhatsApp-Resumé: fënnef Tipps fir de Weekend, passend zum Alter vun dengem Kand an zu denger Gemeng.',email:'Per E-Mail',wa:'WhatsApp',soon:'Kënnt geschwënn.',
  legend:{parents:'Spillgruppen & Coursen',play:'Spillzentren',out:'Natur & Déieren',culture:'Kultur & Evenementer',active:'Schwammen & Sport',shopping:'Akafszentren'},more:'Méi Filteren',tod:'Zäit',anyT:'Ganzen Dag',drag:'Tipp: Haus-Pin réckelen oder Adress aginn',addr:'Deng Adress',notF:'Adress net fonnt',cats:'Kategorien',selAll:'All auswielen',selNone:'All ofwielen',untilD:'bis ',nDates:n=>n+' Datumer bis ',allc:'All',ofc:(n,m)=>n+' vu '+m,dgB:'WhatsApp-Resuméen, kommen geschwënn',
- foot:'D’Agäng kommen aus ëffentlechen Agendaen an offiziellen Websäite vun de Plazen; kuckt ëmmer op d’Säit vum Evenement, ier Dir lass gitt. Autoszäite ginn iwwer d’Stroossennetz gerechent (Vitesslimitten, ouni Verkéier); Zäite mam ëffentlechen Transport si just Schätzungen. D’Texter vun den Evenementer bleiwen an hirer Originalsprooch. Kaartendaten © OpenStreetMap a Overture Maps Foundation.'},
+ foot:'D’Agäng kommen aus ëffentlechen Agendaen an offiziellen Websäite vun de Plazen; kuckt ëmmer op d’Säit vum Evenement, ier Dir lass gitt. Autoszäite ginn iwwer d’Stroossennetz gerechent (Vitesslimitten, ouni Verkéier); Zäite mam ëffentlechen Transport si just Schätzungen. Beschreiwungen, Zäiten a Präisser sinn iwwersat; d’Nimm vun de Plazen, Evenementer an Organisateure bleiwen am Original. Kaartendaten © OpenStreetMap a Overture Maps Foundation.'},
 zh:{carS:'🚗 开车',busS:'🚌 公共交通',grp:'合并图钉',grp1:'已合并：点击显示所有图钉',grp0:'显示全部图钉：点击合并附近图钉',imprint:'法律声明',privacy:'隐私政策',upd:'更新于',filters:'筛选',see:n=>'查看 '+n+' 项活动',near:'我附近',menu:'菜单',abT:'我是谁',abH:'你好，我是 Bernardo。',ab1:'我是一位住在卢森堡的爸爸，正在休育儿假，陪伴我的小宝宝。每天早上我都会问同一个问题：今天去哪里玩？离家近、适合幼儿，而且不用长时间开车。',ab2:'这些信息分散在各个市镇网站、家长论坛和社交媒体上。于是我做了 Luxembourg with kids：一张简单的地图，按孩子的年龄和您愿意出行的距离，显示附近正在发生的活动。',ab3:'这是一个用心制作的小项目。如果您知道缺少的地点或活动，欢迎告诉我。',h1:'今天我们去做什么？',tag:'',age:'孩子年龄',trip:'最长路程',car:'开车',bus:'公共交通',when:'时间',today:'今天',tomorrow:'明天',custom:'选择日期',cdA:'从',cdB:'到',weekend:'本周末',week:'未来 7 天',month:'未来 30 天',any:'任何时间',io:'室内或户外',auto:'都可以',in:'室内',out:'户外',napT:'避开午睡时间',mine:'我的周边',all:'整个卢森堡',loading:'正在加载地图',home:'家',
  ideas:n=>'找到 '+n+' 项活动',forAge:a=>'',mo:'个月',yr:'岁',mos:'个月',yrs:'岁',hidden:'已隐藏',far:'太远',ages:'其他年龄',dates:'其他日期',nap:'午睡时间内',show:'显示',hide:'隐藏',
  page:'活动页面',site:'官网',min:'分钟',allAges:'未注明年龄限制',to:'至',baby:'婴儿设施未经确认，请向场馆咨询',
@@ -56,7 +56,7 @@ zh:{carS:'🚗 开车',busS:'🚌 公共交通',grp:'合并图钉',grp1:'已合�
  rain:'可能下雨，优先室内活动',dry:'今天无雨，适合户外',sample:'示例天气',nothing:'暂无合适活动。试试更长的路程或更多日期。',
  dgT:'WhatsApp 每周摘要：即将推出',dgP:'我们正在开发每周 WhatsApp 摘要：为周末精选五项活动，按孩子年龄和您的住址匹配。',email:'发邮件给我',wa:'WhatsApp',soon:'即将推出。',
  legend:{parents:'亲子游戏小组与课程',play:'室内游乐场',out:'户外与动物',culture:'文化与活动',active:'游泳与运动',shopping:'购物中心'},more:'更多筛选',tod:'时段',anyT:'全天',drag:'提示：拖动家的图标，或输入您的地址',addr:'您的地址',notF:'未找到地址',cats:'类别',selAll:'全选',selNone:'全不选',untilD:'至 ',nDates:n=>n+' 个日期，至 ',allc:'全部',ofc:(n,m)=>n+'/'+m,dgB:'WhatsApp 每周摘要，即将推出',srcLink:'来源与方法',
- foot:'活动信息来自公开活动日程和场所官方网站，出发前请务必查看活动页面。驾车时间按道路网络计算（依据限速，不含拥堵）；公共交通时间为粗略估算。活动介绍保留原文语言。地图数据 © OpenStreetMap 贡献者及 Overture Maps Foundation。'}};
+ foot:'活动信息来自公开活动日程和场所官方网站，出发前请务必查看活动页面。驾车时间按道路网络计算（依据限速，不含拥堵）；公共交通时间为粗略估算。简介、时间和价格均已翻译；场所、活动和主办方名称保留原文。地图数据 © OpenStreetMap 贡献者及 Overture Maps Foundation。'}};
 
 const st={from:0,home:null,age:12,mode:'car',io:'auto',max:30,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[0,24]};
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
@@ -64,6 +64,11 @@ st.off=(st.off||[]).filter(c=>CATS.includes(c));
 if(!st.v){if(st.max===25)st.max=30;st.v=2}
 if(st.v<3){st.nap.on=false;st.v=3}  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
 const t=k=>T[st.lang][k]??T.en[k];
+// Listing text in the chosen language: data/i18n/<lang>.json maps the English text to its translation
+// (titles, descriptions, prices, hours). Names stay as they are; anything missing falls back to English.
+const TR=window.LWK_I18N||{};
+const L=s=>{if(!s||st.lang==='en')return s;const d=TR[st.lang];return d&&d[s]||s};
+function trLoad(){const l=st.lang;if(l==='en'||TR[l])return;TR[l]={};fetch('data/i18n/'+l+'.json?v='+(window.LWK_V||''),{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{TR[l]=j;if(st.lang===l)render()}).catch(()=>{delete TR[l]})}
 const LOC={en:'en-GB',fr:'fr-LU',de:'de-LU',lb:'lb',zh:'zh-CN'};
 const fmt=(d,o)=>{try{return d.toLocaleDateString(LOC[st.lang],o)}catch(e){return d.toLocaleDateString('en-GB',o)}};
 
@@ -81,7 +86,7 @@ const home=()=>st.home||{name:ORIGINS[st.from][0],lat:ORIGINS[st.from][1],lon:OR
 const isFree=p=>/^free/i.test(p);
 const BR={en:['Free','0-10 €','10-20 €','20+ €','Price on website'],fr:['Gratuit','0-10 €','10-20 €','20+ €','Prix sur le site'],de:['Gratis','0-10 €','10-20 €','20+ €','Preis auf der Webseite'],lb:['Gratis','0-10 €','10-20 €','20+ €','Präis op der Websäit'],zh:['免费','0-10 €','10-20 €','20+ €','价格见官网']};
 const bracket=p=>{if(isFree(p))return 0;const n=(p.match(/€\s?\d+(?:[.,]\d+)?/g)||[]).map(s=>parseFloat(s.replace(/[€\s]/g,'').replace(',','.')));if(!n.length)return 4;const v=Math.max(...n);return v<10?1:v<=20?2:3};
-const priceTag=p=>{const b=bracket(p);return '<span class="price b'+b+'" title="'+esc(p)+'">'+BR[st.lang][b]+'</span>'};
+const priceTag=p=>{const b=bracket(p);return '<span class="price b'+b+'" title="'+esc(L(p))+'">'+BR[st.lang][b]+'</span>'};
 const PHOTOS=window.LWK_PHOTOS||{};
 const photo=x=>{const p=PHOTOS[x.id]||(/^ef\d/.test(x.id)&&PHOTOS.ef);return p?'<div class="ph"><img alt="" onerror="this.remove()" loading="lazy" src="'+p+'">'+badge(x,'lg')+'</div>':'<div class="ph none" style="--c:'+COL[x.cat]+'">'+badge(x,'lg')+'</div>'};
 // Listing sites (aggregators) are where we found an item, not who runs it, so their logo never stands for a place:
@@ -343,7 +348,7 @@ function drawMap(R){
   const el=m.getElement();
   el.innerHTML=badge(x,'bd')+'<i class="tp" style="border-top-color:'+COL[x.cat]+'"></i>'+(g.length>1?'<b>'+g.length+'</b>':'');
   el.classList.add('pin');el.classList.toggle('far',!near);el.classList.toggle('on',g.some(i=>i.id===st.sel));
-  el.title=g.map(i=>i.t).join(', ');
+  el.title=g.map(i=>L(i.t)).join(', ');
   m._items=g;
  }
  PINGEO={type:'FeatureCollection',features:Object.keys(groups).map(k=>{const x=groups[k][0];return{type:'Feature',geometry:{type:'Point',coordinates:[x.lon,x.lat]},properties:{k,n:groups[k].length}}})};
@@ -364,7 +369,7 @@ function gallery(g){
 function popHtml(g){
  const x=g[0];
  return '<div class="pp">'+gallery(g)+'<h4>'+esc(x.venue)+'</h4><div class="tn">'+esc(x.town)+'</div>'+
- g.slice(0,5).map(i=>'<button class="it" type="button" data-id="'+i.id+'"><b>'+esc(i.t)+'</b><span>'+dayTxt(i.occ.d)+', '+esc(i.occ.time)+' · '+esc(i.price)+'</span></button>').join('')+
+ g.slice(0,5).map(i=>'<button class="it" type="button" data-id="'+i.id+'"><b>'+esc(L(i.t))+'</b><span>'+dayTxt(i.occ.d)+', '+esc(L(i.occ.time))+' · '+esc(L(i.price))+'</span></button>').join('')+
  (g.length>5?'<div class="tn">+'+(g.length-5)+'</div>':'')+
  '<div class="tr">'+t('car')+' '+x.tt.car+' '+t('min')+' · '+t('bus')+' '+x.tt.pt+' '+t('min')+'</div></div>';
 }
@@ -376,12 +381,12 @@ const dayTxt=d=>key(d)===key(TODAY)?t('today'):key(d)===key(addD(TODAY,1))?t('to
 // When it takes place: the day (or multi-day span) of the next date in the chosen window, its hours,
 // and how many dates there are in total when it repeats. Places show their opening hours.
 function whenTxt(x){
- const o=x.occ;if(!o)return'';if(x.kind==='place')return o.time||'';
+ const o=x.occ;if(!o)return'';if(x.kind==='place')return L(o.time)||'';
  const fd=s=>fmt(pd(s),{day:'numeric',month:'short'}),k=key(o.d);
  const s=x.s.find(s=>k>=s.from&&k<=s.to)||x.s[0];
  const weekly=x.s.some(z=>z.dow);  // e.g. open Wed to Mon: show the next day it is on, not the whole span
  let w=s.from!==s.to&&!weekly?fd(s.from)+' – '+fd(s.to):dayTxt(o.d);
- if(o.time&&!/see listing|see website/i.test(o.time))w+=', '+o.time.replace(/(\d{1,2}:\d{2})\s*to\s*(\d{1,2}:\d{2})/,'$1–$2');
+ if(o.time&&!/see listing|see website/i.test(o.time))w+=', '+L(o.time).replace(/(\d{1,2}:\d{2})\s*to\s*(\d{1,2}:\d{2})/,'$1–$2');
  const last=x.s.reduce((m,s)=>s.to>m?s.to:m,'');
  if(weekly){if(last>k)w+=' · '+t('untilD')+fd(last)}
  else if(x.s.length>1)w+=' · '+t('nDates')(x.s.length)+fd(last)
@@ -390,9 +395,9 @@ function card(x){
  const d=x.occ?x.occ.d:null,over=!x.near;
  return '<article class="card'+(x.id===st.sel?' sel':'')+(x.ok?'':' dim')+'" data-id="'+x.id+'" tabindex="0">'+
  '<div class="date'+(d&&key(d)===key(TODAY)?' now':'')+'">'+(d?'<span>'+fmt(d,{weekday:'short'})+'</span><b>'+d.getDate()+'</b><span>'+fmt(d,{month:'short'})+'</span>':'')+'</div>'+
- '<div class="ttl"><h3>'+esc(x.t)+'</h3></div>'+photo(x)+
+ '<div class="ttl"><h3>'+esc(L(x.t))+'</h3></div>'+photo(x)+
  '<div class="meta">'+esc(whenTxt(x))+' <span>· '+esc(x.venue)+', '+esc(x.town)+'</span></div>'+
- '<p class="desc">'+esc(x.d)+'</p>'+
+ '<p class="desc">'+esc(L(x.d))+'</p>'+
  '<div class="row">'+priceTag(x.price)+
  '<span class="chip'+(over?' over':'')+'">'+(st.mode==='car'?t('car')+' '+x.tt.car:t('bus')+' '+x.tt.pt)+' '+t('min')+'</span>'+
  '<span class="chip">'+t(x.io)+'</span><span class="chip">'+ageRange(x.a)+'</span>'+
@@ -436,7 +441,7 @@ function words(){
  $('legend').innerHTML=Object.entries(t('legend')).map(([c,n])=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(n)+'</span>').join('');
  const hl=$('homeL');if(hl)hl.textContent=st.home?t('home'):ORIGINS[0][0];  // default start point is Luxembourg-Gare, labelled as such
 }
-function render(){setTimeout(()=>{try{qkSync()}catch(e){}},0);
+function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
  words();
  $('ageV').textContent=ageTxt(st.age);$('maxV').textContent=st.max+' '+t('min');
  $('age').value=st.age;$('max').value=st.max;$('when').value=st.when;{const cu=st.when==='cu';$('cdates').hidden=!cu;$('cdA').setAttribute('aria-label',t('cdA'));$('cdB').setAttribute('aria-label',t('cdB'));if(cu){const[s,e]=win();$('cdA').value=key(s);$('cdB').value=key(e);$('cdA').min=key(TODAY);$('cdB').min=key(s)}}if($('from'))$('from').value=st.home?'':st.from;
