@@ -151,12 +151,13 @@ function style(){
   {id:'border',type:'line',source:'t','source-layer':'border',paint:{'line-color':c.border,'line-width':['interpolate',['linear'],['zoom'],7,1.5,14,4],'line-dasharray':[2,2],'line-opacity':.7}},
   {id:'reach',type:'fill',source:'reach',paint:{'fill-color':'#178f86','fill-opacity':.1}},
   {id:'reachL',type:'line',source:'reach',paint:{'line-color':'#178f86','line-width':3,'line-dasharray':[2,1.5]}},
+  {id:'pinsx',type:'circle',source:'pins',paint:{'circle-radius':1,'circle-opacity':0}},
   {id:'rlabel',type:'symbol',source:'t','source-layer':'road',minzoom:13,filter:['has','n'],layout:{'symbol-placement':'line','text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':c.label,'text-halo-color':c.halo,'text-halo-width':1.6}},
   {id:'wlabel',type:'symbol',source:'t','source-layer':'waterway',minzoom:11,filter:['all',['has','n'],['==',['get','k'],'river']],layout:{'symbol-placement':'line','text-field':['get','n'],'text-font':['Noto Sans Italic'],'text-size':13,'text-letter-spacing':.1},paint:{'text-color':c.wline,'text-halo-color':c.halo,'text-halo-width':1.5}},
   {id:'places',type:'symbol',source:'t','source-layer':'place',filter:['all',['has','n'],['>',['get','r'],0]],layout:{'text-field':['get','n'],'text-font':['Noto Sans Medium'],'text-size':['match',['get','r'],1,18,2,15,3,14,4,12,11],'symbol-sort-key':['get','r'],'text-padding':4},paint:{'text-color':c.town,'text-halo-color':c.halo,'text-halo-width':2}}
  ];
  return{version:8,glyphs:'pm://fonts/{fontstack}/{range}',
-  sources:{t:{type:'vector',tiles:['pm://t/{z}/{x}/{y}'],minzoom:5,maxzoom:13,attribution:'© OpenStreetMap contributors, Overture Maps'},b:{type:'vector',tiles:['pm://b/{z}/{x}/{y}'],minzoom:14,maxzoom:14},reach:{type:'geojson',data:reachGeo()},pg:{type:'geojson',data:PG_URL}},layers:L.concat(pgLayers())};
+  sources:{t:{type:'vector',tiles:['pm://t/{z}/{x}/{y}'],minzoom:5,maxzoom:13,attribution:'© OpenStreetMap contributors, Overture Maps'},b:{type:'vector',tiles:['pm://b/{z}/{x}/{y}'],minzoom:14,maxzoom:14},reach:{type:'geojson',data:reachGeo()},pins:{type:'geojson',data:PINGEO,cluster:true,clusterRadius:48,clusterMaxZoom:13,clusterProperties:{n:['+',['get','n']]}},pg:{type:'geojson',data:PG_URL}},layers:L.concat(pgLayers())};
 }
 function reachGeo(){const h=home(),r=kmFor(st.max,st.mode),pts=[];for(let i=0;i<=72;i++){const a=i/72*2*Math.PI;pts.push([h.lon+r*Math.cos(a)/(111.32*Math.cos(h.lat*Math.PI/180)),h.lat+r*Math.sin(a)/110.57])}return{type:'Feature',geometry:{type:'Polygon',coordinates:[pts]}}}
 
@@ -184,6 +185,8 @@ function initMap(){
  const mo=new MutationObserver(()=>{map.setStyle(style())});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>map.setStyle(style()));
  pgControl();
+ let cq=0;const cs=()=>{if(!cq)cq=requestAnimationFrame(()=>{cq=0;clusterSync()})};
+ map.on('moveend',cs);map.on('styledata',()=>{const ps=map.getSource('pins');if(ps&&ps._data!==PINGEO){ps.setData(PINGEO);ps._data=PINGEO}});map.on('sourcedata',e=>{if(e.sourceId==='pins'&&e.isSourceLoaded)cs()});
  $('zme').onclick=()=>map.fitBounds(boundsFor(),{padding:40});
  $('zall').onclick=()=>map.fitBounds([[5.73,49.44],[6.53,50.19]],{padding:20});
 }
@@ -214,6 +217,22 @@ function pgControl(){
 }
 function boundsFor(){const h=home(),r=Math.max(4,kmFor(st.max,st.mode))*1.08,dx=r/(111.32*Math.cos(h.lat*Math.PI/180)),dy=r/110.57;return[[h.lon-dx,h.lat-dy],[h.lon+dx,h.lat+dy]]}
 
+// Nearby pins are grouped into numbered bubbles (MapLibre clustering on an invisible GeoJSON layer); the bubbles
+// and the single pins are HTML markers, so only venues that are not inside a bubble get their badge pin.
+let PINGEO={type:'FeatureCollection',features:[]},cmk=[];
+function clusterSync(){
+ const src=map&&map.getSource('pins');if(!src)return;
+ const singles=new Set(),cl={};
+ map.querySourceFeatures('pins').forEach(f=>{const p=f.properties;if(p.cluster)cl[p.cluster_id]=f;else singles.add(p.k)});
+ for(const k in markers){const m=markers[k],on=singles.has(k);if(on&&!m._on){m.addTo(map);m._on=true}else if(!on&&m._on){m.remove();m._on=false}}
+ cmk.forEach(m=>m.remove());cmk=[];
+ for(const id in cl){const f=cl[id],n=f.properties.n,el=document.createElement('button');
+  el.type='button';el.className='clu';el.textContent=n;el.title=String(n);
+  const sz=n<10?38:n<50?46:n<150?54:62;el.style.width=el.style.height=sz+'px';
+  el.addEventListener('click',ev=>{ev.stopPropagation();const go=z=>map.easeTo({center:f.geometry.coordinates,zoom:Math.min(z+.3,16)});
+   const r=src.getClusterExpansionZoom(+id,(e,z)=>{if(!e)go(z)});if(r&&r.then)r.then(go)});
+  cmk.push(new maplibregl.Marker({element:el}).setLngLat(f.geometry.coordinates).addTo(map))}
+}
 function drawMap(R){
  if(!map)return;
  const src=map.getSource('reach');if(src)src.setData(reachGeo());
@@ -224,7 +243,7 @@ function drawMap(R){
  for(const k in groups){
   const g=groups[k].sort((a,b)=>a.occ.d-b.occ.d),x=g[0],near=g.some(i=>i.near);
   let m=markers[k];
-  if(!m){const el=document.createElement('div');m=markers[k]=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([x.lon,x.lat]).addTo(map);
+  if(!m){const el=document.createElement('div');m=markers[k]=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([x.lon,x.lat]);
    el.addEventListener('click',ev=>{ev.stopPropagation();openPop(k)})}
   const el=m.getElement();
   el.innerHTML=badge(x,'bd')+'<i class="tp" style="border-top-color:'+COL[x.cat]+'"></i>'+(g.length>1?'<b>'+g.length+'</b>':'');
@@ -232,6 +251,8 @@ function drawMap(R){
   el.title=g.map(i=>i.t).join(', ');
   m._items=g;
  }
+ PINGEO={type:'FeatureCollection',features:Object.keys(groups).map(k=>{const x=groups[k][0];return{type:'Feature',geometry:{type:'Point',coordinates:[x.lon,x.lat]},properties:{k,n:groups[k].length}}})};
+ const ps=map.getSource('pins');if(ps){ps.setData(PINGEO);ps._data=PINGEO}
  if(popup.isOpen()&&popup._key&&!groups[popup._key])popup.remove();
  else if(popup.isOpen()&&popup._key)popup.setHTML(popHtml(markers[popup._key]._items));
 }
