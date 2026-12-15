@@ -2,17 +2,33 @@
 const ITEMS=window.LWK_DATA||[],LOGOS=window.LWK_LOGOS||{};
 // Categories: 8 groups, each split into finer types. Every listing gets a group (x.cat) and a type (x.sc),
 // worked out from the listing's own category, sub-type and title (never guessed beyond that).
-const CAT_UI=(new URLSearchParams(location.search).get('cats')||'a').toLowerCase();  // prototype switch: a, b or c
 const GROUPS=[
- ['parents','Baby & parents',[['playsess','🧸','Play sessions'],['meet','☕','Parents’ meet-ups'],['classes','🤸','Baby & toddler classes'],['talks','💬','Talks for parents']]],
- ['play','Indoor play',[['indoor','🏠','Indoor playgrounds'],['jump','🤾','Trampolines & adventure'],['games','🎳','Bowling & games'],['plmore','🧩','Workshops & more']]],
- ['out','Outdoors & animals',[['playg','🛝','Playgrounds & parks'],['nature','🌳','Nature & walks'],['farm','🐐','Farms & animals']]],
- ['water','Water & swimming',[['pool','🏊','Swimming pools'],['babyswim','👶','Baby swimming'],['waterplay','💦','Lakes & water play']]],
- ['sport','Sport',[['climb','🧗','Climbing'],['ice','⛸️','Ice skating'],['smore','⚽','More sports']]],
- ['culture','Culture & shows',[['museum','🏛️','Museums & castles'],['workshop','🎨','Kids’ workshops'],['books','📚','Libraries & stories'],['shows','🎭','Shows & concerts'],['cinema','🎬','Cinema']]],
- ['season','Festivals & seasonal',[['xmas','🎄','Christmas'],['carnival','🎉','Carnival'],['markets','🎪','Markets & traditions']]],
- ['shopping','Shopping centres',[['mall','🏬','Shopping centres']]]];
-const SUBG={},SUBI={};GROUPS.forEach(([g,,ss])=>ss.forEach(([k,i,n])=>{SUBG[k]=g;SUBI[k]={i,n}}));
+ ['parents',[['playsess','🧸'],['meet','☕'],['classes','🤸'],['talks','💬']]],
+ ['play',[['indoor','🏠'],['jump','🤾'],['games','🎳'],['plmore','🧩']]],
+ ['out',[['playg','🛝'],['nature','🌳'],['farm','🐐']]],
+ ['water',[['pool','🏊'],['babyswim','👶'],['waterplay','💦']]],
+ ['sport',[['climb','🧗'],['ice','⛸️'],['smore','⚽']]],
+ ['culture',[['museum','🏛️'],['workshop','🎨'],['books','📚'],['shows','🎭'],['cinema','🎬']]],
+ ['season',[['xmas','🎄'],['carnival','🎉'],['markets','🎪']]],
+ ['shopping',[['mall','🏬']]]];
+// names: group names, then type names, per language (missing ones fall back to English)
+const CATN={
+ en:{parents:'Baby & parents',play:'Indoor play',out:'Outdoors & animals',water:'Water & swimming',sport:'Sport',culture:'Culture & shows',season:'Festivals & seasonal',shopping:'Shopping centres',
+  playsess:'Play sessions',meet:'Parents’ meet-ups',classes:'Baby & toddler classes',talks:'Talks for parents',indoor:'Indoor playgrounds',jump:'Trampolines & adventure',games:'Bowling & games',plmore:'Workshops & more',playg:'Playgrounds & parks',nature:'Nature & walks',farm:'Farms & animals',pool:'Swimming pools',babyswim:'Baby swimming',waterplay:'Lakes & water play',climb:'Climbing',ice:'Ice skating',smore:'More sports',museum:'Museums & castles',workshop:'Kids’ workshops',books:'Libraries & stories',shows:'Shows & concerts',cinema:'Cinema',xmas:'Christmas',carnival:'Carnival',markets:'Markets & traditions',mall:'Shopping centres',
+  qp:'Quick pick',qpH:'tap one to see just that, busiest first',map:'map'},
+ fr:{parents:'Bébés & parents',play:'Jeux en intérieur',out:'Nature & animaux',water:'Eau & natation',sport:'Sport',culture:'Culture & spectacles',season:'Fêtes & saisons',shopping:'Centres commerciaux',
+  playsess:'Séances de jeu',meet:'Rencontres de parents',classes:'Cours bébés & tout-petits',talks:'Conférences pour parents',indoor:'Aires de jeux couvertes',jump:'Trampolines & aventure',games:'Bowling & jeux',plmore:'Ateliers & plus',playg:'Aires de jeux & parcs',nature:'Nature & balades',farm:'Fermes & animaux',pool:'Piscines',babyswim:'Bébés nageurs',waterplay:'Lacs & jeux d’eau',climb:'Escalade',ice:'Patinage',smore:'Autres sports',museum:'Musées & châteaux',workshop:'Ateliers enfants',books:'Bibliothèques & contes',shows:'Spectacles & concerts',cinema:'Cinéma',xmas:'Noël',carnival:'Carnaval',markets:'Marchés & traditions',mall:'Centres commerciaux',
+  qp:'Choix rapide',qpH:'touchez-en un pour ne voir que celui-ci, les plus fournis d’abord',map:'carte'},
+ de:{parents:'Baby & Eltern',play:'Indoor-Spielen',out:'Natur & Tiere',water:'Wasser & Schwimmen',sport:'Sport',culture:'Kultur & Bühne',season:'Feste & Saison',shopping:'Einkaufszentren',
+  playsess:'Spielgruppen',meet:'Elterntreffs',classes:'Baby- & Kleinkindkurse',talks:'Vorträge für Eltern',indoor:'Indoor-Spielplätze',jump:'Trampolin & Abenteuer',games:'Bowling & Spiele',plmore:'Workshops & mehr',playg:'Spielplätze & Parks',nature:'Natur & Spaziergänge',farm:'Bauernhöfe & Tiere',pool:'Schwimmbäder',babyswim:'Babyschwimmen',waterplay:'Seen & Wasserspiel',climb:'Klettern',ice:'Eislaufen',smore:'Weitere Sportarten',museum:'Museen & Burgen',workshop:'Kinder-Workshops',books:'Bibliotheken & Geschichten',shows:'Shows & Konzerte',cinema:'Kino',xmas:'Weihnachten',carnival:'Fasching',markets:'Märkte & Traditionen',mall:'Einkaufszentren',
+  qp:'Schnellauswahl',qpH:'antippen, um nur das zu sehen, die meisten zuerst',map:'Karte'},
+ lb:{parents:'Puppelcher & Elteren',play:'Indoor-Spillen',out:'Natur & Déieren',water:'Waasser & Schwammen',sport:'Sport',culture:'Kultur & Bühn',season:'Fester & Saison',shopping:'Akafszentren',
+  playsess:'Spillgruppen',meet:'Elterentreffen',classes:'Coursen fir Puppelcher & Kleng',talks:'Virträg fir Elteren',indoor:'Indoor-Spillplazen',jump:'Trampolin & Aventure',games:'Bowling & Spiller',plmore:'Workshops & méi',playg:'Spillplazen & Parken',nature:'Natur & Spadséiergäng',farm:'Bauerenhaff & Déieren',pool:'Schwämmen',babyswim:'Puppelchersschwammen',waterplay:'Weieren & Waasserspill',climb:'Klammen',ice:'Schlittschong',smore:'Aner Sportaarten',museum:'Muséeën & Schlässer',workshop:'Kanner-Workshops',books:'Bibliothéiken & Geschichten',shows:'Shows & Concerten',cinema:'Kino',xmas:'Chrëschtdag',carnival:'Fuesend',markets:'Mäert & Traditiounen',mall:'Akafszentren',
+  qp:'Séier wielen',qpH:'dréck drop fir nëmmen dat ze gesinn, déi meeschten als éischt',map:'Kaart'},
+ zh:{parents:'婴儿与家长',play:'室内游乐',out:'户外与动物',water:'玩水与游泳',sport:'运动',culture:'文化与演出',season:'节日与季节活动',shopping:'购物中心',
+  playsess:'亲子游戏',meet:'家长聚会',classes:'婴幼儿课程',talks:'家长讲座',indoor:'室内游乐场',jump:'蹦床与探险',games:'保龄球与游戏',plmore:'工作坊等',playg:'游乐场与公园',nature:'自然与散步',farm:'农场与动物',pool:'游泳池',babyswim:'婴儿游泳',waterplay:'湖泊与戏水',climb:'攀岩',ice:'滑冰',smore:'其他运动',museum:'博物馆与城堡',workshop:'儿童工作坊',books:'图书馆与故事',shows:'演出与音乐会',cinema:'电影',xmas:'圣诞',carnival:'狂欢节',markets:'市集与传统',mall:'购物中心',
+  qp:'快速选择',qpH:'点一个只看这一类，数量多的在前',map:'地图'}};
+const SUBG={},SUBI={};GROUPS.forEach(([g,ss])=>ss.forEach(([k,i])=>{SUBG[k]=g;SUBI[k]=i}));
 function classify(x){
  const c=x.c0,s=(x.sub||'').toLowerCase(),tt=(x.t||'').toLowerCase(),d=(x.d||'').toLowerCase(),has=r=>r.test(tt);
  if(c==='swim')return s==='baby swimming'?'babyswim':'pool';
@@ -37,7 +53,7 @@ function classify(x){
 }
 ITEMS.forEach(x=>{if(!x.c0){x.c0=x.cat;x.sc=classify(x);x.cat=SUBG[x.sc]}});
 const CATS=GROUPS.map(g=>g[0]).filter(c=>ITEMS.some(x=>x.cat===c));
-const SUBS=GROUPS.flatMap(([g,,ss])=>ss.map(s=>s[0])).filter(k=>ITEMS.some(x=>x.sc===k));
+const SUBS=GROUPS.flatMap(([g,ss])=>ss.map(s=>s[0])).filter(k=>ITEMS.some(x=>x.sc===k));
 const subsOf=g=>SUBS.filter(k=>SUBG[k]===g);
 let CNT={};  // how many listings of each type match the other filters (shown next to each type)
 const TODAY=(()=>{const n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate());const min=new Date(2026,11,14);return t<min?min:t})();
@@ -516,7 +532,7 @@ for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.t
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.go');if(!a)return;const id=a.closest('[data-id]')?.dataset.id,x=id&&ITEMS.find(y=>String(y.id)===id);
  gc((x&&x.kind==='place'?'website':'event-page')+'/'+(id||'?'),(x?x.t+' → ':'')+a.href)},true);
 /* Save my view / My saved view / Reset to default: kept in this browser only (localStorage), no account or database */
-function applyView(o){o=Object.assign({},o);const pg=!!o.pg;delete o.pg;Object.assign(st,JSON.parse(JSON.stringify(o)),{sel:null,all:false});pgSet(pg);st.pg=pg;
+function applyView(o){o=Object.assign({},o);const pg=!!o.pg;delete o.pg;Object.assign(st,JSON.parse(JSON.stringify(o)),{sel:null,all:false});st.off=(st.off||[]).filter(c=>SUBS.includes(c));pgSet(pg);st.pg=pg;
  const a=$('addr');if(a)a.value='';render();refit()}
 $('vSave').addEventListener('click',()=>{const o={};VIEWK.forEach(k=>o[k]=st[k]);try{localStorage.setItem('lwk4view',JSON.stringify(o))}catch(e){}
  const b=$('vSave');b.dataset.flash=1;b.textContent=t('vSaved');setTimeout(()=>{delete b.dataset.flash;words()},1600);words()});
@@ -539,50 +555,26 @@ $('addr').addEventListener('blur',()=>setTimeout(()=>{$('addrL').hidden=true},15
 $('addrF').addEventListener('submit',e=>{e.preventDefault();const q=$('addr').value.trim();if(!q)return;clearTimeout(geoT);
  geoSearch(q).then(r=>{if(!r.length)throw 0;if(r.length>1&&r[0].p.countrycode===r[1].p.countrycode&&geoLabel(r[0].p).split(',')[0]===geoLabel(r[1].p).split(',')[0]&&geoLabel(r[0].p)!==geoLabel(r[1].p)){geoShow();return}geoPick(r[0])})
  .catch(()=>{$('addr').classList.add('bad');$('addr').value='';$('addr').placeholder=t('notF')})});
-/* ---------- categories picker (three prototype styles: ?cats=a | b | c) ---------- */
-const catUI={tray:null,open:false,exp:new Set(['water'])};
-const gName=g=>GROUPS.find(x=>x[0]===g)[1];
+/* ---------- categories: group chips plus a one-line "Quick pick" strip of types ---------- */
+const cn=k=>(CATN[st.lang]||CATN.en)[k]??CATN.en[k];
 const gState=g=>{const ss=subsOf(g),n=ss.filter(k=>!st.off.includes(k)).length;return n===ss.length?'on':n?'mixed':'off'};
-const gCnt=g=>subsOf(g).reduce((a,k)=>a+(CNT[k]||0),0);
-const cnt=n=>'<b class="n">'+n+'</b>';
-const subBtn=(k,cls)=>'<button type="button" class="'+(cls||'sb')+(CNT[k]?'':' z')+'" data-s="'+k+'" aria-pressed="'+!st.off.includes(k)+'"><span class="em">'+SUBI[k].i+'</span>'+esc(SUBI[k].n)+cnt(CNT[k]||0)+'</button>';
-const pgBtn=cls=>'<button type="button" class="'+(cls||'sb')+'" data-c="pg" aria-pressed="'+!!st.pg+'"><span class="em">📍</span>'+esc(pgt(4))+' <small>(map)</small></button>';
-const allBtns='<button type="button" class="ca" data-all="1">'+esc(t('selAll'))+'</button><button type="button" class="ca" data-all="0">'+esc(t('selNone'))+'</button>';
 function renderCats(){
- const el=$('cats');el.className='cats cv-'+CAT_UI;let h='';
- if(CAT_UI==='b'){
-  const on=SUBS.filter(k=>!st.off.includes(k)).length,gOn=CATS.filter(g=>gState(g)!=='off').length;
-  h='<button type="button" class="bsum" data-pop="1" aria-expanded="'+catUI.open+'"><span class="dots">'+CATS.map(g=>'<i style="--c:'+COL[g]+'" class="'+gState(g)+'"></i>').join('')+'</span><span>'+(on===SUBS.length?'All '+SUBS.length+' types':gOn+' of '+CATS.length+' groups · '+on+' of '+SUBS.length+' types')+'</span><span class="cv">'+(catUI.open?'▴':'▾')+'</span></button>';
-  if(catUI.open){h+='<div class="blist"><div class="bhd">'+allBtns+'<span class="tip">Tip: “only” shows just that</span></div>';
-   for(const g of CATS){const s=gState(g),x=catUI.exp.has(g);
-    h+='<div class="brow g" style="--c:'+COL[g]+'"><button type="button" class="chk" data-g="'+g+'" aria-pressed="'+(s==='on'?'true':s==='mixed'?'mixed':'false')+'"><i></i><span>'+esc(gName(g))+'</span></button>'+cnt(gCnt(g))+'<button type="button" class="only" data-only="'+g+'">only</button>'+(subsOf(g).length>1||g==='out'?'<button type="button" class="exp" data-exp="'+g+'" aria-expanded="'+x+'">'+(x?'▴':'▾')+'</button>':'<span class="exp"></span>')+'</div>';
-    if(x&&(subsOf(g).length>1||g==='out')){for(const k of subsOf(g))h+='<div class="brow s'+(CNT[k]?'':' z')+'" style="--c:'+COL[g]+'"><button type="button" class="chk" data-s="'+k+'" aria-pressed="'+!st.off.includes(k)+'"><i></i><span class="em">'+SUBI[k].i+'</span><span>'+esc(SUBI[k].n)+'</span></button>'+cnt(CNT[k]||0)+'<button type="button" class="only" data-only="'+k+'">only</button><span class="exp"></span></div>';
-     if(g==='out')h+='<div class="brow s" style="--c:#2e9e5b"><button type="button" class="chk" data-c="pg" aria-pressed="'+!!st.pg+'"><i></i><span class="em">📍</span><span>'+esc(pgt(4))+' <small>(map layer)</small></span></button><span class="n"></span><span class="only"></span><span class="exp"></span></div>'}}
-   h+='</div>'}
- }else if(CAT_UI==='c'){
-  h=allBtns+CATS.map(g=>{const s=gState(g);return '<button type="button" class="gc '+s+'" data-g="'+g+'" aria-pressed="'+(s!=='off')+'"><i style="--c:'+COL[g]+'"></i>'+esc(gName(g))+'</button>'}).join('');
-  const all=SUBS.every(k=>!st.off.includes(k)),qs=SUBS.filter(k=>CNT[k]||!st.off.includes(k)&&!all).sort((x,y)=>(!all&&!st.off.includes(y))-(!all&&!st.off.includes(x))||(CNT[y]||0)-(CNT[x]||0));
-  h+='<div class="qp"><span class="tl">Quick pick <small>· tap one to see just that, busiest first</small></span><div class="qs">'+qs.map(k=>'<button type="button" class="tile" data-q="'+k+'" aria-pressed="'+(!all&&!st.off.includes(k))+'" style="--c:'+COL[SUBG[k]]+'"><span class="em">'+SUBI[k].i+'</span>'+esc(SUBI[k].n)+cnt(CNT[k]||0)+'</button>').join('')+'</div></div>';
- }else{
-  h=allBtns;
-  for(const g of CATS){const s=gState(g),ss=subsOf(g),multi=ss.length>1||g==='out',on=ss.filter(k=>!st.off.includes(k)).length;
-   h+='<span class="gch '+s+(catUI.tray===g?' open':'')+'" style="--c:'+COL[g]+'"><button type="button" data-g="'+g+'" aria-pressed="'+(s!=='off')+'"><i></i>'+esc(gName(g))+(s==='mixed'?'<small>'+on+'/'+ss.length+'</small>':'')+'</button>'+(multi?'<button type="button" class="car" data-tray="'+g+'" aria-expanded="'+(catUI.tray===g)+'" aria-label="Choose types">'+(catUI.tray===g?'▴':'▾')+'</button>':'')+'</span>'}
-  if(catUI.tray){const g=catUI.tray;h+='<div class="tray" style="--c:'+COL[g]+'"><span class="tl">'+esc(gName(g))+':</span>'+subsOf(g).map(k=>subBtn(k)).join('')+(g==='out'?pgBtn():'')+'</div>'}
- }
- el.innerHTML=h;
- $('legend').innerHTML=CATS.map(c=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(gName(c))+'</span>').join('');
+ const all=SUBS.every(k=>!st.off.includes(k));
+ const qs=SUBS.filter(k=>CNT[k]||(!all&&!st.off.includes(k))).sort((x,y)=>(!all&&!st.off.includes(y))-(!all&&!st.off.includes(x))||(CNT[y]||0)-(CNT[x]||0));  // picked first, then busiest; empty types left out
+ $('cats').innerHTML='<button type="button" class="ca" data-all="1">'+esc(t('selAll'))+'</button><button type="button" class="ca" data-all="0">'+esc(t('selNone'))+'</button>'
+  +CATS.map(g=>{const s=gState(g);return '<button type="button" class="gc '+s+'" data-g="'+g+'" aria-pressed="'+(s!=='off')+'"><i style="--c:'+COL[g]+'"></i>'+esc(cn(g))+'</button>'}).join('')
+  +'<button type="button" data-c="pg" aria-pressed="'+!!st.pg+'"><i style="--c:#2e9e5b"></i>'+esc(pgt(4))+' <small>('+esc(cn('map'))+')</small></button>'
+  +'<div class="qp"><span class="tl">'+esc(cn('qp'))+' <small>· '+esc(cn('qpH'))+'</small></span><div class="qs">'+qs.map(k=>'<button type="button" class="tile" data-q="'+k+'" aria-pressed="'+(!all&&!st.off.includes(k))+'" style="--c:'+COL[SUBG[k]]+'"><span class="em">'+SUBI[k]+'</span>'+esc(cn(k))+'<b class="n">'+(CNT[k]||0)+'</b></button>').join('')+'</div></div>';
+ $('legend').innerHTML=CATS.map(c=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(cn(c))+'</span>').join('');
 }
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.pop){catUI.open=!catUI.open;renderCats();return}
- if(d.tray){catUI.tray=catUI.tray===d.tray?null:d.tray;renderCats();return}
- if(d.exp){catUI.exp.has(d.exp)?catUI.exp.delete(d.exp):catUI.exp.add(d.exp);renderCats();return}
  if(d.all){st.off=d.all==='1'?[]:SUBS.slice();pgSet(d.all==='1');render();return}
  if(d.c==='pg'){pgSet(!st.pg);render();return}
- if(d.only){const keep=SUBG[d.only]?[d.only]:subsOf(d.only);st.off=SUBS.filter(k=>!keep.includes(k));render();return}
- if(d.g){const ss=subsOf(d.g),turnOn=gState(d.g)!=='on';st.off=st.off.filter(k=>!ss.includes(k));if(!turnOn)st.off=st.off.concat(ss);
-  if(CAT_UI==='a'&&turnOn&&(ss.length>1||d.g==='out'))catUI.tray=d.g;render();return}
- if(d.q){const all=SUBS.every(k=>!st.off.includes(k));if(all)st.off=SUBS.filter(k=>k!==d.q);else{st.off=st.off.includes(d.q)?st.off.filter(x=>x!==d.q):st.off.concat(d.q);if(st.off.length===SUBS.length)st.off=[]}render();return}
- if(d.s){st.off=st.off.includes(d.s)?st.off.filter(x=>x!==d.s):st.off.concat(d.s);render()}});
+ if(d.q){  // first tap shows only that type; later taps add or remove types; nothing left means everything again
+  if(SUBS.every(k=>!st.off.includes(k)))st.off=SUBS.filter(k=>k!==d.q);
+  else{st.off=st.off.includes(d.q)?st.off.filter(x=>x!==d.q):st.off.concat(d.q);if(st.off.length===SUBS.length)st.off=[]}
+  render();return}
+ if(d.g){const ss=subsOf(d.g),on=gState(d.g)!=='on';st.off=st.off.filter(k=>!ss.includes(k));if(!on)st.off=st.off.concat(ss);render()}});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}});
 $('cards').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)selCard(c.dataset.id)}});
