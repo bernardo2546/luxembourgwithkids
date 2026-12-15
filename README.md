@@ -15,6 +15,8 @@ The site is static and is deployed to GitHub Pages from the `site/` folder by `.
 | `site/tiles/*.pmtiles` | Basemap vector tiles (Overture Maps / OpenStreetMap), read with HTTP range requests |
 | `site/fonts/` | Map label glyphs |
 | `site/lib/` | MapLibre GL and PMTiles libraries |
+| `data/sources-registry.json` | Every source a sweep must check: URLs, fetch route and fallbacks, cadence, `src` values and id prefixes, last item count |
+| `data/sweep-reports/` | One coverage report per sweep (`<date>.md`), made by `tools/sweep_report.py` |
 | `data/crawl/` | Raw crawl of 14 Dec 2026 (396 events and places, 1,598 playgrounds), not yet shown on the site |
 
 ## Listing item shape (`site/data/listings.json`)
@@ -41,3 +43,19 @@ npx http-server site -p 8080
 
 - `tools/merge_site_data.py <export dir> [keep ids...]` merges a crawl export (listings.json, photos-add.json, logos-add.json) into `site/data/`.
 - `tools/port_mockup_app.py <mock-up app.js> site/app.js` converts the design mock-up's app.js to the live site's (PMTiles loading, Sources link, extra categories, image fallbacks).
+
+## Source sweeps
+
+Every sweep checks every source in `data/sources-registry.json` that is due for its cadence
+(daily: event agendas; monthly: all active sources; quarterly: also parks, the playground layer
+and the checked-but-unused sources). After crawling, write a run file (format in the docstring of
+`tools/sweep_report.py`), then:
+
+```
+python3 tools/sweep_report.py /mnt/project-files/data/sweep-runs/<date>.json        # report, before merging
+python3 tools/add_site_items.py <new items.json>                                    # merge new items
+python3 tools/sweep_report.py /mnt/project-files/data/sweep-runs/<date>.json --update-registry
+```
+
+The report flags any source that was not checked, failed, returned 0 or dropped by more than half,
+plus blocked ids, unclaimed items and likely duplicates. New items take their source's id prefix.
