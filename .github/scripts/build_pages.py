@@ -1,0 +1,723 @@
+#!/usr/bin/env python3
+"""Build crawlable browse pages from site/data/listings.json.
+
+The map app needs JavaScript, so search engines and AI assistants see little of it. This script writes
+plain HTML pages in English, French, German and Luxembourgish:
+
+  <lang>/                      hub: things to do with kids in Luxembourg
+  <lang>/<category>/           one page per kind of activity
+  <lang>/<list>/               this weekend, rainy day, free, babies and toddlers, outdoors
+  <lang>/town/<town>/          one page per town with at least 3 listings
+  <lang>/a/<activity>/         one page per place or upcoming event, with schema.org JSON-LD
+
+plus sitemap.xml, llms.txt and card thumbnails in img/t/. It only shows what the data says: missing
+facts are left out, never filled in. Run at deploy (see .github/workflows/pages.yml) and daily, so
+past events drop off and "this weekend" stays current.
+
+Usage: python3 .github/scripts/build_pages.py site
+Env: LWK_UPD (unix time of last data update, optional), LWK_V (cache-busting version, optional)
+"""
+import base64, datetime as dt, html, json, os, re, shutil, sys, unicodedata
+from collections import Counter, defaultdict
+
+SITE = sys.argv[1] if len(sys.argv) > 1 else 'site'
+try:
+    from zoneinfo import ZoneInfo
+    TZ = ZoneInfo('Europe/Luxembourg')
+except Exception:  # no tz database: fall back to CET
+    TZ = dt.timezone(dt.timedelta(hours=1))
+NOW = dt.datetime.now(TZ)
+TODAY = NOW.date()
+DOMAIN = (open(os.path.join(SITE, 'CNAME')).read().strip() if os.path.exists(os.path.join(SITE, 'CNAME')) else 'luxembourgwithkids.lu')
+BASE = 'https://' + DOMAIN + '/'
+V = os.environ.get('LWK_V', '')[:7]
+try:
+    UPD = dt.datetime.fromtimestamp(int(os.environ.get('LWK_UPD', '')), TZ).date()
+except ValueError:
+    UPD = TODAY
+LANGS = ['en', 'fr', 'de', 'lb']
+HREFLANG = {'en': 'en', 'fr': 'fr', 'de': 'de', 'lb': 'lb'}
+GEN_DIRS = LANGS + [os.path.join('img', 't')]
+
+ITEMS = json.load(open(os.path.join(SITE, 'data', 'listings.json'), encoding='utf-8'))
+PHOTOS = json.load(open(os.path.join(SITE, 'data', 'photos.json'), encoding='utf-8')) if os.path.exists(os.path.join(SITE, 'data', 'photos.json')) else {}
+TR = {}
+for l in LANGS[1:]:
+    p = os.path.join(SITE, 'data', 'i18n', l + '.json')
+    TR[l] = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
+# ---------------------------------------------------------------- words
+CAT = {  # data category -> colour, slug and name per language
+ 'parents': ('#e5508f', {'en': ('playgroups-baby-classes', 'Playgroups, baby classes and parent meetups'),
+                         'fr': ('groupes-de-jeu-cours-bebe', 'Groupes de jeu, cours bébé et rencontres de parents'),
+                         'de': ('spielgruppen-babykurse', 'Spielgruppen, Babykurse und Elterntreffs'),
+                         'lb': ('spillgruppen-bebeecoursen', 'Spillgruppen, Bëbeecoursen an Elterentreffen')}),
+ 'play': ('#f08a24', {'en': ('indoor-play', 'Indoor play centres and trampoline parks'),
+                      'fr': ('aires-de-jeux-couvertes', 'Aires de jeux couvertes et trampolines'),
+                      'de': ('indoor-spielplaetze', 'Indoor-Spielplätze und Trampolinparks'),
+                      'lb': ('indoor-spillplazen', 'Indoor-Spillplazen an Trampolinsparken')}),
+ 'animals': ('#2f8a50', {'en': ('parks-playgrounds-farms', 'Parks, playgrounds, farms and nature'),
+                         'fr': ('parcs-aires-de-jeux-fermes', 'Parcs, aires de jeux, fermes et nature'),
+                         'de': ('parks-spielplaetze-bauernhoefe', 'Parks, Spielplätze, Bauernhöfe und Natur'),
+                         'lb': ('parken-spillplazen-bauerenhaff', 'Parken, Spillplazen, Bauerenhäff an Natur')}),
+ 'museum': ('#7b61e0', {'en': ('museums', 'Museums and workshops for kids'),
+                        'fr': ('musees', 'Musées et ateliers pour enfants'),
+                        'de': ('museen', 'Museen und Workshops für Kinder'),
+                        'lb': ('museeen', 'Muséeën an Atelieren fir Kanner')}),
+ 'music': ('#7b61e0', {'en': ('shows-concerts', 'Shows, concerts and cinema for kids'),
+                       'fr': ('spectacles-concerts', 'Spectacles, concerts et cinéma pour enfants'),
+                       'de': ('theater-konzerte', 'Theater, Konzerte und Kino für Kinder'),
+                       'lb': ('spektakelen-concerten', 'Spektakelen, Concerten a Kino fir Kanner')}),
+ 'library': ('#7b61e0', {'en': ('libraries-story-time', 'Libraries and story time'),
+                         'fr': ('bibliotheques', 'Bibliothèques et heures du conte'),
+                         'de': ('bibliotheken', 'Bibliotheken und Vorlesestunden'),
+                         'lb': ('bibliothéiken', 'Bibliothéiken a Geschichtestonnen')}),
+ 'xmas': ('#7b61e0', {'en': ('christmas-markets', 'Christmas markets and winter fun'),
+                      'fr': ('marches-de-noel', 'Marchés de Noël et animations d’hiver'),
+                      'de': ('weihnachtsmaerkte', 'Weihnachtsmärkte und Winterspaß'),
+                      'lb': ('chreschtmaert', 'Chrëschtmäert a Wanterspaass')}),
+ 'party': ('#7b61e0', {'en': ('carnival-festivals', 'Carnival and family festivals'),
+                       'fr': ('carnaval-fetes', 'Carnaval et fêtes familiales'),
+                       'de': ('karneval-feste', 'Karneval und Familienfeste'),
+                       'lb': ('fuesent-fester', 'Fuesent a Familljefester')}),
+ 'fair': ('#7b61e0', {'en': ('fairs-flea-markets', 'Fairs and flea markets'),
+                      'fr': ('foires-brocantes', 'Foires et brocantes'),
+                      'de': ('messen-floh-maerkte', 'Messen und Flohmärkte'),
+                      'lb': ('foiren-flomaert', 'Foiren a Flomaarten')}),
+ 'swim': ('#0a96d6', {'en': ('swimming-pools', 'Swimming pools and baby swimming'),
+                      'fr': ('piscines', 'Piscines et bébés nageurs'),
+                      'de': ('schwimmbaeder', 'Schwimmbäder und Babyschwimmen'),
+                      'lb': ('schwemmen', 'Schwämme a Bëbeeschwammen')}),
+ 'sport': ('#0a96d6', {'en': ('climbing-sport', 'Climbing, ice rinks and sport'),
+                       'fr': ('escalade-sport', 'Escalade, patinoires et sport'),
+                       'de': ('klettern-sport', 'Klettern, Eislaufen und Sport'),
+                       'lb': ('kloteren-sport', 'Kloteren, Äispisten a Sport')}),
+ 'shopping': ('#5c6b7a', {'en': ('shopping-centres', 'Shopping centres'),
+                          'fr': ('centres-commerciaux', 'Centres commerciaux'),
+                          'de': ('einkaufszentren', 'Einkaufszentren'),
+                          'lb': ('akafszentren', 'Akafszentren')}),
+}
+CAT_ORDER = ['parents', 'play', 'swim', 'animals', 'museum', 'music', 'library', 'sport', 'xmas', 'party', 'fair', 'shopping']
+LISTS = {  # id -> slug and name per language
+ 'weekend': {'en': ('this-weekend', 'Things to do with kids this weekend'), 'fr': ('ce-week-end', 'Que faire avec les enfants ce week-end'),
+             'de': ('dieses-wochenende', 'Was mit Kindern am Wochenende machen'), 'lb': ('dese-weekend', 'Wat mat Kanner dëse Weekend maachen')},
+ 'rainy': {'en': ('rainy-day-indoor', 'Rainy day: indoor things to do with kids'), 'fr': ('jour-de-pluie', 'Jour de pluie : activités en intérieur avec les enfants'),
+           'de': ('regentag-drinnen', 'Regentag: drinnen mit Kindern'), 'lb': ('reendag-bannen', 'Reendag: bannen mat Kanner')},
+ 'free': {'en': ('free', 'Free things to do with kids'), 'fr': ('gratuit', 'Sorties gratuites avec les enfants'),
+          'de': ('kostenlos', 'Kostenlos mit Kindern unterwegs'), 'lb': ('gratis', 'Gratis mat Kanner ënnerwee')},
+ 'babies': {'en': ('babies-toddlers', 'Activities for babies and toddlers'), 'fr': ('bebes-tout-petits', 'Activités pour bébés et tout-petits'),
+            'de': ('babys-kleinkinder', 'Aktivitäten für Babys und Kleinkinder'), 'lb': ('bebeeen-kleng-kanner', 'Aktivitéite fir Bëbeeën a kleng Kanner')},
+ 'outdoors': {'en': ('outdoors', 'Outdoor ideas with kids'), 'fr': ('plein-air', 'Idées en plein air avec les enfants'),
+              'de': ('draussen', 'Draußen mit Kindern'), 'lb': ('dobaussen', 'Dobaussen mat Kanner')},
+}
+LIST_ORDER = ['weekend', 'rainy', 'free', 'babies', 'outdoors']
+LUXCITY = {'en': 'Luxembourg City', 'fr': 'Luxembourg-Ville', 'de': 'Luxemburg-Stadt', 'lb': 'Stad Lëtzebuerg'}
+COUNTRY = {'DE': {'en': 'Germany', 'fr': 'Allemagne', 'de': 'Deutschland', 'lb': 'Däitschland'},
+           'BE': {'en': 'Belgium', 'fr': 'Belgique', 'de': 'Belgien', 'lb': 'Belsch'},
+           'FR': {'en': 'France', 'fr': 'France', 'de': 'Frankreich', 'lb': 'Frankräich'}}
+WD = {'en': 'Mon Tue Wed Thu Fri Sat Sun', 'fr': 'lun. mar. mer. jeu. ven. sam. dim.', 'de': 'Mo. Di. Mi. Do. Fr. Sa. So.', 'lb': 'Méi. Dën. Mët. Don. Fre. Sam. Son.'}
+WDL = {'en': 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday', 'fr': 'lundi mardi mercredi jeudi vendredi samedi dimanche',
+       'de': 'Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag', 'lb': 'Méindeg Dënschdeg Mëttwoch Donneschdeg Freideg Samschdeg Sonndeg'}
+MO = {'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec', 'fr': 'janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.',
+      'de': 'Jan. Feb. März Apr. Mai Juni Juli Aug. Sep. Okt. Nov. Dez.', 'lb': 'Jan. Feb. Mäe. Abr. Mee Juni Juli Aug. Sep. Okt. Nov. Dez.'}
+MOL = {'en': 'January February March April May June July August September October November December',
+       'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre',
+       'de': 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember',
+       'lb': 'Januar Februar Mäerz Abrëll Mee Juni Juli August September Oktober November Dezember'}
+
+S = {
+ 'en': dict(brand='Luxembourg with kids', home='Things to do with kids', hubT='Things to do with kids in Luxembourg',
+   hubD='Family outings in Luxembourg for babies, toddlers and children: {p} places and {e} events in the next 30 days, from playgroups and swimming pools to museums, farms and Christmas markets. Updated {d}.',
+   hubL='{p} places to go and {e} family events in the next 30 days, from playgroups and baby swimming to museums, farms and Christmas markets. Every listing links to its official page.',
+   openMap='Open the map', onMap='Show on the map with travel time from home', upd='Updated {d}', updL='Listings updated {d}',
+   wk='This weekend', byType='Browse by type of activity', ideas='Ideas for every day', byTown='Browse by town', faq='Questions parents ask',
+   evs='Upcoming events', pls='Places to go', allOnMap='See everything on the map, filtered by your child’s age and how far you want to travel.',
+   when='When', where='Where', price='Price', age='Age', type='Type', hours='Opening hours', dates='Dates', more='and {n} more dates', org='Organiser',
+   ein='Indoor', eout='Outdoor', page='Official event page', site='Official website', check='Always check the official page before you go: times and prices can change.',
+   allAges='All ages', mos='months', yrs='years', to='to', plus='and up', every='every', moreIn='More: {x}', moreTown='More in {x}', places='places', events='events',
+   catT='{x} in Luxembourg', catD='{x} for families in Luxembourg: {n} places and upcoming events with dates, prices and ages. Updated {d}.',
+   townT='Things to do with kids in {x}', townD='Family activities in {x}: {n} places and upcoming events with dates, prices and ages. Updated {d}.',
+   listD='{x} in Luxembourg: {n} ideas with dates, prices and ages. Updated {d}.', actD='{t} in {town}: {when}. {price}. Ages {age}.',
+   wkL='Saturday and Sunday, {r}. Events first, then places that are open at the weekend.', wkLsun='Today, {r}. Events first, then places that are open today.',
+   alsoOpen='Also open', noEv='No events listed for these dates yet.', rainyL='Indoor places and indoor events in the next two weeks.',
+   freeL='Free places and free events in the next 30 days. Some need registration: check the official page.', babiesL='Events and places made for children under 6, many from birth, in the next 30 days.',
+   outL='Parks, playgrounds, farms and outdoor events in the next 30 days.', foot='Listings come from public event agendas and official venue websites; always check the official page before you go.',
+   legal='Legal notice', privacy='Privacy', langName='English',
+   q1='What can we do with kids in Luxembourg this weekend?', a1='{r}: {n} family events are listed, for example {ex}. Indoor play centres, pools and museums are open too.',
+   a1none='No family events are listed for {r} yet. Indoor play centres, pools and museums are open: see the lists below.',
+   q2='Where can children play indoors on a rainy day in Luxembourg?', a2='Indoor play centres and trampoline parks such as {ex}, plus {sw} swimming pools and {mu} museums. See the rainy day list.',
+   q3='What is free for kids in Luxembourg?', a3='{n} free places and events are listed in the next 30 days, for example {ex}. Some need registration.',
+   q4='What can I do with a baby or toddler in Luxembourg?', a4='{n} playgroups, baby classes and parent meetups are listed in the next 30 days, for example {ex}. Most parks, pools and museums welcome babies too.',
+   q5='How up to date are these listings?', a5='The pages are rebuilt every day and past events drop off automatically. Listings were last updated on {d}. Always check the official page before you go.'),
+ 'fr': dict(brand='Luxembourg with kids', home='Sorties en famille', hubT='Que faire avec des enfants au Luxembourg',
+   hubD='Sorties en famille au Luxembourg pour bébés, tout-petits et enfants : {p} lieux et {e} événements dans les 30 prochains jours, des groupes de jeu et piscines aux musées, fermes et marchés de Noël. Mis à jour le {d}.',
+   hubL='{p} lieux à visiter et {e} événements en famille dans les 30 prochains jours, des groupes de jeu et bébés nageurs aux musées, fermes et marchés de Noël. Chaque fiche renvoie à sa page officielle.',
+   openMap='Ouvrir la carte', onMap='Voir sur la carte avec le temps de trajet', upd='Mis à jour le {d}', updL='Fiches mises à jour le {d}',
+   wk='Ce week-end', byType='Par type d’activité', ideas='Idées pour tous les jours', byTown='Par commune', faq='Questions des parents',
+   evs='Événements à venir', pls='Lieux à visiter', allOnMap='Tout voir sur la carte, filtré selon l’âge de votre enfant et la distance.',
+   when='Quand', where='Où', price='Prix', age='Âge', type='Type', hours='Horaires', dates='Dates', more='et {n} autres dates', org='Organisateur',
+   ein='Intérieur', eout='Extérieur', page='Page officielle de l’événement', site='Site officiel', check='Vérifiez toujours la page officielle avant de partir : horaires et prix peuvent changer.',
+   allAges='Tous âges', mos='mois', yrs='ans', to='à', plus='et plus', every='chaque', moreIn='Plus : {x}', moreTown='Plus à {x}', places='lieux', events='événements',
+   catT='{x} au Luxembourg', catD='{x} en famille au Luxembourg : {n} lieux et événements avec dates, prix et âges. Mis à jour le {d}.',
+   townT='Que faire avec des enfants à {x}', townD='Activités en famille à {x} : {n} lieux et événements avec dates, prix et âges. Mis à jour le {d}.',
+   listD='{x} au Luxembourg : {n} idées avec dates, prix et âges. Mis à jour le {d}.', actD='{t} à {town} : {when}. {price}. Âge : {age}.',
+   wkL='Samedi et dimanche, {r}. Les événements d’abord, puis les lieux ouverts le week-end.', wkLsun='Aujourd’hui, {r}. Les événements d’abord, puis les lieux ouverts aujourd’hui.',
+   alsoOpen='Également ouverts', noEv='Aucun événement annoncé pour ces dates pour l’instant.', rainyL='Lieux couverts et événements en intérieur dans les deux prochaines semaines.',
+   freeL='Lieux et événements gratuits dans les 30 prochains jours. Certains demandent une inscription : voir la page officielle.', babiesL='Événements et lieux pensés pour les moins de 6 ans, souvent dès la naissance, dans les 30 prochains jours.',
+   outL='Parcs, aires de jeux, fermes et événements en plein air dans les 30 prochains jours.', foot='Les fiches proviennent d’agendas publics et des sites officiels des lieux ; vérifiez toujours la page officielle avant de partir.',
+   legal='Mentions légales', privacy='Confidentialité', langName='Français',
+   q1='Que faire avec des enfants au Luxembourg ce week-end ?', a1='{r} : {n} événements en famille sont annoncés, par exemple {ex}. Les aires de jeux couvertes, piscines et musées sont aussi ouverts.',
+   a1none='Aucun événement en famille n’est encore annoncé pour {r}. Aires de jeux couvertes, piscines et musées sont ouverts : voir les listes ci-dessous.',
+   q2='Où jouer en intérieur avec des enfants quand il pleut au Luxembourg ?', a2='Aires de jeux couvertes et trampolines comme {ex}, ainsi que {sw} piscines et {mu} musées. Voir la liste jour de pluie.',
+   q3='Que faire gratuitement avec des enfants au Luxembourg ?', a3='{n} lieux et événements gratuits sont annoncés dans les 30 prochains jours, par exemple {ex}. Certains demandent une inscription.',
+   q4='Que faire avec un bébé ou un tout-petit au Luxembourg ?', a4='{n} groupes de jeu, cours bébé et rencontres de parents sont annoncés dans les 30 prochains jours, par exemple {ex}. La plupart des parcs, piscines et musées accueillent aussi les bébés.',
+   q5='Ces informations sont-elles à jour ?', a5='Les pages sont régénérées chaque jour et les événements passés disparaissent automatiquement. Dernière mise à jour des fiches : {d}. Vérifiez toujours la page officielle avant de partir.'),
+ 'de': dict(brand='Luxembourg with kids', home='Ausflüge mit Kindern', hubT='Was mit Kindern in Luxemburg unternehmen',
+   hubD='Familienausflüge in Luxemburg für Babys, Kleinkinder und Kinder: {p} Orte und {e} Veranstaltungen in den nächsten 30 Tagen, von Spielgruppen und Schwimmbädern bis zu Museen, Bauernhöfen und Weihnachtsmärkten. Aktualisiert am {d}.',
+   hubL='{p} Ausflugsziele und {e} Familienveranstaltungen in den nächsten 30 Tagen, von Spielgruppen und Babyschwimmen bis zu Museen, Bauernhöfen und Weihnachtsmärkten. Jeder Eintrag verlinkt die offizielle Seite.',
+   openMap='Karte öffnen', onMap='Auf der Karte zeigen, mit Fahrzeit ab Zuhause', upd='Aktualisiert am {d}', updL='Einträge aktualisiert am {d}',
+   wk='Dieses Wochenende', byType='Nach Art der Aktivität', ideas='Ideen für jeden Tag', byTown='Nach Ort', faq='Häufige Fragen von Eltern',
+   evs='Kommende Veranstaltungen', pls='Ausflugsziele', allOnMap='Alles auf der Karte sehen, gefiltert nach Alter deines Kindes und Fahrzeit.',
+   when='Wann', where='Wo', price='Preis', age='Alter', type='Art', hours='Öffnungszeiten', dates='Termine', more='und {n} weitere Termine', org='Veranstalter',
+   ein='Drinnen', eout='Draußen', page='Offizielle Veranstaltungsseite', site='Offizielle Webseite', check='Bitte vor dem Besuch immer die offizielle Seite prüfen: Zeiten und Preise können sich ändern.',
+   allAges='Alle Altersgruppen', mos='Monate', yrs='Jahre', to='bis', plus='und älter', every='jeden', moreIn='Mehr: {x}', moreTown='Mehr in {x}', places='Orte', events='Veranstaltungen',
+   catT='{x} in Luxemburg', catD='{x} für Familien in Luxemburg: {n} Orte und Veranstaltungen mit Terminen, Preisen und Alter. Aktualisiert am {d}.',
+   townT='Mit Kindern in {x}', townD='Familienaktivitäten in {x}: {n} Orte und Veranstaltungen mit Terminen, Preisen und Alter. Aktualisiert am {d}.',
+   listD='{x} in Luxemburg: {n} Ideen mit Terminen, Preisen und Alter. Aktualisiert am {d}.', actD='{t} in {town}: {when}. {price}. Alter: {age}.',
+   wkL='Samstag und Sonntag, {r}. Zuerst Veranstaltungen, dann Orte, die am Wochenende geöffnet sind.', wkLsun='Heute, {r}. Zuerst Veranstaltungen, dann Orte, die heute geöffnet sind.',
+   alsoOpen='Auch geöffnet', noEv='Für diese Tage sind noch keine Veranstaltungen eingetragen.', rainyL='Indoor-Orte und Veranstaltungen drinnen in den nächsten zwei Wochen.',
+   freeL='Kostenlose Orte und Veranstaltungen in den nächsten 30 Tagen. Manche brauchen eine Anmeldung: siehe offizielle Seite.', babiesL='Veranstaltungen und Orte für Kinder unter 6 Jahren, oft ab Geburt, in den nächsten 30 Tagen.',
+   outL='Parks, Spielplätze, Bauernhöfe und Veranstaltungen draußen in den nächsten 30 Tagen.', foot='Die Einträge stammen aus öffentlichen Veranstaltungskalendern und offiziellen Websites der Orte; bitte vor dem Besuch immer die offizielle Seite prüfen.',
+   legal='Impressum', privacy='Datenschutz', langName='Deutsch',
+   q1='Was kann man dieses Wochenende mit Kindern in Luxemburg machen?', a1='{r}: {n} Familienveranstaltungen sind eingetragen, zum Beispiel {ex}. Indoor-Spielplätze, Schwimmbäder und Museen sind auch geöffnet.',
+   a1none='Für {r} sind noch keine Familienveranstaltungen eingetragen. Indoor-Spielplätze, Schwimmbäder und Museen sind geöffnet: siehe Listen unten.',
+   q2='Wo können Kinder in Luxemburg bei Regen drinnen spielen?', a2='Indoor-Spielplätze und Trampolinparks wie {ex}, dazu {sw} Schwimmbäder und {mu} Museen. Siehe die Regentag-Liste.',
+   q3='Was ist für Kinder in Luxemburg kostenlos?', a3='{n} kostenlose Orte und Veranstaltungen sind in den nächsten 30 Tagen eingetragen, zum Beispiel {ex}. Manche brauchen eine Anmeldung.',
+   q4='Was kann man mit Baby oder Kleinkind in Luxemburg machen?', a4='{n} Spielgruppen, Babykurse und Elterntreffs sind in den nächsten 30 Tagen eingetragen, zum Beispiel {ex}. Die meisten Parks, Schwimmbäder und Museen sind auch für Babys offen.',
+   q5='Wie aktuell sind die Einträge?', a5='Die Seiten werden täglich neu erstellt, vergangene Veranstaltungen fallen automatisch weg. Letzte Aktualisierung der Einträge: {d}. Bitte vor dem Besuch immer die offizielle Seite prüfen.'),
+ 'lb': dict(brand='Luxembourg with kids', home='Mat Kanner ënnerwee', hubT='Wat mat Kanner zu Lëtzebuerg maachen',
+   hubD='Ausflich mat der Famill zu Lëtzebuerg fir Bëbeeën, kleng Kanner a Kanner: {p} Plazen an {e} Evenementer an den nächsten 30 Deeg, vu Spillgruppen a Schwämmen bis Muséeën, Bauerenhäff a Chrëschtmäert. Aktualiséiert den {d}.',
+   hubL='{p} Plazen an {e} Familljenevenementer an den nächsten 30 Deeg, vu Spillgruppen a Bëbeeschwammen bis Muséeën, Bauerenhäff a Chrëschtmäert. All Agank verlinkt op seng offiziell Säit.',
+   openMap='Kaart opmaachen', onMap='Op der Kaart weisen, mat der Reeszäit vun doheem', upd='Aktualiséiert den {d}', updL='Agäng aktualiséiert den {d}',
+   wk='Dëse Weekend', byType='No Aart vun Aktivitéit', ideas='Iddie fir all Dag', byTown='No Uertschaft', faq='Froen, déi Elteren stellen',
+   evs='Nächst Evenementer', pls='Plazen', allOnMap='Alles op der Kaart gesinn, gefiltert nom Alter vun dengem Kand an der Reeszäit.',
+   when='Wéini', where='Wou', price='Präis', age='Alter', type='Aart', hours='Öffnungszäiten', dates='Datumer', more='an {n} aner Datumer', org='Organisateur',
+   ein='Bannen', eout='Dobaussen', page='Offiziell Säit vum Evenement', site='Offiziell Websäit', check='Kuckt ëmmer op déi offiziell Säit, ier Dir lass gitt: Zäiten a Präisser kënne sech änneren.',
+   allAges='All Alter', mos='Méint', yrs='Joer', to='bis', plus='a méi', every='all', moreIn='Méi: {x}', moreTown='Méi zu {x}', places='Plazen', events='Evenementer',
+   catT='{x} zu Lëtzebuerg', catD='{x} fir Famillen zu Lëtzebuerg: {n} Plazen an Evenementer mat Datumer, Präisser an Alter. Aktualiséiert den {d}.',
+   townT='Mat Kanner zu {x}', townD='Aktivitéite fir Famillen zu {x}: {n} Plazen an Evenementer mat Datumer, Präisser an Alter. Aktualiséiert den {d}.',
+   listD='{x} zu Lëtzebuerg: {n} Iddien mat Datumer, Präisser an Alter. Aktualiséiert den {d}.', actD='{t} zu {town}: {when}. {price}. Alter: {age}.',
+   wkL='Samschdeg a Sonndeg, {r}. Fir d’éischt Evenementer, duerno Plazen, déi um Weekend op sinn.', wkLsun='Haut, {r}. Fir d’éischt Evenementer, duerno Plazen, déi haut op sinn.',
+   alsoOpen='Och op', noEv='Fir dës Deeg sinn nach keng Evenementer agedroen.', rainyL='Plazen a Evenementer bannen an den nächsten zwou Wochen.',
+   freeL='Gratis Plazen an Evenementer an den nächsten 30 Deeg. Verschiddener brauchen eng Umeldung: kuckt déi offiziell Säit.', babiesL='Evenementer a Plaze fir Kanner ënner 6 Joer, dacks vun der Gebuert un, an den nächsten 30 Deeg.',
+   outL='Parken, Spillplazen, Bauerenhäff an Evenementer dobaussen an den nächsten 30 Deeg.', foot='D’Agäng kommen aus ëffentlechen Agendaen an offiziellen Websäite vun de Plazen; kuckt ëmmer op déi offiziell Säit, ier Dir lass gitt.',
+   legal='Impressum', privacy='Dateschutz', langName='Lëtzebuergesch',
+   q1='Wat kann ee mat Kanner dëse Weekend zu Lëtzebuerg maachen?', a1='{r}: {n} Familljenevenementer sinn agedroen, zum Beispill {ex}. Indoor-Spillplazen, Schwämmen a Muséeën sinn och op.',
+   a1none='Fir {r} sinn nach keng Familljenevenementer agedroen. Indoor-Spillplazen, Schwämmen a Muséeën sinn op: kuckt d’Lëschten ënnendrënner.',
+   q2='Wou kënne Kanner zu Lëtzebuerg bannen spillen, wann et reent?', a2='Indoor-Spillplazen an Trampolinsparke wéi {ex}, dobäi {sw} Schwämmen an {mu} Muséeën. Kuckt d’Reendag-Lëscht.',
+   q3='Wat ass fir Kanner zu Lëtzebuerg gratis?', a3='{n} gratis Plazen an Evenementer sinn an den nächsten 30 Deeg agedroen, zum Beispill {ex}. Verschiddener brauchen eng Umeldung.',
+   q4='Wat kann ee mat engem Bëbee oder klenge Kand zu Lëtzebuerg maachen?', a4='{n} Spillgruppen, Bëbeecoursen an Elterentreffen sinn an den nächsten 30 Deeg agedroen, zum Beispill {ex}. Déi meescht Parken, Schwämmen a Muséeë sinn och fir Bëbeeën.',
+   q5='Wéi aktuell sinn dës Agäng?', a5='D’Säite ginn all Dag nei gemaach, an eriwwer Evenementer falen automatesch ewech. Lescht Aktualiséierung vun den Agäng: {d}. Kuckt ëmmer op déi offiziell Säit, ier Dir lass gitt.'),
+}
+
+# ---------------------------------------------------------------- helpers
+esc = lambda s: html.escape(str(s), quote=True)
+def L(lang, s):
+    return s if lang == 'en' or not s else TR[lang].get(s, s)
+def slugify(s):
+    s = unicodedata.normalize('NFKD', s.replace('’', '').replace("'", '')).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')[:70].strip('-') or 'x'
+for c in CAT.values():  # slugs must be plain ascii
+    for l in LANGS:
+        c[1][l] = (slugify(c[1][l][0]), c[1][l][1])
+def pdate(s):
+    try:
+        return dt.date.fromisoformat(s)
+    except (TypeError, ValueError):
+        return None
+def fdate(d, lang, long=False, wd=True):
+    w = (WDL if long else WD)[lang].split()[d.weekday()]
+    m = (MOL if long else MO)[lang].split()[d.month - 1]
+    if lang == 'en':
+        return (w + ' ' if wd else '') + f'{d.day} {m}' + (f' {d.year}' if long else '')
+    day = f'{d.day}.' if lang in ('de', 'lb') else str(d.day)
+    return (w + ' ' if wd else '') + f'{day} {m}' + (f' {d.year}' if long else '')
+def hm(t):
+    m = re.search(r'(\d{1,2}):(\d{2})', t or '')
+    return (int(m.group(1)), int(m.group(2))) if m else None
+def times(t):
+    """(start, end) of a session's time text, or None when it gives no clock time."""
+    if not t:
+        return None
+    r = re.search(r'(\d{1,2}:\d{2})\s*to\s*(\d{1,2}:\d{2})', t)
+    if r:
+        return hm(r.group(1)), hm(r.group(2))
+    a = hm(t)
+    return (a, None) if a else None
+def occurrences(x, a, b):
+    """Dates in [a, b] on which item x takes place, with the session's time text."""
+    out = []
+    for s in x.get('s') or []:
+        f, t = pdate(s.get('from')), pdate(s.get('to'))
+        if not f or not t:
+            continue
+        exc = set(s.get('except') or [])
+        dow = s.get('dow')  # JavaScript getDay numbers: 0 = Sunday
+        d = max(f, a)
+        while d <= min(t, b):
+            if d.isoformat() not in exc and (dow is None or (d.isoweekday() % 7) in dow):
+                out.append((d, s.get('time') or ''))
+            d += dt.timedelta(days=1)
+    return sorted(out, key=lambda o: o[0])
+def last_day(x):
+    ds = [pdate(s.get('to')) for s in x.get('s') or []]
+    ds = [d for d in ds if d]
+    return max(ds) if ds else None
+def town_of(x):
+    t = (x.get('town') or '').strip()
+    if t.startswith('Luxembourg-') or t in ('Luxembourg City', 'Luxembourg'):
+        return '__luxcity'
+    return re.sub(r'\s*\(.*\)$', '', t)
+def town_name(t, lang):
+    return LUXCITY[lang] if t == '__luxcity' else t
+def is_free(p):
+    return bool(re.match(r'free', p or '', re.I))
+def age_txt(a, lang):
+    s = S[lang]
+    lo, hi = a
+    if lo == 0 and hi >= 144:
+        return s['allAges']
+    f = lambda m: f"{m} {s['mos']}" if m < 24 else f"{m // 12} {s['yrs']}"
+    if hi >= 144:
+        return f"{f(lo)} {s['plus']}"
+    return f"{f(lo) if lo >= 24 or hi < 24 else str(lo) + ' ' + s['mos']} {s['to']} {f(hi)}"
+
+# ---------------------------------------------------------------- choose what gets a page
+H30, H14 = TODAY + dt.timedelta(days=30), TODAY + dt.timedelta(days=14)
+FAR = TODAY + dt.timedelta(days=366)
+LIVE = []
+for x in ITEMS:
+    if not x.get('id') or not x.get('t') or x.get('lat') is None:
+        continue
+    ld = last_day(x)
+    if not ld or ld < TODAY:
+        continue  # past events, closed-for-season places
+    x['_occ'] = occurrences(x, TODAY, FAR)
+    if not x['_occ']:
+        continue
+    x['_next'] = x['_occ'][0][0]
+    x['_town'] = town_of(x)
+    LIVE.append(x)
+seen = set()
+for x in sorted(LIVE, key=lambda x: str(x['id'])):
+    base = slugify(x['t'] + ' ' + (town_name(x['_town'], 'en') if x['_town'] else ''))
+    s = base
+    if s in seen:
+        s = base[:60] + '-' + slugify(str(x['id']))[-8:]
+    while s in seen:
+        s += '-x'
+    seen.add(s)
+    x['_slug'] = s
+TOWNS = Counter(x['_town'] for x in LIVE if x['_town'])
+TOWN_PAGES = sorted([t for t, n in TOWNS.items() if n >= 3], key=lambda t: (-TOWNS[t], t))
+TOWN_SLUG = {t: ('luxembourg-city' if t == '__luxcity' else slugify(t)) for t in TOWN_PAGES}
+BYCAT = defaultdict(list)
+for x in LIVE:
+    BYCAT[x.get('cat')].append(x)
+CATS = [c for c in CAT_ORDER if BYCAT.get(c)]
+
+# ---------------------------------------------------------------- paths
+def p_hub(l): return f'{l}/'
+def p_cat(l, c): return f'{l}/{CAT[c][1][l][0]}/'
+def p_list(l, k): return f'{l}/{LISTS[k][l][0]}/'
+def p_town(l, t): return f'{l}/town/{TOWN_SLUG[t]}/'
+def p_act(l, x): return f'{l}/a/{x["_slug"]}/'
+def rel(frm, to):
+    return '../' * frm.count('/') + to
+def thumb(x):
+    """Card photo as a file in img/t/ (decoded from photos.json), or None."""
+    p = PHOTOS.get(x['id']) or (re.match(r'^ef\d', str(x['id'])) and PHOTOS.get('ef'))
+    if not p:
+        return None
+    m = re.match(r'data:image/(jpeg|jpg|png|webp);base64,(.*)$', p, re.S)
+    if not m:
+        return p if p.startswith('https://') else None
+    ext = 'jpg' if m.group(1) in ('jpeg', 'jpg') else m.group(1)
+    name = 'img/t/' + re.sub(r'[^A-Za-z0-9_-]', '_', 'ef' if not PHOTOS.get(x['id']) else str(x['id'])) + '.' + ext
+    fp = os.path.join(SITE, name)
+    if not os.path.exists(fp):
+        with open(fp, 'wb') as f:
+            f.write(base64.b64decode(m.group(2)))
+    return name
+def img_src(here, src):
+    return src if src.startswith('https://') else rel(here, src)
+def img_abs(src):
+    return src if src.startswith('https://') else BASE + src
+
+# ---------------------------------------------------------------- text bits
+def when_txt(x, lang, frm=None):
+    occ = [o for o in x['_occ'] if not frm or o[0] >= frm] or x['_occ']
+    d, t = occ[0]
+    if x['kind'] == 'place':
+        return L(lang, t)
+    s = fdate(d, lang)
+    tt = times(t)
+    if tt:
+        s += ', ' + '%02d:%02d' % tt[0] + ('–%02d:%02d' % tt[1] if tt[1] else '')
+    elif t and not re.search(r'see (listing|website)', t, re.I):
+        s += ', ' + L(lang, t)
+    return s
+def price_tag(x, lang):
+    p = x.get('price') or ''
+    return f'<span class="tag{" free" if is_free(p) else ""}">{esc(L(lang, p))}</span>' if p else ''
+PH_ERR = "this.replaceWith(Object.assign(document.createElement('span'),{className:'ph'}))"  # broken photo: keep the coloured tile
+def card(here, x, lang, frm=None):
+    c = CAT.get(x.get('cat'), ('#f2604f',))[0]
+    th = thumb(x)
+    img = f'<img class="ph" src="{esc(img_src(here, th))}" alt="" loading="lazy" width="96" height="72" onerror="{PH_ERR}">' if th else '<span class="ph"></span>'
+    where = esc(x.get('venue') or '') + (', ' if x.get('venue') else '') + esc(town_name(x['_town'], lang))
+    return (f'<li><a class="it" style="--c:{c}" href="{rel(here, p_act(lang, x))}">{img}<div><h3>{esc(L(lang, x["t"]))}</h3>'
+            f'<p>{esc(when_txt(x, lang, frm))}</p><p>{where}</p><div class="tags">{price_tag(x, lang)}'
+            f'<span class="tag">{esc(age_txt(x["a"], lang))}</span><span class="tag">{S[lang]["ein" if x["io"] == "in" else "eout"]}</span></div></div></a></li>')
+def cards(here, xs, lang, frm=None):
+    return '<ul class="list">' + ''.join(card(here, x, lang, frm) for x in xs) + '</ul>'
+def ev_sort(xs, frm=None):
+    return sorted(xs, key=lambda x: (next((o[0] for o in x['_occ'] if not frm or o[0] >= frm), x['_next']), hm(x['_occ'][0][1]) or (99, 0), x['t']))
+def pl_sort(xs):
+    return sorted(xs, key=lambda x: (CAT_ORDER.index(x['cat']) if x['cat'] in CAT_ORDER else 99, x['t'].lower()))
+def within(x, a, b):
+    return any(a <= o[0] <= b for o in x['_occ'])
+def ex_names(xs, lang, n=3):
+    out, seen_t = [], set()
+    for x in xs:
+        k = L(lang, x['t'])
+        if k in seen_t:
+            continue
+        seen_t.add(k)
+        out.append(f"{k} ({town_name(x['_town'], lang)})")
+        if len(out) == n:
+            break
+    return ', '.join(out)
+
+# ---------------------------------------------------------------- page shell
+def page(lang, path, title, desc, body, alts, ld=None, crumbs=None):
+    """alts: {lang: path} of this page in each language (for hreflang and the language switcher)."""
+    s = S[lang]
+    canon = BASE + path
+    hl = ''.join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{BASE + p}">' for l, p in alts.items())
+    hl += f'<link rel="alternate" hreflang="x-default" href="{BASE + alts.get("en", path)}">'
+    CUR = ' aria-current="page"'
+    sw = ''.join(f'<a href="{rel(path, p)}" hreflang="{l}" lang="{l}"{CUR if l == lang else ""}>{l.upper()}</a>' for l, p in alts.items())
+    cr = ''
+    if crumbs:
+        cr = '<nav class="crumbs" aria-label="Breadcrumb">' + ' › '.join(f'<a href="{rel(path, p)}">{esc(n)}</a>' for n, p in crumbs) + '</nav>'
+        bl = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + p} for i, (n, p) in enumerate(crumbs + [(title, path)])]}
+        ld = (ld or []) + [bl]
+    lds = ''.join('<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>' for j in (ld or []))
+    nav = ''.join(f'<a href="{rel(path, p_cat(lang, c))}">{esc(CAT[c][1][lang][1])}</a>' for c in CATS)
+    nav2 = ''.join(f'<a href="{rel(path, p_list(lang, k))}">{esc(LISTS[k][lang][1])}</a>' for k in LIST_ORDER)
+    nav3 = ''.join(f'<a href="{rel(path, p_town(lang, t))}">{esc(town_name(t, lang))}</a>' for t in TOWN_PAGES[:24])
+    v = f'?v={V}' if V else ''
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} · {esc(s['brand'])}</title>
+<meta name="description" content="{esc(desc[:300])}">
+<link rel="canonical" href="{canon}">{hl}
+<meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['brand'])}"><meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc[:300])}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}icons/icon-512.png">
+<meta property="og:locale" content="{ {'en': 'en_GB', 'fr': 'fr_LU', 'de': 'de_LU', 'lb': 'lb_LU'}[lang] }">
+<meta name="theme-color" content="#fff8f0">
+<link rel="icon" type="image/png" sizes="192x192" href="{rel(path, 'icons/icon-192.png')}">
+<link rel="apple-touch-icon" href="{rel(path, 'icons/apple-touch-icon.png')}">
+<link rel="stylesheet" href="{rel(path, 'fonts/nunito/nunito.css')}">
+<link rel="stylesheet" href="{rel(path, 'browse.css')}{v}">
+{lds}
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="{rel(path, p_hub(lang))}"><img src="{rel(path, 'icons/icon-192.png')}" alt="" width="34" height="34">{esc(s['brand'])}</a>
+<nav class="lang" aria-label="Language">{sw}</nav><a class="btn" href="{rel(path, '')}?lang={lang}">🗺️ {esc(s['openMap'])}</a></header>
+{cr}
+{body}
+<footer>
+<nav aria-label="{esc(s['byType'])}">{nav}</nav>
+<nav aria-label="{esc(s['ideas'])}">{nav2}</nav>
+<nav aria-label="{esc(s['byTown'])}">{nav3}</nav>
+<p>{esc(s['foot'])} {esc(s['updL'].format(d=fdate(UPD, lang, True, False)))}.</p>
+<p><a href="{rel(path, 'legal.html')}#imprint">{esc(s['legal'])}</a> · <a href="{rel(path, 'legal.html')}#privacy">{esc(s['privacy'])}</a></p>
+</footer>
+</div>
+<script data-goatcounter="https://random2134521.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
+'''
+
+def item_list_ld(name, path, xs, lang):
+    return {'@context': 'https://schema.org', '@type': 'ItemList', 'name': name, 'url': BASE + path, 'numberOfItems': len(xs),
+            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': BASE + p_act(lang, x), 'name': L(lang, x['t'])} for i, x in enumerate(xs[:100])]}
+
+def hero(lang, path, title, lead):
+    s = S[lang]
+    return (f'<section class="hero"><h1>{esc(title)}</h1><p>{esc(lead)}</p>'
+            f'<a class="btn" href="{rel(path, "")}?lang={lang}">🗺️ {esc(s["openMap"])}</a> '
+            f'<span class="upd">{esc(s["upd"].format(d=fdate(UPD, lang, True, False)))}</span></section>')
+
+PAGES = []  # (path, {lang: path}) for the sitemap
+def write(path, content):
+    fp = os.path.join(SITE, path, 'index.html')
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    with open(fp, 'w', encoding='utf-8') as f:
+        f.write(content)
+
+# ---------------------------------------------------------------- weekend window (same rule as the map's "This weekend")
+if TODAY.weekday() == 6:
+    WK = [TODAY]
+else:
+    sat = TODAY + dt.timedelta(days=(5 - TODAY.weekday()) % 7)
+    WK = [sat, sat + dt.timedelta(days=1)]
+def wk_range(lang):
+    return fdate(WK[0], lang) + (' – ' + fdate(WK[-1], lang) if len(WK) > 1 else '')
+
+EVENTS = [x for x in LIVE if x['kind'] == 'event']
+PLACES = [x for x in LIVE if x['kind'] != 'event']
+def list_items(k):
+    """(events, places, from-date) for one idea list."""
+    if k == 'weekend':
+        return ev_sort([x for x in EVENTS if within(x, WK[0], WK[-1])], WK[0]), pl_sort([x for x in PLACES if within(x, WK[0], WK[-1])]), WK[0]
+    if k == 'rainy':
+        return ev_sort([x for x in EVENTS if x['io'] == 'in' and within(x, TODAY, H14)]), pl_sort([x for x in PLACES if x['io'] == 'in' and x['cat'] != 'shopping']), None
+    if k == 'free':
+        return ev_sort([x for x in EVENTS if is_free(x.get('price')) and within(x, TODAY, H30)]), pl_sort([x for x in PLACES if is_free(x.get('price'))]), None
+    if k == 'babies':
+        f = lambda x: x['a'][0] <= 24 and x['a'][1] <= 72
+        return ev_sort([x for x in EVENTS if f(x) and within(x, TODAY, H30)]), pl_sort([x for x in PLACES if f(x)]), None
+    if k == 'outdoors':
+        return ev_sort([x for x in EVENTS if x['io'] == 'out' and within(x, TODAY, H30)]), pl_sort([x for x in PLACES if x['io'] == 'out']), None
+LISTX = {k: list_items(k) for k in LIST_ORDER}
+
+# ---------------------------------------------------------------- build
+for d in GEN_DIRS:
+    shutil.rmtree(os.path.join(SITE, d), ignore_errors=True)
+os.makedirs(os.path.join(SITE, 'img', 't'), exist_ok=True)
+
+ev30 = [x for x in EVENTS if within(x, TODAY, H30)]
+for lang in LANGS:
+    s = S[lang]
+    dlong = fdate(UPD, lang, True, False)
+    # hub
+    path = p_hub(lang)
+    wk_ev = LISTX['weekend'][0]
+    body = hero(lang, path, s['hubT'], s['hubL'].format(p=len(PLACES), e=len(ev30)))
+    body += f'<h2>{esc(s["wk"])}: {esc(wk_range(lang))}</h2>'
+    body += cards(path, wk_ev[:9], lang, WK[0]) if wk_ev else f'<p>{esc(s["noEv"])}</p>'
+    if len(wk_ev) > 9:
+        body += f'<p class="cta"><a class="btn ghost" href="{rel(path, p_list(lang, "weekend"))}">{esc(LISTS["weekend"][lang][1])} ({len(wk_ev)}) →</a></p>'
+    body += f'<h2>{esc(s["byType"])}</h2><ul class="chips">' + ''.join(
+        f'<li><a style="--c:{CAT[c][0]}" href="{rel(path, p_cat(lang, c))}"><i></i>{esc(CAT[c][1][lang][1])} <small>{len(BYCAT[c])}</small></a></li>' for c in CATS) + '</ul>'
+    body += f'<h2>{esc(s["ideas"])}</h2><ul class="chips">' + ''.join(
+        f'<li><a href="{rel(path, p_list(lang, k))}">{esc(LISTS[k][lang][1])} <small>{len(LISTX[k][0]) + len(LISTX[k][1])}</small></a></li>' for k in LIST_ORDER) + '</ul>'
+    body += f'<h2>{esc(s["byTown"])}</h2><ul class="chips">' + ''.join(
+        f'<li><a href="{rel(path, p_town(lang, t))}">{esc(town_name(t, lang))} <small>{TOWNS[t]}</small></a></li>' for t in TOWN_PAGES) + '</ul>'
+    # FAQ: every answer is worked out from the listings
+    play_in = [x for x in PLACES if x['cat'] == 'play' and x['io'] == 'in']
+    fr_ev, fr_pl, _ = LISTX['free']
+    par = ev_sort([x for x in EVENTS if x['cat'] == 'parents' and within(x, TODAY, H30)])
+    faq = [(s['q1'], (s['a1'] if wk_ev else s['a1none']).format(r=wk_range(lang), n=len(wk_ev), ex=ex_names(wk_ev, lang))),
+           (s['q2'], s['a2'].format(ex=ex_names(play_in, lang, 4), sw=len(BYCAT['swim']), mu=len([x for x in PLACES if x['cat'] == 'museum']))),
+           (s['q3'], s['a3'].format(n=len(fr_ev) + len(fr_pl), ex=ex_names(fr_pl + fr_ev, lang))),
+           (s['q4'], s['a4'].format(n=len(par), ex=ex_names(par, lang))),
+           (s['q5'], s['a5'].format(d=dlong))]
+    body += f'<h2>{esc(s["faq"])}</h2><div class="faq">' + ''.join(f'<details open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq) + '</div>'
+    ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': s['brand'], 'url': BASE, 'inLanguage': lang},
+          {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]
+    write(path, page(lang, path, s['hubT'], s['hubD'].format(p=len(PLACES), e=len(ev30), d=dlong), body, {l: p_hub(l) for l in LANGS}, ld))
+    PAGES.append((path, {l: p_hub(l) for l in LANGS}, 'daily'))
+
+    crumbs = [(s['home'], p_hub(lang))]
+    # categories
+    for c in CATS:
+        path = p_cat(lang, c)
+        name = CAT[c][1][lang][1]
+        evs, pls = ev_sort([x for x in BYCAT[c] if x['kind'] == 'event']), pl_sort([x for x in BYCAT[c] if x['kind'] != 'event'])
+        title = s['catT'].format(x=name)
+        body = hero(lang, path, title, s['allOnMap'])
+        if pls:
+            body += f'<h2>{esc(s["pls"])} ({len(pls)})</h2>' + cards(path, pls, lang)
+        if evs:
+            body += f'<h2>{esc(s["evs"])} ({len(evs)})</h2>' + cards(path, evs, lang)
+        alts = {l: p_cat(l, c) for l in LANGS}
+        write(path, page(lang, path, title, s['catD'].format(x=name, n=len(pls) + len(evs), d=dlong), body, alts, [item_list_ld(title, path, pls + evs, lang)], crumbs))
+        PAGES.append((path, alts, 'daily'))
+    # idea lists
+    for k in LIST_ORDER:
+        path = p_list(lang, k)
+        name = LISTS[k][lang][1]
+        evs, pls, frm = LISTX[k]
+        lead = {'weekend': (s['wkLsun'] if len(WK) == 1 else s['wkL']).format(r=wk_range(lang)), 'rainy': s['rainyL'], 'free': s['freeL'],
+                'babies': s['babiesL'], 'outdoors': s['outL']}[k]
+        body = hero(lang, path, name, lead)
+        body += f'<h2>{esc(s["evs"])} ({len(evs)})</h2>' + (cards(path, evs, lang, frm) if evs else f'<p>{esc(s["noEv"])}</p>')
+        if pls:
+            body += f'<h2>{esc(s["alsoOpen"] if k == "weekend" else s["pls"])} ({len(pls)})</h2>' + cards(path, pls, lang, frm)
+        alts = {l: p_list(l, k) for l in LANGS}
+        write(path, page(lang, path, name, s['listD'].format(x=name, n=len(evs) + len(pls), d=dlong), body, alts, [item_list_ld(name, path, evs + pls, lang)], crumbs))
+        PAGES.append((path, alts, 'daily'))
+    # towns
+    for t in TOWN_PAGES:
+        path = p_town(lang, t)
+        tn = town_name(t, lang)
+        xs = [x for x in LIVE if x['_town'] == t]
+        cc = next((x.get('country') for x in xs if x.get('country')), 'LU')
+        tlabel = tn + (f' ({COUNTRY[cc][lang]})' if cc in COUNTRY else '')
+        evs, pls = ev_sort([x for x in xs if x['kind'] == 'event']), pl_sort([x for x in xs if x['kind'] != 'event'])
+        title = s['townT'].format(x=tlabel)
+        body = hero(lang, path, title, s['allOnMap'])
+        if pls:
+            body += f'<h2>{esc(s["pls"])} ({len(pls)})</h2>' + cards(path, pls, lang)
+        if evs:
+            body += f'<h2>{esc(s["evs"])} ({len(evs)})</h2>' + cards(path, evs, lang)
+        alts = {l: p_town(l, t) for l in LANGS}
+        write(path, page(lang, path, title, s['townD'].format(x=tlabel, n=len(xs), d=dlong), body, alts, [item_list_ld(title, path, pls + evs, lang)], crumbs))
+        PAGES.append((path, alts, 'daily'))
+
+# ---------------------------------------------------------------- activity pages
+def iso(d, t):
+    if not t:
+        return d.isoformat()
+    return dt.datetime(d.year, d.month, d.day, t[0] % 24, t[1], tzinfo=TZ).isoformat()
+def offer(x):
+    p = x.get('price') or ''
+    if is_free(p):
+        return {'@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR', 'url': x.get('url')}
+    m = re.fullmatch(r'€\s?(\d+(?:[.,]\d+)?)', p.strip())
+    if m:
+        return {'@type': 'Offer', 'price': float(m.group(1).replace(',', '.')), 'priceCurrency': 'EUR', 'url': x.get('url')}
+    return None
+PLACE_TYPE = {'museum': 'Museum', 'library': 'Library', 'shopping': 'ShoppingCenter', 'swim': 'PublicSwimmingPool'}
+def place_ld(x):
+    pl = {'@type': PLACE_TYPE.get(x['cat'], 'Playground' if 'playground' in (x.get('sub') or '') else 'TouristAttraction'), 'name': x.get('venue') or x['t'],
+          'geo': {'@type': 'GeoCoordinates', 'latitude': x['lat'], 'longitude': x['lon']}}
+    adr = {'@type': 'PostalAddress', 'addressLocality': re.sub(r'\s*\(.*\)$', '', x.get('town') or ''), 'addressCountry': x.get('country') or 'LU'}
+    if x.get('address'):
+        adr['streetAddress'] = x['address']
+    pl['address'] = adr
+    return pl
+def age_ld(a):
+    return f'{a[0] // 12}-' if a[1] >= 144 else f'{a[0] // 12}-{-(-a[1] // 12)}'
+
+for x in LIVE:
+    alts = {l: p_act(l, x) for l in LANGS}
+    th = thumb(x)
+    for lang in LANGS:
+        s = S[lang]
+        path = p_act(lang, x)
+        title = L(lang, x['t'])
+        tn = town_name(x['_town'], lang)
+        cname = CAT.get(x['cat'], ('', {lang: ('', '')}))[1][lang][1]
+        facts = []
+        if x['kind'] == 'event':
+            upc = x['_occ'][:12]
+            lis = ''.join(f'<li>{esc(fdate(d, lang, True))}' + (f', {esc(L(lang, t))}' if t else '') + '</li>' for d, t in upc)
+            more = len(x['_occ']) - len(upc)
+            dates_html = f'<h2>{esc(s["dates"])}</h2><ul class="dates">{lis}</ul>' + (f'<p class="note">{esc(s["more"].format(n=more))}</p>' if more > 0 else '')
+            facts.append((s['when'], when_txt(x, lang)))
+        else:
+            dates_html = f'<h2>{esc(s["hours"])}</h2><p>{esc(L(lang, x["_occ"][0][1]))}</p>'
+        where = ', '.join(v for v in [x.get('venue'), x.get('address'), tn + (f' ({COUNTRY[x["country"]][lang]})' if x.get('country') in COUNTRY else '')] if v)
+        facts += [(s['where'], where)]
+        if x.get('price'):
+            facts.append((s['price'], L(lang, x['price'])))
+        facts += [(s['age'], age_txt(x['a'], lang)), (s['type'], f'{cname} · {s["ein" if x["io"] == "in" else "eout"]}')]
+        if x.get('organiser'):
+            facts.append((s['org'], x['organiser']))
+        fl = ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in facts)
+        link = f'<a class="btn ghost" href="{esc(x["url"])}" rel="noopener" target="_blank">{esc(s["page" if x["kind"] == "event" else "site"])} →</a>' if x.get('url') else ''
+        mapl = f'<a class="btn" href="{rel(path, "")}?id={esc(x["id"])}&amp;lang={lang}">🗺️ {esc(s["onMap"])}</a>'
+        img = f'<img class="big" src="{esc(img_src(path, th))}" alt="" width="640" height="400" onerror="this.remove()">' if th else ''
+        desc = L(lang, x.get('d') or '')
+        same_c = [y for y in ev_sort([y for y in BYCAT[x['cat']] if y is not x])][:6]
+        same_t = [y for y in LIVE if y['_town'] == x['_town'] and y is not x and y['cat'] != x['cat']][:6]
+        rel_html = ''
+        if same_c:
+            rel_html += f'<h2>{esc(s["moreIn"].format(x=cname))}</h2>' + cards(path, same_c, lang) + f'<p><a href="{rel(path, p_cat(lang, x["cat"]))}">{esc(s["catT"].format(x=cname))} →</a></p>'
+        if same_t and x['_town'] in TOWN_SLUG:
+            rel_html += f'<h2>{esc(s["moreTown"].format(x=tn))}</h2>' + cards(path, same_t, lang) + f'<p><a href="{rel(path, p_town(lang, x["_town"]))}">{esc(s["townT"].format(x=tn))} →</a></p>'
+        body = (f'<div class="detail"><div><section class="hero"><h1>{esc(title)}</h1><p>{esc(desc)}</p><div class="cta">{mapl}{link}</div></section>'
+                f'<div class="box" style="margin-top:18px">{dates_html}</div></div>'
+                f'<aside class="box">{img}<dl class="facts">{fl}</dl><p class="note">{esc(s["check"])}</p></aside></div>{rel_html}')
+        # JSON-LD
+        if x['kind'] == 'event':
+            ld = []
+            for d, t in x['_occ'][:10]:
+                tt = times(t)
+                e = {'@context': 'https://schema.org', '@type': 'Event', 'name': title, 'startDate': iso(d, tt and tt[0]), 'url': BASE + path,
+                     'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+                     'location': place_ld(x), 'typicalAgeRange': age_ld(x['a']), 'inLanguage': lang}
+                if tt and tt[1]:
+                    e['endDate'] = iso(d, tt[1])
+                if desc:
+                    e['description'] = desc
+                if th:
+                    e['image'] = [img_abs(th)]
+                if x.get('organiser'):
+                    e['organizer'] = {'@type': 'Organization', 'name': x['organiser']}
+                o = offer(x)
+                if o:
+                    e['offers'] = o
+                if is_free(x.get('price')):
+                    e['isAccessibleForFree'] = True
+                ld.append(e)
+        else:
+            pl = dict(place_ld(x), **{'@context': 'https://schema.org', 'url': BASE + path, 'name': title})
+            if desc:
+                pl['description'] = desc
+            if th:
+                pl['image'] = img_abs(th)
+            if x.get('url'):
+                pl['sameAs'] = x['url']
+            if is_free(x.get('price')):
+                pl['isAccessibleForFree'] = True
+            ld = [pl]
+        md = s['actD'].format(t=title, town=tn, when=when_txt(x, lang), price=L(lang, x.get('price') or ''), age=age_txt(x['a'], lang))
+        if desc:
+            md += ' ' + desc
+        write(path, page(lang, path, title, md, body, alts, ld, [(s['home'], p_hub(lang)), (cname, p_cat(lang, x['cat']))] if x['cat'] in CAT else [(s['home'], p_hub(lang))]))
+    PAGES.append((p_act('en', x), alts, 'weekly'))
+
+# ---------------------------------------------------------------- sitemap, llms.txt
+seen_p = set()
+with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
+    f.write(f'<url><loc>{BASE}</loc><lastmod>{UPD.isoformat()}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>\n')
+    for _, alts, freq in PAGES:
+        for l, p in alts.items():
+            if p in seen_p:
+                continue
+            seen_p.add(p)
+            al = ''.join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[k]}" href="{BASE + q}"/>' for k, q in alts.items())
+            al += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE + alts["en"]}"/>'
+            pr = '0.9' if p.count('/') == 1 else '0.6' if '/a/' in p else '0.8'
+            f.write(f'<url><loc>{BASE + p}</loc>{al}<lastmod>{UPD.isoformat()}</lastmod><changefreq>{freq}</changefreq><priority>{pr}</priority></url>\n')
+    f.write('</urlset>\n')
+
+s = S['en']
+ll = [f'# {s["brand"]}', '',
+      f'> A free, map-first guide to things to do with babies, toddlers and children in Luxembourg: {len(PLACES)} places and {len(ev30)} family events in the next 30 days, '
+      'with dates, opening hours, prices, age ranges and a link to each official page. Available in English, French, German and Luxembourgish. '
+      f'Pages are rebuilt daily; listings last updated {UPD.isoformat()}.', '',
+      'Every listing states only what its official page says; unknown hours or prices are marked as such. Parents should check the official page before going.', '',
+      '## Start here', '',
+      f'- [Things to do with kids in Luxembourg]({BASE}en/): overview, this weekend, FAQ',
+      f'- [Que faire avec des enfants au Luxembourg]({BASE}fr/)', f'- [Was mit Kindern in Luxemburg unternehmen]({BASE}de/)',
+      f'- [Wat mat Kanner zu Lëtzebuerg maachen]({BASE}lb/)', f'- [Interactive map]({BASE}): filter by age, date and travel time from home', '',
+      '## Ideas', ''] + [f'- [{LISTS[k]["en"][1]}]({BASE + p_list("en", k)})' for k in LIST_ORDER] + ['', '## By type of activity', ''] + \
+     [f'- [{CAT[c][1]["en"][1]} in Luxembourg]({BASE + p_cat("en", c)}): {len(BYCAT[c])} listings' for c in CATS] + ['', '## By town', ''] + \
+     [f'- [Things to do with kids in {town_name(t, "en")}]({BASE + p_town("en", t)})' for t in TOWN_PAGES] + ['', '## Optional', '',
+      f'- [Sitemap]({BASE}sitemap.xml): every activity page in four languages', '']
+with open(os.path.join(SITE, 'llms.txt'), 'w', encoding='utf-8') as f:
+    f.write('\n'.join(ll))
+print(f'{len(LIVE)} listings ({len(PLACES)} places, {len(EVENTS)} events), {len(CATS)} categories, {len(TOWN_PAGES)} towns, {len(seen_p) + 1} URLs in sitemap')

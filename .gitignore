@@ -1,0 +1,9 @@
+# Browse pages, sitemap and llms.txt are built at deploy by .github/scripts/build_pages.py
+site/en/
+site/fr/
+site/de/
+site/lb/
+site/img/t/
+site/sitemap.xml
+site/llms.txt
+__pycache__/

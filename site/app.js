@@ -561,6 +561,19 @@ function layout(){panelize();qkSync();const f=document.querySelector('footer');i
 new IntersectionObserver(es=>{for(const e of es)PANEL.classList.toggle('past',!e.isIntersecting&&!MOB.matches)},{root:PANEL,threshold:0}).observe($('ctl'));
 $('toFil').addEventListener('click',()=>PANEL.scrollTo({top:0,behavior:'smooth'}));
 MOB.addEventListener('change',layout);addEventListener('resize',()=>{if(MOB.matches)setSheet(sheetI)});layout();
+/* Links from the browse pages: ?lang=xx sets the language, ?id=<listing> opens that listing on the map
+   (widening the dates and showing hidden results only when it would otherwise be filtered out). */
+(function(){const q=new URLSearchParams(location.search);if(!q.has('id')&&!q.has('lang'))return;
+ const lg=q.get('lang');if(lg&&T[lg])st.lang=lg;
+ const id=q.get('id'),x=id&&ITEMS.find(i=>String(i.id)===id);
+ if(x){st.off=(st.off||[]).filter(c=>c!==x.cat&&c!==x.sc);render();let r=LAST.find(i=>i.id===x.id);
+  if(!r||!r.occ){st.when='120';render();r=LAST.find(i=>i.id===x.id)}
+  if(r&&!r.ok)st.all=true}
+ render();
+ try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+ if(x){const go=()=>{st.sel=null;selCard(x.id);const c=document.querySelector('.card[data-id="'+x.id+'"]');if(c&&!MOB.matches)c.scrollIntoView({block:'center'})};
+  if(map&&!map.loaded())map.once('load',()=>setTimeout(go,50));else setTimeout(go,50)}
+})();
 /* installable app: offline cache, only where service workers are allowed */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

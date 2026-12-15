@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * *'  # daily rebuild so past events drop off and "this weekend" stays current
 
 permissions:
   contents: read
@@ -30,6 +32,11 @@ jobs:
           sed -i "s/__V__/${GITHUB_SHA::7}/g" site/index.html
           UPD=$(git log -1 --format=%ct -- site/data)
           sed -i "s/__UPD__/${UPD}/g" site/index.html
+          echo "LWK_UPD=${UPD}" >> "$GITHUB_ENV"
+      - name: Build browse pages, sitemap and llms.txt for search engines and AI assistants
+        env:
+          LWK_V: ${{ github.sha }}
+        run: python3 .github/scripts/build_pages.py site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
