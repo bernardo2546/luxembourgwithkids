@@ -85,6 +85,7 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .clu{border:3px solid #fff;border-radius:50%;background:#3b2a24;color:#fff;font:900 15px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 0 0 6px rgba(59,42,36,.18),0 3px 8px rgba(0,0,0,.25);transition:transform .15s}
 .clu:hover{transform:scale(1.08)}
 .maplibregl-marker.home{z-index:3}
+.maplibregl-popup{z-index:10}  /* an open pin card always sits above every pin, the start pin included */
 .pin{width:44px;height:54px;cursor:pointer;filter:drop-shadow(0 3px 3px rgba(0,0,0,.28))}
 .pin .bd{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#fff;border:4px solid var(--c);display:grid;place-items:center;overflow:hidden;font:900 15px/1 system-ui,sans-serif;color:#fff}
 .pin .bd.tx{background:var(--c)}
@@ -484,8 +485,11 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 <script src="lib/pmtiles.js?v=__V__"></script>
 <script>
 // Listings, organiser logos and card photos live in data/*.json so data updates don't touch code.
-Promise.all(['listings','logos','photos'].map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
- .then(([d,l,p])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};window.LWK_UPDATED='__UPD__';const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
+window.LWK_V='__V__';
+// The saved language's listing translations load alongside the data, so cards appear translated at once.
+let lwkLg='en';try{lwkLg=JSON.parse(localStorage.getItem('lwk4')||'{}').lang||'en'}catch(e){}
+Promise.all(['listings','logos','photos'].concat(['fr','de','lb','zh'].includes(lwkLg)?['i18n/'+lwkLg]:[]).map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
+ .then(([d,l,p,tr])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};if(tr){window.LWK_I18N={};window.LWK_I18N[lwkLg]=tr};window.LWK_UPDATED='__UPD__';const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
 </script>
 </body>
 </html>
