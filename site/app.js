@@ -156,7 +156,7 @@ function style(){
   {id:'places',type:'symbol',source:'t','source-layer':'place',filter:['all',['has','n'],['>',['get','r'],0]],layout:{'text-field':['get','n'],'text-font':['Noto Sans Medium'],'text-size':['match',['get','r'],1,18,2,15,3,14,4,12,11],'symbol-sort-key':['get','r'],'text-padding':4},paint:{'text-color':c.town,'text-halo-color':c.halo,'text-halo-width':2}}
  ];
  return{version:8,glyphs:'pm://fonts/{fontstack}/{range}',
-  sources:{t:{type:'vector',tiles:['pm://t/{z}/{x}/{y}'],minzoom:5,maxzoom:13,attribution:'© OpenStreetMap contributors, Overture Maps'},b:{type:'vector',tiles:['pm://b/{z}/{x}/{y}'],minzoom:14,maxzoom:14},reach:{type:'geojson',data:reachGeo()}},layers:L};
+  sources:{t:{type:'vector',tiles:['pm://t/{z}/{x}/{y}'],minzoom:5,maxzoom:13,attribution:'© OpenStreetMap contributors, Overture Maps'},b:{type:'vector',tiles:['pm://b/{z}/{x}/{y}'],minzoom:14,maxzoom:14},reach:{type:'geojson',data:reachGeo()},pg:{type:'geojson',data:PG_URL}},layers:L.concat(pgLayers())};
 }
 function reachGeo(){const h=home(),r=kmFor(st.max,st.mode),pts=[];for(let i=0;i<=72;i++){const a=i/72*2*Math.PI;pts.push([h.lon+r*Math.cos(a)/(111.32*Math.cos(h.lat*Math.PI/180)),h.lat+r*Math.sin(a)/110.57])}return{type:'Feature',geometry:{type:'Polygon',coordinates:[pts]}}}
 
@@ -183,8 +183,34 @@ function initMap(){
  homeMk.on('dragend',()=>{const p=homeMk.getLngLat();st.home={name:'',lat:p.lat,lon:p.lng};render()});
  const mo=new MutationObserver(()=>{map.setStyle(style())});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>map.setStyle(style()));
+ pgControl();
  $('zme').onclick=()=>map.fitBounds(boundsFor(),{padding:40});
  $('zall').onclick=()=>map.fitBounds([[5.73,49.44],[6.53,50.19]],{padding:20});
+}
+// All public playgrounds (OpenStreetMap via Overture, schools left out): a map-only layer the user can switch on.
+const PG_URL=window.PG_DATA||'data/playgrounds.geojson';
+const PGTX={en:['Show all playgrounds','Hide playgrounds','Playground','Public playground mapped on OpenStreetMap. No other details yet.','Playgrounds'],
+ fr:['Afficher toutes les aires de jeux','Masquer les aires de jeux','Aire de jeux','Aire de jeux publique cartographiée sur OpenStreetMap. Pas d’autres détails pour l’instant.','Aires de jeux'],
+ de:['Alle Spielplätze zeigen','Spielplätze ausblenden','Spielplatz','Öffentlicher Spielplatz laut OpenStreetMap. Noch keine weiteren Details.','Spielplätze'],
+ lb:['All Spillplazen weisen','Spillplazen verstoppen','Spillplaz','Ëffentleche Spillplaz op OpenStreetMap. Nach keng aner Detailer.','Spillplazen'],
+ zh:['显示所有游乐场','隐藏游乐场','游乐场','OpenStreetMap 上标注的公共游乐场，暂无其他信息。','游乐场']};
+const pgt=i=>(PGTX[st.lang]||PGTX.en)[i];
+function pgLayers(){const v=st.pg?'visible':'none';return[
+ {id:'pg',type:'circle',source:'pg',layout:{visibility:v},paint:{'circle-color':'#2e9e5b','circle-stroke-color':'#fff','circle-stroke-width':1.5,
+  'circle-radius':['interpolate',['linear'],['zoom'],8,['case',['has','b'],3.5,2.5],13,['case',['has','b'],7,5.5],16,9],'circle-opacity':.9}},
+ {id:'pgl',type:'symbol',source:'pg',minzoom:14,filter:['has','n'],layout:{visibility:v,'text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':11,'text-offset':[0,1.1],'text-anchor':'top'},paint:{'text-color':'#1f7a45','text-halo-color':'#fff','text-halo-width':1.4}}]}
+let pgSync=()=>{};
+function pgControl(){
+ const b=document.createElement('button');b.type='button';b.className='pgbtn';
+ b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-4px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 21V5l9-2 9 2v16M7 5v6M17 5v6M5 11h4M15 11h4"/><path d="M12 3v7l-3 6M12 10l3 6"/></svg>';
+ b.style.whiteSpace='nowrap';const sync=()=>{b.title=b.ariaLabel=pgt(st.pg?1:0);const sp=b.querySelector('span')||b.appendChild(document.createElement('span'));sp.textContent=($('map').clientWidth<860?'':' '+pgt(4));b.setAttribute('aria-pressed',!!st.pg);b.style.color=st.pg?'#2e9e5b':'';b.style.background=st.pg?'#e3f4ea':''};
+ b.onclick=()=>{st.pg=!st.pg;sync();for(const id of['pg','pgl'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',st.pg?'visible':'none');try{const o=JSON.parse(localStorage.getItem('lwk4')||'{}');o.pg=st.pg;localStorage.setItem('lwk4',JSON.stringify(o))}catch(e){}};
+ pgSync=sync;
+ $('zall').after(b);sync();
+ const pp=new maplibregl.Popup({offset:10,maxWidth:'240px'});
+ map.on('click','pg',e=>{const f=e.features[0],p=f.properties,c=f.geometry.coordinates;
+  pp.setLngLat(c).setHTML('<div class="pp"><h4>'+esc(p.n||pgt(2))+'</h4><div class="tn">'+esc(p.t||'')+'</div><p>'+esc(pgt(3))+'</p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+c[1]+'&mlon='+c[0]+'#map=19/'+c[1]+'/'+c[0]+'">OpenStreetMap</a></div>').addTo(map)});
+ map.on('mouseenter','pg',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','pg',()=>map.getCanvas().style.cursor='');
 }
 function boundsFor(){const h=home(),r=Math.max(4,kmFor(st.max,st.mode))*1.08,dx=r/(111.32*Math.cos(h.lat*Math.PI/180)),dy=r/110.57;return[[h.lon-dx,h.lat-dy],[h.lon+dx,h.lat+dy]]}
 
@@ -264,6 +290,7 @@ function renderList(){
 }
 function words(){
  document.documentElement.lang=st.lang==='zh'?'zh-CN':st.lang;
+ pgSync();
  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder='you@example.com');
  const w=WX[0];
@@ -288,7 +315,7 @@ function render(){
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
  for(const g of['mode','io','lang'])for(const btn of $(g).children)btn.setAttribute('aria-pressed',btn.dataset.v===st[g]);
  LAST=compute();renderList();drawMap(LAST);
- try{localStorage.setItem('lwk4',JSON.stringify({from:st.from,home:st.home,age:st.age,mode:st.mode,io:st.io,max:st.max,when:st.when,cd:st.cd,v:st.v,lang:st.lang,nap:st.nap,off:st.off,tr:st.tr}))}catch(e){}
+ try{localStorage.setItem('lwk4',JSON.stringify({from:st.from,home:st.home,age:st.age,mode:st.mode,io:st.io,max:st.max,when:st.when,cd:st.cd,v:st.v,lang:st.lang,nap:st.nap,off:st.off,tr:st.tr,pg:st.pg}))}catch(e){}
 }
 function selCard(id){
  st.sel=st.sel===id?null:id;renderList();drawMap(LAST);
