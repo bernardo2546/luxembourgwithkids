@@ -110,13 +110,14 @@ zh:{vSave:'保存我的视图',vSaved:'已保存 ✓',vLoad:'我的视图',vRese
  legend:{parents:'亲子游戏小组与课程',play:'室内游乐场',out:'户外与动物',culture:'文化与活动',active:'游泳与运动',shopping:'购物中心'},more:'更多筛选',tod:'时段',anyT:'全天',drag:'提示：拖动家的图标，或输入您的地址',addr:'您的地址',notF:'未找到地址',cats:'类别',selAll:'全选',selNone:'全不选',untilD:'至 ',nDates:n=>n+' 个日期，至 ',allc:'全部',ofc:(n,m)=>n+'/'+m,dgB:'WhatsApp 每周摘要，即将推出',srcLink:'来源与方法',
  foot:'活动信息来自公开活动日程和场所官方网站，出发前请务必查看活动页面。驾车时间按道路网络计算（依据限速，不含拥堵）；公共交通时间为粗略估算。简介、时间和价格均已翻译；场所、活动和主办方名称保留原文。地图数据 © OpenStreetMap 贡献者及 Overture Maps Foundation。'}};
 
-const st={from:0,home:null,age:12,mode:'car',io:'auto',max:30,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[0,24]};
+const st={from:0,home:null,age:12,mode:'car',io:'auto',max:20,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[0,24]};
 const DEF=Object.assign(JSON.parse(JSON.stringify(st)),{pg:false});  // the default view, for "Reset to default"
 const VIEWK=['from','home','age','mode','io','max','when','cd','nap','off','tr','pg'];  // what "Save my view" keeps (not language or pin grouping)
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
 st.off=(st.off||[]).filter(c=>SUBS.includes(c));  // st.off = hidden types
 if(!st.v){if(st.max===25)st.max=30;st.v=2}
-if(st.v<3){st.nap.on=false;st.v=3}  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
+if(st.v<3){st.nap.on=false;st.v=3}
+if(st.v<4){if(st.max===30)st.max=20;st.v=4}  // 15 Dec evening: default trip went from 30 to 20 min (a saved view keeps its own value)  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
 const t=k=>T[st.lang][k]??T.en[k];
 // Listing text in the chosen language: data/i18n/<lang>.json maps the English text to its translation
 // (titles, descriptions, prices, hours). Names stay as they are; anything missing falls back to English.
@@ -615,8 +616,10 @@ $('mLoc').addEventListener('click',()=>{if(!navigator.geolocation)return;$('mLoc
 const PANEL=document.createElement('div');PANEL.className='lwpanel';
 const HOMES=['.top','.hero','.ctl','.res'].map(q=>{const el=document.querySelector(q),mk=document.createComment(q);el.before(mk);return[el,mk]});
 const LANG=$('lang'),LANGMK=document.createComment('lang');LANG.before(LANGMK);
-function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);PANEL.remove()}
- else{document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));document.body.appendChild(LANG);LANG.classList.add('flang')}
+const DG=$('dgBtn'),DGMK=document.createComment('dg');DG.before(DGMK);
+const FTR=document.createElement('div');FTR.className='ftr';  // desktop: WhatsApp button + language switcher, top right of the page
+function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);DGMK.after(DG);FTR.remove();PANEL.remove()}
+ else{document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FTR.append(DG,LANG);document.body.appendChild(FTR);LANG.classList.add('flang')}
  LANG.classList.toggle('flang',!MOB.matches)}
 const QK=document.createElement('div');QK.className='qk';QK.innerHTML='<label class="qkw"><span id="qkW"></span> <i>▾</i><select id="qkWs" aria-label="When"></select></label><button type="button" data-f="age"><span id="qkA"></span> <i>▾</i></button><button type="button" data-f="max"><span id="qkT"></span> <i>▾</i></button>';
 document.body.appendChild(QK);
