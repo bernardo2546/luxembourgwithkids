@@ -466,6 +466,17 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 @media(min-width:761px){.maplibregl-ctrl-top-right{top:76px!important}.mloc{top:164px}}
 @media(min-width:761px) and (max-width:1240px){.mtools{top:76px;right:60px}.maplibregl-ctrl-top-right{top:76px!important}.mloc{top:164px}}
 .late{display:block;font-weight:800;color:var(--ink);margin-bottom:2px}
+/* desktop: the whole filter block can fold into one summary line (remembered in this browser) */
+.fbar,.fhide{display:none}
+@media(min-width:761px){
+ .fhide{display:inline-flex;align-items:center;border:0;background:none;padding:0 4px;min-height:28px;font-weight:800;font-size:12px;color:var(--mute);cursor:pointer}
+ .fhide:hover,.lwpanel .catbtn:hover{color:var(--ink)}
+ .lwpanel.fcol .ctl>*:not(.fbar){display:none!important}
+ .lwpanel.fcol .ctl{display:block;padding:6px 8px 6px 14px}
+ .lwpanel.fcol .fbar{display:flex;align-items:center;gap:10px}
+ .fbar span{flex:1;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .fbar .vb{min-height:30px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -488,6 +499,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  </section>
 
  <div class="ctl" id="ctl">
+  <div class="fbar"><span id="fsum2"></span><button type="button" class="vb" id="fShow" aria-controls="ctl"></button></div>
   <div class="mhead"><b data-t="filters"></b><button type="button" id="mFilX" aria-label="Close">×</button></div>
   <div class="f f-age"><label for="age"><span data-t="age"></span> <b id="ageV"></b></label><input type="range" id="age" min="0" max="144" step="1" value="12"></div>
   <div class="f f-trip"><label for="max"><span data-t="trip"></span> <b id="maxV"></b></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="20"><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div></div>
@@ -495,7 +507,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
   <div class="f s f-io"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
   <div class="f f-tod"><span class="t"><span data-t="tod"></span> <b id="trV"></b></span><div class="tr"><div class="rail"><b id="trFill"></b></div><input type="range" id="trA" min="0" max="24" step="0.5" value="0" aria-label="From"><input type="range" id="trB" min="0" max="24" step="0.5" value="24" aria-label="Until"></div></div>
   <div class="catrow"><span class="t" id="catsL"></span><div class="cats" id="cats"></div></div>
-  <div class="vrow"><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="more"></button><span class="vsp"></span><button type="button" class="vb" id="vLoad" hidden></button><button type="button" class="vb" id="vSave"></button><button type="button" class="vb" id="vReset"></button></div>
+  <div class="vrow"><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="more"></button><button type="button" class="fhide" id="fHide"></button><span class="vsp"></span><button type="button" class="vb" id="vLoad" hidden></button><button type="button" class="vb" id="vSave"></button><button type="button" class="vb" id="vReset"></button></div>
   <div class="more" id="more" hidden>
   <div class="f s napf"><span class="t" data-t="napT"></span><div class="nap"><input type="checkbox" id="napOn" aria-label="Skip nap time"><select id="napA" aria-label="Nap starts"></select><span>–</span><select id="napB" aria-label="Nap ends"></select></div></div>
   </div>
