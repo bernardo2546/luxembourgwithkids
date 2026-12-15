@@ -58,10 +58,11 @@ zh:{filters:'筛选',see:n=>'查看 '+n+' 项活动',near:'我附近',menu:'菜�
  legend:{parents:'宝宝与家长',play:'室内游乐场',out:'户外与动物',culture:'文化与活动',active:'游泳与运动',shopping:'购物中心'},more:'更多筛选',tod:'时段',anyT:'全天',drag:'提示：拖动家的图标，或输入您的地址',addr:'您的地址',notF:'未找到地址',cats:'类别',selAll:'全选',selNone:'全不选',nDates:n=>n+' 个日期，至 ',allc:'全部',ofc:(n,m)=>n+'/'+m,dgB:'每周精选，通过邮件或 WhatsApp 发送',srcLink:'来源与方法',
  foot:'演示版。活动信息于 2026 年 12 月 14 日一次性抓取，出发前请务必查看活动页面。路程时间为粗略估算。活动介绍保留原文语言。地图数据 © OpenStreetMap 贡献者及 Overture Maps Foundation。'}};
 
-const st={from:0,home:null,age:12,mode:'car',io:'auto',max:30,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:true,a:'12:30',b:'14:30'},off:[],tr:[0,24]};
+const st={from:0,home:null,age:12,mode:'car',io:'auto',max:30,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[0,24]};
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
 st.off=(st.off||[]).filter(c=>CATS.includes(c));
-if(!st.v){if(st.max===25)st.max=30;st.v=2}  // 14 Dec: default trip went from 25 to 30 min
+if(!st.v){if(st.max===25)st.max=30;st.v=2}
+if(st.v<3){st.nap.on=false;st.v=3}  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
 const t=k=>T[st.lang][k]??T.en[k];
 const LOC={en:'en-GB',fr:'fr-LU',de:'de-LU',lb:'lb',zh:'zh-CN'};
 const fmt=(d,o)=>{try{return d.toLocaleDateString(LOC[st.lang],o)}catch(e){return d.toLocaleDateString('en-GB',o)}};
