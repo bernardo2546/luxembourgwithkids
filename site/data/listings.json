@@ -9984,7 +9984,12 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "except": [
+     "2026-12-25",
+     "2026-12-26",
+     "2027-01-01"
+    ],
+    "time": "Mon 12:00 to 22:00, Tue to Fri 8:00 to 22:00, Sat and Sun 10:00 to 19:00; closes 18:00 on 24 and 31 Dec; closed 25–26 Dec and 1 Jan"
    }
   ],
   "price": "Check website",
@@ -10020,7 +10025,20 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "except": [
+     "2026-12-25",
+     "2026-12-26",
+     "2027-01-01"
+    ],
+    "time": "Tue to Fri 8:00 to 21:30, Sat 8:00 to 20:00, Sun 8:00 to 12:00, closed Mon; 24 Dec until 12:00, 31 Dec until 18:00; closed 25–26 Dec and 1 Jan"
    }
   ],
   "price": "Check website",
@@ -10054,7 +10072,15 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "dow": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6
+    ],
+    "time": "Mon 16:00 to 20:00, Tue and Thu 12:30 to 20:00, Fri 16:00 to 20:00, Sat 8:00 to 20:00, Sun 8:00 to 12:00, closed Wed"
    }
   ],
   "price": "Check website",
@@ -10088,7 +10114,14 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "dow": [
+     0,
+     6
+    ],
+    "except": [
+     "2026-12-26"
+    ],
+    "time": "Sat 10:00 to 18:00, Sun 8:00 to 12:00 (big pool, weekends only); 24 Dec until 12:00, 31 Dec until 18:00; closed 25–26 Dec and 1 Jan"
    }
   ],
   "price": "Check website",
@@ -10122,7 +10155,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Open daily, family hours vary"
+    "time": "Mon, Wed, Fri 11:30 to 22:00, Tue and Thu 7:00 to 8:30 and 11:30 to 22:00, Sat and Sun 9:00 to 21:00"
    }
   ],
   "price": "Under 4 €2.50, 5 to 17 €12.90, adults €18",
@@ -10158,7 +10191,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Mon to Fri 9:00 to 21:00, Sat, Sun and holidays 9:30 to 19:00"
    }
   ],
   "price": "Check website",
@@ -10194,7 +10227,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Mon 14:00 to 21:00, Tue and Fri 6:30 to 21:00, Wed and Thu 9:00 to 21:00, Sat and Sun 8:00 to 20:00"
    }
   ],
   "price": "Check website",
@@ -10228,7 +10261,11 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "except": [
+     "2026-12-24",
+     "2026-12-25"
+    ],
+    "time": "Daily 8:00 to 21:30 (Tue from 7:00); 17 Dec until 17:00, 31 Dec until 16:00; closed 24–25 Dec"
    }
   ],
   "price": "Check website",
@@ -10264,7 +10301,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "School weeks: Mon, Wed, Fri 11:30 to 13:30 and 15:30 to 22:00, Tue and Thu 11:30 to 22:00; school holidays: Mon to Fri 8:00 to 22:00; Sat 9:00 to 20:00, Sun 9:00 to 17:00"
    }
   ],
   "price": "Check website",
@@ -10300,7 +10337,14 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "except": [
+     "2026-12-24",
+     "2026-12-25",
+     "2026-12-26",
+     "2026-12-31",
+     "2027-01-01"
+    ],
+    "time": "Mon, Wed, Fri 12:00 to 14:00 and 16:00 to 20:30, Tue and Thu 12:00 to 20:30, Sat 10:00 to 20:30, Sun 9:00 to 19:30; closed 24–26 Dec, 31 Dec and 1 Jan"
    }
   ],
   "price": "Check website",
@@ -10330,13 +10374,7 @@
    144
   ],
   "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Check opening hours on the website"
-   }
-  ],
+  "s": [],
   "price": "Check website",
   "priceBand": "unknown",
   "d": "Pool by the Moselle.",
@@ -10368,7 +10406,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -10404,7 +10442,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -10440,7 +10478,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -10474,7 +10512,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -10510,7 +10548,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Classes by booking"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -10544,7 +10582,18 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "except": [
+     "2026-12-25"
+    ],
+    "time": "Public skating: Tue and Thu 12:00 to 21:00, Wed 12:00 to 19:45 (to 21:00 in school holidays), Fri 12:00 to 23:00, Sat 10:00 to 23:00, Sun 10:00 to 21:00, closed Mon; 24 and 31 Dec until 18:00; closed 25 Dec"
    }
   ],
   "price": "Check website",
@@ -10580,7 +10629,15 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Winter season"
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "Until 21 March 2027: Tue 13:00 to 17:00, Wed and Thu 13:00 to 18:00, Fri and Sat 13:00 to 18:30, Sun 10:00 to 18:00, closed Mon"
    }
   ],
   "price": "Check website",
@@ -10614,7 +10671,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Winterlights season, daily"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -10898,7 +10955,12 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "except": [
+     "2026-12-25",
+     "2026-12-26",
+     "2027-01-01"
+    ],
+    "time": "Mon to Fri 9:00 to 17:00, Sat, Sun and holidays 10:00 to 18:00; closed 25–26 Dec and 1 Jan"
    }
   ],
   "price": "Check website",
@@ -10932,9 +10994,19 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Seasonal, check website"
+    "from": "2027-01-10",
+    "to": "2027-01-10",
+    "time": "October to March: only the 2nd Sunday of the month, by reservation, guided tours 14:30 and 15:30; closed 24 Dec to 1 Jan"
+   },
+   {
+    "from": "2027-02-14",
+    "to": "2027-02-14",
+    "time": "October to March: only the 2nd Sunday of the month, by reservation, guided tours 14:30 and 15:30; closed 24 Dec to 1 Jan"
+   },
+   {
+    "from": "2027-03-14",
+    "to": "2027-03-14",
+    "time": "October to March: only the 2nd Sunday of the month, by reservation, guided tours 14:30 and 15:30; closed 24 Dec to 1 Jan"
    }
   ],
   "price": "Check website",
@@ -11006,7 +11078,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -11043,7 +11115,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -11079,7 +11151,15 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Seasonal, check website"
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "Tue to Sun 10:00 to 18:00, last mine entry 16:30"
    }
   ],
   "price": "Check website",
@@ -11112,13 +11192,7 @@
    216
   ],
   "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Check opening hours on the website"
-   }
-  ],
+  "s": [],
   "price": "Check website",
   "priceBand": "unknown",
   "d": "Small aviation museum with planes to look at up close.",
@@ -11153,7 +11227,15 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "Tue to Sun 14:00 to 18:00"
    }
   ],
   "price": "Check website",
@@ -11187,7 +11269,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Open daily, check website"
+    "time": "Daily 10:00 to 18:00 (holiday closures not listed)"
    }
   ],
   "price": "Check website",
@@ -11221,7 +11303,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Seasonal, check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -11255,7 +11337,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Open daily, check website"
+    "time": "Winter (to 31 March): daily 11:00 to 16:00, last entry 15:30, open on holidays"
    }
   ],
   "price": "Check website",
@@ -11292,7 +11374,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Wed to Sun 12:00 to 18:00 (closed Mon and Tue)"
    }
   ],
   "price": "Check website",
@@ -11328,7 +11410,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -11360,9 +11442,9 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Closed in winter, opens around April"
+    "from": "2027-04-01",
+    "to": "2027-10-31",
+    "time": "Open April to October, hours not confirmed, check the website"
    }
   ],
   "price": "Paid entry",
@@ -11432,9 +11514,9 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "April to October"
+    "from": "2027-04-01",
+    "to": "2027-10-31",
+    "time": "Open April to October, hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -11468,9 +11550,9 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-16",
     "to": "2027-03-20",
-    "time": "Seasonal, check website"
+    "time": "Reopens 16 January 2027, hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -11604,13 +11686,7 @@
    216
   ],
   "io": "out",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Seasonal"
-   }
-  ],
+  "s": [],
   "price": "Check website",
   "priceBand": "unknown",
   "d": "Tree-top rope course with routes for younger children.",
@@ -11642,7 +11718,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -11713,7 +11789,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Classes Mon to Sun, see website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "On request",
@@ -11851,7 +11927,15 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "Tue and Thu 14:00 to 19:00, Wed, Fri and Sat 10:00 to 19:00, Sun 10:00 to 18:30, closed Mon"
    }
   ],
   "price": "€10 for two hours",
@@ -11885,7 +11969,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Courses and shows, see website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -11951,9 +12035,22 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "except": [
+     "2026-12-25",
+     "2026-12-26",
+     "2027-01-01"
+    ],
+    "time": "Mon to Fri 10:00 to 20:00, Sat 10:00 to 18:00, closed Sun"
    }
   ],
   "price": "Free",
@@ -11987,7 +12084,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Membership",
@@ -12021,7 +12118,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Membership",
@@ -12055,7 +12152,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -12089,7 +12186,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -12123,7 +12220,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -12157,7 +12254,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -12191,7 +12288,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -12225,7 +12322,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -12261,7 +12358,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -12295,7 +12392,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -12329,7 +12426,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -12363,7 +12460,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -13156,7 +13253,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Mon to Fri 09:00 to 18:00, Sat 09:00 to 19:00, Sun 10:00 to 18:00"
    }
   ],
   "price": "Check website",
@@ -13192,7 +13289,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "€21 to €25",
@@ -13228,7 +13325,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -13264,7 +13361,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -13300,7 +13397,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Weekend family screenings"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "€2 to €4",
@@ -13336,7 +13433,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -13372,7 +13469,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -13408,7 +13505,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -13444,7 +13541,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -13480,7 +13577,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -13516,7 +13613,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -13550,9 +13647,16 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "dow": [
+     0,
+     2,
+     4,
+     5,
+     6
+    ],
+    "time": "Tue, Thu, Fri 14:00 to 19:00, Sat 10:00 to 17:00, Sun 10:00 to 18:00"
    }
   ],
   "price": "€9 to €16",
@@ -13586,9 +13690,16 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "dow": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "Wed to Fri 14:00 to 19:00, Sat 10:00 to 19:00, Sun 10:00 to 18:00"
    }
   ],
   "price": "€7 to €14",
@@ -13624,7 +13735,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -13660,7 +13771,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "€11",
@@ -13696,7 +13807,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -13732,7 +13843,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "€3 to €20",
@@ -13768,7 +13879,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "€3 to €6.50",
@@ -13804,7 +13915,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "€9",
@@ -13840,7 +13951,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "€18",
@@ -13876,7 +13987,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -13912,7 +14023,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -13948,7 +14059,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -13984,7 +14095,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -14020,7 +14131,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "€8",
@@ -14056,7 +14167,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -14092,7 +14203,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -14128,7 +14239,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -14164,7 +14275,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "€19 to €77",
@@ -14200,7 +14311,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free",
@@ -14236,7 +14347,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -14272,7 +14383,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15064,7 +15175,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15100,7 +15211,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15136,7 +15247,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15172,7 +15283,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15208,7 +15319,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15244,7 +15355,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15280,7 +15391,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15390,7 +15501,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Weekdays 14:00 to 18:00, weekends 10:00 to 20:00 (check website)"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Ages 1 to 3 €4.50, ages 4+ €8.50",
@@ -15499,7 +15610,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Usually Tue to Sun, closed Mon (check website)"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15533,9 +15644,13 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Check website"
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "except": [
+     "2026-12-25",
+     "2027-01-01"
+    ],
+    "time": "Mon to Thu 10:00 to 19:00, Fri 10:00 to 21:00, Sat 09:00 to 21:00, Sun 09:00 to 19:00; 24 Dec 10:00 to 15:00, 31 Dec 10:00 to 17:00, closed 25 Dec and 1 Jan"
    }
   ],
   "price": "Check website",
@@ -15569,7 +15684,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Children €8.50 for the day, under 1 and adults free",
@@ -15606,7 +15721,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15640,7 +15755,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "€14 per hour (Baby Jump sessions for little ones)",
@@ -15714,7 +15829,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15748,7 +15863,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -15852,7 +15967,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Shops daily 09:00 to 20:00, Auchan 08:00 to 20:00"
    }
   ],
   "price": "Free entry",
@@ -15886,7 +16001,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -15922,7 +16037,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -15992,7 +16107,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Mon to Fri 09:00 to 20:00, Sat 09:00 to 19:00, Sun 10:00 to 18:00"
    }
   ],
   "price": "Free entry",
@@ -16026,9 +16141,17 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "Mon to Sat 08:00 to 20:00"
    }
   ],
   "price": "Free entry",
@@ -16096,7 +16219,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16130,7 +16253,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16164,7 +16287,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16198,7 +16321,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16269,7 +16392,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16303,7 +16426,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16337,7 +16460,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16371,7 +16494,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16405,7 +16528,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16473,9 +16596,13 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "except": [
+     "2026-12-25",
+     "2027-01-01"
+    ],
+    "time": "Shops daily 10:00 to 19:00; 24 and 31 Dec 10:00 to 16:00, closed 25 Dec"
    }
   ],
   "price": "Free entry",
@@ -16543,7 +16670,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16577,7 +16704,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16611,7 +16738,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check opening hours on the website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Free entry",
@@ -16719,7 +16846,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Guided visits, check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -16756,7 +16883,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -16901,7 +17028,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -16938,7 +17065,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -17121,9 +17248,12 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Check website"
+    "from": "2027-05-01",
+    "to": "2027-11-30",
+    "dow": [
+     6
+    ],
+    "time": "Saturdays 13:00 to 17:00, May to November (not running in winter)"
    }
   ],
   "price": "Check website",
@@ -17196,7 +17326,15 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Tue to Sun, check times"
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "Tue 14:15 to 21:00, Wed 12:15 to 14:00 and 16:15 to 20:15, Thu 15:00 to 21:00, Fri 12:15 to 14:00 and 16:15 to 21:00, Sat 14:15 to 19:00, Sun 8:15 to 12:00, closed Mon"
    }
   ],
   "price": "Check website",
@@ -17232,7 +17370,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -17268,7 +17406,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -17341,7 +17479,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -17485,7 +17623,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -17521,7 +17659,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -17557,7 +17695,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Open all year, visit times on request (contact the castle)"
    }
   ],
   "price": "Check website",
@@ -17665,7 +17803,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -17737,7 +17875,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -17809,7 +17947,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -17989,7 +18127,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -18241,7 +18379,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Check website"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -18277,7 +18415,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Daily, check times"
+    "time": "Hours not confirmed, check the website"
    }
   ],
   "price": "Check website",
@@ -18349,7 +18487,15 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Tue to Sun, check times"
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "Tue and Thu 14:00 to 20:30, Wed 11:30 to 13:00 and 16:00 to 20:30, Fri 16:00 to 20:30, Sat 12:00 to 18:00, Sun 8:00 to 18:00, closed Mon"
    }
   ],
   "price": "Check website",
