@@ -509,8 +509,12 @@ $('max').addEventListener('input',e=>{st.max=+e.target.value;render()});
 $('max').addEventListener('change',refit);
 $('napOn').addEventListener('change',e=>{st.nap.on=e.target.checked;render()});
 for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='napA'?'a':'b']=e.target.value;render()});
-$('langSel').addEventListener('change',e=>{st.lang=e.target.value;render()});
-for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){st[g]=v;render();if(g==='mode')refit()}});
+/* Visitor stats (GoatCounter, cookieless): count language picks and clicks on a listing's Event page / Website link */
+const gc=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:true})}catch(e){}};
+$('langSel').addEventListener('change',e=>{st.lang=e.target.value;gc('lang-'+st.lang,'Language: '+st.lang);render()});
+for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){if(g==='lang'&&v!==st.lang)gc('lang-'+v,'Language: '+v);st[g]=v;render();if(g==='mode')refit()}});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.go');if(!a)return;const id=a.closest('[data-id]')?.dataset.id,x=id&&ITEMS.find(y=>String(y.id)===id);
+ gc((x&&x.kind==='place'?'website':'event-page')+'/'+(id||'?'),(x?x.t+' → ':'')+a.href)},true);
 /* Save my view / My saved view / Reset to default: kept in this browser only (localStorage), no account or database */
 function applyView(o){o=Object.assign({},o);const pg=!!o.pg;delete o.pg;Object.assign(st,JSON.parse(JSON.stringify(o)),{sel:null,all:false});pgSet(pg);st.pg=pg;
  const a=$('addr');if(a)a.value='';render();refit()}
