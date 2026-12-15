@@ -636,12 +636,13 @@ new IntersectionObserver(es=>{for(const e of es)PANEL.classList.toggle('past',!e
 $('toFil').addEventListener('click',()=>PANEL.scrollTo({top:0,behavior:'smooth'}));
 MOB.addEventListener('change',layout);addEventListener('resize',()=>{if(MOB.matches)setSheet(sheetI)});layout();
 /* Links from the browse pages: ?lang=xx sets the language, ?id=<listing> opens that listing on the map
-   (widening the dates and showing hidden results only when it would otherwise be filtered out). */
+   (widening the dates or trip length, or showing hidden results, only when it would otherwise be filtered out). */
 (function(){const q=new URLSearchParams(location.search);if(!q.has('id')&&!q.has('lang'))return;
  const lg=q.get('lang');if(lg&&T[lg])st.lang=lg;
  const id=q.get('id'),x=id&&ITEMS.find(i=>String(i.id)===id);
  if(x){st.off=(st.off||[]).filter(c=>c!==x.cat&&c!==x.sc);render();let r=LAST.find(i=>i.id===x.id);
   if(!r||!r.occ){st.when='120';render();r=LAST.find(i=>i.id===x.id)}
+  if(r&&!r.near&&r.tt){st.max=Math.min(75,Math.max(st.max,Math.ceil((st.mode==='car'?r.tt.car:r.tt.pt)/5)*5));render();r=LAST.find(i=>i.id===x.id)}
   if(r&&!r.ok)st.all=true}
  render();
  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
