@@ -76,6 +76,7 @@ const trip=k=>({car:Math.round(k*1.3/45*60+4),pt:Math.round(k*1.45/24*60+9)});
 const kmFor=(min,m)=>m==='car'?Math.max(0,(min-4)*45/60/1.3):Math.max(0,(min-9)*24/60/1.45);
 const ageTxt=(m,long)=>m<24?m+' '+(long?t('mo'):t('mos')):Math.floor(m/12)+' '+(long?t('yr'):t('yrs'));
 const ageRange=a=>a[1]>=144&&a[0]===0?t('allAges'):(a[0]<24?a[0]+' '+t('mos'):Math.floor(a[0]/12))+' '+t('to')+' '+(a[1]>=144?'12+':a[1]<24?a[1]+' '+t('mos'):Math.floor(a[1]/12))+(a[1]>=24?' '+t('yrs'):'');
+st.from=0;  // the start-point list is gone: without a typed/dragged point, start from Luxembourg-Gare
 const home=()=>st.home||{name:ORIGINS[st.from][0],lat:ORIGINS[st.from][1],lon:ORIGINS[st.from][2]};
 const isFree=p=>/^free/i.test(p);
 const BR={en:['Free','0-10 €','10-20 €','20+ €','Price on website'],fr:['Gratuit','0-10 €','10-20 €','20+ €','Prix sur le site'],de:['Gratis','0-10 €','10-20 €','20+ €','Preis auf der Webseite'],lb:['Gratis','0-10 €','10-20 €','20+ €','Präis op der Websäit'],zh:['免费','0-10 €','10-20 €','20+ €','价格见官网']};
@@ -433,7 +434,7 @@ function words(){
  $('cats').innerHTML='<button type="button" class="ca" data-all="1">'+esc(t('selAll'))+'</button><button type="button" class="ca" data-all="0">'+esc(t('selNone'))+'</button>'+CATS.map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+!st.off.includes(c)+'"><i style="--c:'+COL[c]+'"></i>'+esc(t('legend')[c])+'</button>').join('')+'<button type="button" data-c="pg" aria-pressed="'+!!st.pg+'"><i style="--c:#2e9e5b"></i>'+esc(pgt(4))+'</button>';
  $('dgBtn').title=$('dgBtn').ariaLabel=t('dgB');
  $('legend').innerHTML=Object.entries(t('legend')).map(([c,n])=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(n)+'</span>').join('');
- const hl=$('homeL');if(hl)hl.textContent=t('home');
+ const hl=$('homeL');if(hl)hl.textContent=st.home?t('home'):ORIGINS[0][0];  // default start point is Luxembourg-Gare, labelled as such
 }
 function render(){setTimeout(()=>{try{qkSync()}catch(e){}},0);
  words();
