@@ -421,10 +421,12 @@ function gallery(g){
  const fb='<div class="pg0" style="--c:'+c+'">'+(l?'<img alt="" onerror="this.remove()" src="'+l+'">':'<b>'+esc(x.venue.slice(0,1))+'</b>')+'</div>';
  return '<div class="pg'+(ps.length>1?' many':'')+'">'+ps.map(p=>'<img class="p" alt="" loading="lazy" onerror="this.remove()" src="'+p+'">').join('')+fb+'</div>';
 }
+const EXT='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';  // external-link icon: opens the official page
 function popHtml(g){
  const x=g[0];
  return '<div class="pp">'+gallery(g)+'<h4>'+esc(x.venue)+'</h4><div class="tn">'+esc(x.town)+'</div>'+
- g.slice(0,5).map(i=>'<button class="it" type="button" data-id="'+i.id+'"><b>'+esc(L(i.t))+'</b><span>'+dayTxt(i.occ.d)+', '+esc(L(i.occ.time))+' · '+esc(L(i.price))+'</span></button>').join('')+
+ g.slice(0,5).map(i=>'<div class="itw" data-id="'+i.id+'"><button class="it" type="button" data-id="'+i.id+'"><b>'+esc(L(i.t))+'</b><span>'+dayTxt(i.occ.d)+', '+esc(L(i.occ.time))+' · '+esc(L(i.price))+'</span></button>'
+  +(i.url?'<a class="go ext" href="'+esc(i.url)+'" target="_blank" rel="noopener" title="'+esc(t(i.kind==='place'?'site':'page'))+'" aria-label="'+esc(t(i.kind==='place'?'site':'page'))+'">'+EXT+'</a>':'')+'</div>').join('')+
  (g.length>5?'<div class="tn">+'+(g.length-5)+'</div>':'')+
  '<div class="tr">'+t('car')+' '+x.tt.car+' '+t('min')+' · '+t('bus')+' '+x.tt.pt+' '+t('min')+'</div></div>';
 }
