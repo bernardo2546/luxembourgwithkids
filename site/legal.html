@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legal notice and privacy · Luxembourg with kids</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts/nunito/nunito.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6fbf4,#17130f);--ink:light-dark(#1f3326,#f6ece3);--mute:light-dark(#5d7266,#b9a99c);--card:light-dark(#fff,#221c17);--line:light-dark(#d5e8d1,#3a3027);--acc:#2e9e5b}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,ui-rounded,"Segoe UI",system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:20px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.top a{color:var(--ink);font-weight:900;text-decoration:none}
+.lang{display:flex;gap:4px}.lang button{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:4px 10px;font:800 13px/1.4 inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{background:var(--card);border-radius:22px;padding:22px 24px;margin:16px 0;box-shadow:0 6px 20px rgba(30,70,40,.08)}
+h1{font-size:26px;margin:0 0 4px;font-weight:900}h2{font-size:18px;margin:20px 0 6px}
+p,li{margin:0 0 8px}ul{padding-left:20px}a{color:var(--acc)}
+.ph{background:#ffe58a;color:#3b2a00;border-radius:4px;padding:0 4px;font-weight:800}
+small{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="w">
+ <div class="top"><a href="./" id="back"></a><div class="lang" id="lang"></div></div>
+ <section id="imprint"></section>
+ <section id="privacy"></section>
+ <p><small id="upd"></small></p>
+</div>
+<script>
+/* Placeholders the site owner must fill in: NAME, ADDRESS, EMAIL (search for "[" in this file). Nothing else is invented. */
+const NAME='<span class="ph">[Your full legal name]</span>',ADDR='<span class="ph">[Your postal address in Luxembourg]</span>',MAIL='<span class="ph">[Your contact email]</span>';
+const GH='GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (GitHub Pages)';
+const L={
+en:{back:'← Back to the map',upd:'Last updated: 15 December 2026',
+imp:`<h1>Legal notice</h1>
+<h2>Publisher</h2><p>Luxembourg with kids is a private, non-commercial project run by:<br>${NAME}<br>${ADDR}<br>Email: ${MAIL}</p>
+<h2>Hosting</h2><p>${GH}.</p>
+<h2>About the listings</h2><p>Events and places are collected from public sources (organisers’ websites, tourist offices and event calendars). Each listing links to its original page. Dates, prices and opening hours can change, so always check with the organiser before you go. Where we couldn’t confirm something, we say so instead of guessing.</p>
+<h2>Photos, logos and texts</h2><p>Photos and logos belong to their owners and are shown only to illustrate the listing, with a link to the source. If you own an image or text and want it removed or changed, email ${MAIL} and we will remove it promptly.</p>
+<h2>Map data</h2><p>© OpenStreetMap contributors (ODbL) and Overture Maps Foundation. Weather: Open-Meteo.</p>`,
+priv:`<h1>Privacy</h1>
+<p><b>In short:</b> no account, no cookies, no tracking, no analytics. We don’t collect or store your personal data on any server.</p>
+<h2>Who is responsible</h2><p>${NAME}, ${ADDR}, ${MAIL}.</p>
+<h2>What stays on your device</h2><p>Your settings (language, child’s age, filters, and the home point you type or drag on the map) are saved only in your browser’s local storage, so the page remembers them next time. They are never sent to us. You can delete them at any time by clearing this site’s data in your browser. The page also keeps an offline copy of its own files in your browser.</p>
+<h2>What your browser fetches from other services</h2><ul>
+<li><b>Hosting:</b> the page, map tiles, fonts and road data are served by GitHub Pages, which, like any web host, receives your IP address and may keep technical logs.</li>
+<li><b>Weather:</b> your browser asks Open-Meteo (open-meteo.com) for the forecast at your home point, rounded to about 1 km.</li>
+<li><b>Address search:</b> when you type an address, the text is sent to Photon (photon.komoot.io) to find matching places.</li>
+<li><b>“My location”:</b> only if you tap it and allow it, your browser shares your position with the page. It stays on your device.</li>
+<li><b>Photos and logos</b> are loaded from the organisers’ or tourist sites, which then receive your IP address like any web page you open.</li>
+<li>Links to event pages, WhatsApp and OpenStreetMap only open when you click them.</li></ul>
+<h2>Your rights</h2><p>Under the GDPR you can ask what data we hold about you (normally none) and ask for it to be deleted, by email to ${MAIL}. You can also complain to the Luxembourg data protection authority, the CNPD (cnpd.public.lu).</p>
+<p>If we ever add statistics or a newsletter, we will update this page first.</p>`},
+fr:{back:'← Retour à la carte',upd:'Dernière mise à jour : 15 décembre 2026',
+imp:`<h1>Mentions légales</h1>
+<h2>Éditeur</h2><p>Luxembourg with kids est un projet privé et non commercial, édité par :<br>${NAME}<br>${ADDR}<br>E-mail : ${MAIL}</p>
+<h2>Hébergement</h2><p>${GH}.</p>
+<h2>À propos des fiches</h2><p>Les événements et lieux proviennent de sources publiques (sites des organisateurs, offices de tourisme, agendas). Chaque fiche renvoie à sa page d’origine. Les dates, prix et horaires peuvent changer : vérifiez toujours auprès de l’organisateur avant de partir. Quand une information n’a pas pu être confirmée, nous l’indiquons au lieu de deviner.</p>
+<h2>Photos, logos et textes</h2><p>Les photos et logos appartiennent à leurs propriétaires et ne servent qu’à illustrer la fiche, avec un lien vers la source. Si vous êtes titulaire d’une image ou d’un texte et souhaitez son retrait ou sa modification, écrivez à ${MAIL} : nous le retirerons rapidement.</p>
+<h2>Données cartographiques</h2><p>© contributeurs OpenStreetMap (ODbL) et Overture Maps Foundation. Météo : Open-Meteo.</p>`,
+priv:`<h1>Confidentialité</h1>
+<p><b>En bref :</b> pas de compte, pas de cookies, pas de suivi, pas de statistiques. Nous ne collectons ni ne stockons vos données personnelles sur un serveur.</p>
+<h2>Responsable</h2><p>${NAME}, ${ADDR}, ${MAIL}.</p>
+<h2>Ce qui reste sur votre appareil</h2><p>Vos réglages (langue, âge de l’enfant, filtres et le point de départ que vous saisissez ou déplacez sur la carte) sont enregistrés uniquement dans le stockage local de votre navigateur, pour que la page s’en souvienne. Ils ne nous sont jamais envoyés. Vous pouvez les effacer à tout moment en supprimant les données de ce site dans votre navigateur. La page garde aussi une copie hors ligne de ses propres fichiers dans votre navigateur.</p>
+<h2>Ce que votre navigateur demande à d’autres services</h2><ul>
+<li><b>Hébergement :</b> la page, les tuiles de carte, les polices et les données routières sont servies par GitHub Pages, qui, comme tout hébergeur, reçoit votre adresse IP et peut conserver des journaux techniques.</li>
+<li><b>Météo :</b> votre navigateur demande à Open-Meteo (open-meteo.com) les prévisions pour votre point de départ, arrondi à environ 1 km.</li>
+<li><b>Recherche d’adresse :</b> le texte saisi est envoyé à Photon (photon.komoot.io) pour trouver les lieux correspondants.</li>
+<li><b>« Ma position » :</b> uniquement si vous appuyez dessus et l’autorisez, votre navigateur partage votre position avec la page. Elle reste sur votre appareil.</li>
+<li><b>Photos et logos</b> sont chargés depuis les sites des organisateurs ou des offices de tourisme, qui reçoivent alors votre adresse IP comme pour toute page web.</li>
+<li>Les liens vers les pages d’événements, WhatsApp et OpenStreetMap ne s’ouvrent que si vous cliquez dessus.</li></ul>
+<h2>Vos droits</h2><p>Selon le RGPD, vous pouvez demander quelles données nous détenons sur vous (normalement aucune) et en demander l’effacement par e-mail à ${MAIL}. Vous pouvez aussi saisir l’autorité luxembourgeoise de protection des données, la CNPD (cnpd.public.lu).</p>
+<p>Si nous ajoutons un jour des statistiques ou une newsletter, nous mettrons d’abord cette page à jour.</p>`},
+de:{back:'← Zurück zur Karte',upd:'Zuletzt aktualisiert: 15. Dezember 2026',
+imp:`<h1>Impressum</h1>
+<h2>Herausgeber</h2><p>Luxembourg with kids ist ein privates, nicht kommerzielles Projekt von:<br>${NAME}<br>${ADDR}<br>E-Mail: ${MAIL}</p>
+<h2>Hosting</h2><p>${GH}.</p>
+<h2>Zu den Einträgen</h2><p>Veranstaltungen und Orte stammen aus öffentlichen Quellen (Websites der Veranstalter, Tourismusbüros, Veranstaltungskalender). Jeder Eintrag verlinkt auf die Originalseite. Termine, Preise und Öffnungszeiten können sich ändern, bitte vor dem Besuch beim Veranstalter prüfen. Was wir nicht bestätigen konnten, kennzeichnen wir, statt zu raten.</p>
+<h2>Fotos, Logos und Texte</h2><p>Fotos und Logos gehören ihren Inhabern und dienen nur zur Illustration des Eintrags, mit Link zur Quelle. Wenn Ihnen ein Bild oder Text gehört und Sie die Entfernung oder Änderung wünschen, schreiben Sie an ${MAIL}, wir entfernen es umgehend.</p>
+<h2>Kartendaten</h2><p>© OpenStreetMap-Mitwirkende (ODbL) und Overture Maps Foundation. Wetter: Open-Meteo.</p>`,
+priv:`<h1>Datenschutz</h1>
+<p><b>Kurz gesagt:</b> kein Konto, keine Cookies, kein Tracking, keine Statistik. Wir erheben und speichern keine personenbezogenen Daten auf einem Server.</p>
+<h2>Verantwortlich</h2><p>${NAME}, ${ADDR}, ${MAIL}.</p>
+<h2>Was auf Ihrem Gerät bleibt</h2><p>Ihre Einstellungen (Sprache, Alter des Kindes, Filter und der Startpunkt, den Sie eingeben oder auf der Karte verschieben) werden nur im lokalen Speicher Ihres Browsers gespeichert, damit die Seite sie beim nächsten Mal kennt. Sie werden nie an uns gesendet. Sie können sie jederzeit löschen, indem Sie die Daten dieser Website im Browser entfernen. Die Seite speichert außerdem eine Offline-Kopie ihrer eigenen Dateien in Ihrem Browser.</p>
+<h2>Was Ihr Browser bei anderen Diensten abruft</h2><ul>
+<li><b>Hosting:</b> Seite, Kartenkacheln, Schriften und Straßendaten liefert GitHub Pages, das wie jeder Webhoster Ihre IP-Adresse erhält und technische Protokolle führen kann.</li>
+<li><b>Wetter:</b> Ihr Browser fragt bei Open-Meteo (open-meteo.com) die Vorhersage für Ihren Startpunkt ab, auf etwa 1 km gerundet.</li>
+<li><b>Adresssuche:</b> Der eingegebene Text wird an Photon (photon.komoot.io) gesendet, um passende Orte zu finden.</li>
+<li><b>„Mein Standort“:</b> Nur wenn Sie darauf tippen und es erlauben, teilt Ihr Browser Ihre Position mit der Seite. Sie bleibt auf Ihrem Gerät.</li>
+<li><b>Fotos und Logos</b> werden von den Websites der Veranstalter oder Tourismusbüros geladen, die dabei wie bei jeder Webseite Ihre IP-Adresse erhalten.</li>
+<li>Links zu Veranstaltungsseiten, WhatsApp und OpenStreetMap öffnen sich nur, wenn Sie sie anklicken.</li></ul>
+<h2>Ihre Rechte</h2><p>Nach der DSGVO können Sie per E-Mail an ${MAIL} Auskunft über Ihre Daten verlangen (in der Regel keine) und deren Löschung beantragen. Sie können sich auch bei der luxemburgischen Datenschutzbehörde CNPD (cnpd.public.lu) beschweren.</p>
+<p>Sollten wir einmal Statistiken oder einen Newsletter einführen, aktualisieren wir zuerst diese Seite.</p>`},
+lb:{back:'← Zréck op d’Kaart',upd:'Lescht Aktualiséierung: 15. Dezember 2026',
+imp:`<h1>Impressum</h1>
+<h2>Editeur</h2><p>Luxembourg with kids ass e privaten, net kommerzielle Projet vun:<br>${NAME}<br>${ADDR}<br>E-Mail: ${MAIL}</p>
+<h2>Hosting</h2><p>${GH}.</p>
+<h2>Iwwer d’Agäng</h2><p>Evenementer a Plazen kommen aus ëffentleche Quellen (Websäite vun den Organisateuren, Tourismusbüroen, Agendaen). All Agank verlinkt op seng Originalsäit. Datumer, Präisser an Ëffnungszäite kënne sech änneren, kuckt ëmmer beim Organisateur no, ier Dir lass gitt. Wat mir net confirméiere konnten, schreiwe mir esou, amplaz ze roden.</p>
+<h2>Fotoen, Logoen an Texter</h2><p>Fotoen a Logoe gehéieren hire Besëtzer a weisen nëmmen den Agank, mat engem Link op d’Quell. Wann Iech e Bild oder Text gehéiert an Dir wëllt, datt et ewechgeholl oder geännert gëtt, schreift un ${MAIL}, mir huelen et séier ewech.</p>
+<h2>Kaartendaten</h2><p>© OpenStreetMap-Contributeuren (ODbL) an Overture Maps Foundation. Wieder: Open-Meteo.</p>`,
+priv:`<h1>Dateschutz</h1>
+<p><b>Kuerz gesot:</b> kee Kont, keng Cookien, kee Tracking, keng Statistiken. Mir sammelen a späicheren Är perséinlech Donnéeën op kengem Server.</p>
+<h2>Verantwortlech</h2><p>${NAME}, ${ADDR}, ${MAIL}.</p>
+<h2>Wat op Ärem Apparat bleift</h2><p>Är Astellungen (Sprooch, Alter vum Kand, Filteren an de Startpunkt, deen Dir agitt oder op der Kaart réckelt) ginn nëmmen am lokale Späicher vun Ärem Browser gespäichert, fir datt d’Säit se d’nächst Kéier nach weess. Si ginn ni un eis geschéckt. Dir kënnt se ëmmer läschen, andeems Dir d’Donnéeë vun dëser Säit am Browser läscht. D’Säit hält och eng Offline-Kopie vun hiren eegene Fichieren an Ärem Browser.</p>
+<h2>Wat Äre Browser bei anere Servicer ofrifft</h2><ul>
+<li><b>Hosting:</b> d’Säit, d’Kaarteplättercher, d’Schrëften an d’Stroossendaten kommen vu GitHub Pages, dat wéi all Hoster Är IP-Adress kritt an technesch Logbicher kann halen.</li>
+<li><b>Wieder:</b> Äre Browser freet bei Open-Meteo (open-meteo.com) d’Previsioun fir Äre Startpunkt, op ongeféier 1 km ofgerount.</li>
+<li><b>Adresssich:</b> den Text, deen Dir agitt, gëtt un Photon (photon.komoot.io) geschéckt, fir passend Plazen ze fannen.</li>
+<li><b>„Meng Plaz“:</b> nëmme wann Dir drop tippt an et erlaabt, deelt Äre Browser Är Positioun mat der Säit. Se bleift op Ärem Apparat.</li>
+<li><b>Fotoen a Logoe</b> gi vun de Säite vun den Organisateuren oder Tourismusbüroe gelueden, déi dobäi wéi bei all Websäit Är IP-Adress kréien.</li>
+<li>Linken op Evenementssäiten, WhatsApp an OpenStreetMap maache sech nëmmen op, wann Dir drop klickt.</li></ul>
+<h2>Är Rechter</h2><p>No der DSGVO kënnt Dir per E-Mail un ${MAIL} froen, wéi eng Donnéeë mir iwwer Iech hunn (normalerweis keng), a se läsche loossen. Dir kënnt Iech och bei der Lëtzebuerger Dateschutzautoritéit CNPD (cnpd.public.lu) beschwéieren.</p>
+<p>Wa mir eng Kéier Statistiken oder en Newsletter derbäisetzen, aktualiséiere mir als éischt dës Säit.</p>`},
+zh:{back:'← 返回地图',upd:'最后更新：2026 年 12 月 15 日',
+imp:`<h1>法律声明</h1>
+<h2>发布者</h2><p>Luxembourg with kids 是一个私人、非商业项目，由以下人员运营：<br>${NAME}<br>${ADDR}<br>电子邮件：${MAIL}</p>
+<h2>托管</h2><p>${GH}。</p>
+<h2>关于活动信息</h2><p>活动和场所信息来自公开来源（主办方网站、旅游局和活动日历），每条信息都链接到原始页面。日期、价格和开放时间可能变动，出发前请务必向主办方确认。无法确认的信息我们会如实注明，不作猜测。</p>
+<h2>照片、标志和文字</h2><p>照片和标志归其所有者所有，仅用于说明相关信息，并附有来源链接。如果您是图片或文字的权利人，希望删除或修改，请发邮件至 ${MAIL}，我们会尽快删除。</p>
+<h2>地图数据</h2><p>© OpenStreetMap 贡献者（ODbL）及 Overture Maps Foundation。天气：Open-Meteo。</p>`,
+priv:`<h1>隐私政策</h1>
+<p><b>简而言之：</b>无需账户，不使用 Cookie，不做跟踪，不做统计。我们不会在任何服务器上收集或存储您的个人数据。</p>
+<h2>负责人</h2><p>${NAME}，${ADDR}，${MAIL}。</p>
+<h2>保存在您设备上的内容</h2><p>您的设置（语言、孩子年龄、筛选条件，以及您输入或在地图上拖动的出发点）仅保存在浏览器的本地存储中，方便下次访问时沿用，绝不会发送给我们。您可以随时在浏览器中清除本网站的数据来删除它们。页面还会在您的浏览器中保存自身文件的离线副本。</p>
+<h2>您的浏览器会向哪些其他服务请求数据</h2><ul>
+<li><b>托管：</b>页面、地图图块、字体和道路数据由 GitHub Pages 提供。与任何网站托管商一样，它会收到您的 IP 地址，并可能保留技术日志。</li>
+<li><b>天气：</b>浏览器会向 Open-Meteo（open-meteo.com）请求您出发点的天气预报，位置精确到约 1 公里。</li>
+<li><b>地址搜索：</b>您输入的地址文字会发送到 Photon（photon.komoot.io）以查找匹配地点。</li>
+<li><b>“我的位置”：</b>仅当您点击并允许时，浏览器才会将您的位置提供给本页面，且位置只保留在您的设备上。</li>
+<li><b>照片和标志</b>从主办方或旅游网站加载，这些网站会像访问任何网页一样收到您的 IP 地址。</li>
+<li>活动页面、WhatsApp 和 OpenStreetMap 的链接只有在您点击时才会打开。</li></ul>
+<h2>您的权利</h2><p>根据 GDPR，您可以发邮件至 ${MAIL}，询问我们持有您的哪些数据（通常没有）并要求删除。您也可以向卢森堡数据保护机构 CNPD（cnpd.public.lu）投诉。</p>
+<p>如果将来加入统计或订阅功能，我们会先更新本页面。</p>`}};
+let lang;try{lang=(JSON.parse(localStorage.getItem('lwk4')||'{}').lang)}catch(e){}
+lang=new URLSearchParams(location.search).get('lang')||lang||'en';if(!L[lang])lang='en';
+function show(){const T=L[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+ document.getElementById('imprint').innerHTML=T.imp;document.getElementById('privacy').innerHTML=T.priv;
+ document.getElementById('back').textContent=T.back;document.getElementById('upd').textContent=T.upd;
+ document.getElementById('lang').innerHTML=Object.keys(L).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===lang)+'">'+(k==='zh'?'中文':k.toUpperCase())+'</button>').join('');
+ if(location.hash){const e=document.querySelector(location.hash);if(e)e.scrollIntoView()}}
+document.getElementById('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.v;show()});
+show();
+</script>
+</body>
+</html>

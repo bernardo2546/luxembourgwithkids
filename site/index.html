@@ -218,6 +218,7 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 #about{margin:auto;border:0;border-radius:24px;padding:0;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--card);color:var(--ink)}
 #about::backdrop{background:rgba(0,0,0,.3)}
 .about{padding:24px;position:relative}.about h3{margin:6px 0 10px;font-size:22px;font-weight:900}.about p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.ablegal{font-size:13px!important;margin-top:14px!important}.ablegal a,footer a{color:inherit;font-weight:800}
 .about .x{position:absolute;top:12px;right:12px;border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
 .abph{width:84px;height:84px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mute);border:2px dashed var(--line)}
 .abc{color:var(--mute);font-weight:700}
@@ -334,6 +335,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .mapwrap{border-radius:0;box-shadow:none}
  #map{height:100vh!important}
  .legend,footer{display:none}
+ .res>footer{display:block;padding:16px 6px 8px;font-size:12px;border-top:1px solid var(--line)}
  .lwpanel{position:fixed;left:20px;top:20px;bottom:20px;width:500px;z-index:30;display:flex;flex-direction:column;background:light-dark(rgba(255,255,255,.95),rgba(34,28,23,.95));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:30px;box-shadow:0 24px 60px rgba(30,70,40,.28);overflow:hidden}
  .lwpanel .top{padding:14px 18px 6px;gap:10px}
  .lwpanel .abtn{min-height:38px;padding:0 12px;font-size:13px;box-shadow:none;background:var(--soft)}
@@ -392,6 +394,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  <h3 data-t="abT"></h3><p><b data-t="abH"></b></p><p data-t="ab1"></p><p data-t="ab2"></p><p data-t="ab3"></p>
  <!-- TODO Bernardo: add your contact details here (email, Instagram...) -->
  <p class="abc">✉️ [contact details to add]</p>
+ <p class="ablegal"><a href="legal.html#imprint" data-t="imprint"></a> · <a href="legal.html#privacy" data-t="privacy"></a></p>
 </div></div>
  <div id="dgPop" popover><div class="digest">
     <h3 data-t="dgT"></h3>
@@ -437,7 +440,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
    <div class="cards" id="cards"></div>
   </section>
  </main>
- <footer data-t="foot"></footer>
+ <footer><span data-t="foot"></span> <a href="legal.html#imprint" data-t="imprint"></a> · <a href="legal.html#privacy" data-t="privacy"></a></footer>
 </div>
 <script src="lib/maplibre-gl.js?v=__V__"></script>
 <script src="lib/pmtiles.js?v=__V__"></script>
