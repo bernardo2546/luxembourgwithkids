@@ -21283,133 +21283,6 @@
   "photos": []
  },
  {
-  "id": "wkids",
-  "cat": "xmas",
-  "t": "Winterkids village",
-  "kind": "event",
-  "venue": "Place Guillaume II",
-  "town": "Luxembourg City",
-  "lat": 49.6107,
-  "lon": 6.1306,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2027-01-03",
-    "except": [
-     "2026-12-25"
-    ],
-    "time": "11:00 to 18:00"
-   }
-  ],
-  "price": "Free",
-  "d": "Giant slide, trampolines, reindeer carousel, shows for 2+ and free workshops for 3+.",
-  "src": "vdl.lu",
-  "url": "https://www.vdl.lu/en/winterkids",
-  "logo": "vdl"
- },
- {
-  "id": "hansel",
-  "cat": "music",
-  "t": "Hänsel a Gréidel",
-  "kind": "event",
-  "venue": "Grand Théâtre",
-  "town": "Luxembourg-Limpertsberg",
-  "lat": 49.617,
-  "lon": 6.1261,
-  "a": [
-   60,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "18:30"
-   },
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "11:00 or 15:00"
-   },
-   {
-    "from": "2026-12-22",
-    "to": "2026-12-22",
-    "time": "15:00 or 18:30"
-   }
-  ],
-  "price": "€20 adult, €8 young people",
-  "d": "Hansel and Gretel on the big stage.",
-  "src": "Luxembourg City",
-  "url": "https://www.luxembourg-city.com/en/what-s-on/event/hansel-a-greidel-8pz-6a",
-  "logo": "theatres"
- },
- {
-  "id": "alva",
-  "cat": "music",
-  "t": "Alva, l’elfe de Noël",
-  "kind": "event",
-  "venue": "Philharmonie",
-  "town": "Luxembourg-Kirchberg",
-  "lat": 49.6184,
-  "lon": 6.1423,
-  "a": [
-   24,
-   48
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-20",
-    "time": "10:30, 14:30 or 16:30"
-   }
-  ],
-  "price": "€14 child, €20 adult",
-  "d": "Winter tale with music for 2 to 4 year olds. In French. Check dates on the Philharmonie site.",
-  "src": "Philharmonie",
-  "url": "https://www.philharmonie.lu/media/zwaieazd/01_kids_26-27_web_single_pages.pdf",
-  "lang": "FR",
-  "logo": "philharmonie"
- },
- {
-  "id": "snowy",
-  "cat": "museum",
-  "t": "Museum break: snowy fingertips",
-  "kind": "event",
-  "venue": "Lëtzebuerg City Museum",
-  "town": "Luxembourg City",
-  "lat": 49.6102,
-  "lon": 6.1337,
-  "a": [
-   36,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-29",
-    "to": "2026-12-29",
-    "time": "10:15 or 11:15"
-   },
-   {
-    "from": "2027-01-02",
-    "to": "2027-01-02",
-    "time": "14:00 or 15:00"
-   }
-  ],
-  "price": "Check website",
-  "d": "Paint a winter landscape with your fingertips.",
-  "src": "Visit Luxembourg",
-  "url": "https://www.visitluxembourg.com/event/museum-break-snowy-fingertips",
-  "logo": "citymuseum"
- },
- {
   "id": "pk-kirchberg",
   "cat": "animals",
   "t": "Parc Central, hedge maze and playgrounds, Kirchberg",
@@ -22866,5 +22739,707 @@
   "address": "Kuerzaacht, L-6740",
   "country": "LU",
   "photos": []
+ },
+ {
+  "id": "vd-schreif",
+  "cat": "library",
+  "t": "Writing workshop for kids with parents or grandparents",
+  "kind": "event",
+  "venue": "ErwuesseBildung",
+  "town": "Luxembourg",
+  "lat": 49.6116,
+  "lon": 6.13,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-20",
+    "to": "2027-02-20",
+    "time": "14:00 to 16:00"
+   }
+  ],
+  "price": "Check prices on the website",
+  "priceBand": "unknown",
+  "d": "Playful creative-writing afternoon with author Manon Della Siega, for children together with a parent or grandparent.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/schreifworkshop-mat-der-autorin-manon-della-siega",
+  "lang": "LB",
+  "logo": "vdl",
+  "sub": "workshop",
+  "organiser": "ErwuesseBildung",
+  "address": "5 avenue Marie-Thérèse, L-2132",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/schreifworkshop-mat-der-autorin-manon-della-siega-bKRgBm/media_Schreiben-1536x1024_main.png"
+  ]
+ },
+ {
+  "id": "vd-geschwester",
+  "cat": "parents",
+  "t": "Siblings theme morning for kids and parents",
+  "kind": "event",
+  "venue": "ErwuesseBildung",
+  "town": "Luxembourg",
+  "lat": 49.6116,
+  "lon": 6.13,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-27",
+    "to": "2027-02-27",
+    "time": "10:00 to 11:30"
+   }
+  ],
+  "price": "Check prices on the website",
+  "priceBand": "unknown",
+  "d": "Morning on brothers and sisters: kids do their own activity while parents get expert tips on sibling bonds and conflicts.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/alles-wat-een-iwwert-dgeschwester-bezeiung-wesse-muss",
+  "lang": "LB",
+  "logo": "vdl",
+  "sub": "parent talk",
+  "organiser": "ErwuesseBildung",
+  "address": "5 avenue Marie-Thérèse, L-2132",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/alles-wat-een-iwwert-d-geschwester-bezeiung-wesse-muss-GRQBnc/media_Geschwister-1536x1024_main.jpg"
+  ]
+ },
+ {
+  "id": "vd-bibnuecht",
+  "cat": "library",
+  "t": "Night of Libraries at the City Library",
+  "kind": "event",
+  "venue": "Lëtzebuerg City Bibliothèque",
+  "town": "Luxembourg",
+  "lat": 49.6114,
+  "lon": 6.1299,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-26",
+    "to": "2027-03-26",
+    "time": "19:00 to 23:00"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "The library opens late with storytelling by Luisa Bevilacqua around the moon and a look behind the scenes.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/nuecht-vun-de-bibliotheiken-2027",
+  "lang": "LB",
+  "logo": "vdl",
+  "sub": "library night",
+  "organiser": "Lëtzebuerg City Bibliothèque",
+  "address": "3 rue Génistre, L-1623",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/FA7MuqnAlmYEYsy9d3kd/nuecht-vun-de-bibliotheiken-2027-Pc0RA7/2026-11-20-13_14_25-Portrait-Luisa-Laurent-Sturm-jpg_main.png"
+  ]
+ },
+ {
+  "id": "vd-instrumentelabo",
+  "cat": "music",
+  "t": "Instrumentelabo: build junk instruments (holiday course)",
+  "kind": "event",
+  "venue": "Rotondes",
+  "town": "Luxembourg-Bonnevoie",
+  "lat": 49.6014,
+  "lon": 6.1367,
+  "a": [
+   96,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-30",
+    "to": "2027-03-30",
+    "time": "From 14:00 (multi-day course)"
+   }
+  ],
+  "price": "€80",
+  "priceBand": "€40 and over",
+  "d": "Kids build strange instruments from pipes, tins and bottles, then play them as a brass band at Mini PICelectroNIC.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/instrumentelabo",
+  "lang": "FR",
+  "logo": "vdl",
+  "sub": "course",
+  "organiser": "Rotondes",
+  "address": "3 Place des Rotondes, L-2448",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/pINu4mSMDO3npx9DerXR/instrumentelabo-rhshu9/media_Instrumentelabo-Nathan-Roux_main.jpg"
+  ]
+ },
+ {
+  "id": "vd-fabrique",
+  "cat": "music",
+  "t": "La fabrique sonore (family music-making)",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "a": [
+   12,
+   60
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-17",
+    "to": "2027-04-17",
+    "time": "10:00"
+   },
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
+    "time": "14:30"
+   },
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-12",
+    "time": "10:00"
+   },
+   {
+    "from": "2027-06-13",
+    "to": "2027-06-13",
+    "time": "14:30"
+   }
+  ],
+  "price": "Children €12, adults €18",
+  "priceBand": "€10 to €20",
+  "d": "Rhythm, singing and trying out instruments together with musician Hélène Schmit, for the youngest and their families.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/la-fabrique-sonore",
+  "lang": "multilingual",
+  "logo": "vdl",
+  "sub": "workshop",
+  "organiser": "Philharmonie Luxembourg",
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/gTM_i-2NhNovH4Edid5K/la-fabrique-sonore-bi6K99/media_20241013_ph_martina-music-box_c_ines_rebelo_de_andrade-2_9ac096e2_main.jpg"
+  ]
+ },
+ {
+  "id": "vd-loopinotortue",
+  "cat": "music",
+  "t": "Loopino and the wise tortoise",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "a": [
+   36,
+   60
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-22",
+    "to": "2027-05-22",
+    "time": "10:30 (French)"
+   },
+   {
+    "from": "2027-05-23",
+    "to": "2027-05-23",
+    "time": "10:30 (Luxembourgish)"
+   }
+  ],
+  "price": "Children €14, adults €20",
+  "priceBand": "€10 to €20",
+  "d": "Musical theatre and creative workshop: Loopino meets the World Tortoise and finds his home inside himself.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/loopino-et-la-tortue-sage",
+  "lang": "FR/LB",
+  "logo": "vdl",
+  "sub": "concert",
+  "organiser": "Philharmonie Luxembourg",
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/gTM_i-2NhNovH4Edid5K/loopino-et-la-tortue-sage-v12PdD/media_lupino_web_v02_resize_a93f53ce_main.png"
+  ]
+ },
+ {
+  "id": "vd-quatresaisons",
+  "cat": "music",
+  "t": "Les Quatre Saisons (music and dance show)",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "a": [
+   48,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-22",
+    "to": "2027-05-22",
+    "time": "11:00"
+   }
+  ],
+  "price": "Children €14, adults €20",
+  "priceBand": "€10 to €20",
+  "d": "Vivaldi’s Four Seasons as a family music and dance show directed by Benjamin Prins.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/les-quatre-saisons",
+  "lang": "",
+  "logo": "vdl",
+  "sub": "concert",
+  "organiser": "Philharmonie Luxembourg",
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/gTM_i-2NhNovH4Edid5K/les-quatre-saisons-NJuZDF/media_les-quatre-saisons-v001b_web_ccedf646_main.png"
+  ]
+ },
+ {
+  "id": "vd-kitzel",
+  "cat": "music",
+  "t": "Kitzelklänge (concert for young ears)",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "a": [
+   0,
+   36
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-28",
+    "to": "2027-05-28",
+    "time": "10:00"
+   },
+   {
+    "from": "2027-05-29",
+    "to": "2027-05-30",
+    "time": "10:30"
+   }
+  ],
+  "price": "Children €14, adults €20",
+  "priceBand": "€10 to €20",
+  "d": "Ensemble Barock_Plus moves through the room with recorders and cello: tickling, shimmering sounds for babies and toddlers.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/kitzelklange",
+  "lang": "",
+  "logo": "vdl",
+  "sub": "baby concert",
+  "organiser": "Philharmonie Luxembourg",
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/gTM_i-2NhNovH4Edid5K/kitzelklange-CTljFK/media_kitzelklaenge_v001_web_f75d61fe_main.png"
+  ]
+ },
+ {
+  "id": "vd-djumbala",
+  "cat": "music",
+  "t": "Djumbala! (Afro-Caribbean rhythms, join in)",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "a": [
+   24,
+   72
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-17",
+    "to": "2027-06-18",
+    "time": "15:30"
+   },
+   {
+    "from": "2027-06-19",
+    "to": "2027-06-20",
+    "time": "10:30"
+   }
+  ],
+  "price": "Children €14, adults €20",
+  "priceBand": "€10 to €20",
+  "d": "Participatory concert where three musicians drum, tap and whistle on everything around them.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/djumbala",
+  "lang": "",
+  "logo": "vdl",
+  "sub": "concert",
+  "organiser": "Philharmonie Luxembourg",
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/gTM_i-2NhNovH4Edid5K/djumbala-iLDuSC/media_20260110_ed_loopino_c_sebastien_grebille-19_9e2932f3_main.jpg"
+  ]
+ },
+ {
+  "id": "vd-babar",
+  "cat": "music",
+  "t": "Babar the little elephant (story concert)",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "a": [
+   48,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-26",
+    "to": "2027-06-27",
+    "time": "11:00"
+   }
+  ],
+  "price": "Children €14, adults €20",
+  "priceBand": "€10 to €20",
+  "d": "Narrated concert of Jean de Brunhoff’s Babar, in Luxembourgish.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/dgeschicht-vum-babar-dem-klengen-elefant-1",
+  "lang": "LB",
+  "logo": "vdl",
+  "sub": "concert",
+  "organiser": "Philharmonie Luxembourg",
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/gTM_i-2NhNovH4Edid5K/d-geschicht-vum-babar-dem-klengen-elefant-VWrNMi/media_d-geschicht-vum-babar-v001-web_1267f4d4_main.png"
+  ]
+ },
+ {
+  "id": "vd-mysterieuse",
+  "cat": "music",
+  "t": "The mysterious stranger (musical whodunit)",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-12",
+    "time": "11:00 (French)"
+   },
+   {
+    "from": "2027-06-13",
+    "to": "2027-06-13",
+    "time": "11:00 (German)"
+   }
+  ],
+  "price": "Children €14, adults €20",
+  "priceBand": "€10 to €20",
+  "d": "A painting vanishes at an opening and the audience helps the detective solve it, through music.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/la-mysterieuse-inconnue",
+  "lang": "FR/DE",
+  "logo": "vdl",
+  "sub": "concert",
+  "organiser": "Philharmonie Luxembourg",
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/gTM_i-2NhNovH4Edid5K/la-mysterieuse-inconnue-I4agrF/media_die-raetselhafte-fremde-_v001_web_094d45f3_main.png"
+  ]
+ },
+ {
+  "id": "vd-picelectronic",
+  "cat": "music",
+  "t": "Mini PICelectroNIC am Park (family festival)",
+  "kind": "event",
+  "venue": "Bonnevoie (park near Rotondes)",
+  "town": "Luxembourg-Bonnevoie",
+  "lat": 49.6014,
+  "lon": 6.1367,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
+    "time": "From 10:00"
+   }
+  ],
+  "price": "Check prices on the website",
+  "priceBand": "unknown",
+  "d": "Outdoor festival “for headbanging kids and grooving parents”: concerts, workshops and sound installations.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/mini-picelectronic-am-park",
+  "lang": "",
+  "logo": "vdl",
+  "sub": "festival",
+  "organiser": "Rotondes",
+  "address": "Bonnevoie, L-2448",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/pINu4mSMDO3npx9DerXR/mini-picelectronic-am-park-XFhD3Q/media_20260419_PICelectroNIC-2-photo_Eric_Engel_WEB_main.jpg"
+  ]
+ },
+ {
+  "id": "vd-alldesign",
+  "cat": "museum",
+  "t": "All about Design (kids’ day)",
+  "kind": "event",
+  "venue": "Forum Geesseknäppchen",
+  "town": "Luxembourg-Merl",
+  "lat": 49.6058,
+  "lon": 6.115,
+  "a": [
+   96,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-24",
+    "to": "2027-04-24",
+    "time": "10:00 to 16:00"
+   }
+  ],
+  "price": "Check prices on the website",
+  "priceBand": "unknown",
+  "d": "Design day: make stickers in the morning and customise a T-shirt in the afternoon with the Fresco app.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/all-about-design",
+  "lang": "FR",
+  "logo": "vdl",
+  "sub": "workshop",
+  "organiser": "Ville de Luxembourg",
+  "address": "40 boulevard Pierre Dupong, L-1430",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/sYUaQu7K-ktryRnaczBk/B_ulGKd1b6lrLPEblwdAqN-ttsWHS/media_Design-de-t-shirt-1mb_main.jpg"
+  ]
+ },
+ {
+  "id": "vd-herbier",
+  "cat": "museum",
+  "t": "The blue herbarium (cyanotype photo workshop)",
+  "kind": "event",
+  "venue": "Naturmusée",
+  "town": "Luxembourg-Grund",
+  "lat": 49.6098,
+  "lon": 6.1363,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-19",
+    "to": "2027-06-19",
+    "time": "10:00 to 12:30"
+   }
+  ],
+  "price": "€10",
+  "priceBand": "€10 to €20",
+  "d": "Make blue sun-prints of Luxembourg plants on paper or fabric with photographer Séverine Peiffer.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/lherbier-bleu",
+  "lang": "",
+  "logo": "vdl",
+  "sub": "workshop",
+  "organiser": "natur musée",
+  "address": "25 rue Münster, L-2160",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/Ah_3qGvUb_Z39FeMwyaX/the-blue-herbarium-VC6Qc5/media_L-herbier-bleu_main.jpg"
+  ]
+ },
+ {
+  "id": "vd-geekfoire",
+  "cat": "fair",
+  "t": "Geek Foire (retro games and pop culture fair)",
+  "kind": "event",
+  "venue": "Rotondes",
+  "town": "Luxembourg-Bonnevoie",
+  "lat": 49.6014,
+  "lon": 6.1367,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-29",
+    "to": "2027-05-30",
+    "time": "From 10:00"
+   }
+  ],
+  "price": "Check prices on the website",
+  "priceBand": "unknown",
+  "d": "A weekend of retro gaming, board and role-playing games and pop culture at Rotondes.",
+  "src": "vdl.lu City of Luxembourg what’s-on (family and young people), crawled 15 Dec 2026",
+  "url": "https://www.vdl.lu/en/whats-on/geek-foire",
+  "lang": "",
+  "logo": "vdl",
+  "sub": "fair",
+  "organiser": "Rotondes",
+  "address": "3 Place des Rotondes, L-2448",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/pINu4mSMDO3npx9DerXR/geek-foire-7SjK0I/media_Geek_Foire_2023-3-photo_Philippe_Schroeder_WEB_main.jpg"
+  ]
+ },
+ {
+  "id": "wkids",
+  "cat": "xmas",
+  "t": "Winterkids village",
+  "kind": "event",
+  "venue": "Place Guillaume II",
+  "town": "Luxembourg City",
+  "lat": 49.6107,
+  "lon": 6.1306,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-01-03",
+    "except": [
+     "2026-12-25"
+    ],
+    "time": "11:00 to 18:00"
+   }
+  ],
+  "price": "Free",
+  "d": "Giant slide, trampolines, reindeer carousel, shows for 2+ and free workshops for 3+.",
+  "src": "vdl.lu",
+  "url": "https://www.vdl.lu/en/winterkids",
+  "logo": "vdl"
+ },
+ {
+  "id": "hansel",
+  "cat": "music",
+  "t": "Hänsel a Gréidel",
+  "kind": "event",
+  "venue": "Grand Théâtre",
+  "town": "Luxembourg-Limpertsberg",
+  "lat": 49.617,
+  "lon": 6.1261,
+  "a": [
+   60,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "time": "18:30"
+   },
+   {
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "time": "11:00 or 15:00"
+   },
+   {
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "time": "15:00 or 18:30"
+   }
+  ],
+  "price": "€20 adult, €8 young people",
+  "d": "Hansel and Gretel on the big stage.",
+  "src": "Luxembourg City",
+  "url": "https://www.luxembourg-city.com/en/what-s-on/event/hansel-a-greidel-8pz-6a",
+  "logo": "theatres"
+ },
+ {
+  "id": "alva",
+  "cat": "music",
+  "t": "Alva, l’elfe de Noël",
+  "kind": "event",
+  "venue": "Philharmonie",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "a": [
+   24,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-20",
+    "time": "10:30, 14:30 or 16:30"
+   }
+  ],
+  "price": "€14 child, €20 adult",
+  "d": "Winter tale with music for 2 to 4 year olds. In French. Check dates on the Philharmonie site.",
+  "src": "Philharmonie",
+  "url": "https://www.philharmonie.lu/media/zwaieazd/01_kids_26-27_web_single_pages.pdf",
+  "lang": "FR",
+  "logo": "philharmonie"
+ },
+ {
+  "id": "snowy",
+  "cat": "museum",
+  "t": "Museum break: snowy fingertips",
+  "kind": "event",
+  "venue": "Lëtzebuerg City Museum",
+  "town": "Luxembourg City",
+  "lat": 49.6102,
+  "lon": 6.1337,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "time": "10:15 or 11:15"
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "time": "14:00 or 15:00"
+   }
+  ],
+  "price": "Check website",
+  "d": "Paint a winter landscape with your fingertips.",
+  "src": "Visit Luxembourg",
+  "url": "https://www.visitluxembourg.com/event/museum-break-snowy-fingertips",
+  "logo": "citymuseum"
  }
 ]
