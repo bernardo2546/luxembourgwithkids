@@ -1,6 +1,6 @@
 {
 const ITEMS=window.LWK_DATA||[],LOGOS=window.LWK_LOGOS||{};
-// Six simple groups instead of a dozen crawl categories (the crawl's own category stays in x.c0).
+// Six simple groups instead of a dozen original categories (the original category stays in x.c0).
 const GROUP={parents:'parents',play:'play',animals:'out',museum:'culture',music:'culture',library:'culture',xmas:'culture',fair:'culture',party:'culture',swim:'active',sport:'active',shopping:'shopping'};
 ITEMS.forEach(x=>{if(!x.c0){x.c0=x.cat;x.cat=GROUP[x.cat]||'culture'}});
 const CATS=['parents','play','out','culture','active','shopping'].filter(c=>ITEMS.some(x=>x.cat===c));

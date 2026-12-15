@@ -445,7 +445,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 <script src="lib/maplibre-gl.js?v=__V__"></script>
 <script src="lib/pmtiles.js?v=__V__"></script>
 <script>
-// Listings, organiser logos and card photos live in data/*.json so the scraper can update them without touching code.
+// Listings, organiser logos and card photos live in data/*.json.
 Promise.all(['listings','logos','photos'].map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
  .then(([d,l,p])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};window.LWK_UPDATED='__UPD__';const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
 </script>
