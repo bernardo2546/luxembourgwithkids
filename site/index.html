@@ -434,6 +434,37 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .vrow{padding-top:4px}.vb{min-height:44px;font-size:14px}.vsp{display:none}
 }
 @media(max-width:370px){.wd:nth-child(4){display:none}}
+/* categories: group chips + Quick pick strip */
+.cats .n{font-weight:800;font-size:11px;color:var(--mute);background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.1));border-radius:999px;padding:1px 6px;margin-left:2px}
+.cats .em{font-size:14px;line-height:1}
+.cats small{font-weight:700;color:var(--mute);font-size:11px}
+/* C: group chips plus a one-line 'Quick pick' strip of types, busiest first; tap one to show only that */
+#cats .gc.on i{background:var(--c)}#cats .gc.mixed i{background:linear-gradient(90deg,var(--c) 50%,transparent 50%)}
+#cats .gc.on,#cats .gc.mixed{background:var(--soft);color:var(--ink);border-color:transparent}
+#cats .qp{flex-basis:100%;display:flex;flex-direction:column;gap:4px;min-width:0;margin-top:2px}
+#cats .qp .tl{font-weight:900;font-size:12px;color:var(--ink)}
+#cats .qs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 2px;min-width:0;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+#cats .qs::-webkit-scrollbar{display:none}
+#cats .tile{flex:none;white-space:nowrap;background:light-dark(color-mix(in srgb,var(--c) 9%,#fff),color-mix(in srgb,var(--c) 16%,#000))!important;border-color:color-mix(in srgb,var(--c) 30%,transparent)!important;color:var(--ink)!important}
+#cats .tile[aria-pressed=true]{background:var(--c)!important;color:#fff!important}
+#cats .tile[aria-pressed=true] .n{color:#fff;background:rgba(255,255,255,.25)}
+.lwpanel .cats .tile{min-height:28px;padding:0 9px;font-size:12px}
+/* desktop 15 Dec 19:00: wider panel, WhatsApp next to the language switcher, weather up in the top right corner of the panel */
+@media(min-width:761px){
+ .lwpanel{width:var(--pw)}
+ :root{--pw:min(560px,calc(100vw - 340px))}
+ .mtools,.hint{left:calc(var(--pw) + 40px)}
+ #dgPop{inset:76px 20px auto auto}
+ .ftr{position:fixed;top:20px;right:20px;z-index:31;display:flex;align-items:center;gap:10px}
+ .ftr .lang.flang{position:static}
+ .ftr .dgbtn{width:44px;height:44px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+ .lwpanel .top{padding:16px 18px 2px;min-height:58px}
+ .lwpanel .hero{padding:0 18px 8px;position:static}
+ .lwpanel .wxchip{position:absolute;top:16px;right:18px}
+}
+/* not enough room for the address box beside the top-right buttons: drop it below them */
+@media(min-width:761px){.maplibregl-ctrl-top-right{top:76px!important}.mloc{top:164px}}
+@media(min-width:761px) and (max-width:1240px){.mtools{top:76px;right:60px}.maplibregl-ctrl-top-right{top:76px!important}.mloc{top:164px}}
 </style>
 </head>
 <body>
@@ -458,7 +489,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  <div class="ctl" id="ctl">
   <div class="mhead"><b data-t="filters"></b><button type="button" id="mFilX" aria-label="Close">×</button></div>
   <div class="f f-age"><label for="age"><span data-t="age"></span> <b id="ageV"></b></label><input type="range" id="age" min="0" max="144" step="1" value="12"></div>
-  <div class="f f-trip"><label for="max"><span data-t="trip"></span> <b id="maxV"></b></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="30"><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div></div>
+  <div class="f f-trip"><label for="max"><span data-t="trip"></span> <b id="maxV"></b></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="20"><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div></div>
   <div class="f s f-when"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="tm" data-t="tomorrow"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option><option value="cu" data-t="custom"></option></select><span class="cdates" id="cdates" hidden><input type="date" id="cdA"><span aria-hidden="true">–</span><input type="date" id="cdB"></span></div>
   <div class="f s f-io"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
   <div class="f f-tod"><span class="t"><span data-t="tod"></span> <b id="trV"></b></span><div class="tr"><div class="rail"><b id="trFill"></b></div><input type="range" id="trA" min="0" max="24" step="0.5" value="0" aria-label="From"><input type="range" id="trB" min="0" max="24" step="0.5" value="24" aria-label="Until"></div></div>

@@ -1,12 +1,64 @@
 {
 const ITEMS=window.LWK_DATA||[],LOGOS=window.LWK_LOGOS||{};
-// Six simple groups instead of a dozen detailed categories (the detailed category stays in x.c0).
-const GROUP={parents:'parents',play:'play',animals:'out',museum:'culture',music:'culture',library:'culture',xmas:'culture',fair:'culture',party:'culture',swim:'active',sport:'active',shopping:'shopping'};
-ITEMS.forEach(x=>{if(!x.c0){x.c0=x.cat;x.cat=GROUP[x.cat]||'culture'}});
-const CATS=['parents','play','out','culture','active','shopping'].filter(c=>ITEMS.some(x=>x.cat===c));
+// Categories: 8 groups, each split into finer types. Every listing gets a group (x.cat) and a type (x.sc),
+// worked out from the listing's own category, sub-type and title (never guessed beyond that).
+const GROUPS=[
+ ['parents',[['playsess','🧸'],['meet','☕'],['classes','🤸'],['talks','💬']]],
+ ['play',[['indoor','🏠'],['jump','🤾'],['games','🎳'],['plmore','🧩']]],
+ ['out',[['playg','🛝'],['nature','🌳'],['farm','🐐']]],
+ ['water',[['pool','🏊'],['babyswim','👶'],['waterplay','💦']]],
+ ['sport',[['climb','🧗'],['ice','⛸️'],['smore','⚽']]],
+ ['culture',[['museum','🏛️'],['workshop','🎨'],['books','📚'],['shows','🎭'],['cinema','🎬']]],
+ ['season',[['xmas','🎄'],['carnival','🎉'],['markets','🎪']]],
+ ['shopping',[['mall','🏬']]]];
+// names: group names, then type names, per language (missing ones fall back to English)
+const CATN={
+ en:{parents:'Baby & parents',play:'Indoor play',out:'Outdoors & animals',water:'Water & swimming',sport:'Sport',culture:'Culture & shows',season:'Festivals & seasonal',shopping:'Shopping centres',
+  playsess:'Play sessions',meet:'Parents’ meet-ups',classes:'Baby & toddler classes',talks:'Talks for parents',indoor:'Indoor playgrounds',jump:'Trampolines & adventure',games:'Bowling & games',plmore:'Workshops & more',playg:'Playgrounds & parks',nature:'Nature & walks',farm:'Farms & animals',pool:'Swimming pools',babyswim:'Baby swimming',waterplay:'Lakes & water play',climb:'Climbing',ice:'Ice skating',smore:'More sports',museum:'Museums & castles',workshop:'Kids’ workshops',books:'Libraries & stories',shows:'Shows & concerts',cinema:'Cinema',xmas:'Christmas',carnival:'Carnival',markets:'Markets & traditions',mall:'Shopping centres',
+  qp:'Quick pick',qpH:'tap one to see just that, busiest first',map:'map'},
+ fr:{parents:'Bébés & parents',play:'Jeux en intérieur',out:'Nature & animaux',water:'Eau & natation',sport:'Sport',culture:'Culture & spectacles',season:'Fêtes & saisons',shopping:'Centres commerciaux',
+  playsess:'Séances de jeu',meet:'Rencontres de parents',classes:'Cours bébés & tout-petits',talks:'Conférences pour parents',indoor:'Aires de jeux couvertes',jump:'Trampolines & aventure',games:'Bowling & jeux',plmore:'Ateliers & plus',playg:'Aires de jeux & parcs',nature:'Nature & balades',farm:'Fermes & animaux',pool:'Piscines',babyswim:'Bébés nageurs',waterplay:'Lacs & jeux d’eau',climb:'Escalade',ice:'Patinage',smore:'Autres sports',museum:'Musées & châteaux',workshop:'Ateliers enfants',books:'Bibliothèques & contes',shows:'Spectacles & concerts',cinema:'Cinéma',xmas:'Noël',carnival:'Carnaval',markets:'Marchés & traditions',mall:'Centres commerciaux',
+  qp:'Choix rapide',qpH:'touchez-en un pour ne voir que celui-ci, les plus fournis d’abord',map:'carte'},
+ de:{parents:'Baby & Eltern',play:'Indoor-Spielen',out:'Natur & Tiere',water:'Wasser & Schwimmen',sport:'Sport',culture:'Kultur & Bühne',season:'Feste & Saison',shopping:'Einkaufszentren',
+  playsess:'Spielgruppen',meet:'Elterntreffs',classes:'Baby- & Kleinkindkurse',talks:'Vorträge für Eltern',indoor:'Indoor-Spielplätze',jump:'Trampolin & Abenteuer',games:'Bowling & Spiele',plmore:'Workshops & mehr',playg:'Spielplätze & Parks',nature:'Natur & Spaziergänge',farm:'Bauernhöfe & Tiere',pool:'Schwimmbäder',babyswim:'Babyschwimmen',waterplay:'Seen & Wasserspiel',climb:'Klettern',ice:'Eislaufen',smore:'Weitere Sportarten',museum:'Museen & Burgen',workshop:'Kinder-Workshops',books:'Bibliotheken & Geschichten',shows:'Shows & Konzerte',cinema:'Kino',xmas:'Weihnachten',carnival:'Fasching',markets:'Märkte & Traditionen',mall:'Einkaufszentren',
+  qp:'Schnellauswahl',qpH:'antippen, um nur das zu sehen, die meisten zuerst',map:'Karte'},
+ lb:{parents:'Puppelcher & Elteren',play:'Indoor-Spillen',out:'Natur & Déieren',water:'Waasser & Schwammen',sport:'Sport',culture:'Kultur & Bühn',season:'Fester & Saison',shopping:'Akafszentren',
+  playsess:'Spillgruppen',meet:'Elterentreffen',classes:'Coursen fir Puppelcher & Kleng',talks:'Virträg fir Elteren',indoor:'Indoor-Spillplazen',jump:'Trampolin & Aventure',games:'Bowling & Spiller',plmore:'Workshops & méi',playg:'Spillplazen & Parken',nature:'Natur & Spadséiergäng',farm:'Bauerenhaff & Déieren',pool:'Schwämmen',babyswim:'Puppelchersschwammen',waterplay:'Weieren & Waasserspill',climb:'Klammen',ice:'Schlittschong',smore:'Aner Sportaarten',museum:'Muséeën & Schlässer',workshop:'Kanner-Workshops',books:'Bibliothéiken & Geschichten',shows:'Shows & Concerten',cinema:'Kino',xmas:'Chrëschtdag',carnival:'Fuesend',markets:'Mäert & Traditiounen',mall:'Akafszentren',
+  qp:'Séier wielen',qpH:'dréck drop fir nëmmen dat ze gesinn, déi meeschten als éischt',map:'Kaart'},
+ zh:{parents:'婴儿与家长',play:'室内游乐',out:'户外与动物',water:'玩水与游泳',sport:'运动',culture:'文化与演出',season:'节日与季节活动',shopping:'购物中心',
+  playsess:'亲子游戏',meet:'家长聚会',classes:'婴幼儿课程',talks:'家长讲座',indoor:'室内游乐场',jump:'蹦床与探险',games:'保龄球与游戏',plmore:'工作坊等',playg:'游乐场与公园',nature:'自然与散步',farm:'农场与动物',pool:'游泳池',babyswim:'婴儿游泳',waterplay:'湖泊与戏水',climb:'攀岩',ice:'滑冰',smore:'其他运动',museum:'博物馆与城堡',workshop:'儿童工作坊',books:'图书馆与故事',shows:'演出与音乐会',cinema:'电影',xmas:'圣诞',carnival:'狂欢节',markets:'市集与传统',mall:'购物中心',
+  qp:'快速选择',qpH:'点一个只看这一类，数量多的在前',map:'地图'}};
+const SUBG={},SUBI={};GROUPS.forEach(([g,ss])=>ss.forEach(([k,i])=>{SUBG[k]=g;SUBI[k]=i}));
+function classify(x){
+ const c=x.c0,s=(x.sub||'').toLowerCase(),tt=(x.t||'').toLowerCase(),d=(x.d||'').toLowerCase(),has=r=>r.test(tt);
+ if(c==='swim')return s==='baby swimming'?'babyswim':'pool';
+ if(has(/water play|waasserspill/)||(c==='animals'&&s==='lake'&&/\bswimming\b/.test(d)))return 'waterplay';
+ if(s==='ice rink')return 'ice';
+ if(c==='sport')return s==='climbing'?'climb':'smore';
+ if(c==='party'&&s==='sport')return 'smore';
+ if(c==='shopping')return 'mall';
+ if(c==='parents'){if(s==='play'||s==='baby group')return 'playsess';if(s==="parents' meeting"||s==='parent talk')return 'meet';
+  if(/becoming|health|nutrition|sleep|finance|education|transition|media|emotion|well-being/.test(s))return 'talks';return 'classes'}
+ if(c==='play'){if(/indoor|play café|baby gym|role-play/.test(s))return 'indoor';if(/trampoline|adventure/.test(s))return 'jump';
+  if(/bowling|arcade|escape|immersive/.test(s)||has(/escape game/))return 'games';return 'plmore'}
+ if(c==='animals'){if(/playground/.test(s))return 'playg';if(/farm|animal|butterfly|nature centre/.test(s))return 'farm';return 'nature'}
+ if(c==='xmas')return 'xmas';
+ if(c==='party'){if(s==='show')return 'shows';if(s==='tradition')return 'markets';return 'carnival'}
+ if(c==='fair')return 'markets';
+ if(s==='cinema'||has(/\bkino|cinema\b/))return 'cinema';
+ if(/workshop|course/.test(s)||has(/workshop|atelier|class\b|labo?\b|\blabs\b|camp\b|kids. day|make your|paint your|piñata/))return 'workshop';
+ if(c==='library'||s==='story time'||has(/storytell|reading|read to/))return 'books';
+ if(c==='music')return 'shows';
+ return 'museum';
+}
+ITEMS.forEach(x=>{if(!x.c0){x.c0=x.cat;x.sc=classify(x);x.cat=SUBG[x.sc]}});
+const CATS=GROUPS.map(g=>g[0]).filter(c=>ITEMS.some(x=>x.cat===c));
+const SUBS=GROUPS.flatMap(([g,ss])=>ss.map(s=>s[0])).filter(k=>ITEMS.some(x=>x.sc===k));
+const subsOf=g=>SUBS.filter(k=>SUBG[k]===g);
+let CNT={};  // how many listings of each type match the other filters (shown next to each type)
 const TODAY=(()=>{const n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate());const min=new Date(2026,11,14);return t<min?min:t})();
 const ORIGINS=[['Luxembourg-Gare',49.6000,6.1340],['Kirchberg',49.6278,6.1597],['Strassen',49.6197,6.0721],['Bertrange',49.6106,6.0502],['Hesperange',49.5730,6.1616],['Bettembourg',49.5169,6.1055],['Esch-sur-Alzette',49.4960,5.9850],['Differdange',49.5208,5.8892],['Mersch',49.7490,6.1060],['Ettelbruck',49.8470,6.0985],['Wiltz',49.9667,5.9321]];
-const COL={parents:'#e5508f',play:'#f08a24',out:'#2f8a50',culture:'#7b61e0',active:'#0a96d6',shopping:'#5c6b7a'};
+const COL={parents:'#e5508f',play:'#f08a24',out:'#2f8a50',water:'#0a96d6',sport:'#14a38b',culture:'#7b61e0',season:'#d6453d',shopping:'#5c6b7a'};
 const WX=[[6,2,'rain',80],[5,1,'cloud',30],[1,-2,'snow',40],[4,0,'cloud',20],[7,3,'rain',70],[5,1,'sun',10],[3,-2,'sun',0]];
 const ICON={sun:'<svg viewBox="0 0 30 30" aria-hidden="true"><g stroke="#ffaa1d" stroke-width="2.2" stroke-linecap="round"><path d="M15 3.5v2.4M15 24.1v2.4M3.5 15h2.4M24.1 15h2.4M6.9 6.9l1.7 1.7M21.4 21.4l1.7 1.7M6.9 23.1l1.7-1.7M21.4 8.6l1.7-1.7"/></g><circle cx="15" cy="15" r="6" fill="#ffbd2e"/></svg>',
  part:'<svg viewBox="0 0 30 30" aria-hidden="true"><g stroke="#ffaa1d" stroke-width="2" stroke-linecap="round"><path d="M11 2.8v2.2M2.8 11H5M5.2 5.2l1.5 1.5M16.8 5.2l-1.5 1.5"/></g><circle cx="11" cy="11" r="5" fill="#ffbd2e"/><path d="M11 25h12a4 4 0 0 0 .4-8 6.2 6.2 0 0 0-12-1.4A4.7 4.7 0 0 0 11 25z" fill="#c3cfd9" stroke="#fff" stroke-width="1.5"/></svg>',
@@ -58,13 +110,14 @@ zh:{vSave:'保存我的视图',vSaved:'已保存 ✓',vLoad:'我的视图',vRese
  legend:{parents:'亲子游戏小组与课程',play:'室内游乐场',out:'户外与动物',culture:'文化与活动',active:'游泳与运动',shopping:'购物中心'},more:'更多筛选',tod:'时段',anyT:'全天',drag:'提示：拖动家的图标，或输入您的地址',addr:'您的地址',notF:'未找到地址',cats:'类别',selAll:'全选',selNone:'全不选',untilD:'至 ',nDates:n=>n+' 个日期，至 ',allc:'全部',ofc:(n,m)=>n+'/'+m,dgB:'WhatsApp 每周摘要，即将推出',srcLink:'来源与方法',
  foot:'活动信息来自公开活动日程和场所官方网站，出发前请务必查看活动页面。驾车时间按道路网络计算（依据限速，不含拥堵）；公共交通时间为粗略估算。简介、时间和价格均已翻译；场所、活动和主办方名称保留原文。地图数据 © OpenStreetMap 贡献者及 Overture Maps Foundation。'}};
 
-const st={from:0,home:null,age:12,mode:'car',io:'auto',max:30,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[0,24]};
+const st={from:0,home:null,age:12,mode:'car',io:'auto',max:20,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[0,24]};
 const DEF=Object.assign(JSON.parse(JSON.stringify(st)),{pg:false});  // the default view, for "Reset to default"
 const VIEWK=['from','home','age','mode','io','max','when','cd','nap','off','tr','pg'];  // what "Save my view" keeps (not language or pin grouping)
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
-st.off=(st.off||[]).filter(c=>CATS.includes(c));
+st.off=(st.off||[]).filter(c=>SUBS.includes(c));  // st.off = hidden types
 if(!st.v){if(st.max===25)st.max=30;st.v=2}
-if(st.v<3){st.nap.on=false;st.v=3}  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
+if(st.v<3){st.nap.on=false;st.v=3}
+if(st.v<4){if(st.max===30)st.max=20;st.v=4}  // 15 Dec evening: default trip went from 30 to 20 min (a saved view keeps its own value)  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
 const t=k=>T[st.lang][k]??T.en[k];
 // Listing text in the chosen language: data/i18n/<lang>.json maps the English text to its translation
 // (titles, descriptions, prices, hours). Names stay as they are; anything missing falls back to English.
@@ -126,13 +179,15 @@ const rainy=d=>{const i=Math.round((d-TODAY)/864e5);const w=WX[i];return!!w&&w[3
 function compute(){
  if(st.mode==='car')crRequest();
  const h=home(),[a,b]=win();
- return ITEMS.filter(it=>!st.off.includes(it.cat)).map(it=>{
+ CNT={};
+ return ITEMS.map(it=>{
   const k=km(h.lat,h.lon,it.lat,it.lon),tt=trip(k),occ=nextOcc(it,a,b,true),any=occ||nextOcc(it,a,b,false);
   let mins=tt[st.mode];
   if(crReady()){let m=crAt(it.lat,it.lon);if(m!=null&&m>=900)m=null;tt.car=m==null?'90+':Math.round(m);if(st.mode==='car')mins=m==null?999:m}  // real driving time from the road network
   const ageOk=st.age>=it.a[0]&&st.age<=it.a[1],near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io;
-  return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok:!!occ&&ageOk&&near&&ioOk};
- });
+  const ok=!!occ&&ageOk&&near&&ioOk;if(ok)CNT[it.sc]=(CNT[it.sc]||0)+1;
+  return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok};
+ }).filter(it=>!st.off.includes(it.sc));
 }
 /* ---------- map ---------- */
 let map,popup,homeMk,markers={};
@@ -439,9 +494,7 @@ function words(){
  {let sv=null;try{sv=localStorage.getItem('lwk4view')}catch(e){}$('vLoad').hidden=!sv;$('vLoad').textContent='↺ '+t('vLoad');if(!$('vSave').dataset.flash)$('vSave').textContent='💾 '+t('vSave');$('vReset').textContent=t('vReset')}
  const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');$('trA').value=st.tr[0];$('trB').value=st.tr[1];$('trV').textContent=st.tr[0]<=0&&st.tr[1]>=24?t('anyT'):hm(st.tr[0])+'–'+hm(st.tr[1]);$('trFill').style.cssText='left:'+(st.tr[0]/24*100)+'%;right:'+(100-st.tr[1]/24*100)+'%';
  $('hint').textContent=t('drag');$('addr').placeholder=t('addr');
- $('cats').innerHTML='<button type="button" class="ca" data-all="1">'+esc(t('selAll'))+'</button><button type="button" class="ca" data-all="0">'+esc(t('selNone'))+'</button>'+CATS.map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+!st.off.includes(c)+'"><i style="--c:'+COL[c]+'"></i>'+esc(t('legend')[c])+'</button>').join('')+'<button type="button" data-c="pg" aria-pressed="'+!!st.pg+'"><i style="--c:#2e9e5b"></i>'+esc(pgt(4))+'</button>';
  $('dgBtn').title=$('dgBtn').ariaLabel=t('dgB');
- $('legend').innerHTML=Object.entries(t('legend')).map(([c,n])=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(n)+'</span>').join('');
  const hl=$('homeL');if(hl)hl.textContent=st.home?t('home'):ORIGINS[0][0];  // default start point is Luxembourg-Gare, labelled as such
 }
 function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
@@ -450,7 +503,7 @@ function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
  $('age').value=st.age;$('max').value=st.max;$('when').value=st.when;{const cu=st.when==='cu';$('cdates').hidden=!cu;$('cdA').setAttribute('aria-label',t('cdA'));$('cdB').setAttribute('aria-label',t('cdB'));if(cu){const[s,e]=win();$('cdA').value=key(s);$('cdB').value=key(e);$('cdA').min=key(TODAY);$('cdB').min=key(s)}}if($('from'))$('from').value=st.home?'':st.from;
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
  for(const g of['mode','io','lang'])for(const btn of $(g).children)btn.setAttribute('aria-pressed',btn.dataset.v===st[g]);if($('langSel'))$('langSel').value=st.lang;
- LAST=compute();renderList();drawMap(LAST);
+ LAST=compute();renderCats();renderList();drawMap(LAST);
  try{localStorage.setItem('lwk4',JSON.stringify({from:st.from,home:st.home,age:st.age,mode:st.mode,io:st.io,max:st.max,when:st.when,cd:st.cd,v:st.v,lang:st.lang,nap:st.nap,off:st.off,tr:st.tr,pg:st.pg,ng:st.ng}))}catch(e){}
 }
 function selCard(id){
@@ -480,7 +533,7 @@ for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.t
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.go');if(!a)return;const id=a.closest('[data-id]')?.dataset.id,x=id&&ITEMS.find(y=>String(y.id)===id);
  gc((x&&x.kind==='place'?'website':'event-page')+'/'+(id||'?'),(x?x.t+' → ':'')+a.href)},true);
 /* Save my view / My saved view / Reset to default: kept in this browser only (localStorage), no account or database */
-function applyView(o){o=Object.assign({},o);const pg=!!o.pg;delete o.pg;Object.assign(st,JSON.parse(JSON.stringify(o)),{sel:null,all:false});pgSet(pg);st.pg=pg;
+function applyView(o){o=Object.assign({},o);const pg=!!o.pg;delete o.pg;Object.assign(st,JSON.parse(JSON.stringify(o)),{sel:null,all:false});st.off=(st.off||[]).filter(c=>SUBS.includes(c));pgSet(pg);st.pg=pg;
  const a=$('addr');if(a)a.value='';render();refit()}
 $('vSave').addEventListener('click',()=>{const o={};VIEWK.forEach(k=>o[k]=st[k]);try{localStorage.setItem('lwk4view',JSON.stringify(o))}catch(e){}
  const b=$('vSave');b.dataset.flash=1;b.textContent=t('vSaved');setTimeout(()=>{delete b.dataset.flash;words()},1600);words()});
@@ -503,7 +556,26 @@ $('addr').addEventListener('blur',()=>setTimeout(()=>{$('addrL').hidden=true},15
 $('addrF').addEventListener('submit',e=>{e.preventDefault();const q=$('addr').value.trim();if(!q)return;clearTimeout(geoT);
  geoSearch(q).then(r=>{if(!r.length)throw 0;if(r.length>1&&r[0].p.countrycode===r[1].p.countrycode&&geoLabel(r[0].p).split(',')[0]===geoLabel(r[1].p).split(',')[0]&&geoLabel(r[0].p)!==geoLabel(r[1].p)){geoShow();return}geoPick(r[0])})
  .catch(()=>{$('addr').classList.add('bad');$('addr').value='';$('addr').placeholder=t('notF')})});
-$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){st.off=b.dataset.all==='1'?[]:CATS.slice();pgSet(b.dataset.all==='1');render();return}const c=b.dataset.c;if(c==='pg'){pgSet(!st.pg);render();return}st.off=st.off.includes(c)?st.off.filter(x=>x!==c):st.off.concat(c);render()});
+/* ---------- categories: group chips plus a one-line "Quick pick" strip of types ---------- */
+const cn=k=>(CATN[st.lang]||CATN.en)[k]??CATN.en[k];
+const gState=g=>{const ss=subsOf(g),n=ss.filter(k=>!st.off.includes(k)).length;return n===ss.length?'on':n?'mixed':'off'};
+function renderCats(){
+ const all=SUBS.every(k=>!st.off.includes(k));
+ const qs=SUBS.filter(k=>CNT[k]||(!all&&!st.off.includes(k))).sort((x,y)=>(!all&&!st.off.includes(y))-(!all&&!st.off.includes(x))||(CNT[y]||0)-(CNT[x]||0));  // picked first, then busiest; empty types left out
+ $('cats').innerHTML='<button type="button" class="ca" data-all="1">'+esc(t('selAll'))+'</button><button type="button" class="ca" data-all="0">'+esc(t('selNone'))+'</button>'
+  +CATS.map(g=>{const s=gState(g);return '<button type="button" class="gc '+s+'" data-g="'+g+'" aria-pressed="'+(s!=='off')+'"><i style="--c:'+COL[g]+'"></i>'+esc(cn(g))+'</button>'}).join('')
+  +'<button type="button" data-c="pg" aria-pressed="'+!!st.pg+'"><i style="--c:#2e9e5b"></i>'+esc(pgt(4))+' <small>('+esc(cn('map'))+')</small></button>'
+  +'<div class="qp"><span class="tl">'+esc(cn('qp'))+' <small>· '+esc(cn('qpH'))+'</small></span><div class="qs">'+qs.map(k=>'<button type="button" class="tile" data-q="'+k+'" aria-pressed="'+(!all&&!st.off.includes(k))+'" style="--c:'+COL[SUBG[k]]+'"><span class="em">'+SUBI[k]+'</span>'+esc(cn(k))+'<b class="n">'+(CNT[k]||0)+'</b></button>').join('')+'</div></div>';
+ $('legend').innerHTML=CATS.map(c=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(cn(c))+'</span>').join('');
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.all){st.off=d.all==='1'?[]:SUBS.slice();pgSet(d.all==='1');render();return}
+ if(d.c==='pg'){pgSet(!st.pg);render();return}
+ if(d.q){  // first tap shows only that type; later taps add or remove types; nothing left means everything again
+  if(SUBS.every(k=>!st.off.includes(k)))st.off=SUBS.filter(k=>k!==d.q);
+  else{st.off=st.off.includes(d.q)?st.off.filter(x=>x!==d.q):st.off.concat(d.q);if(st.off.length===SUBS.length)st.off=[]}
+  render();return}
+ if(d.g){const ss=subsOf(d.g),on=gState(d.g)!=='on';st.off=st.off.filter(k=>!ss.includes(k));if(!on)st.off=st.off.concat(ss);render()}});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}});
 $('cards').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)selCard(c.dataset.id)}});
@@ -544,8 +616,10 @@ $('mLoc').addEventListener('click',()=>{if(!navigator.geolocation)return;$('mLoc
 const PANEL=document.createElement('div');PANEL.className='lwpanel';
 const HOMES=['.top','.hero','.ctl','.res'].map(q=>{const el=document.querySelector(q),mk=document.createComment(q);el.before(mk);return[el,mk]});
 const LANG=$('lang'),LANGMK=document.createComment('lang');LANG.before(LANGMK);
-function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);PANEL.remove()}
- else{document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));document.body.appendChild(LANG);LANG.classList.add('flang')}
+const DG=$('dgBtn'),DGMK=document.createComment('dg');DG.before(DGMK);
+const FTR=document.createElement('div');FTR.className='ftr';  // desktop: WhatsApp button + language switcher, top right of the page
+function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);DGMK.after(DG);FTR.remove();PANEL.remove()}
+ else{document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FTR.append(DG,LANG);document.body.appendChild(FTR);LANG.classList.add('flang')}
  LANG.classList.toggle('flang',!MOB.matches)}
 const QK=document.createElement('div');QK.className='qk';QK.innerHTML='<label class="qkw"><span id="qkW"></span> <i>▾</i><select id="qkWs" aria-label="When"></select></label><button type="button" data-f="age"><span id="qkA"></span> <i>▾</i></button><button type="button" data-f="max"><span id="qkT"></span> <i>▾</i></button>';
 document.body.appendChild(QK);
