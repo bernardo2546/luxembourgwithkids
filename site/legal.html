@@ -118,6 +118,27 @@ priv:`<h1>Dateschutz</h1>
 <li><b>Visitteurstatistik:</b> mir zielen d’Visitte mat GoatCounter (goatcounter.com), dat keng Cookien setzt an weder IP-Adressen nach perséinlech Donnéeë späichert. Et hält d’Säit, d’Säit vun där Dir kommt, de Browsertyp, d’Gréisst vum Ecran, d’Land an d’Sproochastellung fest, plus anonym Zuele vun der gewielter Sprooch an de geklickte Linken op Evenementssäiten oder Websäiten. Mir benotzen dat nëmmen, fir ze gesinn, wat den Elteren hëlleft.</li></ul>
 <h2>Är Rechter</h2><p>No der DSGVO kënnt Dir per E-Mail un ${MAIL} froen, wéi eng Donnéeë mir iwwer Iech hunn (normalerweis keng), a se läsche loossen. Dir kënnt Iech och bei der Lëtzebuerger Dateschutzautoritéit CNPD (cnpd.public.lu) beschwéieren.</p>
 <p>Wa mir eng Kéier en Newsletter oder soss eppes derbäisetzen, dat Är Donnéeë benotzt, aktualiséiere mir als éischt dës Säit.</p>`},
+pt:{back:'← Voltar ao mapa',upd:'Última atualização: 15 de dezembro de 2026',
+imp:`<h1>Informação legal</h1>
+<h2>Editor</h2><p>O Luxembourg with kids é um projeto privado e sem fins comerciais, gerido por:<br>${NAME}<br>${ADDR}<br>E-mail: ${MAIL}</p>
+<h2>Alojamento</h2><p>${GH}.</p>
+<h2>Sobre as atividades</h2><p>Os eventos e locais vêm de agendas públicas e dos sites oficiais dos locais. Cada atividade tem uma ligação para a sua página original. As datas, os preços e os horários podem mudar, por isso confirme sempre com o organizador antes de ir. Quando não conseguimos confirmar uma informação, dizemo-lo em vez de adivinhar.</p>
+<h2>Fotografias, logótipos e textos</h2><p>As fotografias e os logótipos pertencem aos respetivos proprietários e só são mostrados para ilustrar a atividade, com uma ligação para a fonte. Se for titular de uma imagem ou de um texto e quiser que seja retirado ou alterado, escreva para ${MAIL} e retirá-lo-emos rapidamente.</p>
+<h2>Dados do mapa</h2><p>© colaboradores do OpenStreetMap (ODbL) e Overture Maps Foundation. Meteorologia: Open-Meteo.</p>`,
+priv:`<h1>Privacidade</h1>
+<p><b>Em resumo:</b> sem conta, sem cookies, sem publicidade, sem perfis pessoais. Apenas contamos as visitas de forma anónima e não guardamos os seus dados pessoais em nenhum servidor.</p>
+<h2>Responsável</h2><p>${NAME}, ${ADDR}, ${MAIL}.</p>
+<h2>O que fica no seu dispositivo</h2><p>As suas definições (língua, idade da criança, filtros e o ponto de partida que escreve ou arrasta no mapa) são guardadas apenas no armazenamento local do seu navegador, para que a página se lembre delas da próxima vez. Nunca nos são enviadas. Pode apagá-las a qualquer momento, eliminando os dados deste site no seu navegador. A página guarda também uma cópia offline dos seus próprios ficheiros no navegador.</p>
+<h2>O que o seu navegador pede a outros serviços</h2><ul>
+<li><b>Alojamento:</b> a página, os mosaicos do mapa, os tipos de letra e os dados rodoviários são servidos pelo GitHub Pages, que, como qualquer serviço de alojamento, recebe o seu endereço IP e pode guardar registos técnicos.</li>
+<li><b>Meteorologia:</b> o seu navegador pede à Open-Meteo (open-meteo.com) a previsão para o seu ponto de partida, arredondado a cerca de 1 km.</li>
+<li><b>Pesquisa de morada:</b> quando escreve uma morada, o texto é enviado ao Photon (photon.komoot.io) para encontrar os locais correspondentes.</li>
+<li><b>«A minha localização»:</b> só se tocar nesse botão e o autorizar, o seu navegador partilha a sua posição com a página. Esta fica no seu dispositivo.</li>
+<li><b>Fotografias e logótipos</b> são carregados a partir dos sites de onde vêm, que recebem então o seu endereço IP, como acontece com qualquer página web que abra.</li>
+<li>As ligações para páginas de eventos, WhatsApp e OpenStreetMap só se abrem quando clica nelas.</li>
+<li><b>Estatísticas de visitas:</b> contamos as visitas com o GoatCounter (goatcounter.com), que não usa cookies nem guarda endereços IP ou dados pessoais. Regista a página, o site de origem, o tipo de navegador, o tamanho do ecrã, o país e a língua configurada, bem como contagens anónimas da língua escolhida e das ligações para páginas de eventos ou sites que são clicadas. Usamo-lo apenas para perceber o que é útil para os pais.</li></ul>
+<h2>Os seus direitos</h2><p>Ao abrigo do RGPD, pode perguntar que dados temos sobre si (normalmente nenhuns) e pedir que sejam apagados, por e-mail para ${MAIL}. Pode também apresentar queixa à autoridade luxemburguesa de proteção de dados, a CNPD (cnpd.public.lu).</p>
+<p>Se um dia acrescentarmos uma newsletter ou outra coisa que use os seus dados, atualizaremos primeiro esta página.</p>`},
 zh:{back:'← 返回地图',upd:'最后更新：2026 年 12 月 15 日',
 imp:`<h1>法律声明</h1>
 <h2>发布者</h2><p>Luxembourg with kids 是一个私人、非商业项目，由以下人员运营：<br>${NAME}<br>${ADDR}<br>电子邮件：${MAIL}</p>
@@ -141,7 +162,7 @@ priv:`<h1>隐私政策</h1>
 <p>如果将来加入订阅功能或其他使用您数据的功能，我们会先更新本页面。</p>`}};
 let lang;try{lang=(JSON.parse(localStorage.getItem('lwk4')||'{}').lang)}catch(e){}
 lang=new URLSearchParams(location.search).get('lang')||lang||'en';if(!L[lang])lang='en';
-function show(){const T=L[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+function show(){const T=L[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang==='pt'?'pt-PT':lang;
  document.getElementById('imprint').innerHTML=T.imp;document.getElementById('privacy').innerHTML=T.priv;
  document.getElementById('back').textContent=T.back;document.getElementById('upd').textContent=T.upd;
  document.getElementById('lang').innerHTML=Object.keys(L).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===lang)+'">'+(k==='zh'?'中文':k.toUpperCase())+'</button>').join('');

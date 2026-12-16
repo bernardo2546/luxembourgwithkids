@@ -2,7 +2,7 @@
 """Build crawlable browse pages from site/data/listings.json.
 
 The map app needs JavaScript, so search engines and AI assistants see little of it. This script writes
-plain HTML pages in English, French, German and Luxembourgish:
+plain HTML pages in English, French, German, Luxembourgish and Portuguese (as spoken in Portugal):
 
   <lang>/                      hub: things to do with kids in Luxembourg
   <lang>/<category>/           one page per kind of activity
@@ -35,8 +35,10 @@ try:
     UPD = dt.datetime.fromtimestamp(int(os.environ.get('LWK_UPD', '')), TZ).date()
 except ValueError:
     UPD = TODAY
-LANGS = ['en', 'fr', 'de', 'lb']
-HREFLANG = {'en': 'en', 'fr': 'fr', 'de': 'de', 'lb': 'lb'}
+LANGS = ['en', 'fr', 'de', 'lb', 'pt']
+# hreflang 'pt' (not pt-PT) so Portuguese speakers anywhere, e.g. in Luxembourg, are matched; the text is pt-PT
+HREFLANG = {'en': 'en', 'fr': 'fr', 'de': 'de', 'lb': 'lb', 'pt': 'pt'}
+HTML_LANG = {'en': 'en', 'fr': 'fr', 'de': 'de', 'lb': 'lb', 'pt': 'pt-PT'}
 GEN_DIRS = LANGS + [os.path.join('img', 't')]
 
 ITEMS = json.load(open(os.path.join(SITE, 'data', 'listings.json'), encoding='utf-8'))
@@ -51,79 +53,95 @@ CAT = {  # data category -> colour, slug and name per language
  'parents': ('#e5508f', {'en': ('playgroups-baby-classes', 'Playgroups, baby classes and parent meetups'),
                          'fr': ('groupes-de-jeu-cours-bebe', 'Groupes de jeu, cours bébé et rencontres de parents'),
                          'de': ('spielgruppen-babykurse', 'Spielgruppen, Babykurse und Elterntreffs'),
-                         'lb': ('spillgruppen-bebeecoursen', 'Spillgruppen, Bëbeecoursen an Elterentreffen')}),
+                         'lb': ('spillgruppen-bebeecoursen', 'Spillgruppen, Bëbeecoursen an Elterentreffen'),
+                         'pt': ('grupos-de-brincadeira-aulas-bebe', 'Grupos de brincadeira, aulas para bebés e encontros de pais')}),
  'play': ('#f08a24', {'en': ('indoor-play', 'Indoor play centres and trampoline parks'),
                       'fr': ('aires-de-jeux-couvertes', 'Aires de jeux couvertes et trampolines'),
                       'de': ('indoor-spielplaetze', 'Indoor-Spielplätze und Trampolinparks'),
-                      'lb': ('indoor-spillplazen', 'Indoor-Spillplazen an Trampolinsparken')}),
+                      'lb': ('indoor-spillplazen', 'Indoor-Spillplazen an Trampolinsparken'),
+                      'pt': ('parques-infantis-cobertos', 'Parques infantis cobertos e parques de trampolins')}),
  'animals': ('#2f8a50', {'en': ('parks-playgrounds-farms', 'Parks, playgrounds, farms and nature'),
                          'fr': ('parcs-aires-de-jeux-fermes', 'Parcs, aires de jeux, fermes et nature'),
                          'de': ('parks-spielplaetze-bauernhoefe', 'Parks, Spielplätze, Bauernhöfe und Natur'),
-                         'lb': ('parken-spillplazen-bauerenhaff', 'Parken, Spillplazen, Bauerenhäff an Natur')}),
+                         'lb': ('parken-spillplazen-bauerenhaff', 'Parken, Spillplazen, Bauerenhäff an Natur'),
+                         'pt': ('parques-jardins-quintas', 'Parques, parques infantis, quintas e natureza')}),
  'museum': ('#7b61e0', {'en': ('museums', 'Museums and workshops for kids'),
                         'fr': ('musees', 'Musées et ateliers pour enfants'),
                         'de': ('museen', 'Museen und Workshops für Kinder'),
-                        'lb': ('museeen', 'Muséeën an Atelieren fir Kanner')}),
+                        'lb': ('museeen', 'Muséeën an Atelieren fir Kanner'),
+                        'pt': ('museus', 'Museus e oficinas para crianças')}),
  'music': ('#7b61e0', {'en': ('shows-concerts', 'Shows, concerts and cinema for kids'),
                        'fr': ('spectacles-concerts', 'Spectacles, concerts et cinéma pour enfants'),
                        'de': ('theater-konzerte', 'Theater, Konzerte und Kino für Kinder'),
-                       'lb': ('spektakelen-concerten', 'Spektakelen, Concerten a Kino fir Kanner')}),
+                       'lb': ('spektakelen-concerten', 'Spektakelen, Concerten a Kino fir Kanner'),
+                       'pt': ('espetaculos-concertos', 'Espetáculos, concertos e cinema para crianças')}),
  'library': ('#7b61e0', {'en': ('libraries-story-time', 'Libraries and story time'),
                          'fr': ('bibliotheques', 'Bibliothèques et heures du conte'),
                          'de': ('bibliotheken', 'Bibliotheken und Vorlesestunden'),
-                         'lb': ('bibliothéiken', 'Bibliothéiken a Geschichtestonnen')}),
+                         'lb': ('bibliothéiken', 'Bibliothéiken a Geschichtestonnen'),
+                         'pt': ('bibliotecas', 'Bibliotecas e hora do conto')}),
  'xmas': ('#7b61e0', {'en': ('christmas-markets', 'Christmas markets and winter fun'),
                       'fr': ('marches-de-noel', 'Marchés de Noël et animations d’hiver'),
                       'de': ('weihnachtsmaerkte', 'Weihnachtsmärkte und Winterspaß'),
-                      'lb': ('chreschtmaert', 'Chrëschtmäert a Wanterspaass')}),
+                      'lb': ('chreschtmaert', 'Chrëschtmäert a Wanterspaass'),
+                      'pt': ('mercados-de-natal', 'Mercados de Natal e diversão de inverno')}),
  'party': ('#7b61e0', {'en': ('carnival-festivals', 'Carnival and family festivals'),
                        'fr': ('carnaval-fetes', 'Carnaval et fêtes familiales'),
                        'de': ('karneval-feste', 'Karneval und Familienfeste'),
-                       'lb': ('fuesent-fester', 'Fuesent a Familljefester')}),
+                       'lb': ('fuesent-fester', 'Fuesent a Familljefester'),
+                       'pt': ('carnaval-festas', 'Carnaval e festas em família')}),
  'fair': ('#7b61e0', {'en': ('fairs-flea-markets', 'Fairs and flea markets'),
                       'fr': ('foires-brocantes', 'Foires et brocantes'),
                       'de': ('messen-floh-maerkte', 'Messen und Flohmärkte'),
-                      'lb': ('foiren-flomaert', 'Foiren a Flomaarten')}),
+                      'lb': ('foiren-flomaert', 'Foiren a Flomaarten'),
+                      'pt': ('feiras-feiras-da-ladra', 'Feiras e feiras da ladra')}),
  'swim': ('#0a96d6', {'en': ('swimming-pools', 'Swimming pools and baby swimming'),
                       'fr': ('piscines', 'Piscines et bébés nageurs'),
                       'de': ('schwimmbaeder', 'Schwimmbäder und Babyschwimmen'),
-                      'lb': ('schwemmen', 'Schwämme a Bëbeeschwammen')}),
+                      'lb': ('schwemmen', 'Schwämme a Bëbeeschwammen'),
+                      'pt': ('piscinas', 'Piscinas e natação para bebés')}),
  'sport': ('#0a96d6', {'en': ('climbing-sport', 'Climbing, ice rinks and sport'),
                        'fr': ('escalade-sport', 'Escalade, patinoires et sport'),
                        'de': ('klettern-sport', 'Klettern, Eislaufen und Sport'),
-                       'lb': ('kloteren-sport', 'Kloteren, Äispisten a Sport')}),
+                       'lb': ('kloteren-sport', 'Kloteren, Äispisten a Sport'),
+                       'pt': ('escalada-desporto', 'Escalada, pistas de gelo e desporto')}),
  'shopping': ('#5c6b7a', {'en': ('shopping-centres', 'Shopping centres'),
                           'fr': ('centres-commerciaux', 'Centres commerciaux'),
                           'de': ('einkaufszentren', 'Einkaufszentren'),
-                          'lb': ('akafszentren', 'Akafszentren')}),
+                          'lb': ('akafszentren', 'Akafszentren'),
+                          'pt': ('centros-comerciais', 'Centros comerciais')}),
 }
 CAT_ORDER = ['parents', 'play', 'swim', 'animals', 'museum', 'music', 'library', 'sport', 'xmas', 'party', 'fair', 'shopping']
 LISTS = {  # id -> slug and name per language
  'weekend': {'en': ('this-weekend', 'Things to do with kids this weekend'), 'fr': ('ce-week-end', 'Que faire avec les enfants ce week-end'),
-             'de': ('dieses-wochenende', 'Was mit Kindern am Wochenende machen'), 'lb': ('dese-weekend', 'Wat mat Kanner dëse Weekend maachen')},
+             'de': ('dieses-wochenende', 'Was mit Kindern am Wochenende machen'), 'lb': ('dese-weekend', 'Wat mat Kanner dëse Weekend maachen'), 'pt': ('este-fim-de-semana', 'O que fazer com crianças este fim de semana')},
  'rainy': {'en': ('rainy-day-indoor', 'Rainy day: indoor things to do with kids'), 'fr': ('jour-de-pluie', 'Jour de pluie : activités en intérieur avec les enfants'),
-           'de': ('regentag-drinnen', 'Regentag: drinnen mit Kindern'), 'lb': ('reendag-bannen', 'Reendag: bannen mat Kanner')},
+           'de': ('regentag-drinnen', 'Regentag: drinnen mit Kindern'), 'lb': ('reendag-bannen', 'Reendag: bannen mat Kanner'), 'pt': ('dia-de-chuva', 'Dia de chuva: atividades em espaços cobertos com crianças')},
  'free': {'en': ('free', 'Free things to do with kids'), 'fr': ('gratuit', 'Sorties gratuites avec les enfants'),
-          'de': ('kostenlos', 'Kostenlos mit Kindern unterwegs'), 'lb': ('gratis', 'Gratis mat Kanner ënnerwee')},
+          'de': ('kostenlos', 'Kostenlos mit Kindern unterwegs'), 'lb': ('gratis', 'Gratis mat Kanner ënnerwee'), 'pt': ('gratis', 'Atividades gratuitas com crianças')},
  'babies': {'en': ('babies-toddlers', 'Activities for babies and toddlers'), 'fr': ('bebes-tout-petits', 'Activités pour bébés et tout-petits'),
-            'de': ('babys-kleinkinder', 'Aktivitäten für Babys und Kleinkinder'), 'lb': ('bebeeen-kleng-kanner', 'Aktivitéite fir Bëbeeën a kleng Kanner')},
+            'de': ('babys-kleinkinder', 'Aktivitäten für Babys und Kleinkinder'), 'lb': ('bebeeen-kleng-kanner', 'Aktivitéite fir Bëbeeën a kleng Kanner'), 'pt': ('bebes-criancas-pequenas', 'Atividades para bebés e crianças pequenas')},
  'outdoors': {'en': ('outdoors', 'Outdoor ideas with kids'), 'fr': ('plein-air', 'Idées en plein air avec les enfants'),
-              'de': ('draussen', 'Draußen mit Kindern'), 'lb': ('dobaussen', 'Dobaussen mat Kanner')},
+              'de': ('draussen', 'Draußen mit Kindern'), 'lb': ('dobaussen', 'Dobaussen mat Kanner'), 'pt': ('ao-ar-livre', 'Ideias ao ar livre com crianças')},
 }
 LIST_ORDER = ['weekend', 'rainy', 'free', 'babies', 'outdoors']
-LUXCITY = {'en': 'Luxembourg City', 'fr': 'Luxembourg-Ville', 'de': 'Luxemburg-Stadt', 'lb': 'Stad Lëtzebuerg'}
-COUNTRY = {'DE': {'en': 'Germany', 'fr': 'Allemagne', 'de': 'Deutschland', 'lb': 'Däitschland'},
-           'BE': {'en': 'Belgium', 'fr': 'Belgique', 'de': 'Belgien', 'lb': 'Belsch'},
-           'FR': {'en': 'France', 'fr': 'France', 'de': 'Frankreich', 'lb': 'Frankräich'}}
-WD = {'en': 'Mon Tue Wed Thu Fri Sat Sun', 'fr': 'lun. mar. mer. jeu. ven. sam. dim.', 'de': 'Mo. Di. Mi. Do. Fr. Sa. So.', 'lb': 'Méi. Dën. Mët. Don. Fre. Sam. Son.'}
+LUXCITY = {'en': 'Luxembourg City', 'fr': 'Luxembourg-Ville', 'de': 'Luxemburg-Stadt', 'lb': 'Stad Lëtzebuerg', 'pt': 'Cidade do Luxemburgo'}
+COUNTRY = {'DE': {'en': 'Germany', 'fr': 'Allemagne', 'de': 'Deutschland', 'lb': 'Däitschland', 'pt': 'Alemanha'},
+           'BE': {'en': 'Belgium', 'fr': 'Belgique', 'de': 'Belgien', 'lb': 'Belsch', 'pt': 'Bélgica'},
+           'FR': {'en': 'France', 'fr': 'France', 'de': 'Frankreich', 'lb': 'Frankräich', 'pt': 'França'}}
+WD = {'en': 'Mon Tue Wed Thu Fri Sat Sun', 'fr': 'lun. mar. mer. jeu. ven. sam. dim.', 'de': 'Mo. Di. Mi. Do. Fr. Sa. So.', 'lb': 'Méi. Dën. Mët. Don. Fre. Sam. Son.',
+      'pt': 'seg. ter. qua. qui. sex. sáb. dom.'}
 WDL = {'en': 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday', 'fr': 'lundi mardi mercredi jeudi vendredi samedi dimanche',
-       'de': 'Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag', 'lb': 'Méindeg Dënschdeg Mëttwoch Donneschdeg Freideg Samschdeg Sonndeg'}
+       'de': 'Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag', 'lb': 'Méindeg Dënschdeg Mëttwoch Donneschdeg Freideg Samschdeg Sonndeg',
+       'pt': 'segunda-feira terça-feira quarta-feira quinta-feira sexta-feira sábado domingo'}
 MO = {'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec', 'fr': 'janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.',
-      'de': 'Jan. Feb. März Apr. Mai Juni Juli Aug. Sep. Okt. Nov. Dez.', 'lb': 'Jan. Feb. Mäe. Abr. Mee Juni Juli Aug. Sep. Okt. Nov. Dez.'}
+      'de': 'Jan. Feb. März Apr. Mai Juni Juli Aug. Sep. Okt. Nov. Dez.', 'lb': 'Jan. Feb. Mäe. Abr. Mee Juni Juli Aug. Sep. Okt. Nov. Dez.',
+      'pt': 'jan. fev. mar. abr. mai. jun. jul. ago. set. out. nov. dez.'}
 MOL = {'en': 'January February March April May June July August September October November December',
        'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre',
        'de': 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember',
-       'lb': 'Januar Februar Mäerz Abrëll Mee Juni Juli August September Oktober November Dezember'}
+       'lb': 'Januar Februar Mäerz Abrëll Mee Juni Juli August September Oktober November Dezember',
+       'pt': 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'}
 
 S = {
  'en': dict(brand='Luxembourg with kids', home='Things to do with kids', hubT='Things to do with kids in Luxembourg',
@@ -218,6 +236,29 @@ S = {
    q3='Wat ass fir Kanner zu Lëtzebuerg gratis?', a3='{n} gratis Plazen an Evenementer sinn an den nächsten 30 Deeg agedroen, zum Beispill {ex}. Verschiddener brauchen eng Umeldung.',
    q4='Wat kann ee mat engem Bëbee oder klenge Kand zu Lëtzebuerg maachen?', a4='{n} Spillgruppen, Bëbeecoursen an Elterentreffen sinn an den nächsten 30 Deeg agedroen, zum Beispill {ex}. Déi meescht Parken, Schwämmen a Muséeë sinn och fir Bëbeeën.',
    q5='Wéi aktuell sinn dës Agäng?', a5='D’Säite ginn all Dag nei gemaach, an eriwwer Evenementer falen automatesch ewech. Lescht Aktualiséierung vun den Agäng: {d}. Kuckt ëmmer op déi offiziell Säit, ier Dir lass gitt.'),
+ 'pt': dict(brand='Luxembourg with kids', home='Passeios com crianças', hubT='O que fazer com crianças no Luxemburgo',
+   hubD='Passeios em família no Luxemburgo para bebés, crianças pequenas e crianças: {p} locais e {e} eventos nos próximos 30 dias, de grupos de brincadeira e piscinas a museus, quintas e mercados de Natal. Atualizado a {d}.',
+   hubL='{p} locais a visitar e {e} eventos para famílias nos próximos 30 dias, de grupos de brincadeira e natação para bebés a museus, quintas e mercados de Natal. Cada atividade tem ligação para a sua página oficial.',
+   openMap='Abrir o mapa', onMap='Ver no mapa com o tempo de viagem a partir de casa', upd='Atualizado a {d}', updL='Atividades atualizadas a {d}',
+   wk='Este fim de semana', byType='Por tipo de atividade', ideas='Ideias para todos os dias', byTown='Por localidade', faq='Perguntas dos pais',
+   evs='Próximos eventos', pls='Locais a visitar', allOnMap='Ver tudo no mapa, filtrado pela idade do teu filho e pela distância que queres percorrer.',
+   when='Quando', where='Onde', price='Preço', age='Idade', type='Tipo', hours='Horário', dates='Datas', more='e mais {n} datas', org='Organizador',
+   ein='Interior', eout='Exterior', page='Página oficial do evento', site='Site oficial', check='Confirma sempre a página oficial antes de ir: horários e preços podem mudar.',
+   allAges='Todas as idades', mos='meses', yrs='anos', to='a', plus='ou mais', every='todas as', moreIn='Mais: {x}', moreTown='Mais em {x}', places='locais', events='eventos',
+   catT='{x} no Luxemburgo', catD='{x} para famílias no Luxemburgo: {n} locais e eventos com datas, preços e idades. Atualizado a {d}.',
+   townT='O que fazer com crianças em {x}', townD='Atividades para famílias em {x}: {n} locais e eventos com datas, preços e idades. Atualizado a {d}.',
+   listD='{x} no Luxemburgo: {n} ideias com datas, preços e idades. Atualizado a {d}.', actD='{t} em {town}: {when}. {price}. Idade: {age}.',
+   wkL='Sábado e domingo, {r}. Primeiro os eventos, depois os locais abertos ao fim de semana.', wkLsun='Hoje, {r}. Primeiro os eventos, depois os locais abertos hoje.',
+   alsoOpen='Também abertos', noEv='Ainda não há eventos anunciados para estas datas.', rainyL='Locais e eventos em espaços cobertos nas próximas duas semanas.',
+   freeL='Locais e eventos gratuitos nos próximos 30 dias. Alguns exigem inscrição: vê a página oficial.', babiesL='Eventos e locais pensados para crianças com menos de 6 anos, muitos desde o nascimento, nos próximos 30 dias.',
+   outL='Parques, parques infantis, quintas e eventos ao ar livre nos próximos 30 dias.', foot='As atividades vêm de agendas públicas e dos sites oficiais dos locais; confirma sempre a página oficial antes de ir.',
+   legal='Informação legal', privacy='Privacidade', langName='Português',
+   q1='O que fazer com crianças no Luxemburgo este fim de semana?', a1='{r}: há {n} eventos para famílias anunciados, por exemplo {ex}. Os parques infantis cobertos, as piscinas e os museus também estão abertos.',
+   a1none='Ainda não há eventos para famílias anunciados para {r}. Os parques infantis cobertos, as piscinas e os museus estão abertos: vê as listas abaixo.',
+   q2='Onde podem as crianças brincar num espaço coberto num dia de chuva no Luxemburgo?', a2='Parques infantis cobertos e parques de trampolins como {ex}, além de {sw} piscinas e {mu} museus. Vê a lista para dias de chuva.',
+   q3='O que é gratuito para crianças no Luxemburgo?', a3='Há {n} locais e eventos gratuitos anunciados nos próximos 30 dias, por exemplo {ex}. Alguns exigem inscrição.',
+   q4='O que posso fazer com um bebé ou uma criança pequena no Luxemburgo?', a4='Há {n} grupos de brincadeira, aulas para bebés e encontros de pais anunciados nos próximos 30 dias, por exemplo {ex}. A maioria dos parques, piscinas e museus também recebe bebés.',
+   q5='Estas informações estão atualizadas?', a5='As páginas são refeitas todos os dias e os eventos passados desaparecem automaticamente. As atividades foram atualizadas pela última vez a {d}. Confirma sempre a página oficial antes de ir.'),
 }
 
 # ---------------------------------------------------------------- helpers
@@ -240,6 +281,10 @@ def fdate(d, lang, long=False, wd=True):
     m = (MOL if long else MO)[lang].split()[d.month - 1]
     if lang == 'en':
         return (w + ' ' if wd else '') + f'{d.day} {m}' + (f' {d.year}' if long else '')
+    if lang == 'pt':  # sábado, 20 de dezembro de 2026 / sáb. 20 dez.
+        if long:
+            return (w + ', ' if wd else '') + f'{d.day} de {m} de {d.year}'
+        return (w + ' ' if wd else '') + f'{d.day} {m}'
     day = f'{d.day}.' if lang in ('de', 'lb') else str(d.day)
     return (w + ' ' if wd else '') + f'{day} {m}' + (f' {d.year}' if long else '')
 def hm(t):
@@ -420,7 +465,7 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None):
     nav3 = ''.join(f'<a href="{rel(path, p_town(lang, t))}">{esc(town_name(t, lang))}</a>' for t in TOWN_PAGES[:24])
     v = f'?v={V}' if V else ''
     return f'''<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{HTML_LANG[lang]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -429,7 +474,7 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None):
 <link rel="canonical" href="{canon}">{hl}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['brand'])}"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc[:300])}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}icons/icon-512.png">
-<meta property="og:locale" content="{ {'en': 'en_GB', 'fr': 'fr_LU', 'de': 'de_LU', 'lb': 'lb_LU'}[lang] }">
+<meta property="og:locale" content="{ {'en': 'en_GB', 'fr': 'fr_LU', 'de': 'de_LU', 'lb': 'lb_LU', 'pt': 'pt_PT'}[lang] }">
 <meta name="theme-color" content="#fff8f0">
 <link rel="icon" type="image/png" sizes="192x192" href="{rel(path, 'icons/icon-192.png')}">
 <link rel="apple-touch-icon" href="{rel(path, 'icons/apple-touch-icon.png')}">
@@ -532,7 +577,7 @@ for lang in LANGS:
            (s['q4'], s['a4'].format(n=len(par), ex=ex_names(par, lang))),
            (s['q5'], s['a5'].format(d=dlong))]
     body += f'<h2>{esc(s["faq"])}</h2><div class="faq">' + ''.join(f'<details open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq) + '</div>'
-    ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': s['brand'], 'url': BASE, 'inLanguage': lang},
+    ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': s['brand'], 'url': BASE, 'inLanguage': HTML_LANG[lang]},
           {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]
     write(path, page(lang, path, s['hubT'], s['hubD'].format(p=len(PLACES), e=len(ev30), d=dlong), body, {l: p_hub(l) for l in LANGS}, ld))
     PAGES.append((path, {l: p_hub(l) for l in LANGS}, 'daily'))
@@ -656,7 +701,7 @@ for x in LIVE:
                 tt = times(t)
                 e = {'@context': 'https://schema.org', '@type': 'Event', 'name': title, 'startDate': iso(d, tt and tt[0]), 'url': BASE + path,
                      'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-                     'location': place_ld(x), 'typicalAgeRange': age_ld(x['a']), 'inLanguage': lang}
+                     'location': place_ld(x), 'typicalAgeRange': age_ld(x['a']), 'inLanguage': HTML_LANG[lang]}
                 if tt and tt[1]:
                     e['endDate'] = iso(d, tt[1])
                 if desc:
@@ -707,17 +752,17 @@ with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
 s = S['en']
 ll = [f'# {s["brand"]}', '',
       f'> A free, map-first guide to things to do with babies, toddlers and children in Luxembourg: {len(PLACES)} places and {len(ev30)} family events in the next 30 days, '
-      'with dates, opening hours, prices, age ranges and a link to each official page. Available in English, French, German and Luxembourgish. '
+      'with dates, opening hours, prices, age ranges and a link to each official page. Available in English, French, German, Luxembourgish and Portuguese. '
       f'Pages are rebuilt daily; listings last updated {UPD.isoformat()}.', '',
       'Every listing states only what its official page says; unknown hours or prices are marked as such. Parents should check the official page before going.', '',
       '## Start here', '',
       f'- [Things to do with kids in Luxembourg]({BASE}en/): overview, this weekend, FAQ',
       f'- [Que faire avec des enfants au Luxembourg]({BASE}fr/)', f'- [Was mit Kindern in Luxemburg unternehmen]({BASE}de/)',
-      f'- [Wat mat Kanner zu Lëtzebuerg maachen]({BASE}lb/)', f'- [Interactive map]({BASE}): filter by age, date and travel time from home', '',
+      f'- [Wat mat Kanner zu Lëtzebuerg maachen]({BASE}lb/)', f'- [O que fazer com crianças no Luxemburgo]({BASE}pt/)', f'- [Interactive map]({BASE}): filter by age, date and travel time from home', '',
       '## Ideas', ''] + [f'- [{LISTS[k]["en"][1]}]({BASE + p_list("en", k)})' for k in LIST_ORDER] + ['', '## By type of activity', ''] + \
      [f'- [{CAT[c][1]["en"][1]} in Luxembourg]({BASE + p_cat("en", c)}): {len(BYCAT[c])} listings' for c in CATS] + ['', '## By town', ''] + \
      [f'- [Things to do with kids in {town_name(t, "en")}]({BASE + p_town("en", t)})' for t in TOWN_PAGES] + ['', '## Optional', '',
-      f'- [Sitemap]({BASE}sitemap.xml): every activity page in four languages', '']
+      f'- [Sitemap]({BASE}sitemap.xml): every activity page in five languages', '']
 with open(os.path.join(SITE, 'llms.txt'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(ll))
 print(f'{len(LIVE)} listings ({len(PLACES)} places, {len(EVENTS)} events), {len(CATS)} categories, {len(TOWN_PAGES)} towns, {len(seen_p) + 1} URLs in sitemap')
