@@ -114,6 +114,8 @@ if(st.v<3){st.nap.on=false;st.v=3}
 if(st.v<4){if(st.max===30)st.max=20;st.v=4}
 if(st.v<5){st.off=[];st.tr=[9,21];st.trAuto=true;st.v=5}  // 15 Dec night (user feedback): every category on, day window 9:00-21:00 (Today starts now)  // 15 Dec evening: default trip went from 30 to 20 min (a saved view keeps its own value)  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
 const t=k=>T[st.lang][k]??T.en[k];
+// label above the Car / Public transport toggle (under More filters)
+Object.entries({en:'Getting there',fr:'Se déplacer en',de:'Unterwegs mit',lb:'Ënnerwee mat',zh:'出行方式'}).forEach(([l,v])=>{if(T[l])T[l].by=v});
 // Listing text in the chosen language: data/i18n/<lang>.json maps the English text to its translation
 // (titles, descriptions, prices, hours). Names stay as they are; anything missing falls back to English.
 const TR=window.LWK_I18N||{};
@@ -480,11 +482,13 @@ function card(x){
  const B=bracket(x.price),car=st.mode==='car';
  return '<article class="card hc'+(x.id===st.sel?' sel':'')+(x.ok?'':' dim')+'" data-id="'+x.id+'" tabindex="0" style="--c:'+COL[x.cat]+'">'+
  '<div class="hph"><span class="fb" aria-hidden="true">'+(GE[x.cat]||'')+'</span>'+slider(phs(x),'slc')+'</div>'+
- '<div class="hb"><div class="hcat">'+(GE[x.cat]||'')+' '+esc(cn(x.cat))+'</div><h3>'+esc(L(x.t))+'</h3><div class="hvn">'+esc(x.venue)+', '+esc(x.town)+'</div>'+
- '<div class="hq"><span class="wh">'+CI.clock+esc(whenTxt(x))+'</span><span>'+CI[x.io==='out'?'out':'in']+t(x.io)+'</span><span>'+CI.age+ageRange(x.a)+'</span>'+
- '<span class="'+(x.near?'':'over')+'" title="'+t(car?'car':'bus')+'">'+CI[car?'car':'bus']+(car?x.tt.car:x.tt.pt)+' '+t('min')+'</span></div>'+
- '<div class="hpb"><div><small>'+t('priceL')+'</small><b class="b'+B+'" title="'+esc(L(x.price))+'">'+BR[st.lang][B]+'</b></div>'+
- (x.url?'<a class="go" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t(x.kind==='place'?'site':'page')+' <span aria-hidden="true">→</span></a>':'')+'</div></div>'+
+ '<div class="hb"><div class="hcat">'+(GE[x.cat]||'')+' '+esc(cn(x.cat))+'</div><h3>'+esc(L(x.t))+'</h3>'+
+ '<div class="hl" title="'+esc(x.venue+', '+x.town)+'">'+esc(x.venue)+', '+esc(x.town)+'</div>'+
+ '<div class="hl hwh" title="'+esc(whenTxt(x))+'">'+CI.clock+'<span>'+esc(whenTxt(x))+'</span></div>'+
+ // one fact line: trip time · inside/out · ages · price, then a small link to the official page
+ '<div class="hf"><span class="'+(x.near?'':'over')+'" title="'+t(car?'car':'bus')+'">'+CI[car?'car':'bus']+(car?x.tt.car:x.tt.pt)+' '+t('min')+'</span>'+
+ '<span>'+t(x.io)+'</span><span>'+ageRange(x.a)+'</span><b class="b'+B+'" title="'+esc(t('priceL')+': '+L(x.price))+'">'+BR[st.lang][B]+'</b>'+
+ (x.url?'<a class="hgo" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t(x.kind==='place'?'site':'page')+' <span aria-hidden="true">↗</span></a>':'')+'</div></div>'+
  '</article>';
 }
 // Start of the next occurrence in minutes after midnight, for the Time sort: the first session that is still on
@@ -534,11 +538,11 @@ function words(){
  $('wx').title=WXLIVE?'Forecast: Open-Meteo':t('sample');
  $('catBtn').textContent=$('more').hidden?t('more')+' ▾':t('fewer')+' ▴';  // one toggle: More filters ▾ / Fewer filters ▴
  $('catsL').textContent=t('cats');
- {let sv=null;try{sv=localStorage.getItem('lwk4view')}catch(e){}$('vLoad').hidden=!sv;$('vLoad').textContent='↺ '+t('vLoad');if(!$('vSave').dataset.flash)$('vSave').textContent='💾 '+t('vSave');$('vReset').textContent=t('vReset')}
+ // settings save themselves (localStorage); Reset to default only shows once something differs from the defaults
+ {const J=JSON.stringify,ch=VIEWK.some(k=>k!=='tr'&&k!=='trAuto'&&J(st[k]??DEF[k]??null)!==J(DEF[k]??null))||(!st.trAuto&&J(st.tr)!==J(DEF.tr));$('vReset').hidden=!ch;$('vReset').textContent='↺ '+t('vReset')}
  const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');const t0=trStart();$('trA').value=t0;$('trB').value=st.tr[1];$('trV').textContent=t0<=0&&st.tr[1]>=24?t('anyT'):hm(t0)+'–'+hm(st.tr[1]);$('trFill').style.cssText='left:'+(t0/24*100)+'%;right:'+(100-st.tr[1]/24*100)+'%';
  $('hint').textContent=t('drag');
  {const so=$('sort');if(so){so.value=st.sort in SORTS?st.sort:'time';[...so.options].forEach(o=>o.textContent=t({time:'sTime',rel:'sRel',dist:'sDist'}[o.value]));$('sortL').textContent=t('sortL')}}$('addr').placeholder=t('addr');
- $('dgBtn').title=$('dgBtn').ariaLabel=t('dgB');
  const hl=$('homeL');if(hl)hl.textContent=st.home?t('home'):ORIGINS[0][0];  // default start point is Luxembourg-Gare, labelled as such
 }
 function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
@@ -591,12 +595,9 @@ $('langSel').addEventListener('change',e=>{st.lang=e.target.value;gc('lang-'+st.
 for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){if(g==='lang'&&v!==st.lang)gc('lang-'+v,'Language: '+v);st[g]=v;render();if(g==='mode')refit()}});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.go');if(!a)return;const id=a.closest('[data-id]')?.dataset.id,x=id&&ITEMS.find(y=>String(y.id)===id);
  gc((x&&x.kind==='place'?'website':'event-page')+'/'+(id||'?'),(x?x.t+' → ':'')+a.href)},true);
-/* Save my view / My saved view / Reset to default: kept in this browser only (localStorage), no account or database */
+/* Reset to default (settings themselves are kept in this browser only, localStorage, no account or database) */
 function applyView(o){o=Object.assign({},o);const pg=!!o.pg;delete o.pg;Object.assign(st,JSON.parse(JSON.stringify(o)),{sel:null,all:false});st.off=(st.off||[]).filter(c=>SUBS.includes(c));pgSet(pg);st.pg=pg;
  const a=$('addr');if(a)a.value='';render();refit()}
-$('vSave').addEventListener('click',()=>{const o={};VIEWK.forEach(k=>o[k]=st[k]);try{localStorage.setItem('lwk4view',JSON.stringify(o))}catch(e){}
- const b=$('vSave');b.dataset.flash=1;b.textContent=t('vSaved');setTimeout(()=>{delete b.dataset.flash;words()},1600);words()});
-$('vLoad').addEventListener('click',()=>{try{const o=JSON.parse(localStorage.getItem('lwk4view')||'null');if(o)applyView(o)}catch(e){}});
 $('vReset').addEventListener('click',()=>{const o={};VIEWK.forEach(k=>o[k]=DEF[k]);applyView(o)});
 const moreSet=o=>{$('more').hidden=!o;$('catBtn').setAttribute('aria-expanded',o);try{localStorage.setItem('lwkMore',o?'1':'')}catch(e){}};  // remembered in this browser
 $('catBtn').addEventListener('click',()=>{moreSet($('more').hidden);words()});
@@ -676,10 +677,10 @@ $('mLoc').addEventListener('click',()=>{if(!navigator.geolocation)return;$('mLoc
 const PANEL=document.createElement('div');PANEL.className='lwpanel';
 const HOMES=['.top','.hero','.ctl','.res'].map(q=>{const el=document.querySelector(q),mk=document.createComment(q);el.before(mk);return[el,mk]});
 const LANG=$('lang'),LANGMK=document.createComment('lang');LANG.before(LANGMK);
-const DG=$('dgBtn'),DGMK=document.createComment('dg');DG.before(DGMK);
-const FTR=document.createElement('div');FTR.className='ftr';  // desktop: WhatsApp button + language switcher, top right of the page
-function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);DGMK.after(DG);FTR.remove();PANEL.remove()}
- else{document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FTR.append(DG,LANG);document.body.appendChild(FTR);LANG.classList.add('flang')}
+const LSEL=$('langSel'),LSELMK=document.createComment('lsel');LSEL.before(LSELMK);
+const FTR=document.createElement('div');FTR.className='ftr';  // desktop: language dropdown, top right of the page
+function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);LSELMK.after(LSEL);FTR.remove();PANEL.remove()}
+ else{document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FTR.append(LSEL);document.body.appendChild(FTR);LANG.classList.add('flang')}
  LANG.classList.toggle('flang',!MOB.matches)}
 const QK=document.createElement('div');QK.className='qk';QK.innerHTML='<label class="qkw"><span id="qkW"></span> <i>▾</i><select id="qkWs" aria-label="When"></select></label><button type="button" data-f="age"><span id="qkA"></span> <i>▾</i></button><button type="button" data-f="max"><span id="qkT"></span> <i>▾</i></button>';
 document.body.appendChild(QK);
