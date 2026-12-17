@@ -346,11 +346,11 @@ function initMap(){
 }
 // All public playgrounds (OpenStreetMap via Overture, schools left out): a map-only layer the user can switch on.
 const PG_URL=window.PG_DATA||'data/playgrounds.geojson';
-const PGTX={en:['Show all playgrounds','Hide playgrounds','Playground','Public playground mapped on OpenStreetMap. No other details yet.','Playgrounds'],
- fr:['Afficher toutes les aires de jeux','Masquer les aires de jeux','Aire de jeux','Aire de jeux publique cartographiée sur OpenStreetMap. Pas d’autres détails pour l’instant.','Aires de jeux'],
- de:['Alle Spielplätze zeigen','Spielplätze ausblenden','Spielplatz','Öffentlicher Spielplatz laut OpenStreetMap. Noch keine weiteren Details.','Spielplätze'],
- lb:['All Spillplazen weisen','Spillplazen verstoppen','Spillplaz','Ëffentleche Spillplaz op OpenStreetMap. Nach keng aner Detailer.','Spillplazen'],
- zh:['显示所有游乐场','隐藏游乐场','游乐场','OpenStreetMap 上标注的公共游乐场，暂无其他信息。','游乐场']};
+const PGTX={en:['Show small local playgrounds','Hide small local playgrounds','Small local playground','Small public playground mapped on OpenStreetMap. No photo or other details yet.','Small local playgrounds'],
+ fr:['Afficher les petites aires de jeux de quartier','Masquer les petites aires de jeux de quartier','Petite aire de jeux de quartier','Petite aire de jeux publique cartographiée sur OpenStreetMap. Pas encore de photo ni d’autres détails.','Petites aires de jeux de quartier'],
+ de:['Kleine Spielplätze in der Nähe zeigen','Kleine Spielplätze ausblenden','Kleiner Spielplatz','Kleiner öffentlicher Spielplatz laut OpenStreetMap. Noch kein Foto und keine weiteren Details.','Kleine Spielplätze in der Nähe'],
+ lb:['Kleng Spillplazen an der Géigend weisen','Kleng Spillplazen verstoppen','Klenge Spillplaz','Klengen ëffentleche Spillplaz op OpenStreetMap. Nach kee Foto an keng aner Detailer.','Kleng Spillplazen an der Géigend'],
+ zh:['显示附近的小型游乐场','隐藏小型游乐场','小型游乐场','OpenStreetMap 上标注的小型公共游乐场，暂无照片或其他信息。','附近的小型游乐场']};
 const pgt=i=>(PGTX[st.lang]||PGTX.en)[i];
 function pgLayers(){const v=st.pg?'visible':'none';return[
  {id:'pg',type:'circle',source:'pg',layout:{visibility:v},paint:{'circle-color':'#2e9e5b','circle-stroke-color':'#fff','circle-stroke-width':1.5,
@@ -450,6 +450,7 @@ function whenTxt(x){
  return w}
 // Activity card ("H, listing style", picked by visitors' vote 17 Dec): photo on the left; category, title, venue;
 // then one icon line each for when, indoor/outdoor, age and trip; the price large at the bottom with the link.
+const GE={parents:'🧸',play:'🤸',out:'🌳',water:'🏊',sport:'⚽',culture:'🎭',season:'🎄',shopping:'🛍️'};  // one emoji per category, shown on cards and filter chips
 const SUBE={};GROUPS.forEach(([g,ss])=>ss.forEach(([k,e])=>SUBE[k]=e));
 const CSV=p=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const CI={clock:CSV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),in:CSV('<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/>'),
@@ -459,8 +460,8 @@ const CI={clock:CSV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),in
 function card(x){
  const u=PHOTOS[x.id]||(x.photos||[])[0]||(/^ef\d/.test(x.id)&&PHOTOS.ef)||'',B=bracket(x.price),car=st.mode==='car';
  return '<article class="card hc'+(x.id===st.sel?' sel':'')+(x.ok?'':' dim')+'" data-id="'+x.id+'" tabindex="0" style="--c:'+COL[x.cat]+'">'+
- '<div class="hph">'+(u?'<img alt="" loading="lazy" onerror="this.remove()" src="'+esc(u)+'">':'')+'<span class="fb" aria-hidden="true">'+(SUBE[x.sc]||'')+'</span></div>'+
- '<div class="hb"><div class="hcat">'+(SUBE[x.sc]||'')+' '+esc(cn(x.sc))+'</div><h3>'+esc(L(x.t))+'</h3><div class="hvn">'+esc(x.venue)+', '+esc(x.town)+'</div>'+
+ '<div class="hph">'+(u?'<img alt="" loading="lazy" onerror="this.remove()" src="'+esc(u)+'">':'')+'<span class="fb" aria-hidden="true">'+(GE[x.cat]||'')+'</span></div>'+
+ '<div class="hb"><div class="hcat">'+(GE[x.cat]||'')+' '+esc(cn(x.cat))+'</div><h3>'+esc(L(x.t))+'</h3><div class="hvn">'+esc(x.venue)+', '+esc(x.town)+'</div>'+
  '<div class="hq"><span class="wh">'+CI.clock+esc(whenTxt(x))+'</span><span>'+CI[x.io==='out'?'out':'in']+t(x.io)+'</span><span>'+CI.age+ageRange(x.a)+'</span>'+
  '<span class="'+(x.near?'':'over')+'" title="'+t(car?'car':'bus')+'">'+CI[car?'car':'bus']+(car?x.tt.car:x.tt.pt)+' '+t('min')+'</span></div>'+
  '<div class="hpb"><div><small>'+t('priceL')+'</small><b class="b'+B+'" title="'+esc(L(x.price))+'">'+BR[st.lang][B]+'</b></div>'+
@@ -602,7 +603,7 @@ const cn=k=>(CATN[st.lang]||CATN.en)[k]??CATN.en[k];
 const gState=g=>{const ss=subsOf(g),n=ss.filter(k=>!st.off.includes(k)).length;return n===ss.length?'on':n?'mixed':'off'};
 function renderCats(){
  $('cats').innerHTML='<button type="button" class="ca" data-all="1">'+esc(t('selAll'))+'</button><button type="button" class="ca" data-all="0">'+esc(t('selNone'))+'</button>'
-  +CATS.map(g=>{const s=gState(g);return '<button type="button" class="gc '+s+'" data-g="'+g+'" aria-pressed="'+(s!=='off')+'"><i style="--c:'+COL[g]+'"></i>'+esc(cn(g))+'</button>'}).join('')
+  +CATS.map(g=>{const s=gState(g);return '<button type="button" class="gc '+s+'" data-g="'+g+'" aria-pressed="'+(s!=='off')+'"><i style="--c:'+COL[g]+'"></i>'+(GE[g]||'')+' '+esc(cn(g))+'</button>'}).join('')
   +'<button type="button" data-c="pg" aria-pressed="'+!!st.pg+'"><i style="--c:#2e9e5b"></i>'+esc(pgt(4))+' <small>('+esc(cn('map'))+')</small></button>'
   ;
  $('legend').innerHTML=CATS.map(c=>'<span><i style="border-color:'+COL[c]+'"></i>'+esc(cn(c))+'</span>').join('');
