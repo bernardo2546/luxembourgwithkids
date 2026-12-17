@@ -486,6 +486,21 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .pp .itw .it{padding-right:46px}
 .pp .ext{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:var(--coralink)}
 .pp .ext:hover{filter:brightness(1.08)}
+/* activity card, design H */
+.card.hc{display:grid;grid-template-columns:150px minmax(0,1fr);padding:0;gap:0;overflow:hidden}
+.hph{position:relative;min-height:170px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,var(--card)),color-mix(in srgb,var(--c) 12%,var(--card)));display:grid;place-items:center}
+.hph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hph .fb{font-size:40px}
+.hb{padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hcat{font-size:12px;font-weight:900;color:color-mix(in srgb,var(--c) 85%,var(--ink))}
+.card.hc h3{font-size:16px}
+.hvn{font-size:13px;color:var(--mute);font-weight:600}
+.hq{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px;font-weight:700;margin-top:4px}
+.hq span{display:flex;gap:5px;align-items:center;min-width:0}.hq svg{flex:none;width:16px;height:16px;color:var(--mute)}
+.hq .over{color:var(--coral)}.hq .wh{grid-column:1/-1}
+.hpb{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:6px;padding-top:6px;border-top:1px solid var(--line)}
+.hpb b{font-size:20px;font-weight:900;color:light-dark(#8a5a00,#ffd98a)}.hpb b.b0{color:var(--green)}.hpb b.b4{font-size:13px;color:var(--mute)}
+.hpb small{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;display:block}
+@media(max-width:640px){.card.hc{grid-template-columns:112px minmax(0,1fr)}.hq{grid-template-columns:1fr}.hpb{flex-wrap:wrap}.hpb .go{min-height:40px;font-size:13px}}
 </style>
 </head>
 <body>
