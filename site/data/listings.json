@@ -9449,9 +9449,7 @@
   "organiser": "Ostbelgien tourism",
   "address": "Werthplatz",
   "country": "BE",
-  "photos": [
-   "https://www.ostbelgien.eu/thumbs/cc66f390-e07e-11ef-8972-fbd1a79740bf-lowRes.jpg"
-  ]
+  "photos": []
  },
  {
   "id": "sit-arloncarnival",
@@ -17811,8 +17809,6 @@
   "country": "LU",
   "photos": [
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/Schengen%20Museum%206.jpg",
-   "https://www.visitluxembourg.com/images/ezW9eqjpCUA/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvU2NoZW5nZW4lMjBNdXNldW0uanBn",
-   "https://www.visitluxembourg.com/images/854EYgM2SMw/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvU2NoZW5nZW4lMjBNdXNldW0lMjAxLmpwZw",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/schengen-museum-prinzessin-marie-astrid-europa-2025-pp34-pancake-photographie-visit-luxembourg.webp",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/Schengen%20Museum%202.jpg"
   ]
@@ -21274,7 +21270,6 @@
   "address": "1 um Daeich, L-7612",
   "country": "LU",
   "photos": [
-   "https://www.visitluxembourg.com/images/2KYMsMmcfLE/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9pbWdfNDEwNy5qcGVn",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/img_4107.jpeg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/img_4108.jpeg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/img-20230926-wa0001.jpg",
