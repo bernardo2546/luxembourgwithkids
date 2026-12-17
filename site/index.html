@@ -111,12 +111,10 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .upd{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:6px}
 .upd::before{content:'';width:8px;height:8px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 3px rgba(47,179,107,.2)}
 .upd[hidden]{display:none}
-.pg{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-4px -4px 10px;border-radius:12px;scrollbar-width:none}
-.pg::-webkit-scrollbar{display:none}
-.pg img.p{flex:0 0 100%;height:150px;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--soft)}
-.pg.many img.p{flex-basis:86%}
+.pg{margin:-4px -4px 10px;border-radius:12px;overflow:hidden}
+.pg .sl{height:160px}
 .pg0{display:none;flex:0 0 100%;height:110px;border-radius:12px;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
-.pg:not(:has(img.p)) .pg0{display:flex}
+.pg:not(:has(.sl)) .pg0{display:flex}
 .pg0 img{width:64px;height:64px;border-radius:50%;background:#fff;object-fit:contain;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .pg0 b{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;font-size:28px}
 .pp .tn{color:var(--mute);font-size:13px}
@@ -489,7 +487,19 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 /* activity card, design H */
 .card.hc{display:grid;grid-template-columns:150px minmax(0,1fr);padding:0;gap:0;overflow:hidden}
 .hph{position:relative;min-height:170px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,var(--card)),color-mix(in srgb,var(--c) 12%,var(--card)));display:grid;place-items:center}
-.hph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hph .fb{font-size:40px}
+.hph .sl{position:absolute;inset:0}.hph .fb{font-size:40px}
+/* Photo slider (cards and pin card): swipe, or click the arrows; dots show which photo */
+.sl{position:relative;overflow:hidden;background:var(--soft)}
+.slt{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slt::-webkit-scrollbar{display:none}
+.slt img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
+.sla{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;min-height:0;padding:0 0 3px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#222;font:700 22px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25);opacity:.9;z-index:1}
+.sla:hover{opacity:1}.slp{left:6px}.sln{right:6px}
+.sld{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.sld i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.5)}
+.sld i.on{background:#fff;transform:scale(1.25)}
+@media(hover:hover){.sl .sla{opacity:0;transition:opacity .15s}.sl:hover .sla,.sla:focus-visible{opacity:.92}}
+.slc .sla{width:26px;height:26px;font-size:19px}
 .hb{padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .hcat{font-size:12px;font-weight:900;color:color-mix(in srgb,var(--c) 85%,var(--ink))}
 .card.hc h3{font-size:16px}
