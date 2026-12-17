@@ -15,9 +15,24 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2026-12-14",
-    "time": "12:30 to 15:00"
+    "from": "2027-01-15",
+    "to": "2027-01-15",
+    "time": "09:00 to 11:30"
+   },
+   {
+    "from": "2027-01-22",
+    "to": "2027-01-22",
+    "time": "09:00 to 11:30"
+   },
+   {
+    "from": "2027-01-29",
+    "to": "2027-01-29",
+    "time": "09:00 to 11:30"
+   },
+   {
+    "from": "2027-02-05",
+    "to": "2027-02-05",
+    "time": "09:00 to 11:30"
    }
   ],
   "price": "Free, registration needed",
@@ -50,11 +65,6 @@
   ],
   "io": "in",
   "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-14",
-    "time": "14:00 to 16:00"
-   },
    {
     "from": "2026-12-18",
     "to": "2026-12-18",
@@ -132,8 +142,8 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2026-12-14",
+    "from": "2027-03-16",
+    "to": "2027-03-16",
     "time": "14:00 to 17:00"
    }
   ],
@@ -153,41 +163,6 @@
   ]
  },
  {
-  "id": "ef-df81fb33",
-  "cat": "parents",
-  "t": "Workshop for parents and babies aged 0 to 6 months (baby massage)",
-  "kind": "event",
-  "venue": "MiKo (Miseler Kollektiv)",
-  "town": "Grevenmacher",
-  "lat": 49.6793,
-  "lon": 6.4431,
-  "a": [
-   0,
-   12
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-14",
-    "time": "14:30 to 15:30"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Baby massage workshop for parents and young babies.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=df81fb33-a14b-40b2-a0bb-6ff327741213",
-  "lang": "LU FR EN",
-  "logo": "eltereforum",
-  "sub": "baby massage",
-  "organiser": "Eltereschoul, Fondation Kannerschlass",
-  "address": "Grevenmacher",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/files/mguxgd78ps95u2j2pozl7mek.png"
-  ]
- },
- {
   "id": "ef-be438ac2",
   "cat": "parents",
   "t": "Lëtz Together",
@@ -202,11 +177,6 @@
   ],
   "io": "in",
   "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-14",
-    "time": "14:30 to 16:00"
-   },
    {
     "from": "2027-01-18",
     "to": "2027-01-18",
@@ -254,11 +224,6 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2026-12-14",
-    "time": "15:00 to 17:00"
-   },
-   {
     "from": "2026-12-21",
     "to": "2026-12-21",
     "time": "15:00 to 17:00"
@@ -280,114 +245,6 @@
   ]
  },
  {
-  "id": "ef-7334ef51",
-  "cat": "parents",
-  "t": "When snowflakes dance (ages 4 to 7)",
-  "kind": "event",
-  "venue": "Eltereforum Niederanven",
-  "town": "Niederanven",
-  "lat": 49.6490927,
-  "lon": 6.2451749,
-  "a": [
-   48,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-14",
-    "time": "16:30 to 18:00"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Movement session for parents and children.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=7334ef51-d678-44be-acd0-b4aeb170986b",
-  "lang": "LU DE FR EN",
-  "logo": "eltereforum",
-  "sub": "movement",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "128 route de Trèves, L-6960",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
- },
- {
-  "id": "ef-473cce42",
-  "cat": "parents",
-  "t": "Brunch for parents-to-be and parents with newborns",
-  "kind": "event",
-  "venue": "Eltereforum Bettembourg",
-  "town": "Bettembourg",
-  "lat": 49.5214426,
-  "lon": 6.1004912,
-  "a": [
-   0,
-   12
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "09:00 to 11:00"
-   }
-  ],
-  "price": "Free, registration needed (some dates on waiting list)",
-  "priceBand": "free",
-  "d": "Relaxed meet-up for parents; children welcome.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=473cce42-844e-4ce1-b1d0-7ae2c7d74cdc",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "parents' meeting",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "13 rue du Nord, L-3261",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
- },
- {
-  "id": "ef-3b478fa7",
-  "cat": "parents",
-  "t": "Introducing complementary foods, with or without purées",
-  "kind": "event",
-  "venue": "Eltereforum Esch-Belval",
-  "town": "Esch-sur-Alzette (Belval)",
-  "lat": 49.5016,
-  "lon": 5.9468,
-  "a": [
-   0,
-   48
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "09:30 to 11:30"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Talk and Q&A on feeding babies and toddlers.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=3b478fa7-a021-4b22-b4d1-819cdb7eedfe",
-  "lang": "EN",
-  "logo": "eltereforum",
-  "sub": "nutrition",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "5 rue de la Fonte, L-4364",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
- },
- {
   "id": "ef-0939b004",
   "cat": "parents",
   "t": "Meet and play, baby edition 0 to 12 months",
@@ -402,11 +259,6 @@
   ],
   "io": "in",
   "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "09:30 to 11:00"
-   },
    {
     "from": "2027-01-14",
     "to": "2027-01-14",
@@ -444,42 +296,6 @@
   ]
  },
  {
-  "id": "ef-e6ebd02f",
-  "cat": "parents",
-  "t": "Play group: discover the Activity Box",
-  "kind": "event",
-  "venue": "Eltereforum Hesperange",
-  "town": "Hesperange",
-  "lat": 49.5756099,
-  "lon": 6.136728,
-  "a": [
-   0,
-   48
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "09:30 to 11:30"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=e6ebd02f-a427-441e-ac06-ce49bcf5abca",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "33 rue de Gasperich, L-5826",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
- },
- {
   "id": "ef-7f40324b",
   "cat": "parents",
   "t": "Meet and play, family edition",
@@ -494,11 +310,6 @@
   ],
   "io": "in",
   "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "10:00 to 12:00"
-   },
    {
     "from": "2027-01-12",
     "to": "2027-01-12",
@@ -524,363 +335,6 @@
   "priceBand": "free",
   "d": "Play session for parents and little ones, with toys and other families.",
   "url": "https://eltereforum.lu/en/notre-agenda?activity-date=7f40324b-4e27-44f4-b1d2-0831d504511b",
-  "lang": "LU FR EN DE",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "128 route de Trèves, L-6960",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
- },
- {
-  "id": "ef-86a62344",
-  "cat": "parents",
-  "t": "Nutrient-rich snacks for your baby: simple recipes",
-  "kind": "event",
-  "venue": "Eltereforum Bertrange",
-  "town": "Bertrange",
-  "lat": 49.6108833,
-  "lon": 6.0519732,
-  "a": [
-   0,
-   12
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "10:00 to 12:00"
-   }
-  ],
-  "price": "Free, registration needed (some dates on waiting list)",
-  "priceBand": "free",
-  "d": "Talk and Q&A on feeding babies and toddlers.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=86a62344-bde9-4eb3-852e-9fd6b7338987",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "nutrition",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "10 rue de Luxembourg, L-8077",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/aslcjfjmnjt303k0zfci78os.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/j5p4vtoukr4js15df6k99gwq.jpg"
-  ]
- },
- {
-  "id": "ef-c4dcc2da",
-  "cat": "parents",
-  "t": "Mum, Dad, play with me! (18 months to 4 years)",
-  "kind": "event",
-  "venue": "Eltereforum Marnach",
-  "town": "Marnach",
-  "lat": 50.049726,
-  "lon": 6.0719682,
-  "a": [
-   12,
-   48
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "10:00 to 11:30"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=c4dcc2da-bb60-4115-a7ee-71e7f4657b1a",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "2 Marbuergerstrooss, L-9764",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
- },
- {
-  "id": "ef-2b582fc3",
-  "cat": "parents",
-  "t": "Snoezelen: discovering the senses with my child (0 to 3)",
-  "kind": "event",
-  "venue": "Eltereforum Niederanven",
-  "town": "Niederanven",
-  "lat": 49.6490927,
-  "lon": 6.2451749,
-  "a": [
-   0,
-   48
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "14:00 to 15:30"
-   }
-  ],
-  "price": "Free, registration needed (some dates on waiting list)",
-  "priceBand": "free",
-  "d": "Creative session for parents and children.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=2b582fc3-3acf-4402-904c-ff45b5ca6b66",
-  "lang": "FR",
-  "logo": "eltereforum",
-  "sub": "creativity",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "128 route de Trèves, L-6960",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
- },
- {
-  "id": "ef-f0e8316f",
-  "cat": "parents",
-  "t": "Stroller walk",
-  "kind": "event",
-  "venue": "Eltereforum Hesperange",
-  "town": "Hesperange",
-  "lat": 49.5756099,
-  "lon": 6.136728,
-  "a": [
-   0,
-   48
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "14:00 to 16:00"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Outdoor walk for parents with prams and little ones.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=f0e8316f-a5d6-44de-b4a1-a3345fda2c0a",
-  "lang": "LU FR EN DE",
-  "logo": "eltereforum",
-  "sub": "outdoor activity",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "33 rue de Gasperich, L-5826",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
- },
- {
-  "id": "ef-4c7a075a",
-  "cat": "parents",
-  "t": "Meet and play Christmas special",
-  "kind": "event",
-  "venue": "Eltereforum Lorentzweiler",
-  "town": "Lorentzweiler",
-  "lat": 49.7050524,
-  "lon": 6.1386312,
-  "a": [
-   12,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "14:00 to 16:00"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=4c7a075a-bda5-4a28-88d8-cb3cb4e44229",
-  "lang": "LU EN FR DE",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "30 route de Luxembourg, L-7372",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/hap21uluywsqwl57coq196xm.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/mkycnxvv77rho5i89r1remse.jpg"
-  ]
- },
- {
-  "id": "ef-54d0879b",
-  "cat": "parents",
-  "t": "Parents' café on Tuesday afternoon",
-  "kind": "event",
-  "venue": "Eltereschoul EltereCafé",
-  "town": "Esch-sur-Alzette",
-  "lat": 49.496,
-  "lon": 5.985,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "14:30 to 17:30"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Relaxed meet-up for parents; children welcome.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=54d0879b-e902-4ae8-b30a-5f01c7be3fc2",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "parents' meeting",
-  "organiser": "Eltereschoul, Fondation Kannerschlass",
-  "address": "1 rue Louis Pasteur",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/files/mguxgd78ps95u2j2pozl7mek.png"
-  ]
- },
- {
-  "id": "ef-844d9c37",
-  "cat": "parents",
-  "t": "Parents' café at the Tiers-Lieu Bonnevoie",
-  "kind": "event",
-  "venue": "Tiers-Lieu Bonnevoie",
-  "town": "Luxembourg-Bonnevoie",
-  "lat": 49.599,
-  "lon": 6.139,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "15:00 to 17:00"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Relaxed meet-up for parents; children welcome.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=844d9c37-c7ce-486e-babc-f5a14ef26093",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "parents' meeting",
-  "organiser": "Eltereschoul, Fondation Kannerschlass",
-  "address": "Bonnevoie",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/files/mguxgd78ps95u2j2pozl7mek.png"
-  ]
- },
- {
-  "id": "ef-313fc890",
-  "cat": "parents",
-  "t": "Snoezelen parent-child workshop (3 to 6 years)",
-  "kind": "event",
-  "venue": "Eltereforum Niederanven",
-  "town": "Niederanven",
-  "lat": 49.6490927,
-  "lon": 6.2451749,
-  "a": [
-   48,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "15:30 to 17:00"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Well-being session for parents.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=313fc890-a48e-42c2-8159-7dcc3684b135",
-  "lang": "FR",
-  "logo": "eltereforum",
-  "sub": "well-being",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "128 route de Trèves, L-6960",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
- },
- {
-  "id": "ef-d7045033",
-  "cat": "parents",
-  "t": "Parents' café on Wednesday afternoon",
-  "kind": "event",
-  "venue": "Eltereschoul EltereCafé",
-  "town": "Esch-sur-Alzette",
-  "lat": 49.496,
-  "lon": 5.985,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-16",
-    "to": "2026-12-16",
-    "time": "14:30 to 17:30"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Relaxed meet-up for parents; children welcome.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=d7045033-1579-4dd7-b4ba-7e9689cfd80c",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "parents' meeting",
-  "organiser": "Eltereschoul, Fondation Kannerschlass",
-  "address": "1 rue Louis Pasteur",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/files/mguxgd78ps95u2j2pozl7mek.png"
-  ]
- },
- {
-  "id": "ef-acacf6ab",
-  "cat": "parents",
-  "t": "Family edition play afternoon",
-  "kind": "event",
-  "venue": "Eltereforum Niederanven",
-  "town": "Niederanven",
-  "lat": 49.6490927,
-  "lon": 6.2451749,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-16",
-    "to": "2026-12-16",
-    "time": "15:00 to 17:00"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=acacf6ab-e943-4d20-a58e-4018562e1305",
   "lang": "LU FR EN DE",
   "logo": "eltereforum",
   "sub": "play",
@@ -970,6 +424,86 @@
    {
     "from": "2027-03-18",
     "to": "2027-03-18",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-04-01",
+    "to": "2027-04-01",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-04-08",
+    "to": "2027-04-08",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-04-15",
+    "to": "2027-04-15",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-04-22",
+    "to": "2027-04-22",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-04-29",
+    "to": "2027-04-29",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-05-13",
+    "to": "2027-05-13",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-05-20",
+    "to": "2027-05-20",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-05-27",
+    "to": "2027-05-27",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-06-03",
+    "to": "2027-06-03",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-06-10",
+    "to": "2027-06-10",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-06-17",
+    "to": "2027-06-17",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-06-24",
+    "to": "2027-06-24",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-07-01",
+    "to": "2027-07-01",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-07-08",
+    "to": "2027-07-08",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-07-15",
+    "to": "2027-07-15",
     "time": "09:00 to 11:00"
    }
   ],
@@ -1319,42 +853,6 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/hap21uluywsqwl57coq196xm.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/mkycnxvv77rho5i89r1remse.jpg"
-  ]
- },
- {
-  "id": "ef-fe33c2a0",
-  "cat": "parents",
-  "t": "Outdoor family time: a nature walk full of games",
-  "kind": "event",
-  "venue": "Eltereforum Hesperange",
-  "town": "Hesperange",
-  "lat": 49.5756099,
-  "lon": 6.136728,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-17",
-    "to": "2026-12-17",
-    "time": "14:30 to 16:30"
-   }
-  ],
-  "price": "Free, registration needed (some dates on full)",
-  "priceBand": "free",
-  "d": "Outdoor walk for parents with prams and little ones.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=fe33c2a0-6bae-45bb-8048-32308861f3f2",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "outdoor activity",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "33 rue de Gasperich, L-5826",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
   ]
  },
  {
@@ -1832,6 +1330,91 @@
     "from": "2027-03-19",
     "to": "2027-03-19",
     "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-03-26",
+    "to": "2027-03-26",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-04-02",
+    "to": "2027-04-02",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-04-09",
+    "to": "2027-04-09",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-04-16",
+    "to": "2027-04-16",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-04-23",
+    "to": "2027-04-23",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-04-30",
+    "to": "2027-04-30",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-05-07",
+    "to": "2027-05-07",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-05-14",
+    "to": "2027-05-14",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-05-21",
+    "to": "2027-05-21",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-05-28",
+    "to": "2027-05-28",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-06-04",
+    "to": "2027-06-04",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-06-11",
+    "to": "2027-06-11",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-06-18",
+    "to": "2027-06-18",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-06-25",
+    "to": "2027-06-25",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-07-02",
+    "to": "2027-07-02",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-07-09",
+    "to": "2027-07-09",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-07-16",
+    "to": "2027-07-16",
+    "time": "10:00 to 12:00"
    }
   ],
   "price": "Free, registration needed",
@@ -1960,6 +1543,11 @@
     "from": "2027-01-22",
     "to": "2027-01-22",
     "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-03-26",
+    "to": "2027-03-26",
+    "time": "09:30 to 11:30"
    }
   ],
   "price": "Free, registration needed",
@@ -2067,6 +1655,71 @@
     "from": "2027-03-09",
     "to": "2027-03-09",
     "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-03-23",
+    "to": "2027-03-23",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-03-30",
+    "to": "2027-03-30",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-04-13",
+    "to": "2027-04-13",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-04-20",
+    "to": "2027-04-20",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-04-27",
+    "to": "2027-04-27",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-05-04",
+    "to": "2027-05-04",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-05-11",
+    "to": "2027-05-11",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-06-01",
+    "to": "2027-06-01",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-06-08",
+    "to": "2027-06-08",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-06-22",
+    "to": "2027-06-22",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-06-29",
+    "to": "2027-06-29",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-07-06",
+    "to": "2027-07-06",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-07-13",
+    "to": "2027-07-13",
+    "time": "09:30 to 11:30"
    }
   ],
   "price": "Free, registration needed",
@@ -2137,6 +1790,76 @@
    {
     "from": "2027-03-09",
     "to": "2027-03-09",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-03-23",
+    "to": "2027-03-23",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-03-30",
+    "to": "2027-03-30",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-04-13",
+    "to": "2027-04-13",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-04-20",
+    "to": "2027-04-20",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-04-27",
+    "to": "2027-04-27",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-05-04",
+    "to": "2027-05-04",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-05-11",
+    "to": "2027-05-11",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-05-25",
+    "to": "2027-05-25",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-06-01",
+    "to": "2027-06-01",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-06-08",
+    "to": "2027-06-08",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-06-22",
+    "to": "2027-06-22",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-06-29",
+    "to": "2027-06-29",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-07-06",
+    "to": "2027-07-06",
+    "time": "15:00 to 17:00"
+   },
+   {
+    "from": "2027-07-13",
+    "to": "2027-07-13",
     "time": "15:00 to 17:00"
    }
   ],
@@ -2219,6 +1942,11 @@
     "from": "2027-03-18",
     "to": "2027-03-18",
     "time": "09:00 to 10:00"
+   },
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
+    "time": "09:00 to 10:00"
    }
   ],
   "price": "Free, registration needed",
@@ -2300,6 +2028,11 @@
     "from": "2027-03-18",
     "to": "2027-03-18",
     "time": "10:00 to 11:30"
+   },
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
+    "time": "10:00 to 11:30"
    }
   ],
   "price": "Free, registration needed",
@@ -2376,6 +2109,86 @@
     "from": "2027-03-11",
     "to": "2027-03-11",
     "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-04-01",
+    "to": "2027-04-01",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-04-08",
+    "to": "2027-04-08",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-04-15",
+    "to": "2027-04-15",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-04-22",
+    "to": "2027-04-22",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-04-29",
+    "to": "2027-04-29",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-05-13",
+    "to": "2027-05-13",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-05-20",
+    "to": "2027-05-20",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-05-27",
+    "to": "2027-05-27",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-06-03",
+    "to": "2027-06-03",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-06-10",
+    "to": "2027-06-10",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-06-17",
+    "to": "2027-06-17",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-07-01",
+    "to": "2027-07-01",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-07-08",
+    "to": "2027-07-08",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-07-15",
+    "to": "2027-07-15",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-07-29",
+    "to": "2027-07-29",
+    "time": "14:30 to 16:30"
    }
   ],
   "price": "Free, registration needed",
@@ -2446,6 +2259,16 @@
    {
     "from": "2027-03-15",
     "to": "2027-03-15",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-03-22",
+    "to": "2027-03-22",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-03-29",
+    "to": "2027-03-29",
     "time": "09:30 to 10:30"
    }
   ],
@@ -2523,6 +2346,11 @@
     "from": "2027-03-15",
     "to": "2027-03-15",
     "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-03-22",
+    "to": "2027-03-22",
+    "time": "09:30 to 11:30"
    }
   ],
   "price": "Free, registration needed",
@@ -2593,6 +2421,66 @@
    {
     "from": "2027-03-15",
     "to": "2027-03-15",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-04-05",
+    "to": "2027-04-05",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-04-19",
+    "to": "2027-04-19",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-04-26",
+    "to": "2027-04-26",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-05-03",
+    "to": "2027-05-03",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-05-10",
+    "to": "2027-05-10",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-05-24",
+    "to": "2027-05-24",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-06-07",
+    "to": "2027-06-07",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-06-28",
+    "to": "2027-06-28",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-07-05",
+    "to": "2027-07-05",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-07-12",
+    "to": "2027-07-12",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-07-19",
+    "to": "2027-07-19",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-07-26",
+    "to": "2027-07-26",
     "time": "09:30 to 11:00"
    }
   ],
@@ -2823,22 +2711,22 @@
    {
     "from": "2027-01-12",
     "to": "2027-01-12",
-    "time": "13:00 to 15:00"
+    "time": "13:30 to 15:00"
    },
    {
     "from": "2027-01-19",
     "to": "2027-01-19",
-    "time": "13:00 to 15:00"
+    "time": "13:30 to 15:00"
    },
    {
     "from": "2027-01-26",
     "to": "2027-01-26",
-    "time": "13:00 to 15:00"
+    "time": "13:30 to 15:00"
    },
    {
     "from": "2027-02-02",
     "to": "2027-02-02",
-    "time": "13:00 to 15:00"
+    "time": "13:30 to 15:00"
    }
   ],
   "price": "Free, registration needed",
@@ -2915,6 +2803,11 @@
    {
     "from": "2027-02-18",
     "to": "2027-02-18",
+    "time": "14:00 to 16:30"
+   },
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
     "time": "14:00 to 16:30"
    }
   ],
@@ -3064,6 +2957,11 @@
     "from": "2027-03-19",
     "to": "2027-03-19",
     "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-03-26",
+    "to": "2027-03-26",
+    "time": "09:30 to 11:30"
    }
   ],
   "price": "Free, registration needed",
@@ -3099,7 +2997,7 @@
    {
     "from": "2027-01-15",
     "to": "2027-01-15",
-    "time": "10:00 to 12:00"
+    "time": "From 10:00"
    }
   ],
   "price": "Free, registration needed",
@@ -3135,6 +3033,11 @@
    {
     "from": "2027-01-15",
     "to": "2027-01-15",
+    "time": "14:00 to 17:00"
+   },
+   {
+    "from": "2027-02-19",
+    "to": "2027-02-19",
     "time": "14:00 to 17:00"
    }
   ],
@@ -3228,6 +3131,16 @@
     "from": "2027-01-18",
     "to": "2027-01-18",
     "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-04-19",
+    "to": "2027-04-19",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-07-05",
+    "to": "2027-07-05",
+    "time": "14:30 to 16:30"
    }
   ],
   "price": "Free, registration needed",
@@ -3268,6 +3181,11 @@
    {
     "from": "2027-02-23",
     "to": "2027-02-23",
+    "time": "09:00 to 11:00"
+   },
+   {
+    "from": "2027-03-23",
+    "to": "2027-03-23",
     "time": "09:00 to 11:00"
    }
   ],
@@ -3417,6 +3335,16 @@
     "from": "2027-02-04",
     "to": "2027-02-04",
     "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-06-08",
+    "to": "2027-06-08",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-07-13",
+    "to": "2027-07-13",
+    "time": "09:30 to 11:30"
    }
   ],
   "price": "Free, registration needed",
@@ -3494,6 +3422,11 @@
     "from": "2027-03-20",
     "to": "2027-03-20",
     "time": "09:00 to 12:00"
+   },
+   {
+    "from": "2027-05-22",
+    "to": "2027-05-22",
+    "time": "09:00 to 12:00"
    }
   ],
   "price": "Check website",
@@ -3564,6 +3497,16 @@
    {
     "from": "2027-01-25",
     "to": "2027-01-25",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-04-07",
+    "to": "2027-04-07",
+    "time": "10:00 to 11:00"
+   },
+   {
+    "from": "2027-05-24",
+    "to": "2027-05-24",
     "time": "15:00 to 16:00"
    }
   ],
@@ -3864,6 +3807,11 @@
   "io": "in",
   "s": [
    {
+    "from": "2027-01-18",
+    "to": "2027-01-18",
+    "time": "10:00 to 11:30"
+   },
+   {
     "from": "2027-02-01",
     "to": "2027-02-01",
     "time": "10:00 to 11:30"
@@ -3871,6 +3819,11 @@
    {
     "from": "2027-03-08",
     "to": "2027-03-08",
+    "time": "10:00 to 11:30"
+   },
+   {
+    "from": "2027-03-22",
+    "to": "2027-03-22",
     "time": "10:00 to 11:30"
    }
   ],
@@ -3943,6 +3896,11 @@
    {
     "from": "2027-02-04",
     "to": "2027-02-04",
+    "time": "14:30 to 16:00"
+   },
+   {
+    "from": "2027-06-14",
+    "to": "2027-06-14",
     "time": "14:30 to 16:00"
    }
   ],
@@ -4020,6 +3978,21 @@
    {
     "from": "2027-03-05",
     "to": "2027-03-05",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-04-09",
+    "to": "2027-04-09",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-05-21",
+    "to": "2027-05-21",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-06-21",
+    "to": "2027-06-21",
     "time": "09:30 to 11:00"
    }
   ],
@@ -4108,6 +4081,11 @@
     "from": "2027-03-08",
     "to": "2027-03-08",
     "time": "10:00 to 11:00"
+   },
+   {
+    "from": "2027-03-22",
+    "to": "2027-03-22",
+    "time": "10:00 to 11:00"
    }
   ],
   "price": "Free, registration needed",
@@ -4185,6 +4163,21 @@
     "from": "2027-03-16",
     "to": "2027-03-16",
     "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-04-06",
+    "to": "2027-04-06",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-05-18",
+    "to": "2027-05-18",
+    "time": "09:30 to 11:00"
+   },
+   {
+    "from": "2027-06-15",
+    "to": "2027-06-15",
+    "time": "09:30 to 11:00"
    }
   ],
   "price": "Free, registration needed",
@@ -4225,6 +4218,21 @@
    {
     "from": "2027-03-16",
     "to": "2027-03-16",
+    "time": "14:30 to 16:00"
+   },
+   {
+    "from": "2027-04-06",
+    "to": "2027-04-06",
+    "time": "14:30 to 16:00"
+   },
+   {
+    "from": "2027-05-18",
+    "to": "2027-05-18",
+    "time": "14:30 to 16:00"
+   },
+   {
+    "from": "2027-06-15",
+    "to": "2027-06-15",
     "time": "14:30 to 16:00"
    }
   ],
@@ -4539,6 +4547,11 @@
     "from": "2027-03-18",
     "to": "2027-03-18",
     "time": "09:15 to 11:15"
+   },
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
+    "time": "09:15 to 11:15"
    }
   ],
   "price": "Free, registration needed",
@@ -4611,6 +4624,16 @@
     "from": "2027-02-25",
     "to": "2027-02-25",
     "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-05-11",
+    "to": "2027-05-11",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-07-22",
+    "to": "2027-07-22",
+    "time": "14:30 to 16:30"
    }
   ],
   "price": "Free, registration needed",
@@ -4646,7 +4669,7 @@
    {
     "from": "2027-02-25",
     "to": "2027-02-25",
-    "time": "18:00"
+    "time": "From 18:00"
    }
   ],
   "price": "Free, registration needed",
@@ -4827,6 +4850,16 @@
     "from": "2027-03-11",
     "to": "2027-03-11",
     "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-04-12",
+    "to": "2027-04-12",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-05-10",
+    "to": "2027-05-10",
+    "time": "14:00 to 16:00"
    }
   ],
   "price": "Free, registration needed",
@@ -4842,78 +4875,6 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
- },
- {
-  "id": "ef-187efe1f",
-  "cat": "parents",
-  "t": "First aid for children",
-  "kind": "event",
-  "venue": "Eltereforum Marnach",
-  "town": "Marnach",
-  "lat": 50.049726,
-  "lon": 6.0719682,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2027-03-11",
-    "to": "2027-03-11",
-    "time": "14:00 to 17:00"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Practical course for parents.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=187efe1f-49b0-4780-8d03-6a1d166149b6",
-  "lang": "LU",
-  "logo": "eltereforum",
-  "sub": "health",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "2 Marbuergerstrooss, L-9764",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
- },
- {
-  "id": "ef-3900375d",
-  "cat": "parents",
-  "t": "Parents after separation",
-  "kind": "event",
-  "venue": "Eltereforum Hesperange",
-  "town": "Hesperange",
-  "lat": 49.5756099,
-  "lon": 6.136728,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2027-03-11",
-    "to": "2027-03-11",
-    "time": "18:30 to 20:30"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Session for new and expecting parents.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=3900375d-aca0-4820-924f-ff666a281a33",
-  "lang": "FR",
-  "logo": "eltereforum",
-  "sub": "becoming and being parents",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "33 rue de Gasperich, L-5826",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
   ]
  },
  {
@@ -7457,41 +7418,6 @@
   "country": "LU",
   "photos": [
    "https://www.neimenster.lu/wp-content/uploads/2026/10/27177-1.webp"
-  ]
- },
- {
-  "id": "sit-papusi",
-  "cat": "music",
-  "t": "Papusi (dance for children)",
-  "kind": "event",
-  "venue": "Kinneksbond, Centre Culturel Mamer",
-  "town": "Mamer",
-  "lat": 49.6286,
-  "lon": 6.0306,
-  "a": [
-   36,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "17:30"
-   }
-  ],
-  "price": "€15 adult, €8 child",
-  "priceBand": "under €10",
-  "d": "Wordless dance piece between object theatre and puppetry, from age 3.",
-  "url": "https://www.kinneksbond.lu/fr/event/papusi",
-  "lang": "No words",
-  "logo": "kinneksbond",
-  "sub": "show",
-  "organiser": "Kinneksbond",
-  "address": "4 Um Kinneksbond, L-8210",
-  "country": "LU",
-  "photos": [
-   "https://www.kinneksbond.lu/storage/app/uploads/public/6ab/10c/1af/6ab10c1af2952413405044.jpg"
   ]
  },
  {
@@ -12482,41 +12408,6 @@
   ]
  },
  {
-  "id": "sm-montessori",
-  "cat": "play",
-  "t": "Montessori workshop (2 to 4 years)",
-  "kind": "event",
-  "venue": "Laborartorium",
-  "town": "Livange (Roeser)",
-  "lat": 49.534179,
-  "lon": 6.126082,
-  "a": [
-   24,
-   48
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-16",
-    "to": "2026-12-16",
-    "time": "16:00"
-   }
-  ],
-  "price": "€25",
-  "priceBand": "€20 to €40",
-  "d": "Sensory activities and Montessori materials for toddlers with a parent.",
-  "url": "https://www.supermiro.lu/en/events/655876-montessori-workshops",
-  "lang": "",
-  "logo": "supermiro.lu",
-  "sub": "workshop",
-  "organiser": "Laborartorium",
-  "address": "24 rue Geespelt, L-3378",
-  "country": "LU",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/xbf-1788881425-213062.jpg"
-  ]
- },
- {
   "id": "sm-pilates",
   "cat": "sport",
   "t": "Pilates for kids",
@@ -12584,41 +12475,6 @@
   "country": "LU",
   "photos": [
    "https://medias.supermiro.com/images/events/s/d2ecc6bc014c5ca96f273241e6433f95.png"
-  ]
- },
- {
-  "id": "sm-insects",
-  "cat": "museum",
-  "t": "Insect collection workshop (ages 9 to 10)",
-  "kind": "event",
-  "venue": "Natur Musée",
-  "town": "Luxembourg-Grund",
-  "lat": 49.609584,
-  "lon": 6.1356412,
-  "a": [
-   108,
-   120
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "14:30"
-   }
-  ],
-  "price": "€5",
-  "priceBand": "under €10",
-  "d": "Discover the insect collection and prepare a beetle.",
-  "url": "https://www.supermiro.lu/en/events/652481-insect-collection-ages-9-10",
-  "lang": "",
-  "logo": "supermiro.lu",
-  "sub": "workshop",
-  "organiser": "Natur Musée",
-  "address": "25 rue Münster, L-2160",
-  "country": "LU",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/xbs-1786463179-491810.jpg"
   ]
  },
  {
@@ -12724,41 +12580,6 @@
   "country": "LU",
   "photos": [
    "https://medias.supermiro.com/images/events/s/xbs-1784746553-927745.jpg"
-  ]
- },
- {
-  "id": "sm-kinn-family",
-  "cat": "music",
-  "t": "Parent-child movement and mask workshop",
-  "kind": "event",
-  "venue": "Kinneksbond, Centre Culturel Mamer",
-  "town": "Mamer",
-  "lat": 49.6288542,
-  "lon": 6.0309655,
-  "a": [
-   36,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "15:30"
-   }
-  ],
-  "price": "€25",
-  "priceBand": "€20 to €40",
-  "d": "Movement, object theatre and masks for the whole family.",
-  "url": "https://www.supermiro.lu/en/events/650009-parent-child-workshop",
-  "lang": "",
-  "logo": "supermiro.lu",
-  "sub": "workshop",
-  "organiser": "Kinneksbond",
-  "address": "4 Um Kinneksbond, L-8210",
-  "country": "LU",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/xbs-1784746517-296588.jpg"
   ]
  },
  {
@@ -17966,39 +17787,6 @@
   ]
  },
  {
-  "id": "vle-parent-child-djembe-class-3-15-years-old",
-  "cat": "music",
-  "t": "Parent-child djembe class (3 to 15 years)",
-  "kind": "event",
-  "venue": "École de danses latines Danse-Salsa",
-  "town": "Luxembourg City",
-  "lat": 49.62835,
-  "lon": 6.13035,
-  "a": [
-   36,
-   180
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-16",
-    "to": "2026-12-16",
-    "time": "17:15"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "West African drumming lesson for a parent and child together.",
-  "url": "https://www.visitluxembourg.com/event/parent-child-djembe-class-3-15-years-old",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "",
-  "organiser": "École de danses latines Danse-Salsa",
-  "address": "",
-  "country": "LU",
-  "photos": []
- },
- {
   "id": "vle-chreschtduerf-christmas-village-at-robbesscheier",
   "cat": "xmas",
   "t": "Chrëschtduerf Christmas village at Robbesscheier",
@@ -18016,7 +17804,7 @@
    {
     "from": "2026-12-18",
     "to": "2026-12-18",
-    "time": "from 16:30"
+    "time": "From 16:30"
    }
   ],
   "price": "Check website",
@@ -18195,41 +17983,6 @@
   "address": "",
   "country": "LU",
   "photos": []
- },
- {
-  "id": "echo-adventszauber-aus-kerzenresten-EhQDIL",
-  "cat": "museum",
-  "t": "Advent magic from candle leftovers (workshop)",
-  "kind": "event",
-  "venue": "Centre écologique Park Housen",
-  "town": "Hosingen",
-  "lat": 49.9073,
-  "lon": 6.097,
-  "a": [
-   60,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "14:30"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Make new Advent candles from old candle stubs.",
-  "url": "https://www.echo.lu/en/experiences/adventszauber-aus-kerzenresten-EhQDIL",
-  "lang": "",
-  "logo": "echo.lu",
-  "sub": "",
-  "organiser": "Centre écologique Park Housen",
-  "address": "",
-  "country": "LU",
-  "photos": [
-   "https://storage.googleapis.com/lu-echo-prod-experiences/q45xCkZ3dcUiPSTTIZCL/adventszauber-aus-kerzenresten-EhQDIL/share_Caroline-Martin-2-1-_main.jpg"
-  ]
  },
  {
   "id": "echo-workshop-winterzauber-1tW1LO",
@@ -18552,9 +18305,9 @@
   "t": "The Seventh Art in all its forms (film workshop)",
   "kind": "event",
   "venue": "Centre National de l'Audiovisuel (CNA)",
-  "town": "Luxembourg",
-  "lat": 49.634691,
-  "lon": 6.216204,
+  "town": "Dudelange",
+  "lat": 49.474399,
+  "lon": 6.082809,
   "a": [
    96,
    144
@@ -18575,7 +18328,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "Centre National de l'Audiovisuel (CNA)",
-  "address": "",
+  "address": "1b rue du Centenaire, L-3475",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/Ah_3qGvUb_Z39FeMwyaX/the-seventh-art-in-all-its-forms-IoOJGp/7eart-dans-tous-ses-tats_main.jpeg"
@@ -19921,11 +19674,6 @@
   ],
   "io": "in",
   "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-15",
-    "time": "see website"
-   },
    {
     "from": "2027-01-05",
     "to": "2027-01-05",
@@ -22826,5 +22574,2075 @@
   "d": "Paint a winter landscape with your fingertips.",
   "url": "https://www.visitluxembourg.com/event/museum-break-snowy-fingertips",
   "logo": "citymuseum"
+ },
+ {
+  "id": "ef-8bbcfec4",
+  "cat": "parents",
+  "t": "Create, play and explore as a family: LEGO",
+  "kind": "event",
+  "venue": "Eltereforum Differdange",
+  "town": "Differdange",
+  "lat": 49.5224696,
+  "lon": 5.8940249,
+  "a": [
+   48,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "time": "13:30 to 15:30"
+   },
+   {
+    "from": "2027-01-21",
+    "to": "2027-01-21",
+    "time": "14:00 to 16:30"
+   },
+   {
+    "from": "2027-02-25",
+    "to": "2027-02-25",
+    "time": "14:00 to 16:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Play session for parents and little ones, with toys and other families.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=8bbcfec4-2448-466e-b378-08fe7b618b0f",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "play",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 rue John Ernest Dolibois, L-4573",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/s3tfqmr28kq2aa8nw5dbbvyw.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/ocfrt8kwf2aqewwlade333pk.jpg"
+  ]
+ },
+ {
+  "id": "ef-8550c1c2",
+  "cat": "parents",
+  "t": "Bye bye 2026: end-of-year coffee for parents",
+  "kind": "event",
+  "venue": "Eltereforum Differdange",
+  "town": "Differdange",
+  "lat": 49.5224696,
+  "lon": 5.8940249,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-28",
+    "to": "2026-12-28",
+    "time": "14:30 to 16:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Relaxed meet-up for parents; children welcome.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=8550c1c2-c20e-48be-b7db-08988ae1d6a5",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "parents' meeting",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 rue John Ernest Dolibois, L-4573",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/s3tfqmr28kq2aa8nw5dbbvyw.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/ocfrt8kwf2aqewwlade333pk.jpg"
+  ]
+ },
+ {
+  "id": "ef-12249776",
+  "cat": "parents",
+  "t": "Introduction to prenatal yoga",
+  "kind": "event",
+  "venue": "Eltereforum Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5214426,
+  "lon": 6.1004912,
+  "a": [
+   0,
+   12
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-06",
+    "to": "2027-01-06",
+    "time": "09:00 to 10:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Movement session for parents and children.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=12249776-cd2a-411a-9cf7-747a2bf1f58e",
+  "lang": "FR",
+  "logo": "eltereforum",
+  "sub": "movement",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "13 rue du Nord, L-3261",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
+  ]
+ },
+ {
+  "id": "ef-95decb8e",
+  "cat": "parents",
+  "t": "Introduction to postnatal yoga",
+  "kind": "event",
+  "venue": "Eltereforum Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5214426,
+  "lon": 6.1004912,
+  "a": [
+   0,
+   12
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-06",
+    "to": "2027-01-06",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-01-13",
+    "to": "2027-01-13",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-01-20",
+    "to": "2027-01-20",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-01-27",
+    "to": "2027-01-27",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-02-03",
+    "to": "2027-02-03",
+    "time": "14:30 to 16:00"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Movement session for parents and children.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=95decb8e-ceec-4d05-96e1-f3f0d9ef503f",
+  "lang": "FR",
+  "logo": "eltereforum",
+  "sub": "movement",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "13 rue du Nord, L-3261",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
+  ]
+ },
+ {
+  "id": "ef-64d2bff4",
+  "cat": "parents",
+  "t": "The defiant phase in young children",
+  "kind": "event",
+  "venue": "Eltereforum Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5214426,
+  "lon": 6.1004912,
+  "a": [
+   12,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-11",
+    "to": "2027-01-11",
+    "time": "09:30 to 11:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Emotions session for parents.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=64d2bff4-29c0-43aa-9d3a-2b34ae0a31e9",
+  "lang": "FR",
+  "logo": "eltereforum",
+  "sub": "emotions",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "13 rue du Nord, L-3261",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
+  ]
+ },
+ {
+  "id": "ef-1b8d53c1",
+  "cat": "parents",
+  "t": "Coffee, croissants and conversation: my body before, during and after pregnancy",
+  "kind": "event",
+  "venue": "Eltereforum Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5214426,
+  "lon": 6.1004912,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-27",
+    "to": "2027-01-27",
+    "time": "13:30 to 15:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Relaxed meet-up for parents; children welcome.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=1b8d53c1-7f59-4d23-86d8-e4b2f8af63d2",
+  "lang": "FR",
+  "logo": "eltereforum",
+  "sub": "parents' meeting",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "13 rue du Nord, L-3261",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
+  ]
+ },
+ {
+  "id": "ef-af4eeb08",
+  "cat": "parents",
+  "t": "Create, play and explore as a family (4 to 12 years)",
+  "kind": "event",
+  "venue": "Eltereforum Differdange",
+  "town": "Differdange",
+  "lat": 49.5224696,
+  "lon": 5.8940249,
+  "a": [
+   48,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-28",
+    "to": "2027-01-28",
+    "time": "14:00 to 16:30"
+   },
+   {
+    "from": "2027-03-04",
+    "to": "2027-03-04",
+    "time": "14:00 to 16:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Creative session for parents and children.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=af4eeb08-45f4-434b-9b04-6f77268c459c",
+  "lang": "DE EN FR LU",
+  "logo": "eltereforum",
+  "sub": "creativity",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 rue John Ernest Dolibois, L-4573",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/s3tfqmr28kq2aa8nw5dbbvyw.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/ocfrt8kwf2aqewwlade333pk.jpg"
+  ]
+ },
+ {
+  "id": "ef-7c57e04c",
+  "cat": "parents",
+  "t": "Back carrying workshop",
+  "kind": "event",
+  "venue": "Eltereforum Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5214426,
+  "lon": 6.1004912,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-01",
+    "to": "2027-02-01",
+    "time": "14:00 to 17:00"
+   },
+   {
+    "from": "2027-03-19",
+    "to": "2027-03-19",
+    "time": "14:00 to 17:00"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Session for new and expecting parents.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=7c57e04c-e9b5-48c5-a15f-bee45482d8cd",
+  "lang": "FR EN",
+  "logo": "eltereforum",
+  "sub": "becoming and being parents",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "13 rue du Nord, L-3261",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
+  ]
+ },
+ {
+  "id": "ef-b4f782b2",
+  "cat": "parents",
+  "t": "Lëtz Together",
+  "kind": "event",
+  "venue": "Eltereforum Esch-Belval",
+  "town": "Esch-sur-Alzette (Belval)",
+  "lat": 49.5016,
+  "lon": 5.9468,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-01",
+    "to": "2027-02-01",
+    "time": "14:00 to 15:30"
+   },
+   {
+    "from": "2027-03-01",
+    "to": "2027-03-01",
+    "time": "14:00 to 15:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Session on language development and communication.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=b4f782b2-8d10-4074-b777-716841762f2e",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "language and communication",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "5 rue de la Fonte, L-4364",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
+  ]
+ },
+ {
+  "id": "ef-e5e28845",
+  "cat": "parents",
+  "t": "Create, play and explore as a family: adventures in nature",
+  "kind": "event",
+  "venue": "Eltereforum Differdange",
+  "town": "Differdange",
+  "lat": 49.5224696,
+  "lon": 5.8940249,
+  "a": [
+   48,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-04",
+    "to": "2027-02-04",
+    "time": "14:00 to 16:30"
+   },
+   {
+    "from": "2027-03-11",
+    "to": "2027-03-11",
+    "time": "14:00 to 16:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Play session for parents and little ones, with toys and other families.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=e5e28845-6b16-465c-8bd0-530a878ba77b",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "play",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 rue John Ernest Dolibois, L-4573",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/s3tfqmr28kq2aa8nw5dbbvyw.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/ocfrt8kwf2aqewwlade333pk.jpg"
+  ]
+ },
+ {
+  "id": "ef-a2770d07",
+  "cat": "parents",
+  "t": "Coffee, croissants and conversation: preparing for baby's arrival",
+  "kind": "event",
+  "venue": "Eltereforum Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5214426,
+  "lon": 6.1004912,
+  "a": [
+   0,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-24",
+    "to": "2027-02-24",
+    "time": "09:30 to 11:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Session for new and expecting parents.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=a2770d07-1ee4-434b-a609-8ecfd962073d",
+  "lang": "FR",
+  "logo": "eltereforum",
+  "sub": "becoming and being parents",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "13 rue du Nord, L-3261",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
+  ]
+ },
+ {
+  "id": "ef-1bf64675",
+  "cat": "parents",
+  "t": "Parents after separation",
+  "kind": "event",
+  "venue": "Eltereforum Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5214426,
+  "lon": 6.1004912,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-26",
+    "to": "2027-02-26",
+    "time": "09:30 to 11:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Relaxed meet-up for parents; children welcome.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=1bf64675-bb02-4ebc-a75b-ba2fb6cfcac3",
+  "lang": "FR",
+  "logo": "eltereforum",
+  "sub": "parents' meeting",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "13 rue du Nord, L-3261",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
+  ]
+ },
+ {
+  "id": "ef-7ddc1f62",
+  "cat": "parents",
+  "t": "Sleep, baby, sleep: when children steal their parents' sleep",
+  "kind": "event",
+  "venue": "Eltereforum Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5214426,
+  "lon": 6.1004912,
+  "a": [
+   0,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-15",
+    "to": "2027-03-15",
+    "time": "09:30 to 11:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Talk on children's sleep.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=7ddc1f62-0794-4b51-9f52-daff54388900",
+  "lang": "LU",
+  "logo": "eltereforum",
+  "sub": "sleep",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "13 rue du Nord, L-3261",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
+  ]
+ },
+ {
+  "id": "ef-642610ce",
+  "cat": "parents",
+  "t": "Single parents meet-up",
+  "kind": "event",
+  "venue": "Eltereforum Esch-Belval",
+  "town": "Esch-sur-Alzette (Belval)",
+  "lat": 49.5016,
+  "lon": 5.9468,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-23",
+    "to": "2027-03-23",
+    "time": "15:00 to 16:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Relaxed meet-up for parents; children welcome.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=642610ce-73bd-4fba-ac18-30be7fbe845a",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "parents' meeting",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "5 rue de la Fonte, L-4364",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
+  ]
+ },
+ {
+  "id": "ef-b4f5058b",
+  "cat": "parents",
+  "t": "Influencers, behind the likes",
+  "kind": "event",
+  "venue": "Eltereforum Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5214426,
+  "lon": 6.1004912,
+  "a": [
+   144,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-23",
+    "to": "2027-03-23",
+    "time": "18:30 to 20:00"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Media use session for parents.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=b4f5058b-1b89-400f-8544-d474cc91e0cc",
+  "lang": "LU",
+  "logo": "eltereforum",
+  "sub": "media use",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "13 rue du Nord, L-3261",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
+  ]
+ },
+ {
+  "id": "ef-19477aad",
+  "cat": "parents",
+  "t": "Mindfulness in the forest for parents and kids (8 to 12 years)",
+  "kind": "event",
+  "venue": "Centre nature et forêt Mirador",
+  "town": "Steinfort",
+  "lat": 49.660164,
+  "lon": 5.911121,
+  "a": [
+   48,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-07-01",
+    "to": "2027-07-01",
+    "time": "14:30 to 16:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Outdoor session in nature for parents and children.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=19477aad-850b-4807-b380-cae7a695689b",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "outdoor activity",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "1 rue Collart, L-8414",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
+  ]
+ },
+ {
+  "id": "ef-5e1e74e3",
+  "cat": "parents",
+  "t": "Meet and taste: cooking with your kids",
+  "kind": "event",
+  "venue": "Eltereforum Marnach",
+  "town": "Marnach",
+  "lat": 50.049726,
+  "lon": 6.0719682,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-08",
+    "to": "2027-04-08",
+    "time": "10:00 to 13:00"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Talk and Q&A on feeding babies and toddlers.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=5e1e74e3-ed92-4936-b1e1-3c23bd3c3889",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "nutrition",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 Marbuergerstrooss, L-9764",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
+  ]
+ },
+ {
+  "id": "ef-65767e51",
+  "cat": "parents",
+  "t": "Breakfast for fathers and kids",
+  "kind": "event",
+  "venue": "Eltereforum Marnach",
+  "town": "Marnach",
+  "lat": 50.049726,
+  "lon": 6.0719682,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-24",
+    "to": "2027-04-24",
+    "time": "09:30 to 11:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Relaxed meet-up for parents; children welcome.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=65767e51-1b06-4363-af44-f15cc6d251f3",
+  "lang": "LU DE FR EN",
+  "logo": "eltereforum",
+  "sub": "parents' meeting",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 Marbuergerstrooss, L-9764",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
+  ]
+ },
+ {
+  "id": "ef-74407b8a",
+  "cat": "parents",
+  "t": "Grandparents meeting",
+  "kind": "event",
+  "venue": "Eltereforum Marnach",
+  "town": "Marnach",
+  "lat": 50.049726,
+  "lon": 6.0719682,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-26",
+    "to": "2027-04-26",
+    "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-06-28",
+    "to": "2027-06-28",
+    "time": "10:00 to 12:00"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Relaxed meet-up for parents; children welcome.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=74407b8a-d8ff-455b-9a9a-bff40d165fdc",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "parents' meeting",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 Marbuergerstrooss, L-9764",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
+  ]
+ },
+ {
+  "id": "ef-0acde82e",
+  "cat": "parents",
+  "t": "Outdoor family time",
+  "kind": "event",
+  "venue": "Centre écologique Robiwee",
+  "town": "Hosingen",
+  "lat": 49.993325,
+  "lon": 6.100603,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-04-27",
+    "to": "2027-04-27",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-05-13",
+    "to": "2027-05-13",
+    "time": "14:30 to 16:30"
+   },
+   {
+    "from": "2027-06-24",
+    "to": "2027-06-24",
+    "time": "14:30 to 16:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Outdoor session in nature for parents and children.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=0acde82e-26ed-4221-9512-579fc7a446fe",
+  "lang": "LU DE FR EN",
+  "logo": "eltereforum",
+  "sub": "outdoor activity",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "12 Parc, L-9836",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
+  ]
+ },
+ {
+  "id": "ef-fccbdfb0",
+  "cat": "parents",
+  "t": "Say goodbye to nappies: potty training",
+  "kind": "event",
+  "venue": "Eltereforum Hesperange",
+  "town": "Hesperange",
+  "lat": 49.5756099,
+  "lon": 6.136728,
+  "a": [
+   0,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-29",
+    "to": "2027-04-29",
+    "time": "09:30 to 11:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Session for new and expecting parents.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=fccbdfb0-eb45-47d7-aafa-53f6fbddf6d8",
+  "lang": "EN",
+  "logo": "eltereforum",
+  "sub": "becoming and being parents",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "33 rue de Gasperich, L-5826",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
+  ]
+ },
+ {
+  "id": "ef-cb411b6d",
+  "cat": "parents",
+  "t": "Coffee, croissants and conversation: natural products for everyday life",
+  "kind": "event",
+  "venue": "Eltereforum Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.5214426,
+  "lon": 6.1004912,
+  "a": [
+   0,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-30",
+    "to": "2027-04-30",
+    "time": "09:30 to 11:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Relaxed meet-up for parents; children welcome.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=cb411b6d-90f7-4cdf-a36a-bde9522cf682",
+  "lang": "FR",
+  "logo": "eltereforum",
+  "sub": "parents' meeting",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "13 rue du Nord, L-3261",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
+  ]
+ },
+ {
+  "id": "ef-1a73ede9",
+  "cat": "parents",
+  "t": "Workshop: calm and relaxation in everyday family life",
+  "kind": "event",
+  "venue": "Eltereforum Ettelbruck",
+  "town": "Ettelbruck",
+  "lat": 49.8459583,
+  "lon": 6.0994466,
+  "a": [
+   12,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-04",
+    "to": "2027-05-04",
+    "time": "14:30 to 16:00"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Talk on children's sleep.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=1a73ede9-0f83-409e-a029-8beb7ede4b8a",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "sleep",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "1 place Marie-Thérèse, L-9064",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
+  ]
+ },
+ {
+  "id": "ef-ffadaf41",
+  "cat": "parents",
+  "t": "How to talk to my teenager",
+  "kind": "event",
+  "venue": "Eltereforum Marnach",
+  "town": "Marnach",
+  "lat": 50.049726,
+  "lon": 6.0719682,
+  "a": [
+   144,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-18",
+    "to": "2027-05-18",
+    "time": "17:30 to 19:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Session on language development and communication.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=ffadaf41-50f1-4e5a-b291-bfad7890808d",
+  "lang": "LU",
+  "logo": "eltereforum",
+  "sub": "language and communication",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 Marbuergerstrooss, L-9764",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
+  ]
+ },
+ {
+  "id": "ef-af8e32ca",
+  "cat": "parents",
+  "t": "Starting daycare: how to ensure a good start",
+  "kind": "event",
+  "venue": "Eltereforum Hesperange",
+  "town": "Hesperange",
+  "lat": 49.5756099,
+  "lon": 6.136728,
+  "a": [
+   0,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-20",
+    "to": "2027-05-20",
+    "time": "09:30 to 11:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Session for new and expecting parents.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=af8e32ca-bd22-45eb-ac5d-5706cfcf0f9a",
+  "lang": "FR",
+  "logo": "eltereforum",
+  "sub": "becoming and being parents",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "33 rue de Gasperich, L-5826",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
+  ]
+ },
+ {
+  "id": "ef-1408724a",
+  "cat": "parents",
+  "t": "Discussion circle: my child bites and hits",
+  "kind": "event",
+  "venue": "Eltereforum Marnach",
+  "town": "Marnach",
+  "lat": 50.049726,
+  "lon": 6.0719682,
+  "a": [
+   12,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-07",
+    "to": "2027-06-07",
+    "time": "14:30 to 16:00"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Session for new and expecting parents.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=1408724a-4806-42dd-ae73-a51e6ccfe598",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "becoming and being parents",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 Marbuergerstrooss, L-9764",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
+  ]
+ },
+ {
+  "id": "sit-legoprint",
+  "cat": "museum",
+  "t": "Legoprint Easter workshop",
+  "kind": "event",
+  "venue": "Kulturhuef",
+  "town": "Grevenmacher",
+  "lat": 49.6834601,
+  "lon": 6.4488393,
+  "address": "54 route de Trèves, L-6793",
+  "country": "LU",
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-30",
+    "to": "2027-03-30",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-04-06",
+    "to": "2027-04-06",
+    "time": "14:00 to 16:00"
+   }
+  ],
+  "price": "€20 per child, material included",
+  "priceBand": "€20 to €40",
+  "d": "Children design and print Easter pictures with LEGO bricks. From age 6, 10 places.",
+  "url": "https://www.kulturhuef.lu/en/agenda/museum/legoprint-ostern/44/eid,13673/legoprint-ostern.html",
+  "lang": "LU FR DE EN",
+  "logo": "supermiro.lu",
+  "sub": "workshop",
+  "organiser": "Kulturhuef",
+  "photos": []
+ },
+ {
+  "id": "sit-gelprint",
+  "cat": "museum",
+  "t": "Gel printing Easter workshop",
+  "kind": "event",
+  "venue": "Kulturhuef",
+  "town": "Grevenmacher",
+  "lat": 49.6834601,
+  "lon": 6.4488393,
+  "address": "54 route de Trèves, L-6793",
+  "country": "LU",
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-31",
+    "to": "2027-03-31",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-04-07",
+    "to": "2027-04-07",
+    "time": "14:00 to 16:00"
+   }
+  ],
+  "price": "€20 per child, material included",
+  "priceBand": "€20 to €40",
+  "d": "Printing on silicone sheets with spring flowers, eggs and feathers. From age 6, 10 places.",
+  "url": "https://www.kulturhuef.lu/en/agenda/museum/gel-printing-workshop-ostern/44/eid,13674/gel-printing-workshop-ostern.html",
+  "lang": "LU FR DE EN",
+  "logo": "supermiro.lu",
+  "sub": "workshop",
+  "organiser": "Kulturhuef",
+  "photos": []
+ },
+ {
+  "id": "sit-easterstories",
+  "cat": "library",
+  "t": "Easter stories in Luxembourgish",
+  "kind": "event",
+  "venue": "Kulturhuef",
+  "town": "Grevenmacher",
+  "lat": 49.6834601,
+  "lon": 6.4488393,
+  "address": "54 route de Trèves, L-6793",
+  "country": "LU",
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-09",
+    "to": "2027-04-09",
+    "time": "14:00 to 14:30"
+   }
+  ],
+  "price": "€8",
+  "priceBand": "under €10",
+  "d": "Christiane Kremer reads Easter stories aloud in Luxembourgish. From age 3, 15 places.",
+  "url": "https://www.kulturhuef.lu/en/agenda/museum/kinderlesung-ostern-mit-christiane-kremer-lu/44",
+  "lang": "LU",
+  "logo": "supermiro.lu",
+  "sub": "reading",
+  "organiser": "Kulturhuef",
+  "photos": []
+ },
+ {
+  "id": "sit-klonk",
+  "cat": "music",
+  "t": "KLONK make noise! (music theatre for babies)",
+  "kind": "event",
+  "venue": "CAPE, Centre des Arts Pluriels",
+  "town": "Ettelbruck",
+  "lat": 49.8466,
+  "lon": 6.0977,
+  "address": "1 place Marie-Adélaïde, L-9001",
+  "country": "LU",
+  "a": [
+   8,
+   36
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-17",
+    "to": "2027-04-17",
+    "time": "10:30 or 14:30"
+   },
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
+    "time": "10:30 or 14:30"
+   }
+  ],
+  "price": "€14, €7 young people, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "Wordless 40-minute musical theatre piece for children from 8 months to 3 years.",
+  "url": "https://cape.lu/klonk-make-noise-2/14331",
+  "lang": "",
+  "logo": "cape",
+  "sub": "show",
+  "organiser": "CAPE",
+  "photos": []
+ },
+ {
+  "id": "sit-circa-animaux",
+  "cat": "music",
+  "t": "Carnival of the Animals by Circa (family circus)",
+  "kind": "event",
+  "venue": "Kinneksbond, Centre Culturel Mamer",
+  "town": "Mamer",
+  "lat": 49.6286,
+  "lon": 6.0306,
+  "address": "4 Um Kinneksbond, L-8210",
+  "country": "LU",
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-17",
+    "to": "2027-04-17",
+    "time": "16:00"
+   },
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
+    "time": "16:00"
+   }
+  ],
+  "price": "€8 to €22.50",
+  "priceBand": "under €10",
+  "d": "Seven acrobats in a 50-minute circus piece inspired by Saint-Saëns, from age 3. Parent and child workshop at 14:00, separate tickets.",
+  "url": "https://www.kinneksbond.lu/fr/event/le-carnaval-des-animaux",
+  "lang": "",
+  "logo": "kinneksbond",
+  "sub": "show",
+  "organiser": "Kinneksbond",
+  "photos": []
+ },
+ {
+  "id": "sit-pizznzip",
+  "cat": "music",
+  "t": "Pizz'n'Zip (wordless musical comedy)",
+  "kind": "event",
+  "venue": "Ariston (Escher Theater)",
+  "town": "Esch-sur-Alzette",
+  "lat": 49.49149,
+  "lon": 5.976503,
+  "address": "9 rue Pierre Claude, L-4063",
+  "country": "LU",
+  "a": [
+   48,
+   96
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
+    "time": "11:00 or 15:00"
+   },
+   {
+    "from": "2027-04-20",
+    "to": "2027-04-20",
+    "time": "15:00"
+   }
+  ],
+  "price": "€12, €6 young people, €3 child",
+  "priceBand": "under €10",
+  "d": "Two musicians on cello and violin in a 50-minute piece without words, for children aged 4 to 8.",
+  "url": "https://theatre.esch.lu/event/pizznzip-5/",
+  "lang": "",
+  "logo": "theatre.esch.lu",
+  "sub": "show",
+  "organiser": "Escher Theater",
+  "photos": []
+ },
+ {
+  "id": "sit-duckrace",
+  "cat": "fair",
+  "t": "Duck Race Luxembourg",
+  "kind": "event",
+  "venue": "neimënster",
+  "town": "Luxembourg-Grund",
+  "lat": 49.6101,
+  "lon": 6.1365,
+  "address": "28 rue Münster, L-2160",
+  "country": "LU",
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-04-24",
+    "to": "2027-04-24",
+    "time": "From 12:00, duck race around 15:00"
+   }
+  ],
+  "price": "Free entry, ducks sold for charity",
+  "priceBand": "free",
+  "d": "Charity rubber duck race on the Alzette with a children’s village, DJ and food on the neimënster forecourt.",
+  "url": "https://www.duckrace.lu/",
+  "lang": "",
+  "logo": "neimenster",
+  "sub": "festival",
+  "organiser": "Round Table Luxembourg",
+  "photos": []
+ },
+ {
+  "id": "sit-lilly-erbse",
+  "cat": "music",
+  "t": "Lilly und die Erbse (family musical)",
+  "kind": "event",
+  "venue": "Cube 521",
+  "town": "Marnach",
+  "lat": 50.0542,
+  "lon": 6.0617,
+  "address": "1 Driicht, L-9764",
+  "country": "LU",
+  "a": [
+   48,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-20",
+    "to": "2027-06-20",
+    "time": "16:00"
+   }
+  ],
+  "price": "€12, €1.50 with Kulturpass",
+  "priceBand": "€10 to €20",
+  "d": "Family show with music after The Princess and the Pea. In German, from age 4.",
+  "url": "https://www.cube521.lu/fr/event/lilly-und-die-erbse/1217",
+  "lang": "DE",
+  "logo": "cube521.lu",
+  "sub": "show",
+  "organiser": "Cube 521",
+  "photos": []
+ },
+ {
+  "id": "sit-vianden-medieval",
+  "cat": "fair",
+  "t": "Vianden Medieval Festival",
+  "kind": "event",
+  "venue": "Château de Vianden",
+  "town": "Vianden",
+  "lat": 49.93505,
+  "lon": 6.20242,
+  "address": "Montée du Château",
+  "country": "LU",
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-07-31",
+    "to": "2027-08-08",
+    "time": "Daily 10:00 to 19:00 (last entry 18:00)"
+   }
+  ],
+  "price": "€15 adult, €6 child 6 to 12, family ticket €36",
+  "priceBand": "under €10",
+  "d": "Knights’ camps, fire and combat shows, jugglers and a medieval market at Vianden Castle.",
+  "url": "https://castle-vianden.lu/gb/events/mittelalterfest/",
+  "lang": "",
+  "logo": "castle-vianden.lu",
+  "sub": "festival",
+  "organiser": "Château de Vianden",
+  "photos": []
+ },
+ {
+  "id": "lc-ida",
+  "cat": "music",
+  "t": "D’Ida an de fléiende Wal / Ida et la baleine volante",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "a": [
+   24,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-22",
+    "to": "2027-04-22",
+    "time": "15:30"
+   },
+   {
+    "from": "2027-04-23",
+    "to": "2027-04-23",
+    "time": "15:30"
+   },
+   {
+    "from": "2027-04-24",
+    "to": "2027-04-24",
+    "time": "10:30"
+   },
+   {
+    "from": "2027-04-25",
+    "to": "2027-04-25",
+    "time": "10:30"
+   }
+  ],
+  "price": "€14 child, €20 adult",
+  "priceBand": "€10 to €20",
+  "d": "Staged concert after the picture book about Ida and a flying whale, for 2 to 4 year olds. In Luxembourgish, Sunday in French.",
+  "url": "https://www.luxembourg-city.com/en/what-s-on/event/d-ida-an-de-fleiende-wal-8cvhu",
+  "lang": "LU FR",
+  "logo": "luxembourg-city.com",
+  "sub": "concert",
+  "organiser": "Philharmonie Luxembourg",
+  "photos": [
+   "https://assets.app.luxembourg-city.com/data/thumbs/88964080-e499-11f1-b64e-fbf4b6896d85.jpg"
+  ]
+ },
+ {
+  "id": "lc-zauberladen",
+  "cat": "music",
+  "t": "Der Zauberladen",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-24",
+    "to": "2027-04-24",
+    "time": "11:00"
+   }
+  ],
+  "price": "€14 child, €20 adult",
+  "priceBand": "€10 to €20",
+  "d": "A night in a crazy toymaker’s shop, as a concert in the Grand Auditorium. In German, from age 6.",
+  "url": "https://www.luxembourg-city.com/en/what-s-on/event/der-zauberladen-xofp2d",
+  "lang": "DE",
+  "logo": "luxembourg-city.com",
+  "sub": "concert",
+  "organiser": "Philharmonie Luxembourg",
+  "photos": [
+   "https://assets.app.luxembourg-city.com/data/thumbs/8954cc00-e499-11f1-a827-038b07ac7e75.jpg"
+  ]
+ },
+ {
+  "id": "lc-traumfresser",
+  "cat": "music",
+  "t": "Das Traumfresserchen",
+  "kind": "event",
+  "venue": "Philharmonie Luxembourg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6184,
+  "lon": 6.1423,
+  "address": "1 place de l'Europe, L-1499",
+  "country": "LU",
+  "a": [
+   60,
+   108
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-24",
+    "to": "2027-04-24",
+    "time": "17:00"
+   },
+   {
+    "from": "2027-04-25",
+    "to": "2027-04-25",
+    "time": "11:00"
+   }
+  ],
+  "price": "€14 child, €20 adult",
+  "priceBand": "€10 to €20",
+  "d": "Staged concert after Michael Ende’s story about a little creature that eats bad dreams. In German, for 5 to 9 year olds.",
+  "url": "https://www.luxembourg-city.com/en/what-s-on/event/das-traumfresserchen-vsklvc",
+  "lang": "DE",
+  "logo": "luxembourg-city.com",
+  "sub": "concert",
+  "organiser": "Philharmonie Luxembourg",
+  "photos": [
+   "https://assets.app.luxembourg-city.com/data/thumbs/8b3da560-e499-11f1-9a76-c5e26141d2e6.jpg"
+  ]
+ },
+ {
+  "id": "lc-octave",
+  "cat": "fair",
+  "t": "Octave Mäertchen (market)",
+  "kind": "event",
+  "venue": "Place Guillaume II (Knuedler)",
+  "town": "Luxembourg-Ville",
+  "lat": 49.6107,
+  "lon": 6.1306,
+  "address": "Place Guillaume II",
+  "country": "LU",
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-04-17",
+    "to": "2027-05-02",
+    "time": "Daily, check website for hours"
+   }
+  ],
+  "price": "Free entry",
+  "priceBand": "free",
+  "d": "Small market with stalls and treats on the Knuedler during the Octave pilgrimage weeks.",
+  "url": "https://www.luxembourg-city.com/en/what-s-on/event/octave",
+  "lang": "",
+  "logo": "luxembourg-city.com",
+  "sub": "market",
+  "organiser": "Luxembourg City",
+  "photos": [
+   "https://assets.app.luxembourg-city.com/data/thumbs/0f363840-f079-11ec-b5bf-5b74516698e0.jpg"
+  ]
+ },
+ {
+  "id": "lc-nationalday",
+  "cat": "fair",
+  "t": "National Day celebrations",
+  "kind": "event",
+  "venue": "Luxembourg city centre",
+  "town": "Luxembourg-Ville",
+  "lat": 49.6107,
+  "lon": 6.1306,
+  "address": "",
+  "country": "LU",
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-06-22",
+    "to": "2027-06-23",
+    "time": "Evening of 22 June and all day 23 June, check website for the programme"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Luxembourg’s National Day with festivities across the city centre.",
+  "url": "https://www.luxembourg-city.com/en/what-s-on/event/national-holiday",
+  "lang": "",
+  "logo": "luxembourg-city.com",
+  "sub": "festival",
+  "organiser": "Luxembourg City",
+  "photos": [
+   "https://assets.app.luxembourg-city.com/data/thumbs/1c6526f0-b0ea-11ec-8988-c58b8f48e0b8.jpg"
+  ]
+ },
+ {
+  "id": "lc-fouer",
+  "cat": "fair",
+  "t": "Schueberfouer funfair",
+  "kind": "event",
+  "venue": "Glacis",
+  "town": "Luxembourg-Limpertsberg",
+  "lat": 49.620727,
+  "lon": 6.128163,
+  "address": "Place du Glacis, L-2520",
+  "country": "LU",
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-08-20",
+    "to": "2027-09-08",
+    "time": "Daily from midday, check website for hours"
+   }
+  ],
+  "price": "Free entry, rides paid",
+  "priceBand": "free",
+  "d": "Luxembourg’s big funfair on the Glacis, with rides, games and food stands.",
+  "url": "https://www.luxembourg-city.com/en/what-s-on/event/schueberfouer",
+  "lang": "",
+  "logo": "luxembourg-city.com",
+  "sub": "funfair",
+  "organiser": "Luxembourg City",
+  "photos": [
+   "https://assets.app.luxembourg-city.com/data/thumbs/7a46d180-2e8a-11ed-b9bd-c93f54a5eefa.jpg"
+  ]
+ },
+ {
+  "id": "echo-bouncy-castle-event-AUx1lI",
+  "cat": "play",
+  "t": "Bouncy castle event",
+  "kind": "event",
+  "venue": "Centre Sportif Niki Bettendorf",
+  "town": "Bertrange",
+  "lat": 49.610355,
+  "lon": 6.049532,
+  "address": "",
+  "country": "LU",
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-21",
+    "to": "2026-12-30",
+    "time": "10:00 to 18:00 on selected days, check website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Lots of bouncy castles for children of all ages, with food and drinks. Children must be supervised by an adult.",
+  "url": "https://www.echo.lu/en/experiences/bouncy-castle-event-AUx1lI",
+  "lang": "",
+  "logo": "echo.lu",
+  "sub": "indoor play",
+  "organiser": "Bertrange",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/dutNzpt2v-Pn6_OcvqQH/bouncy-castle-event-AUx1lI/Sprangschlass_1_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-fuhrung-fur-kinder-G2gxO1",
+  "cat": "museum",
+  "t": "Guided tour for children at the Konschthal",
+  "kind": "event",
+  "venue": "Konschthal Esch",
+  "town": "Esch-sur-Alzette",
+  "lat": 49.49125,
+  "lon": 5.97562,
+  "address": "29 boulevard Prince Henri",
+  "country": "LU",
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-17",
+    "to": "2027-02-11",
+    "time": "15:00 on selected dates, check website"
+   }
+  ],
+  "price": "Free, no registration",
+  "priceBand": "free",
+  "d": "Playful 45-minute art tour for children from 6, parents welcome, followed by a drop-in workshop. In Luxembourgish and German.",
+  "url": "https://www.echo.lu/en/experiences/fuhrung-fur-kinder-G2gxO1",
+  "lang": "LU DE",
+  "logo": "echo.lu",
+  "sub": "guided tour",
+  "organiser": "Konschthal Esch",
+  "photos": []
+ },
+ {
+  "id": "echo-deux-contes-poetiques-du-cinema-francais-cinema-paradiso-4aFx7v",
+  "cat": "music",
+  "t": "Two poetic French short films (Cinema Paradiso)",
+  "kind": "event",
+  "venue": "Cinémathèque, Théâtre des Capucins",
+  "town": "Luxembourg City",
+  "lat": 49.611,
+  "lon": 6.1295,
+  "address": "9 place du Théâtre, L-2613",
+  "country": "LU",
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-17",
+    "to": "2027-01-17",
+    "time": "15:00"
+   }
+  ],
+  "price": "€3.70, €2.40 reduced, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "Two classic short films by Albert Lamorisse, including Crin-Blanc. In French with English subtitles, from age 6.",
+  "url": "https://www.echo.lu/en/experiences/deux-contes-poetiques-du-cinema-francais-cinema-paradiso-4aFx7v",
+  "lang": "FR",
+  "logo": "echo.lu",
+  "sub": "cinema",
+  "organiser": "Cinémathèque",
+  "photos": []
+ },
+ {
+  "id": "echo-babe-le-cochon-devenu-berger-cinema-paradiso-fSIy3_",
+  "cat": "music",
+  "t": "Babe (Cinema Paradiso)",
+  "kind": "event",
+  "venue": "Cinémathèque, Théâtre des Capucins",
+  "town": "Luxembourg City",
+  "lat": 49.611,
+  "lon": 6.1295,
+  "address": "9 place du Théâtre, L-2613",
+  "country": "LU",
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-07",
+    "to": "2027-02-07",
+    "time": "15:00"
+   }
+  ],
+  "price": "€3.70, €2.40 reduced, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "The family classic about a little pig who becomes a sheepdog. French version, from age 6.",
+  "url": "https://www.echo.lu/en/experiences/babe-le-cochon-devenu-berger-cinema-paradiso-fSIy3_",
+  "lang": "FR",
+  "logo": "echo.lu",
+  "sub": "cinema",
+  "organiser": "Cinémathèque",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/wNqoZmove5SG6TRjbN97Kc/babe-le-cochon-devenu-berger-cinema-paradiso-fSIy3_/Babe_5.jpg"
+  ]
+ },
+ {
+  "id": "echo-ma-vie-de-courgette-afternoon-adventures-oP6vIp",
+  "cat": "music",
+  "t": "My Life as a Courgette (Afternoon Adventures)",
+  "kind": "event",
+  "venue": "Cinémathèque, Théâtre des Capucins",
+  "town": "Luxembourg City",
+  "lat": 49.611,
+  "lon": 6.1295,
+  "address": "9 place du Théâtre, L-2613",
+  "country": "LU",
+  "a": [
+   108,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-11",
+    "to": "2027-02-11",
+    "time": "15:00"
+   }
+  ],
+  "price": "€3.70, €2.40 reduced, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "Award-winning stop-motion film about a brave little boy. French version, recommended from age 9.",
+  "url": "https://www.echo.lu/en/experiences/ma-vie-de-courgette-afternoon-adventures-oP6vIp",
+  "lang": "FR",
+  "logo": "echo.lu",
+  "sub": "cinema",
+  "organiser": "Cinémathèque",
+  "photos": []
+ },
+ {
+  "id": "echo-die-bruder-lowenherz-afternoon-adventures-_NNhnq",
+  "cat": "music",
+  "t": "The Brothers Lionheart (Afternoon Adventures)",
+  "kind": "event",
+  "venue": "Cinémathèque, Théâtre des Capucins",
+  "town": "Luxembourg City",
+  "lat": 49.611,
+  "lon": 6.1295,
+  "address": "9 place du Théâtre, L-2613",
+  "country": "LU",
+  "a": [
+   108,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-12",
+    "to": "2027-02-12",
+    "time": "15:00"
+   }
+  ],
+  "price": "€3.70, €2.40 reduced, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "Film of Astrid Lindgren’s adventure story. German version, recommended from age 9.",
+  "url": "https://www.echo.lu/en/experiences/die-bruder-lowenherz-afternoon-adventures-_NNhnq",
+  "lang": "DE",
+  "logo": "echo.lu",
+  "sub": "cinema",
+  "organiser": "Cinémathèque",
+  "photos": []
+ },
+ {
+  "id": "echo-ettelbreck-wibbelt-3NLxlm",
+  "cat": "sport",
+  "t": "Ettelbréck Wibbelt (sports day)",
+  "kind": "event",
+  "venue": "Lycée Technique d'Ettelbruck",
+  "town": "Ettelbruck",
+  "lat": 49.8504,
+  "lon": 6.09896,
+  "address": "",
+  "country": "LU",
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-04-17",
+    "to": "2027-04-17",
+    "time": "14:00 to 18:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Family sports afternoon with try-out activities, entertainment and food, run by the town and local clubs.",
+  "url": "https://www.echo.lu/en/experiences/ettelbreck-wibbelt-3NLxlm",
+  "lang": "",
+  "logo": "echo.lu",
+  "sub": "sports day",
+  "organiser": "Ville d’Ettelbruck",
+  "photos": []
+ },
+ {
+  "id": "echo-kleiner-drache-kokosnuss-In0EWo",
+  "cat": "music",
+  "t": "Kleiner Drache Kokosnuss (live audiobook show)",
+  "kind": "event",
+  "venue": "opderschmelz",
+  "town": "Dudelange",
+  "lat": 49.4806,
+  "lon": 6.0875,
+  "address": "1a rue du Centenaire, L-3475",
+  "country": "LU",
+  "a": [
+   24,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
+    "time": "14:00"
+   }
+  ],
+  "price": "From €32.30 child (2 to 12), €43.30 adult",
+  "priceBand": "€20 to €40",
+  "d": "The little dragon Coconut on a world tour, read and played live by the original audiobook narrator. In German.",
+  "url": "https://www.echo.lu/en/experiences/kleiner-drache-kokosnuss-In0EWo",
+  "lang": "DE",
+  "logo": "echo.lu",
+  "sub": "show",
+  "organiser": "opderschmelz",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/h3eQDfOmZb7PwFx13EgU/kleiner-drache-kokosnuss-In0EWo/share_drache_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-capture-the-moment-with-a-polaroid-_tCrSD",
+  "cat": "museum",
+  "t": "Polaroid photo workshop (6 to 12)",
+  "kind": "event",
+  "venue": "Centre National de l'Audiovisuel (CNA)",
+  "town": "Dudelange",
+  "lat": 49.474399,
+  "lon": 6.082809,
+  "address": "1b rue du Centenaire, L-3475",
+  "country": "LU",
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-24",
+    "to": "2027-04-24",
+    "time": "10:00 to 12:30"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Children learn to work with light and composition and take home their own Polaroid photos.",
+  "url": "https://www.echo.lu/en/experiences/capture-the-moment-with-a-polaroid-_tCrSD",
+  "lang": "",
+  "logo": "echo.lu",
+  "sub": "workshop",
+  "organiser": "CNA",
+  "photos": []
+ },
+ {
+  "id": "echo-workshop-ruche-doree-Zd76BX",
+  "cat": "museum",
+  "t": "Golden beehive workshop (6 to 12)",
+  "kind": "event",
+  "venue": "Musée d'Histoire[s] Diekirch",
+  "town": "Diekirch",
+  "lat": 49.868886,
+  "lon": 6.161637,
+  "address": "13 rue du Curé, L-9217",
+  "country": "LU",
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-04",
+    "to": "2027-05-04",
+    "time": "14:00 to 17:00"
+   },
+   {
+    "from": "2027-05-08",
+    "to": "2027-05-08",
+    "time": "14:00 to 17:00"
+   }
+  ],
+  "price": "€20",
+  "priceBand": "€20 to €40",
+  "d": "Children create a flower paradise for a bee colony and a bronze honey pot. Max 12 children.",
+  "url": "https://www.echo.lu/en/experiences/workshop-ruche-doree-Zd76BX",
+  "lang": "LU DE FR EN",
+  "logo": "echo.lu",
+  "sub": "workshop",
+  "organiser": "Musée d'Histoire[s] Diekirch",
+  "photos": []
+ },
+ {
+  "id": "echo-nature-is-speaking-temporary-exhibition-K3SRuI",
+  "cat": "museum",
+  "t": "Nature is Speaking (exhibition)",
+  "kind": "event",
+  "venue": "Luxembourg Science Center",
+  "town": "Differdange",
+  "lat": 49.5221909,
+  "lon": 5.8944347,
+  "address": "1 rue John Ernest Dolibois",
+  "country": "LU",
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-17",
+    "to": "2027-05-31",
+    "time": "Science Center opening hours"
+   }
+  ],
+  "price": "Free under 6, €10 child 6 to 17, €17 adult",
+  "priceBand": "free",
+  "d": "Temporary exhibition on nature and biodiversity with Conservation International, inside the Science Center.",
+  "url": "https://www.echo.lu/en/experiences/nature-is-speaking-temporary-exhibition-K3SRuI",
+  "lang": "",
+  "logo": "echo.lu",
+  "sub": "exhibition",
+  "organiser": "Luxembourg Science Center",
+  "photos": []
+ },
+ {
+  "id": "echo-a-travers-la-foret-7iuBJ2",
+  "cat": "music",
+  "t": "À travers la forêt (immersive theatre walk)",
+  "kind": "event",
+  "venue": "CAPE, Centre des Arts Pluriels",
+  "town": "Ettelbruck",
+  "lat": 49.8466,
+  "lon": 6.0977,
+  "address": "1 place Marie-Adélaïde, L-9001",
+  "country": "LU",
+  "a": [
+   84,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-12",
+    "time": "15:00"
+   }
+  ],
+  "price": "€8 child, €16 adult",
+  "priceBand": "under €10",
+  "d": "Immersive theatre walk loosely based on Snow White, from age 7. In French.",
+  "url": "https://www.echo.lu/en/experiences/a-travers-la-foret-7iuBJ2",
+  "lang": "FR",
+  "logo": "echo.lu",
+  "sub": "show",
+  "organiser": "CAPE",
+  "photos": []
+ },
+ {
+  "id": "echo-barkabach-w0OnwJ",
+  "cat": "music",
+  "t": "BarkaBach (visual concert)",
+  "kind": "event",
+  "venue": "Centre culturel CELO",
+  "town": "Hesperange",
+  "lat": 49.571362,
+  "lon": 6.159838,
+  "address": "",
+  "country": "LU",
+  "a": [
+   48,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-13",
+    "to": "2027-06-13",
+    "time": "10:30"
+   }
+  ],
+  "price": "€8, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "Harp, violin and percussion on a playful musical island adventure, for families with children from 4.",
+  "url": "https://www.echo.lu/en/experiences/barkabach-w0OnwJ",
+  "lang": "",
+  "logo": "echo.lu",
+  "sub": "concert",
+  "organiser": "CELO Hesperange",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/8SmeDu4IuggUAfACu3wA/barkabach-w0OnwJ/share_Barkabach_1_main.png"
+  ]
+ },
+ {
+  "id": "echo-groove-lullaby-t9HnKY",
+  "cat": "music",
+  "t": "Groove & Lullaby (family concert)",
+  "kind": "event",
+  "venue": "Kulturhaus Niederanven",
+  "town": "Niederanven",
+  "lat": 49.650227,
+  "lon": 6.249104,
+  "address": "145 route de Trèves, L-6940",
+  "country": "LU",
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-27",
+    "to": "2027-06-27",
+    "time": "10:30"
+   }
+  ],
+  "price": "€12, €6 reduced, €1.50 with Kulturpass",
+  "priceBand": "€10 to €20",
+  "d": "Interactive concert where the whole family listens, sings along and joins in.",
+  "url": "https://www.echo.lu/en/experiences/groove-lullaby-t9HnKY",
+  "lang": "",
+  "logo": "echo.lu",
+  "sub": "concert",
+  "organiser": "Kulturhaus Niederanven",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/VxoTA8fhT-UXda4S7efv/groove-lullaby-t9HnKY/share_MeLUDIC_c_Marlene-Soares_main.jpeg"
+  ]
+ },
+ {
+  "id": "sm-kirchberg-parade",
+  "cat": "xmas",
+  "t": "Christmas parade at Kirchberg Shopping Centre",
+  "kind": "event",
+  "venue": "Kirchberg Shopping Center (Auchan)",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.63362,
+  "lon": 6.16989,
+  "address": "5 rue Alphonse Weicker, L-2721",
+  "country": "LU",
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-20",
+    "time": "Parade 14:00, 15:30 and 17:20 (40 min each); Santa 14:00 to 18:00"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Christmas parade through the shopping centre, with Santa Claus and his elf at the Christmas tree.",
+  "url": "https://www.supermiro.lu/en/events/666720-the-christmas-parade-at-kirchberg-shopping-center",
+  "lang": "",
+  "logo": "supermiro.lu",
+  "sub": "parade",
+  "organiser": "Kirchberg Shopping Center",
+  "photos": [
+   "https://medias.supermiro.com/images/events/s/9eb41ea32ebc4569653f1a4e765822cb.webp"
+  ]
  }
 ]
