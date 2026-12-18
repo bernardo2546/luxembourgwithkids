@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Legal notice and privacy · Luxembourg with kids</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="stylesheet" href="fonts/nunito/nunito.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6fbf4,#17130f);--ink:light-dark(#1f3326,#f6ece3);--mute:light-dark(#5d7266,#b9a99c);--card:light-dark(#fff,#221c17);--line:light-dark(#d5e8d1,#3a3027);--acc:#2e9e5b}
+:root{color-scheme:only light;--bg:light-dark(#f6fbf4,#17130f);--ink:light-dark(#1f3326,#f6ece3);--mute:light-dark(#5d7266,#b9a99c);--card:light-dark(#fff,#221c17);--line:light-dark(#d5e8d1,#3a3027);--acc:#2e9e5b}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,ui-rounded,"Segoe UI",system-ui,sans-serif}
 .w{max-width:760px;margin:0 auto;padding:20px 20px 60px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -144,7 +145,7 @@ lang=new URLSearchParams(location.search).get('lang')||lang||'en';if(!L[lang])la
 function show(){const T=L[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang;
  document.getElementById('imprint').innerHTML=T.imp;document.getElementById('privacy').innerHTML=T.priv;
  document.getElementById('back').textContent=T.back;document.getElementById('upd').textContent=T.upd;
- document.getElementById('lang').innerHTML=Object.keys(L).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===lang)+'">'+(k==='zh'?'中文':k.toUpperCase())+'</button>').join('');
+ document.getElementById('lang').innerHTML=Object.keys(L).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===lang)+'">'+(k==='zh'?'中文':k==='lb'?'LU':k.toUpperCase())+'</button>').join('');
  if(location.hash){const e=document.querySelector(location.hash);if(e)e.scrollIntoView()}}
 document.getElementById('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.v;show()});
 show();

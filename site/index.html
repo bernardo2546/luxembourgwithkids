@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6fbf4">
+<meta name="color-scheme" content="only light">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,12 +25,12 @@
 <link rel="stylesheet" href="fonts/nunito/nunito.css">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:only light;
 --bg:light-dark(#fff8f0,#17130f);--ink:light-dark(#2d2420,#f6ece3);--mute:light-dark(#76665c,#b9a99c);
 --card:light-dark(#ffffff,#221c17);--soft:light-dark(#fdeedd,#2c241d);--line:light-dark(#f0dfcc,#3a3027);
 --coral:light-dark(#f2604f,#ff7d6d);--coralink:#ffffff;--teal:light-dark(#178f86,#3cc4b8);--sun:#ffc54d;--green:light-dark(#2f8a50,#5fcf86);
 --shadow:0 10px 30px light-dark(rgba(120,70,30,.12),rgba(0,0,0,.4))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;overflow-x:clip}
@@ -122,7 +123,6 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .pp .it b{display:block;font-size:14px;line-height:1.25}
 .pp .it span{color:var(--mute);font-size:13px}
 .pp .tr{font-weight:800;font-size:13px;margin-top:8px}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1)}}
 :root[data-theme=dark] .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1)}
 .maplibregl-ctrl-group{background:var(--card)}
 
@@ -581,8 +581,8 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 <div class="wrap">
  <header class="top">
   <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f2604f"/><path d="M27.5 6.2c-1-1.4-3.2-1-3.2.8 0 1.5 1.8 2.6 3.2 3.6 1.4-1 3.2-2.1 3.2-3.6 0-1.8-2.2-2.2-3.2-.8z" fill="#ffc54d"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12.5 15v8.5M12.5 23.5l-2.6 6M12.5 23.5l2.6 6M12.5 16.5l-3.5 5M12.5 16.5l5.5 4.2h2.5l3.5-2"/><path d="M23.5 19.5v5M23.5 24.5l-1.8 4.6M23.5 24.5l1.8 4.6M23.5 20l2.6 3.5"/></g><circle cx="12.5" cy="10.6" r="3" fill="#fff"/><circle cx="23.5" cy="15.8" r="2.4" fill="#fff"/></svg><span class="lt">Luxembourg with kids</span></a>
-  <button type="button" class="mfil" id="mFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="filters"></span></button><button type="button" class="abtn" popovertarget="about"><img src="img/bernardo.jpg" alt="" width="28" height="28"><span data-t="abT"></span></button><select id="langSel" class="lsel" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="lb">LB</option><option value="zh">中文</option></select>
-  <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LB</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
+  <button type="button" class="mfil" id="mFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="filters"></span></button><button type="button" class="abtn" popovertarget="about"><img src="img/bernardo.jpg" alt="" width="28" height="28"><span data-t="abT"></span></button><select id="langSel" class="lsel" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="lb">LU</option><option value="zh">中文</option></select>
+  <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LU</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
  </header>
 
  <section class="hero">
