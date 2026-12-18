@@ -667,6 +667,15 @@ function setSheet(i){sheetI=Math.max(0,Math.min(2,i));const r=$('res');r.style.t
   const fast=Math.abs(dy)/(Date.now()-t0)>0.5;if(fast)setSheet(sheetI+(dy<0?1:-1));else{const vis=r.offsetHeight-(base+dy);let best=0;[0,1,2].forEach(i=>{if(Math.abs(sheetPx(i)-vis)<Math.abs(sheetPx(best)-vis))best=i});setSheet(best)}};
  for(const el of [$('grab'),r.querySelector('.sum')])el.addEventListener('pointerdown',down);
  addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ /* at full height, pulling down on the list once it is scrolled to the top drags the sheet down (as in Maps) */
+ let ty=null,tdrag=false,tt0=0,tbase=0;
+ r.addEventListener('touchstart',e=>{if(!MOB.matches||sheetI!==2||e.target.closest('.grab,.sum')||e.touches.length>1){ty=null;return}ty=e.touches[0].clientY;tdrag=false;tt0=Date.now();tbase=r.offsetHeight-sheetPx(2)},{passive:true});
+ r.addEventListener('touchmove',e=>{if(ty==null)return;const dy=e.touches[0].clientY-ty;
+  if(!tdrag){if(dy>6&&r.scrollTop<=0){tdrag=true;ty=e.touches[0].clientY;tt0=Date.now();r.style.transition='none'}else{if(Math.abs(dy)>6)ty=null;return}}
+  e.preventDefault();r.style.transform='translateY('+Math.max(0,tbase+e.touches[0].clientY-ty)+'px)'},{passive:false});
+ const tend=e=>{if(ty==null||!tdrag){ty=null;return}const dy=e.changedTouches[0].clientY-ty;ty=null;tdrag=false;
+  const H=r.offsetHeight,fast=dy/(Date.now()-tt0)>0.5;setSheet(dy>H*0.6?0:(fast||dy>H*0.2)?1:2)};
+ r.addEventListener('touchend',tend);r.addEventListener('touchcancel',tend);
 })();
 const fopen=o=>{document.body.classList.toggle('fopen',o);if(o)$('ctl').scrollTop=0};
 $('mFil').addEventListener('click',()=>fopen(true));$('mFilX').addEventListener('click',()=>fopen(false));$('mShow').addEventListener('click',()=>{fopen(false);setSheet(1)});
