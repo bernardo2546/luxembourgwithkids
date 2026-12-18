@@ -563,13 +563,24 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .res .sum{position:sticky;top:30px;z-index:3;background:var(--bg);margin:0 -12px;padding:0 12px 8px}
  .res.full .sum{box-shadow:0 8px 12px -10px rgba(30,70,40,.35)}
 }
+
+/* Who am I (restored 18 Dec): photo button in the header, link in the footer, popover card */
+.abtn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--card);color:var(--ink);border-radius:999px;min-height:42px;padding:0 14px 0 6px;font:800 14px/1 inherit;cursor:pointer;box-shadow:var(--shadow);flex:none}
+.abtn img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--coral)}
+.ablink{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+#about{margin:auto;border:0;border-radius:24px;padding:0;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--card);color:var(--ink)}
+#about::backdrop{background:rgba(0,0,0,.3)}
+.about{padding:24px;position:relative}.about h3{margin:6px 0 10px;font-size:22px;font-weight:900}.about p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.about .x{position:absolute;top:12px;right:12px;border:0;background:var(--soft);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+@media(max-width:760px){.top .abtn{display:grid;place-items:center;width:40px;min-height:40px;height:40px;padding:0;margin-left:4px;box-shadow:none;background:none}.top .abtn span{display:none}.top .abtn img{width:36px;height:36px}.wxchip .wd~.wd{display:none}}
+@media(max-width:380px){.wxchip .wd{display:none}}@media(max-width:340px){.top .abtn{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header class="top">
   <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f2604f"/><path d="M27.5 6.2c-1-1.4-3.2-1-3.2.8 0 1.5 1.8 2.6 3.2 3.6 1.4-1 3.2-2.1 3.2-3.6 0-1.8-2.2-2.2-3.2-.8z" fill="#ffc54d"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12.5 15v8.5M12.5 23.5l-2.6 6M12.5 23.5l2.6 6M12.5 16.5l-3.5 5M12.5 16.5l5.5 4.2h2.5l3.5-2"/><path d="M23.5 19.5v5M23.5 24.5l-1.8 4.6M23.5 24.5l1.8 4.6M23.5 20l2.6 3.5"/></g><circle cx="12.5" cy="10.6" r="3" fill="#fff"/><circle cx="23.5" cy="15.8" r="2.4" fill="#fff"/></svg><span class="lt">Luxembourg with kids</span></a>
-  <button type="button" class="mfil" id="mFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="filters"></span></button><select id="langSel" class="lsel" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="lb">LB</option><option value="zh">中文</option></select>
+  <button type="button" class="mfil" id="mFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="filters"></span></button><button type="button" class="abtn" popovertarget="about"><img src="img/bernardo.jpg" alt="" width="28" height="28"><span data-t="abT"></span></button><select id="langSel" class="lsel" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="lb">LB</option><option value="zh">中文</option></select>
   <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LB</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
  </header>
 
@@ -613,8 +624,12 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
    <div class="cards" id="cards"></div>
   </section>
  </main>
- <footer><nav class="browse" aria-label="Browse all activities"><a href="en/" hreflang="en">Things to do with kids in Luxembourg</a> · <a href="fr/" hreflang="fr">Sorties en famille au Luxembourg</a> · <a href="de/" hreflang="de">Ausflüge mit Kindern in Luxemburg</a> · <a href="lb/" hreflang="lb">Mat Kanner zu Lëtzebuerg</a></nav><noscript><p>The map needs JavaScript. You can browse every activity as a list instead: <a href="en/">English</a>, <a href="fr/">Français</a>, <a href="de/">Deutsch</a>, <a href="lb/">Lëtzebuergesch</a>.</p></noscript><span data-t="foot"></span> <a href="legal.html#imprint" data-t="imprint"></a> · <a href="legal.html#privacy" data-t="privacy"></a></footer>
+ <footer><nav class="browse" aria-label="Browse all activities"><a href="en/" hreflang="en">Things to do with kids in Luxembourg</a> · <a href="fr/" hreflang="fr">Sorties en famille au Luxembourg</a> · <a href="de/" hreflang="de">Ausflüge mit Kindern in Luxemburg</a> · <a href="lb/" hreflang="lb">Mat Kanner zu Lëtzebuerg</a></nav><noscript><p>The map needs JavaScript. You can browse every activity as a list instead: <a href="en/">English</a>, <a href="fr/">Français</a>, <a href="de/">Deutsch</a>, <a href="lb/">Lëtzebuergesch</a>.</p></noscript><span data-t="foot"></span> <button type="button" class="ablink" popovertarget="about" data-t="abT"></button> · <a href="legal.html#imprint" data-t="imprint"></a> · <a href="legal.html#privacy" data-t="privacy"></a></footer>
 </div>
+ <div id="about" popover><div class="about"><button type="button" class="x" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
+ <img class="abimg" src="img/bernardo.jpg" alt="Bernardo" width="96" height="96">
+ <h3 data-t="abT"></h3><p><b data-t="abH"></b></p><p data-t="ab1"></p><p data-t="ab2"></p><p data-t="ab3"></p>
+ </div></div>
 <script src="lib/maplibre-gl.js?v=__V__"></script>
 <script src="lib/pmtiles.js?v=__V__"></script>
 <script>

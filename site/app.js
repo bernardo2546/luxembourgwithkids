@@ -688,9 +688,10 @@ const PANEL=document.createElement('div');PANEL.className='lwpanel';
 const HOMES=['.top','.hero','.ctl','.res'].map(q=>{const el=document.querySelector(q),mk=document.createComment(q);el.before(mk);return[el,mk]});
 const LANG=$('lang'),LANGMK=document.createComment('lang');LANG.before(LANGMK);
 const LSEL=$('langSel'),LSELMK=document.createComment('lsel');LSEL.before(LSELMK);
-const FTR=document.createElement('div');FTR.className='ftr';  // desktop: language dropdown, top right of the page
-function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);LSELMK.after(LSEL);FTR.remove();PANEL.remove()}
- else{document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FTR.append(LSEL);document.body.appendChild(FTR);LANG.classList.add('flang')}
+const ABTN=document.querySelector('.top .abtn'),ABMK=document.createComment('abtn');ABTN.before(ABMK);  // Who am I photo button
+const FTR=document.createElement('div');FTR.className='ftr';  // desktop: Who am I + language dropdown, top right of the page
+function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);LSELMK.after(LSEL);ABMK.after(ABTN);FTR.remove();PANEL.remove()}
+ else{document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FTR.append(ABTN,LSEL);document.body.appendChild(FTR);LANG.classList.add('flang')}
  LANG.classList.toggle('flang',!MOB.matches)}
 const QK=document.createElement('div');QK.className='qk';QK.innerHTML='<label class="qkw"><span id="qkW"></span> <i>▾</i><select id="qkWs" aria-label="When"></select></label><button type="button" data-f="age"><span id="qkA"></span> <i>▾</i></button><button type="button" data-f="max"><span id="qkT"></span> <i>▾</i></button>';
 document.body.appendChild(QK);
