@@ -518,13 +518,19 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .lwpanel .f-when{grid-area:auto}.lwpanel .f-age{grid-area:auto}.lwpanel .f-trip{grid-column:auto;grid-row:auto}
  .lwpanel .f-when>label{display:flex}
  .lwpanel .ctl{align-items:start}.lwpanel .f-when{order:-1}.lwpanel .ctl>.f-age>input,.lwpanel .ctl>.f-trip .trip{margin-top:6px}
- .lwpanel .f-io{order:1}.lwpanel .f-mode{order:2}.lwpanel .f-tod{order:3}.lwpanel .napf{order:4}.lwpanel .more .catrow{order:5}
+ /* 18 Dec: time of day, inside/out and car/bus are always shown (row 2); More filters holds categories and nap */
+ .lwpanel .f-tod{order:1;grid-area:auto}.lwpanel .f-io{order:2;grid-area:auto}.lwpanel .f-mode{order:3}.lwpanel .vrow{order:4}.lwpanel .more{order:5}
+ .lwpanel .napf{order:4}.lwpanel .more .catrow{order:5}
  .lwpanel .more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;align-items:end;padding-top:4px}
  .lwpanel .more[hidden]{display:none}
  .lwpanel .more>.f{display:flex;flex-direction:column;gap:4px}
  .lwpanel .more .t{font-size:12px}
- .lwpanel .more #io,.lwpanel .more #mode{height:34px;width:100%}.lwpanel .more #io button,.lwpanel .more #mode button{flex:1;min-height:28px;font-size:12px;padding:0 6px;white-space:nowrap}
- .lwpanel .more .tr{height:22px;margin:6px 0}.lwpanel .more .tr input{height:22px}.lwpanel .more .tr .rail{top:9px}
+ .lwpanel .ctl>.f-tod,.lwpanel .ctl>.f-io,.lwpanel .ctl>.f-mode{display:flex;flex-direction:column;gap:2px}
+ .lwpanel #io,.lwpanel #mode{height:34px;width:100%;margin-top:4px}.lwpanel #io button,.lwpanel #mode button{flex:1;min-height:28px;font-size:12px;padding:0 6px;white-space:nowrap}
+ .lwpanel .ctl>.f-tod .tr{height:22px;margin:10px 0 0}
+ /* sliders on one line: age and trip tracks start at the same height */
+ .lwpanel .ctl>.f-trip .trip{height:22px}.lwpanel #age{margin-top:6px}
+ .lwpanel .ctl>.f>[data-t=io]{display:flex}
  .lwpanel .more .catrow{grid-column:1/-1}
  .lwpanel .wd{display:none}.lwpanel .wt{padding-right:6px}
  .ftr .lsel{display:block;height:44px;border:0;border-radius:999px;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.15);font:900 14px/1 inherit;color:var(--ink);padding:0 10px 0 14px;cursor:pointer}
@@ -578,11 +584,11 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
   <div class="f f-age"><label for="age"><span data-t="age"></span> <b id="ageV" class="ev" role="button" tabindex="0"></b><span class="ed" id="ageE" hidden><input type="number" id="ageN" min="0" max="144" inputmode="numeric" aria-label="Exact age"><select id="ageU" aria-label="Unit"><option value="m"></option><option value="y"></option></select></span></label><input type="range" id="age" min="0" max="144" step="1" value="12"></div>
   <div class="f f-trip"><label for="max"><span data-t="trip"></span> <b id="maxV" class="ev" role="button" tabindex="0"></b><span class="ed" id="maxE" hidden><input type="number" id="maxN" min="10" max="75" inputmode="numeric" aria-label="Exact minutes"> <span id="maxU"></span></span></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="20"></div></div>
   <div class="f s f-when"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="tm" data-t="tomorrow"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option><option value="cu" data-t="custom"></option></select><span class="cdates" id="cdates" hidden><input type="date" id="cdA"><span aria-hidden="true">–</span><input type="date" id="cdB"></span></div>
+  <div class="f f-tod"><span class="t"><span data-t="tod"></span> <b id="trV"></b></span><div class="tr"><div class="rail"><b id="trFill"></b></div><input type="range" id="trA" min="0" max="24" step="0.5" value="0" aria-label="From"><input type="range" id="trB" min="0" max="24" step="0.5" value="24" aria-label="Until"></div></div>
+  <div class="f s f-io"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
+  <div class="f s f-mode"><span class="t" data-t="by"></span><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div>
   <div class="vrow"><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="more"></button><span class="vsp"></span><button type="button" class="vb" id="vReset" hidden></button></div>
   <div class="more" id="more" hidden>
-  <div class="f s f-io"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
-  <div class="f f-tod"><span class="t"><span data-t="tod"></span> <b id="trV"></b></span><div class="tr"><div class="rail"><b id="trFill"></b></div><input type="range" id="trA" min="0" max="24" step="0.5" value="0" aria-label="From"><input type="range" id="trB" min="0" max="24" step="0.5" value="24" aria-label="Until"></div></div>
-  <div class="f s f-mode"><span class="t" data-t="by"></span><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div>
   <div class="catrow"><span class="t" id="catsL"></span><div class="cats" id="cats"></div></div>
   <div class="f s napf"><span class="t" data-t="napT"></span><div class="nap"><input type="checkbox" id="napOn" aria-label="Skip nap time"><select id="napA" aria-label="Nap starts"></select><span>–</span><select id="napB" aria-label="Nap ends"></select></div></div>
   </div>
