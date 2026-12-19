@@ -652,7 +652,8 @@ let lwkLg='en';try{lwkLg=JSON.parse(localStorage.getItem('lwk4')||'{}').lang||'e
 Promise.all(['listings','logos','photos'].concat(['fr','de','lb','zh','pt'].includes(lwkLg)?['i18n/'+lwkLg]:[]).map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
  .then(([d,l,p,tr])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};if(tr){window.LWK_I18N={};window.LWK_I18N[lwkLg]=tr};window.LWK_UPDATED='__UPD__';const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
 </script>
-<!-- Cookieless visitor counts (GoatCounter) -->
+<!-- Cookieless visitor counts (GoatCounter + Umami) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="4ceccd8c-327b-4453-84e9-713bbf9d0961"></script>
 <script data-goatcounter="https://random2134521.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
