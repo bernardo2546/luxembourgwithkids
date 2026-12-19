@@ -241,7 +241,7 @@ footer .browse{margin-bottom:8px;line-height:1.9}
 .lsel{display:none}
 .mloc{position:absolute;top:84px;right:10px;z-index:2;width:30px;height:30px;border-radius:6px;border:0;background:var(--card);box-shadow:0 0 0 2px rgba(0,0,0,.1);display:grid;place-items:center;cursor:pointer;padding:0}
 .mloc svg{width:18px;height:18px}.mloc.busy svg{animation:lpulse 1s ease-in-out infinite}@keyframes lpulse{50%{opacity:.3}}
-.mloc.on{background:#1a73e8}.mloc.on path{fill:#fff;stroke:#fff}
+.mloc.on{background:#1a73e8}.mloc.on g{stroke:#fff}.mloc.on .dot{fill:#fff}
 .me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);position:relative;pointer-events:none}
 .me::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:rgba(26,115,232,.25);animation:mepulse 2s ease-out infinite}@keyframes mepulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
 @media(prefers-reduced-motion:reduce){.me::before,.mloc.busy svg{animation:none}}
@@ -645,8 +645,8 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
   <section class="side" aria-label="Map">
    <div class="mapwrap">
     <div id="map" role="region" aria-label="Map of Luxembourg with places you can reach"></div>
-    <div class="mtools"><form class="addr" id="addrF" role="search"><input id="addr" type="search" autocomplete="off" aria-label="Address" aria-controls="addrL"><button type="button" class="aloc" id="aLoc" aria-label="Use my location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.8 10.6c-.8.3-.7 1.5.1 1.7l6.6 1.2 1.2 6.6c.2.8 1.4.9 1.7.1z" fill="#1a73e8" stroke="#1a73e8" stroke-width="1.2" stroke-linejoin="round"/></svg></button><ul class="addrL" id="addrL" role="listbox" hidden></ul></form><button type="button" id="grp" class="grp" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="10" r="5"/><circle cx="16" cy="14" r="4"/></svg><span></span></button></div>
-    <button type="button" class="mloc" id="mLoc" aria-label="Use my location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.8 10.6c-.8.3-.7 1.5.1 1.7l6.6 1.2 1.2 6.6c.2.8 1.4.9 1.7.1z" fill="#1a73e8" stroke="#1a73e8" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
+    <div class="mtools"><form class="addr" id="addrF" role="search"><input id="addr" type="search" autocomplete="off" aria-label="Address" aria-controls="addrL"><button type="button" class="aloc" id="aLoc" aria-label="Use my location"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g><circle class="dot" cx="12" cy="12" r="3" fill="#1a73e8"/></svg></button><ul class="addrL" id="addrL" role="listbox" hidden></ul></form><button type="button" id="grp" class="grp" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="10" r="5"/><circle cx="16" cy="14" r="4"/></svg><span></span></button></div>
+    <button type="button" class="mloc" id="mLoc" aria-label="Use my location"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g><circle class="dot" cx="12" cy="12" r="3" fill="#1a73e8"/></svg></button>
     <div class="hint" id="hint"></div>
     <div class="load" id="load"><span data-t="loading"></span><i><b id="bar"></b></i></div>
    </div>
