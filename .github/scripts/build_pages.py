@@ -6,7 +6,7 @@ plain HTML pages in English, French, German, Luxembourgish and Portuguese (as sp
 
   <lang>/                      hub: things to do with kids in Luxembourg
   <lang>/<category>/           one page per kind of activity
-  <lang>/<list>/               this weekend, rainy day, free, babies and toddlers, outdoors
+  <lang>/<list>/               this weekend, rainy day, free, babies and toddlers, older kids, outdoors
   <lang>/town/<town>/          one page per town with at least 3 listings
   <lang>/a/<activity>/         one page per place or upcoming event, with schema.org JSON-LD
 
@@ -121,10 +121,13 @@ LISTS = {  # id -> slug and name per language
           'de': ('kostenlos', 'Kostenlos mit Kindern unterwegs'), 'lb': ('gratis', 'Gratis mat Kanner ënnerwee'), 'pt': ('gratis', 'Atividades gratuitas com crianças')},
  'babies': {'en': ('babies-toddlers', 'Activities for babies and toddlers'), 'fr': ('bebes-tout-petits', 'Activités pour bébés et tout-petits'),
             'de': ('babys-kleinkinder', 'Aktivitäten für Babys und Kleinkinder'), 'lb': ('bebeeen-kleng-kanner', 'Aktivitéite fir Bëbeeën a kleng Kanner'), 'pt': ('bebes-criancas-pequenas', 'Atividades para bebés e crianças pequenas')},
+ 'older': {'en': ('older-kids', 'Things to do with older kids (6 to 12)'), 'fr': ('grands-enfants', 'Sorties pour les plus grands (6 à 12 ans)'),
+           'de': ('aeltere-kinder', 'Ausflüge mit älteren Kindern (6 bis 12)'), 'lb': ('mei-grouss-kanner', 'Fir méi grouss Kanner (6 bis 12 Joer)'), 'pt': ('criancas-mais-velhas', 'Atividades para crianças mais velhas (6 a 12 anos)')},
  'outdoors': {'en': ('outdoors', 'Outdoor ideas with kids'), 'fr': ('plein-air', 'Idées en plein air avec les enfants'),
               'de': ('draussen', 'Draußen mit Kindern'), 'lb': ('dobaussen', 'Dobaussen mat Kanner'), 'pt': ('ao-ar-livre', 'Ideias ao ar livre com crianças')},
 }
-LIST_ORDER = ['weekend', 'rainy', 'free', 'babies', 'outdoors']
+LIST_ORDER = ['weekend', 'rainy', 'free', 'babies', 'older', 'outdoors']
+OLDER_SUBS = {'bowling', 'laser game', 'minigolf', 'escape room', 'skatepark', 'karting', 'arcade games', 'climbing', 'trampoline park', 'ice rink', 'immersive games'}
 LUXCITY = {'en': 'Luxembourg City', 'fr': 'Luxembourg-Ville', 'de': 'Luxemburg-Stadt', 'lb': 'Stad Lëtzebuerg', 'pt': 'Cidade do Luxemburgo'}
 COUNTRY = {'DE': {'en': 'Germany', 'fr': 'Allemagne', 'de': 'Deutschland', 'lb': 'Däitschland', 'pt': 'Alemanha'},
            'BE': {'en': 'Belgium', 'fr': 'Belgique', 'de': 'Belgien', 'lb': 'Belsch', 'pt': 'Bélgica'},
@@ -144,7 +147,7 @@ MOL = {'en': 'January February March April May June July August September Octobe
        'pt': 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'}
 
 S = {
- 'en': dict(brand='Luxembourg with kids', home='Things to do with kids', hubT='Things to do with kids in Luxembourg',
+ 'en': dict(q6='What can older kids (6 to 12) do in Luxembourg?', a6='{n} places and events suit children aged 6 and over, for example {ex}. Bowling, minigolf, laser game, escape rooms, climbing walls and ice rinks are all on the list.', withKids='with kids in Luxembourg', olderL='Bowling, laser game, minigolf, escape rooms, climbing and skateparks, plus workshops, shows and events for children aged 6 and over in the next 30 days.', brand='Luxembourg with kids', home='Things to do with kids', hubT='Things to do with kids in Luxembourg',
    hubD='Family outings in Luxembourg for babies, toddlers and children: {p} places and {e} events in the next 30 days, from playgroups and swimming pools to museums, farms and Christmas markets. Updated {d}.',
    hubL='{p} places to go and {e} family events in the next 30 days, from playgroups and baby swimming to museums, farms and Christmas markets. Every listing links to its official page.',
    openMap='Open the map', onMap='Show on the map with travel time from home', upd='Updated {d}', updL='Listings updated {d}',
@@ -167,7 +170,7 @@ S = {
    q3='What is free for kids in Luxembourg?', a3='{n} free places and events are listed in the next 30 days, for example {ex}. Some need registration.',
    q4='What can I do with a baby or toddler in Luxembourg?', a4='{n} playgroups, baby classes and parent meetups are listed in the next 30 days, for example {ex}. Most parks, pools and museums welcome babies too.',
    q5='How up to date are these listings?', a5='The pages are rebuilt every day and past events drop off automatically. Listings were last updated on {d}. Always check the official page before you go.'),
- 'fr': dict(brand='Luxembourg with kids', home='Sorties en famille', hubT='Que faire avec des enfants au Luxembourg',
+ 'fr': dict(q6='Que faire avec des enfants plus grands (6 à 12 ans) au Luxembourg ?', a6='{n} lieux et événements conviennent aux enfants de 6 ans et plus, par exemple {ex}. Bowling, minigolf, laser game, escape games, murs d’escalade et patinoires figurent dans la liste.', withKids='avec enfants au Luxembourg', olderL='Bowling, laser game, minigolf, escape games, escalade et skateparks, ainsi que des ateliers, spectacles et événements pour les enfants de 6 ans et plus dans les 30 prochains jours.', brand='Luxembourg with kids', home='Sorties en famille', hubT='Que faire avec des enfants au Luxembourg',
    hubD='Sorties en famille au Luxembourg pour bébés, tout-petits et enfants : {p} lieux et {e} événements dans les 30 prochains jours, des groupes de jeu et piscines aux musées, fermes et marchés de Noël. Mis à jour le {d}.',
    hubL='{p} lieux à visiter et {e} événements en famille dans les 30 prochains jours, des groupes de jeu et bébés nageurs aux musées, fermes et marchés de Noël. Chaque fiche renvoie à sa page officielle.',
    openMap='Ouvrir la carte', onMap='Voir sur la carte avec le temps de trajet', upd='Mis à jour le {d}', updL='Fiches mises à jour le {d}',
@@ -190,7 +193,7 @@ S = {
    q3='Que faire gratuitement avec des enfants au Luxembourg ?', a3='{n} lieux et événements gratuits sont annoncés dans les 30 prochains jours, par exemple {ex}. Certains demandent une inscription.',
    q4='Que faire avec un bébé ou un tout-petit au Luxembourg ?', a4='{n} groupes de jeu, cours bébé et rencontres de parents sont annoncés dans les 30 prochains jours, par exemple {ex}. La plupart des parcs, piscines et musées accueillent aussi les bébés.',
    q5='Ces informations sont-elles à jour ?', a5='Les pages sont régénérées chaque jour et les événements passés disparaissent automatiquement. Dernière mise à jour des fiches : {d}. Vérifiez toujours la page officielle avant de partir.'),
- 'de': dict(brand='Luxembourg with kids', home='Ausflüge mit Kindern', hubT='Was mit Kindern in Luxemburg unternehmen',
+ 'de': dict(q6='Was können ältere Kinder (6 bis 12) in Luxemburg unternehmen?', a6='{n} Orte und Veranstaltungen passen für Kinder ab 6 Jahren, zum Beispiel {ex}. Bowling, Minigolf, Lasertag, Escape Rooms, Kletterwände und Eisbahnen sind dabei.', withKids='mit Kindern in Luxemburg', olderL='Bowling, Lasertag, Minigolf, Escape Rooms, Klettern und Skateparks, dazu Workshops, Shows und Veranstaltungen für Kinder ab 6 Jahren in den nächsten 30 Tagen.', brand='Luxembourg with kids', home='Ausflüge mit Kindern', hubT='Was mit Kindern in Luxemburg unternehmen',
    hubD='Familienausflüge in Luxemburg für Babys, Kleinkinder und Kinder: {p} Orte und {e} Veranstaltungen in den nächsten 30 Tagen, von Spielgruppen und Schwimmbädern bis zu Museen, Bauernhöfen und Weihnachtsmärkten. Aktualisiert am {d}.',
    hubL='{p} Ausflugsziele und {e} Familienveranstaltungen in den nächsten 30 Tagen, von Spielgruppen und Babyschwimmen bis zu Museen, Bauernhöfen und Weihnachtsmärkten. Jeder Eintrag verlinkt die offizielle Seite.',
    openMap='Karte öffnen', onMap='Auf der Karte zeigen, mit Fahrzeit ab Zuhause', upd='Aktualisiert am {d}', updL='Einträge aktualisiert am {d}',
@@ -213,7 +216,7 @@ S = {
    q3='Was ist für Kinder in Luxemburg kostenlos?', a3='{n} kostenlose Orte und Veranstaltungen sind in den nächsten 30 Tagen eingetragen, zum Beispiel {ex}. Manche brauchen eine Anmeldung.',
    q4='Was kann man mit Baby oder Kleinkind in Luxemburg machen?', a4='{n} Spielgruppen, Babykurse und Elterntreffs sind in den nächsten 30 Tagen eingetragen, zum Beispiel {ex}. Die meisten Parks, Schwimmbäder und Museen sind auch für Babys offen.',
    q5='Wie aktuell sind die Einträge?', a5='Die Seiten werden täglich neu erstellt, vergangene Veranstaltungen fallen automatisch weg. Letzte Aktualisierung der Einträge: {d}. Bitte vor dem Besuch immer die offizielle Seite prüfen.'),
- 'lb': dict(brand='Luxembourg with kids', home='Mat Kanner ënnerwee', hubT='Wat mat Kanner zu Lëtzebuerg maachen',
+ 'lb': dict(q6='Wat kënne méi grouss Kanner (6 bis 12) zu Lëtzebuerg maachen?', a6='{n} Plazen an Evenementer passe fir Kanner vu 6 Joer un, zum Beispill {ex}. Bowling, Minigolf, Laser Game, Escape Rooms, Klammmaueren an Äisbunne sinn op der Lëscht.', withKids='mat Kanner zu Lëtzebuerg', olderL='Bowling, Laser Game, Minigolf, Escape Rooms, Klammen a Skateparken, an och Atelieren, Spectacler an Evenementer fir Kanner vu 6 Joer un an den nächsten 30 Deeg.', brand='Luxembourg with kids', home='Mat Kanner ënnerwee', hubT='Wat mat Kanner zu Lëtzebuerg maachen',
    hubD='Ausflich mat der Famill zu Lëtzebuerg fir Bëbeeën, kleng Kanner a Kanner: {p} Plazen an {e} Evenementer an den nächsten 30 Deeg, vu Spillgruppen a Schwämmen bis Muséeën, Bauerenhäff a Chrëschtmäert. Aktualiséiert den {d}.',
    hubL='{p} Plazen an {e} Familljenevenementer an den nächsten 30 Deeg, vu Spillgruppen a Bëbeeschwammen bis Muséeën, Bauerenhäff a Chrëschtmäert. All Agank verlinkt op seng offiziell Säit.',
    openMap='Kaart opmaachen', onMap='Op der Kaart weisen, mat der Reeszäit vun doheem', upd='Aktualiséiert den {d}', updL='Agäng aktualiséiert den {d}',
@@ -236,7 +239,7 @@ S = {
    q3='Wat ass fir Kanner zu Lëtzebuerg gratis?', a3='{n} gratis Plazen an Evenementer sinn an den nächsten 30 Deeg agedroen, zum Beispill {ex}. Verschiddener brauchen eng Umeldung.',
    q4='Wat kann ee mat engem Bëbee oder klenge Kand zu Lëtzebuerg maachen?', a4='{n} Spillgruppen, Bëbeecoursen an Elterentreffen sinn an den nächsten 30 Deeg agedroen, zum Beispill {ex}. Déi meescht Parken, Schwämmen a Muséeë sinn och fir Bëbeeën.',
    q5='Wéi aktuell sinn dës Agäng?', a5='D’Säite ginn all Dag nei gemaach, an eriwwer Evenementer falen automatesch ewech. Lescht Aktualiséierung vun den Agäng: {d}. Kuckt ëmmer op déi offiziell Säit, ier Dir lass gitt.'),
- 'pt': dict(brand='Luxembourg with kids', home='Passeios com crianças', hubT='O que fazer com crianças no Luxemburgo',
+ 'pt': dict(q6='O que podem fazer crianças mais velhas (6 a 12 anos) no Luxemburgo?', a6='{n} locais e eventos são indicados para crianças a partir dos 6 anos, por exemplo {ex}. Bowling, minigolfe, laser game, escape rooms, paredes de escalada e pistas de gelo estão na lista.', withKids='com crianças no Luxemburgo', olderL='Bowling, laser game, minigolfe, escape rooms, escalada e skateparks, além de oficinas, espetáculos e eventos para crianças a partir dos 6 anos nos próximos 30 dias.', brand='Luxembourg with kids', home='Passeios com crianças', hubT='O que fazer com crianças no Luxemburgo',
    hubD='Passeios em família no Luxemburgo para bebés, crianças pequenas e crianças: {p} locais e {e} eventos nos próximos 30 dias, de grupos de brincadeira e piscinas a museus, quintas e mercados de Natal. Atualizado a {d}.',
    hubL='{p} locais a visitar e {e} eventos para famílias nos próximos 30 dias, de grupos de brincadeira e natação para bebés a museus, quintas e mercados de Natal. Cada atividade tem ligação para a sua página oficial.',
    openMap='Abrir o mapa', onMap='Ver no mapa com o tempo de viagem a partir de casa', upd='Atualizado a {d}', updL='Atividades atualizadas a {d}',
@@ -439,13 +442,21 @@ def ex_names(xs, lang, n=3):
         if k in seen_t:
             continue
         seen_t.add(k)
-        out.append(f"{k} ({town_name(x['_town'], lang)})")
+        tn = town_name(x['_town'], lang)
+        out.append(k if tn.lower() in k.lower() or x['_town'].lower() in k.lower() else f'{k} ({tn})')
         if len(out) == n:
             break
-    return ', '.join(out)
+    return ('; ' if any(',' in o for o in out) else ', ').join(out)
 
 # ---------------------------------------------------------------- page shell
-def page(lang, path, title, desc, body, alts, ld=None, crumbs=None):
+def clip(t, n=158):
+    t = re.sub(r'\s+', ' ', t).strip()
+    if len(t) <= n:
+        return t
+    t = t[:n - 1]
+    return (t[:t.rfind(' ')] if ' ' in t[n // 2:] else t).rstrip(' ,;:.–-') + '…'
+OG_LOCALE = {'en': 'en_GB', 'fr': 'fr_LU', 'de': 'de_LU', 'lb': 'lb_LU', 'pt': 'pt_PT'}
+def page(lang, path, title, desc, body, alts, ld=None, crumbs=None, image=None, doc_title=None):
     """alts: {lang: path} of this page in each language (for hreflang and the language switcher)."""
     s = S[lang]
     canon = BASE + path
@@ -469,12 +480,13 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · {esc(s['brand'])}</title>
-<meta name="description" content="{esc(desc[:300])}">
+<title>{esc(doc_title or (title + ' · ' + s['brand'] if len(title) <= 46 else title))}</title>
+<meta name="description" content="{esc(clip(desc))}">
 <link rel="canonical" href="{canon}">{hl}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['brand'])}"><meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc[:300])}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}icons/icon-512.png">
-<meta property="og:locale" content="{ {'en': 'en_GB', 'fr': 'fr_LU', 'de': 'de_LU', 'lb': 'lb_LU', 'pt': 'pt_PT'}[lang] }">
+<meta property="og:description" content="{esc(clip(desc, 200))}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{esc(image or BASE + 'img/og.png')}">
+<meta property="og:locale" content="{OG_LOCALE[lang]}">{''.join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in alts if l != lang)}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff8f0">
 <meta name="color-scheme" content="only light">
 <link rel="icon" type="image/png" sizes="192x192" href="{rel(path, 'icons/icon-192.png')}">
@@ -541,6 +553,9 @@ def list_items(k):
     if k == 'babies':
         f = lambda x: x['a'][0] <= 24 and x['a'][1] <= 72
         return ev_sort([x for x in EVENTS if f(x) and within(x, TODAY, H30)]), pl_sort([x for x in PLACES if f(x)]), None
+    if k == 'older':
+        f = lambda x: x['a'][0] >= 72 or (x.get('sub') or '') in OLDER_SUBS
+        return ev_sort([x for x in EVENTS if f(x) and within(x, TODAY, H30)]), pl_sort([x for x in PLACES if f(x)]), None
     if k == 'outdoors':
         return ev_sort([x for x in EVENTS if x['io'] == 'out' and within(x, TODAY, H30)]), pl_sort([x for x in PLACES if x['io'] == 'out']), None
 LISTX = {k: list_items(k) for k in LIST_ORDER}
@@ -576,6 +591,7 @@ for lang in LANGS:
            (s['q2'], s['a2'].format(ex=ex_names(play_in, lang, 4), sw=len(BYCAT['swim']), mu=len([x for x in PLACES if x['cat'] == 'museum']))),
            (s['q3'], s['a3'].format(n=len(fr_ev) + len(fr_pl), ex=ex_names(fr_pl + fr_ev, lang))),
            (s['q4'], s['a4'].format(n=len(par), ex=ex_names(par, lang))),
+           (s['q6'], s['a6'].format(n=len(LISTX['older'][0]) + len(LISTX['older'][1]), ex=ex_names(LISTX['older'][1], lang, 4))),
            (s['q5'], s['a5'].format(d=dlong))]
     body += f'<h2>{esc(s["faq"])}</h2><div class="faq">' + ''.join(f'<details open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq) + '</div>'
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': s['brand'], 'url': BASE, 'inLanguage': HTML_LANG[lang]},
@@ -604,7 +620,7 @@ for lang in LANGS:
         name = LISTS[k][lang][1]
         evs, pls, frm = LISTX[k]
         lead = {'weekend': (s['wkLsun'] if len(WK) == 1 else s['wkL']).format(r=wk_range(lang)), 'rainy': s['rainyL'], 'free': s['freeL'],
-                'babies': s['babiesL'], 'outdoors': s['outL']}[k]
+                'babies': s['babiesL'], 'older': s['olderL'], 'outdoors': s['outL']}[k]
         body = hero(lang, path, name, lead)
         body += f'<h2>{esc(s["evs"])} ({len(evs)})</h2>' + (cards(path, evs, lang, frm) if evs else f'<p>{esc(s["noEv"])}</p>')
         if pls:
@@ -731,7 +747,11 @@ for x in LIVE:
         md = s['actD'].format(t=title, town=tn, when=when_txt(x, lang), price=L(lang, x.get('price') or ''), age=age_txt(x['a'], lang))
         if desc:
             md += ' ' + desc
-        write(path, page(lang, path, title, md, body, alts, ld, [(s['home'], p_hub(lang)), (cname, p_cat(lang, x['cat']))] if x['cat'] in CAT else [(s['home'], p_hub(lang))]))
+        place_t = title if tn.lower() in title.lower() or not tn else f'{title}, {tn}'
+        dtitle = f'{place_t} · {s["withKids"]}'
+        if len(dtitle) > 65:  # keep the town; search results cut titles at about 60 characters
+            dtitle = place_t if len(place_t) <= 65 else (clip(title, 63 - len(tn)) + ', ' + tn if place_t != title else clip(title, 65))
+        write(path, page(lang, path, title, md, body, alts, ld, image=img_abs(th) if th else None, doc_title=dtitle, crumbs=[(s['home'], p_hub(lang)), (cname, p_cat(lang, x['cat']))] if x['cat'] in CAT else [(s['home'], p_hub(lang))]))
     PAGES.append((p_act('en', x), alts, 'weekly'))
 
 # ---------------------------------------------------------------- sitemap, llms.txt
