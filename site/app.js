@@ -114,7 +114,7 @@ zh:{fxFree:'免费',fxIn:'室内',fxSoon:'即将开始',fxNear:'10分钟内',fxE
  legend:{parents:'亲子游戏小组与课程',play:'室内游乐场',out:'户外与动物',culture:'文化与活动',active:'游泳与运动',shopping:'购物中心'},more:'更多筛选',tod:'时段',anyT:'全天',drag:'提示：拖动家的图标，或输入您的地址',addr:'您的地址',notF:'未找到地址',cats:'类别',selAll:'全选',selNone:'全不选',untilD:'至 ',nDates:n=>n+' 个日期，至 ',allc:'全部',ofc:(n,m)=>n+'/'+m,dgB:'WhatsApp 每周摘要，即将推出',srcLink:'来源与方法',
  foot:'活动信息来自公开活动日程和场所官方网站，出发前请务必查看活动页面。驾车时间按道路网络计算（依据限速，不含拥堵）；公共交通时间为粗略估算。简介、时间和价格均已翻译；场所、活动和主办方名称保留原文。地图数据 © OpenStreetMap 贡献者及 Overture Maps Foundation。'}};
 
-const st={from:0,home:null,age:12,mode:'car',io:'auto',max:20,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[9,24],trAuto:true,sort:'time',fx:[]};  // trAuto: on Today the time window starts now
+const st={from:0,home:null,age:12,mode:'car',io:'auto',max:20,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[9,24],trAuto:true,sort:'dist',fx:[]};  // trAuto: on Today the time window starts now
 const DEF=Object.assign(JSON.parse(JSON.stringify(st)),{pg:false});  // the default view, for "Reset to default"
 const VIEWK=['from','home','age','mode','io','max','when','cd','nap','off','tr','trAuto','pg','sort','fx'];  // what "Save my view" keeps (not language or pin grouping)
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
@@ -123,7 +123,8 @@ if(!st.v){if(st.max===25)st.max=30;st.v=2}
 if(st.v<3){st.nap.on=false;st.v=3}
 if(st.v<4){if(st.max===30)st.max=20;st.v=4}
 if(st.v<5){st.off=[];st.tr=[9,24];st.trAuto=true;st.v=5}  // 15 Dec night (user feedback): every category on, day window 9:00-21:00 (Today starts now)  // 15 Dec evening: default trip went from 30 to 20 min (a saved view keeps its own value)  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
-if(st.v<6){if(st.tr[1]===21)st.tr=[st.tr[0],24];st.v=6}  // 18 Dec (Bernardo): time window ends at midnight by default
+if(st.v<6){if(st.tr[1]===21)st.tr=[st.tr[0],24];st.v=6}
+if(st.v<7){st.sort='dist';st.v=7}  // 19 Dec (Bernardo): nearest first by default  // 18 Dec (Bernardo): time window ends at midnight by default
 const t=k=>T[st.lang][k]??T.en[k];
 // label above the Car / Public transport toggle (under More filters)
 Object.entries({en:'Getting there',fr:'Se déplacer en',de:'Unterwegs mit',lb:'Ënnerwee mat',zh:'出行方式',pt:'Como ir'}).forEach(([l,v])=>{if(T[l])T[l].by=v});
@@ -654,7 +655,7 @@ let LAST=[];
 function renderList(){
  const R=LAST,h=home();
  let ok=R.filter(x=>x.ok);
- ok.sort(SORTS[st.sort]||SORTS.time);
+ ok.sort(SORTS[st.sort]||SORTS.dist);
  const base=x=>x.occ&&x.ioOk;
  const far=R.filter(x=>base(x)&&!x.napHit&&x.ageOk&&!x.near).length,ag=R.filter(x=>base(x)&&!x.ageOk).length,np=R.filter(x=>base(x)&&x.napHit&&x.ageOk).length;
  {const all=R.filter(x=>x.ok0).length;$('count').textContent=fxOn().length?t('ofN')(ok.length,all):t('ideas')(ok.length)}renderFx(R);$('mShow').textContent=t('see')(ok.length);
@@ -688,7 +689,7 @@ function words(){
  {const J=JSON.stringify,ch=VIEWK.some(k=>k!=='tr'&&k!=='trAuto'&&J(st[k]??DEF[k]??null)!==J(DEF[k]??null))||(!st.trAuto&&J(st.tr)!==J(DEF.tr));$('vReset').hidden=!ch;$('vReset').textContent='↺ '+t('vReset')}
  const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');const t0=trStart();$('trA').value=t0;$('trB').value=st.tr[1];$('trV').textContent=t0<=0&&st.tr[1]>=24?t('anyT'):hm(t0)+'–'+hm(st.tr[1]);$('trFill').style.cssText='left:'+(t0/24*100)+'%;right:'+(100-st.tr[1]/24*100)+'%';
  $('hint').textContent=t('drag');
- {const so=$('sort');if(so){so.value=st.sort in SORTS?st.sort:'time';[...so.options].forEach(o=>o.textContent=t({time:'sTime',rel:'sRel',dist:'sDist'}[o.value]));$('sortL').textContent=t('sortL')}}$('addr').placeholder=st.home&&st.home.gps?'📍 '+t('near'):st.home&&st.home.name||t('addr');{const al=$('aLoc');if(al)al.setAttribute('aria-label',t('near'))}
+ {const so=$('sort');if(so){so.value=st.sort in SORTS?st.sort:'dist';[...so.options].forEach(o=>o.textContent=t({time:'sTime',rel:'sRel',dist:'sDist'}[o.value]));$('sortL').textContent=t('sortL')}}$('addr').placeholder=st.home&&st.home.gps?'📍 '+t('near'):st.home&&st.home.name||t('addr');{const al=$('aLoc');if(al)al.setAttribute('aria-label',t('near'))}
  if(window.LWK_QP)window.LWK_QP();  // phones: show the time slider under the chips on Today
  const hl=$('homeL');if(hl)hl.textContent=st.home?t('home'):ORIGINS[0][0];  // default start point is Luxembourg-Gare, labelled as such
 }
