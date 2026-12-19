@@ -383,7 +383,7 @@ function initMap(){
  const el=document.createElement('div');el.className='home';el.setAttribute('aria-label','Your starting point, drag to move');
  el.innerHTML='<svg width="50" height="60" viewBox="-21 -51 42 52"><path d="M0 0C-4-7-20-14-20-31A20 20 0 1 1 20-31C20-14 4-7 0 0z" fill="#f2604f" stroke="#fff" stroke-width="3"/><path d="M-10-29l10-9 10 9v10h-20z" fill="#fff"/><rect x="-3" y="-27" width="6" height="8" fill="#f2604f"/></svg><span id="homeL"></span>';
  homeMk=new maplibregl.Marker({element:el,anchor:'bottom',draggable:true}).setLngLat([home().lon,home().lat]).addTo(map);
- homeMk.on('dragend',()=>{const p=homeMk.getLngLat();st.home={name:'',lat:p.lat,lon:p.lng};$('mLoc').classList.remove('on');render()});
+ homeMk.on('dragend',()=>{const p=homeMk.getLngLat();st.home={name:'',lat:p.lat,lon:p.lng};locOn(false);render()});
  const mo=new MutationObserver(()=>{map.setStyle(style())});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  pgControl();
  let cq=0;const cs=()=>{if(!cq)cq=requestAnimationFrame(()=>{cq=0;clusterSync()})};
@@ -667,7 +667,8 @@ function words(){
  {const J=JSON.stringify,ch=VIEWK.some(k=>k!=='tr'&&k!=='trAuto'&&J(st[k]??DEF[k]??null)!==J(DEF[k]??null))||(!st.trAuto&&J(st.tr)!==J(DEF.tr));$('vReset').hidden=!ch;$('vReset').textContent='↺ '+t('vReset')}
  const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');const t0=trStart();$('trA').value=t0;$('trB').value=st.tr[1];$('trV').textContent=t0<=0&&st.tr[1]>=24?t('anyT'):hm(t0)+'–'+hm(st.tr[1]);$('trFill').style.cssText='left:'+(t0/24*100)+'%;right:'+(100-st.tr[1]/24*100)+'%';
  $('hint').textContent=t('drag');
- {const so=$('sort');if(so){so.value=st.sort in SORTS?st.sort:'time';[...so.options].forEach(o=>o.textContent=t({time:'sTime',rel:'sRel',dist:'sDist'}[o.value]));$('sortL').textContent=t('sortL')}}$('addr').placeholder=t('addr');
+ {const so=$('sort');if(so){so.value=st.sort in SORTS?st.sort:'time';[...so.options].forEach(o=>o.textContent=t({time:'sTime',rel:'sRel',dist:'sDist'}[o.value]));$('sortL').textContent=t('sortL')}}$('addr').placeholder=st.home&&st.home.gps?'📍 '+t('near'):t('addr');{const al=$('aLoc');if(al)al.setAttribute('aria-label',t('near'))}
+ if(window.LWK_QP)window.LWK_QP();  // phones: show the time slider under the chips on Today
  const hl=$('homeL');if(hl)hl.textContent=st.home?t('home'):ORIGINS[0][0];  // default start point is Luxembourg-Gare, labelled as such
 }
 function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
@@ -691,7 +692,7 @@ function selCard(id){
 {const o=[];for(let m=9*60;m<=17*60;m+=30)o.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));for(const id of['napA','napB'])$(id).innerHTML=o.map(v=>'<option>'+v+'</option>').join('')}
 if($('from'))$('from').innerHTML=ORIGINS.map((o,i)=>'<option value="'+i+'">'+o[0]+'</option>').join('')+'<option value="" hidden>Pin</option>';
 const refit=()=>{if(map)map.fitBounds(boundsFor(),{padding:fpad(40)})};
-if($('from'))$('from').addEventListener('change',e=>{if(e.target.value==='')return;st.from=+e.target.value;st.home=null;$('mLoc').classList.remove('on');render();refit()});
+if($('from'))$('from').addEventListener('change',e=>{if(e.target.value==='')return;st.from=+e.target.value;st.home=null;locOn(false);render();refit()});
 $('when').addEventListener('change',e=>{st.when=e.target.value;if(st.when==='0')st.trAuto=true;render()});
 for(const id of['cdA','cdB'])$(id).addEventListener('change',()=>{st.cd=[$('cdA').value,$('cdB').value];if(st.cd[1]&&st.cd[0]>st.cd[1])st.cd[1]=st.cd[0];render()});
 $('age').addEventListener('input',e=>{st.age=+e.target.value;render()});
@@ -742,7 +743,7 @@ function geoSearch(q){const my=++geoSeq;
   const seen=new Set();geoRes=(j.features||[]).map(f=>({lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],p:f.properties||{}})).filter(x=>{const k=geoLabel(x.p);if(!k||seen.has(k))return false;seen.add(k);return true})
    .map(x=>(x.s=(x.p.countrycode==='LU'?0:1000)+((x.p.name||'').toLowerCase()===q.toLowerCase()?0:100)+km(49.61,6.13,x.lat,x.lon),x)).sort((x,y)=>x.s-y.s).slice(0,5);return geoRes})}
 function geoShow(){const L=$('addrL');L.innerHTML=geoRes.map((r,i)=>'<li role="option" data-i="'+i+'">'+esc(geoLabel(r.p))+'</li>').join('');L.hidden=!geoRes.length}
-function geoPick(r){$('addrL').hidden=true;$('addr').value='';$('addr').placeholder=geoLabel(r.p);st.home={name:geoLabel(r.p),lat:r.lat,lon:r.lon};$('mLoc').classList.remove('on');render();if(map)map.easeTo({center:[r.lon,r.lat],zoom:Math.max(map.getZoom(),10)})}
+function geoPick(r){$('addrL').hidden=true;$('addr').value='';$('addr').placeholder=geoLabel(r.p);st.home={name:geoLabel(r.p),lat:r.lat,lon:r.lon};locOn(false);render();if(map)map.easeTo({center:[r.lon,r.lat],zoom:Math.max(map.getZoom(),10)})}
 $('addr').addEventListener('input',()=>{clearTimeout(geoT);$('addr').classList.remove('bad');const q=$('addr').value.trim();if(q.length<3){$('addrL').hidden=true;return}geoT=setTimeout(()=>geoSearch(q).then(geoShow).catch(()=>{}),300)});
 $('addrL').addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();geoPick(geoRes[+li.dataset.i])}});
 $('addr').addEventListener('blur',()=>setTimeout(()=>{$('addrL').hidden=true},150));
@@ -808,11 +809,16 @@ function setSheet(i){sheetI=Math.max(0,Math.min(2,i));const r=$('res');r.style.t
   const H=r.offsetHeight,fast=dy/(Date.now()-tt0)>0.5;setSheet(dy>H*0.6?0:(fast||dy>H*0.2)?1:2)};
  r.addEventListener('touchend',tend);r.addEventListener('touchcancel',tend);
 })();
-const fopen=o=>{document.body.classList.toggle('fopen',o);if(o)$('ctl').scrollTop=0};
+const fopen=o=>{document.body.classList.toggle('fopen',o);if(o)$('ctl').scrollTop=0;if(typeof qpSync==='function')qpSync()};
 $('mFil').addEventListener('click',()=>fopen(true));$('mFilX').addEventListener('click',()=>fopen(false));$('mShow').addEventListener('click',()=>{fopen(false);setSheet(1)});
 $('lang').addEventListener('click',()=>{if(MOB.matches)document.querySelector('.top').classList.remove('open')});
 let meMk=null;
-$('mLoc').addEventListener('click',()=>{const b=$('mLoc');if(!navigator.geolocation)return;b.classList.add('busy');navigator.geolocation.getCurrentPosition(p=>{b.classList.remove('busy');b.classList.add('on');const ll=[p.coords.longitude,p.coords.latitude];st.home={name:t('near'),lat:ll[1],lon:ll[0]};render();if(map){if(!meMk){const el=document.createElement('div');el.className='me';el.setAttribute('aria-label',t('near'));meMk=new maplibregl.Marker({element:el})}meMk.setLngLat(ll).addTo(map);map.easeTo({center:ll,zoom:Math.max(map.getZoom(),12)})}},e=>{b.classList.remove('busy','on');if(e&&e.code===1){const h=$('hint');h.textContent=t('locErr');clearTimeout(b._t);b._t=setTimeout(()=>{h.textContent=t('drag')},6000)}},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})});
+function locate(){if(!navigator.geolocation)return;locBusy(true);navigator.geolocation.getCurrentPosition(p=>{locBusy(false);locOn(true);const ll=[p.coords.longitude,p.coords.latitude];st.home={name:t('near'),lat:ll[1],lon:ll[0],gps:1};const a=$('addr');a.value='';$('addrL').hidden=true;render();if(map){if(!meMk){const el=document.createElement('div');el.className='me';el.setAttribute('aria-label',t('near'));meMk=new maplibregl.Marker({element:el})}meMk.setLngLat(ll).addTo(map);map.easeTo({center:ll,zoom:Math.max(map.getZoom(),12)})}},e=>{locBusy(false);locOn(false);if(e&&e.code===1){const h=$('hint');h.textContent=t('locErr');clearTimeout(locate._t);locate._t=setTimeout(()=>{h.textContent=t('drag')},6000)}},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
+/* the map's blue arrow and the one inside the address field do the same thing (19 Dec) */
+const LOCB=['mLoc','aLoc'].map($).filter(Boolean);
+function locOn(o){LOCB.forEach(b=>b.classList.toggle('on',o))}
+function locBusy(o){LOCB.forEach(b=>b.classList.toggle('busy',o))}
+LOCB.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();locate()}));
 /* Meadow layout: on desktop the header, weather, filters and list share one floating panel over a full-screen map;
    on phones a row of quick chips (when / age / trip) sits under the floating header. */
 const PANEL=document.createElement('div');PANEL.className='lwpanel';
@@ -826,13 +832,26 @@ function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGM
  LANG.classList.toggle('flang',!MOB.matches)}
 const QK=document.createElement('div');QK.className='qk';QK.innerHTML='<label class="qkw"><span id="qkW"></span> <i>▾</i><select id="qkWs" aria-label="When"></select></label><button type="button" data-f="age"><span id="qkA"></span> <i>▾</i></button><button type="button" data-f="max"><span id="qkT"></span> <i>▾</i></button>';
 document.body.appendChild(QK);
-QK.addEventListener('click',e=>{const b=e.target.closest('button');if(b){fopen(true);setTimeout(()=>{const f=$(b.dataset.f);if(f)f.focus()},60)}});
-$('qkWs').addEventListener('change',e=>{st.when=e.target.value;if(st.when==='0')st.trAuto=true;if(st.when==='cu')fopen(true);render()});
+/* 19 Dec (Bernardo): on phones, age and trip open a small slider right under the chips instead of the filter page,
+   and on Today the time-of-day slider shows there too. The real controls move in and out, so they keep working the same. */
+const QP=document.createElement('div');QP.className='qp';QP.hidden=true;document.body.appendChild(QP);
+const QPF={};['f-age','f-trip','f-mode','f-tod'].forEach(c=>{const el=document.querySelector('.ctl>.'+c),mk=document.createComment(c);el.before(mk);QPF[c]=[el,mk]});
+let qpOpen=null;  // 'age', 'max' or null
+function qpSync(){const show=MOB.matches&&!document.body.classList.contains('fopen');
+ const want=!show?[]:[...(qpOpen==='age'?['f-age']:qpOpen==='max'?['f-trip','f-mode']:[]),...(st.when==='0'?['f-tod']:[])];
+ const cur=[...QP.children].map(e=>[...e.classList].find(c=>c in QPF));
+ if(cur.join()!==want.join()){for(const c in QPF){const[el,mk]=QPF[c];if(el.parentNode===QP&&!want.includes(c))mk.after(el)}want.forEach(c=>QP.appendChild(QPF[c][0]))}
+ QP.hidden=!want.length;QK.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===qpOpen));
+ document.documentElement.style.setProperty('--qph',QP.hidden?'0px':(QP.offsetHeight+8)+'px')}
+QK.addEventListener('click',e=>{const b=e.target.closest('button');if(b){qpOpen=qpOpen===b.dataset.f?null:b.dataset.f;qpSync()}});
+window.LWK_QP=qpSync;
+document.addEventListener('pointerdown',e=>{if(qpOpen&&!e.target.closest('.qp,.qk')){qpOpen=null;qpSync()}});
+$('qkWs').addEventListener('change',e=>{st.when=e.target.value;if(st.when==='0')st.trAuto=true;if(st.when==='cu')fopen(true);render();qpSync()});
 function qkSync(){const w=$('when'),ws=$('qkWs');if(!ws)return;ws.innerHTML=w.innerHTML;ws.value=w.value;const o=w.options[w.selectedIndex];
  $('qkW').textContent='📅 '+(o?o.text:'');$('qkA').textContent='👶 '+$('ageV').textContent;$('qkT').textContent=(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent;
  $('fsum').textContent=[o?o.text:'',$('ageV').textContent,(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent].join(' · ');}
-new MutationObserver(qkSync).observe($('ctl'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']});
-function layout(){panelize();qkSync();const f=document.querySelector('footer');if(f&&f.parentNode!==$('res'))$('res').appendChild(f);
+{const mo=new MutationObserver(qkSync),o={subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']};mo.observe($('ctl'),o);mo.observe(QP,o)}
+function layout(){panelize();qkSync();qpSync();const f=document.querySelector('footer');if(f&&f.parentNode!==$('res'))$('res').appendChild(f);
  {const u=$('upd');if(u){if(MOB.matches){if(f&&u.parentNode!==f)f.appendChild(u)}else if(u.parentNode!==document.body)document.body.appendChild(u)}}  // "Updated as of": discreet, bottom right  // footer (credits, legal links) always ends the results list
  if(!MOB.matches){document.body.classList.remove('fopen');document.querySelector('.top').classList.remove('open')}setSheet(sheetI);if(map)setTimeout(()=>map.resize(),50)}
 /* desktop: the whole panel scrolls, so filters scroll away and the list gets the full height; the results bar sticks and shows a filter summary */
