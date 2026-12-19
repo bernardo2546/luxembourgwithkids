@@ -181,11 +181,45 @@ const nowMin=()=>{const n=new Date();return key(n)===key(TODAY)?n.getHours()*60+
 const autoNow=()=>st.trAuto&&st.when==='0'&&nowMin()>=0;  // Today + start not set by hand: start = now
 const trStart=()=>autoNow()?Math.min(Math.floor(nowMin()/30)/2,st.tr[1]-0.5):st.tr[0];  // shown on the slider, rounded down to the half hour
 const endedToday=time=>{const n=nowMin();if(n<0)return false;const w=wins(time||'');return!!w&&w.every(([,e])=>e<=n)};  // every session of the day is over
+// Opening days and hours read from a place's hours text ("Tue to Fri 10:00 to 19:00, Sat 10:00 to 18:00"),
+// used when a session has no explicit dow. Returns {days:Set, win:{dow:[[start,end],...]}} or null when no day is named.
+const DN={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+function openHours(text){
+ if(!text)return null;
+ let t=String(text).replace(/\([^)]*\)/g,m=>/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)/i.test(m)&&!/\d{1,2}\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.test(m)?' '+m.slice(1,-1)+' ':' ');
+ const segs=t.split(/;/).filter(s=>!/\b\d{1,2}(\s*(–|-|and)\s*\d{1,2})?\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.test(s)||/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\s+\d{1,2}:\d{2}/i.test(s));
+ const win={},days=new Set(),closed=new Set();let any=false;
+ const add=(set,w)=>set.forEach(d=>{(win[d]=win[d]||[]).push(w.slice())});
+ for(const seg of segs){
+  const re=new RegExp(String.raw`\b(closed\s+)?(daily|every day|weekends?|DW(?:\s*(?:to|–|-)\s*DW)?)\b|(?:from\s*)?(\d{1,2}:\d{2})(?:\s*or\s*\d{1,2}:\d{2})?(?:\s*(?:to|until|–|-)\s*(\d{1,2}:\d{2}))?|\b(?:to|until)\s*(\d{1,2}:\d{2})`.replace(/DW/g,'(?:mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:rs(?:day)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)'),'gi');
+  let pend=null,last=null,lastOpen=null,closing=false,m;
+  while((m=re.exec(seg))){
+   if(m[2]){const w=m[2].toLowerCase();let ds=[];
+    if(/^(daily|every day)/.test(w))ds=[0,1,2,3,4,5,6];else if(/^weekend/.test(w))ds=[6,0];
+    else{const p=w.split(/\s*(?:to|–|-)\s*/).map(x=>DN[x.slice(0,3)]);if(p.length===2){for(let d=p[0];;d=(d+1)%7){ds.push(d);if(d===p[1])break}}else ds=[p[0]]}
+    if(m[1]||closing){ds.forEach(d=>closed.add(d));closing=true;continue}
+    closing=false;any=true;
+    if(!pend||last){pend=new Set();last=null}
+    ds.forEach(d=>{pend.add(d);days.add(d)});
+   }else if(m[3]){closing=false;if(!pend)continue;const s=mm(m[3]);let e=m[4]?mm(m[4]):s+60;if(/^from/i.test(m[0])&&!m[4])e=1440;if(e<=s)e+=1440;add(pend,[s,e]);last=pend;lastOpen=s}
+   else if(m[5]&&pend&&!last&&lastOpen!=null){let e=mm(m[5]);if(e<=lastOpen)e+=1440;add(pend,[lastOpen,e]);last=pend}
+  }
+ }
+ if(!any)return null;
+ // "Thu until 20:00" after "Tue to Sun 10:00 to 18:00": the later, more specific line wins for that day
+ closed.forEach(d=>{days.delete(d);delete win[d]});
+ return{days,win};
+}
+const OH=new Map(),ohOf=s=>{if(!OH.has(s))OH.set(s,openHours(s.time));return OH.get(s)};
+// 19 Dec (Bernardo): a place is not listed on a day its hours say it is closed (the City library on a Sunday),
+// nor for today once that day's hours are over (the library at 19:30 on a Saturday)
+function placeShut(s,d,k){const h=ohOf(s);if(!h)return false;const g=d.getDay();if(!h.days.has(g))return true;
+ if(k!==key(TODAY))return false;const n=nowMin(),w=h.win[g];return n>=0&&!!w&&w.every(([,e])=>e<=n)}
 // with the automatic "now" start, events already under way stay; ended ones are dropped by endedToday
 function timeOk(time){const a=autoNow()?0:st.tr[0]*60,b=st.tr[1]*60;if(a<=0&&b>=1440)return true;const w=wins(time);if(!w)return true;return w.some(([s,e])=>s>=a&&s<b)}
 function nextOcc(it,a,b,nap){
  for(let d=a;d<=b;d=addD(d,1)){const k=key(d);
-  for(const s of it.s){if(k<s.from||k>s.to)continue;if(s.dow&&!s.dow.includes(d.getDay()))continue;if(s.except&&s.except.includes(k))continue;
+  for(const s of it.s){if(k<s.from||k>s.to)continue;if(s.dow&&!s.dow.includes(d.getDay()))continue;if(s.except&&s.except.includes(k))continue;if(it.kind==='place'&&!s.dow&&placeShut(s,d,k))continue;
    if(it.kind==='event'&&!timeOk(s.time))continue;if(it.kind==='event'&&k===key(TODAY)&&endedToday(s.time))continue;if(nap&&it.kind==='event'&&!napOk(s.time))continue;return{d,time:s.time}}}
  return null;
 }
