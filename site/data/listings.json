@@ -25635,5 +25635,573 @@
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/images/Luxembourg/skatepark_petrussvalley_luxembourcity_3thomaslinkel-large-1_1.jpg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/images/Luxembourg/skatepark_petrussvalley_luxembourcity_5thomaslinkel-large.jpg"
   ]
+ },
+ {
+  "id": "vg-pfaffenthal-lift",
+  "cat": "play",
+  "t": "Pfaffenthal panoramic lift",
+  "kind": "place",
+  "venue": "Panoramic Elevator of the Pfaffenthal",
+  "town": "Luxembourg-Pfaffenthal",
+  "lat": 49.61532,
+  "lon": 6.12974,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Daily 05:45 to 01:00; out of service for maintenance on the first Monday of each month from 09:00"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Free glass lift 71 m down the cliff to Pfaffenthal, with a viewing platform at the top. Pram friendly.",
+  "url": "https://www.visitluxembourg.com/place/panoramic-elevator-of-the-pfaffenthal",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "outdoor activity",
+  "organiser": "Panoramic Elevator of the Pfaffenthal",
+  "address": "Montée du Pfaffenthal",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages32741-resize-1680x1050x100.jpg"
+  ]
+ },
+ {
+  "id": "vg-city-train",
+  "cat": "play",
+  "t": "City Train through the old town",
+  "kind": "place",
+  "venue": "City Train (Pétrusse Express)",
+  "town": "Luxembourg City",
+  "lat": 49.61165,
+  "lon": 6.13745,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-27",
+    "to": "2027-11-01",
+    "time": "Daily from late March to early November, departure times on the website"
+   }
+  ],
+  "price": "Adults €14.50, children 4 to 12 €10, under 4 free, family €42",
+  "priceBand": "€10 to €20",
+  "d": "Little road train around the old town, about 40 minutes with an audio guide. Starts at Montée de Clausen by the Bock Casemates.",
+  "url": "https://www.luxembourg-city.com/en/place/tour/tour-petrusse-express-66",
+  "lang": "",
+  "logo": "luxembourg-city.com",
+  "sub": "outdoor activity",
+  "organiser": "Sightseeing.lu",
+  "address": "Montée de Clausen",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "vg-ansembourg-gardens",
+  "cat": "animals",
+  "t": "Ansembourg castle gardens and maze",
+  "kind": "place",
+  "venue": "French Gardens of Ansembourg Castle",
+  "town": "Ansembourg",
+  "lat": 49.70066,
+  "lon": 6.04668,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Daily 10:00 to 18:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Terraced baroque gardens with a hedge maze, statues and fountains in the Valley of the Seven Castles. The castle itself cannot be visited.",
+  "url": "https://www.visitluxembourg.com/place/french-gardens-of-ansembourg-castle",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "park",
+  "organiser": "French Gardens of Ansembourg Castle",
+  "address": "10, Rue de la Vallée",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages13021-resize-1680x1050x100.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/images/Guttland/park-ansembourg-castle-01-jonathan-godin.png"
+  ]
+ },
+ {
+  "id": "vg-useldange-castle",
+  "cat": "museum",
+  "t": "Useldange Castle ruins",
+  "kind": "place",
+  "venue": "Useldange Castle",
+  "town": "Useldange",
+  "lat": 49.76819,
+  "lon": 5.9802,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Daily 08:00 to 19:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Medieval castle ruin with a keep above the Attert river, in the village centre.",
+  "url": "https://www.visitluxembourg.com/place/useldange-castle",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "castle",
+  "organiser": "Useldange Castle",
+  "address": "2, rue de l'Église",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/useldange-castle-evolumina-visit-luxembourg.jpg"
+  ]
+ },
+ {
+  "id": "vg-koerich-castle",
+  "cat": "museum",
+  "t": "Koerich Castle (Gréiweschlass)",
+  "kind": "place",
+  "venue": "Koerich Castle - Gréiweschlass",
+  "town": "Koerich",
+  "lat": 49.66921,
+  "lon": 5.94964,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Daily 09:00 to 18:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Restored medieval lowland castle ruin with a big tower, often used for festivals and markets.",
+  "url": "https://www.visitluxembourg.com/place/koerich-castle",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "castle",
+  "organiser": "Koerich Castle - Gréiweschlass",
+  "address": "Rue du Château",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages31210-resize-1680x1050x100.jpg"
+  ]
+ },
+ {
+  "id": "vg-esch-sure-castle",
+  "cat": "museum",
+  "t": "Esch-sur-Sûre castle ruins",
+  "kind": "place",
+  "venue": "Esch-sur-Sûre Castle",
+  "town": "Esch-sur-Sûre",
+  "lat": 49.91102,
+  "lon": 5.93438,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Freely accessible ruins, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Freely accessible castle ruins high above the village, with wide views over the Sûre valley. Steep climb.",
+  "url": "https://www.visitluxembourg.com/place/esch-sur-sure-castle-1",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "castle",
+  "organiser": "Esch-sur-Sûre Castle",
+  "address": "Rue de Lultzhausen",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages33755-resize-1680x1050x100.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/esch-sur-sure_buerg_hires_visit-eislek-12.jpg"
+  ]
+ },
+ {
+  "id": "vg-clervaux-models",
+  "cat": "museum",
+  "t": "Castle models and Battle of the Bulge museum",
+  "kind": "place",
+  "venue": "Museum Bataille et Châteaux",
+  "town": "Clervaux",
+  "lat": 50.05432,
+  "lon": 6.03022,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-25",
+    "time": "Daily except Wednesday 10:00 to 17:00",
+    "dow": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "from": "2027-01-03",
+    "to": "2027-03-20",
+    "time": "Daily 10:00 to 17:00"
+   }
+  ],
+  "price": "Adults €5, under 21 free",
+  "priceBand": "under €10",
+  "d": "Scale models of Luxembourg castles inside Clervaux Castle. A second part covers the Battle of the Bulge with uniforms, weapons and dioramas.",
+  "url": "https://www.visitluxembourg.com/place/exhibition-of-models-of-ancient-castles-clervaux",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "museum",
+  "organiser": "Museum Bataille et Châteaux",
+  "address": "6, Montée du Château",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/img_8521.jpg"
+  ]
+ },
+ {
+  "id": "vg-vianden-chairlift",
+  "cat": "play",
+  "t": "Vianden chairlift",
+  "kind": "place",
+  "venue": "Chairlift Vianden",
+  "town": "Vianden",
+  "lat": 49.93638,
+  "lon": 6.2062,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-27",
+    "to": "2027-07-02",
+    "time": "Mon to Fri 11:00 to 17:00, weekends and holidays 10:00 to 18:00"
+   },
+   {
+    "from": "2027-07-03",
+    "to": "2027-08-30",
+    "time": "Daily 10:00 to 18:00"
+   },
+   {
+    "from": "2027-08-31",
+    "to": "2027-10-25",
+    "time": "Mon to Fri 11:00 to 17:00, weekends and holidays 10:00 to 18:00"
+   }
+  ],
+  "price": "Return: adults €9.50, children under 14 €5. One way: adults €6.50, children €3.50",
+  "priceBand": "under €10",
+  "d": "The only chairlift in Luxembourg, up over the Our valley to a café terrace with views of Vianden Castle.",
+  "url": "https://www.visitluxembourg.com/place/chairlift-vianden",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "outdoor activity",
+  "organiser": "Chairlift Vianden",
+  "address": "39, Rue du Sanatorium",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/chairlift-vianden-travel-with-bender.jpg"
+  ]
+ },
+ {
+  "id": "vg-solar-boat",
+  "cat": "animals",
+  "t": "Solar boat on the Upper Sûre lake",
+  "kind": "place",
+  "venue": "Solar-powered boat (Naturpark Öewersauer)",
+  "town": "Insenborn",
+  "lat": 49.9038,
+  "lon": 5.88298,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-09-01",
+    "to": "2027-10-01",
+    "time": "Tue to Sun and holidays, 15:00 to 17:00 (only the September dates are published so far)"
+   }
+  ],
+  "price": "Adults €8, children up to 12 €4, under 4 free",
+  "priceBand": "under €10",
+  "d": "Quiet nature tour on a solar-powered boat around the reservoir, with a stop at the Burfelt forest centre.",
+  "url": "https://www.visitluxembourg.com/place/das-solarboot-in-lultzhausen",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "lake",
+  "organiser": "Solar-powered boat (Naturpark Öewersauer)",
+  "address": "Insenborn",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/insenborn_solarboot_lores_visit-eislek-7.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/insenborn_solarboot_lores_visit-eislek-10.jpg"
+  ]
+ },
+ {
+  "id": "vg-aquatower",
+  "cat": "museum",
+  "t": "Aquatower Berdorf",
+  "kind": "place",
+  "venue": "Aquatower Berdorf",
+  "town": "Berdorf",
+  "lat": 49.81453,
+  "lon": 6.34072,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-31",
+    "time": "Thu to Sun 11:00 to 16:00 (holiday closures not listed)",
+    "dow": [
+     0,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "from": "2027-03-01",
+    "to": "2027-03-20",
+    "time": "Thu to Sun 11:00 to 16:00",
+    "dow": [
+     0,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "55 m water tower with an interactive exhibition on drinking water and geology, and a climb to the top for the view.",
+  "url": "https://www.visitluxembourg.com/place/aquatower-berdorf",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "museum",
+  "organiser": "Aquatower Berdorf",
+  "address": "106a, Rue de Consdorf",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/05-aquatower-07.jpg"
+  ]
+ },
+ {
+  "id": "vg-tudor-museum",
+  "cat": "museum",
+  "t": "Henri Tudor museum of electricity",
+  "kind": "place",
+  "venue": "Tudor Museum",
+  "town": "Rosport",
+  "lat": 49.80395,
+  "lon": 6.49842,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-20",
+    "time": "Wed to Sun 14:00 to 17:00",
+    "dow": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "from": "2027-01-20",
+    "to": "2027-03-20",
+    "time": "Wed to Sun 14:00 to 17:00",
+    "dow": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "price": "Adults €5, under 21 free",
+  "priceBand": "under €10",
+  "d": "Part science centre, part museum about electricity and batteries, in the house of inventor Henri Tudor.",
+  "url": "https://www.visitluxembourg.com/place/tudor-museum-rosport",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "museum",
+  "organiser": "Tudor Museum",
+  "address": "9, Rue Henri Tudor",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2022_02_08-musee_tudor-019_jha2329.jpg"
+  ]
+ },
+ {
+  "id": "vg-dalheim-theatre",
+  "cat": "museum",
+  "t": "Gallo-Roman theatre Dalheim",
+  "kind": "place",
+  "venue": "Ricciacum Dalheim",
+  "town": "Dalheim",
+  "lat": 49.54087,
+  "lon": 6.25694,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-21",
+    "to": "2027-06-28",
+    "time": "Weekends 10:00 to 18:00",
+    "dow": [
+     0,
+     6
+    ]
+   },
+   {
+    "from": "2027-07-01",
+    "to": "2027-09-15",
+    "time": "Daily 10:00 to 18:00"
+   },
+   {
+    "from": "2027-09-19",
+    "to": "2027-11-01",
+    "time": "Weekends 10:00 to 18:00",
+    "dow": [
+     0,
+     6
+    ]
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Outdoor Roman theatre and excavated village on the old Via Agrippa.",
+  "url": "https://www.visitluxembourg.com/place/gallo-roman-site-dalheim",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "museum",
+  "organiser": "Ricciacum Dalheim",
+  "address": "Neie Wee",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages33928-resize-1680x1050x100.jpg"
+  ]
+ },
+ {
+  "id": "vg-marie-astrid",
+  "cat": "play",
+  "t": "Moselle cruise on the MS Princesse Marie-Astrid",
+  "kind": "place",
+  "venue": "MS Princesse Marie-Astrid",
+  "town": "Grevenmacher",
+  "lat": 49.67847,
+  "lon": 6.44565,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-28",
+    "to": "2027-09-30",
+    "time": "Easter to September, cruise times vary, booking essential"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Big river boat with panoramic windows and a restaurant, sailing the Moselle valley.",
+  "url": "https://www.visitluxembourg.com/gastronomy/pleasure-boat-ms-princesse-marie-astrid",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "outdoor activity",
+  "organiser": "MS Princesse Marie-Astrid",
+  "address": "10, Route du Vin",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/images/Moselle/princesse-marie-astrid-oliver-raatz.png"
+  ]
+ },
+ {
+  "id": "vg-navitours",
+  "cat": "play",
+  "t": "Moselle boat trips from Remich (Navitours)",
+  "kind": "place",
+  "venue": "Navitours",
+  "town": "Remich",
+  "lat": 49.5434,
+  "lon": 6.36781,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-01",
+    "to": "2027-10-31",
+    "time": "March to October, departure times on the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Round trips and trips through the locks on the Moselle, with food on board.",
+  "url": "https://www.navitours.lu",
+  "lang": "",
+  "logo": "navitours.lu",
+  "sub": "outdoor activity",
+  "organiser": "Navitours",
+  "address": "Quai de la Moselle",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages28107-resize-1680x1050x100.jpg"
+  ]
  }
 ]
