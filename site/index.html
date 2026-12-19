@@ -67,6 +67,7 @@ input[type=range]{width:100%;accent-color:var(--coral);height:30px}
 select{font-size:15px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-weight:700}
 .seg{display:flex;background:var(--soft);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;border-radius:999px;min-height:36px;padding:0 12px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
+#mode button{white-space:normal;line-height:1.1}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .trip{display:flex;gap:8px;align-items:center}
 .trip input{flex:1}
@@ -542,6 +543,8 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .lwpanel .more .t{font-size:12px}
  .lwpanel .ctl>.f-tod,.lwpanel .ctl>.f-io,.lwpanel .ctl>.f-mode{display:flex;flex-direction:column;gap:2px}
  .lwpanel #io,.lwpanel #mode{height:34px;width:100%;margin-top:4px}.lwpanel #io button,.lwpanel #mode button{flex:1;min-height:28px;font-size:12px;padding:0 6px;white-space:nowrap}
+ /* 19 Dec: "Public transport" is long, so the mode toggle lets that label wrap to two lines instead of cutting it off */
+ .lwpanel #mode button{white-space:normal;line-height:1.05;font-size:11.5px}.lwpanel #mode button[data-v=car]{flex:none;padding:0 10px}
  .lwpanel .ctl>.f-tod .tr{height:22px;margin:10px 0 0}
  /* sliders on one line: age and trip tracks start at the same height */
  .lwpanel .ctl>.f-trip .trip{height:22px}.lwpanel #age{margin-top:6px}
