@@ -481,6 +481,17 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 @media(min-width:761px){.maplibregl-ctrl-top-right{top:76px!important}.mloc{top:164px}}
 @media(min-width:761px) and (max-width:1240px){.mtools{top:76px;right:60px}.maplibregl-ctrl-top-right{top:76px!important}.mloc{top:164px}}
 .late{display:block;font-weight:800;color:var(--ink);margin-bottom:2px}
+/* quick chips above the list: narrow the results in one tap (19 Dec, design B) */
+.fx{flex:1 0 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px -12px 0;padding:2px 12px 4px;touch-action:pan-x}
+.fx::-webkit-scrollbar{display:none}
+.fx:empty{display:none}
+.fxc{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;background:var(--card,#fff);border:1.5px solid var(--line);font-family:inherit;font-weight:800;font-size:14px;line-height:1;color:var(--ink);white-space:nowrap;cursor:pointer}
+.fxc small{font-weight:800;font-size:12px;color:var(--mute)}
+.fxc.on{background:var(--ink);border-color:var(--ink);color:#fff}.fxc.on small{color:#cfe3d3}
+.fxc:disabled{opacity:.45;cursor:default}
+.fxc.fxx{background:transparent;border-style:dashed;color:var(--mute)}
+@media(min-width:901px){.fx{flex-wrap:wrap;margin:4px 0 0;padding:0 0 4px}}
+@media(hover:hover){.fxc:not(:disabled):not(.on):hover{border-color:var(--ink)}}
 .lwpanel .catbtn:hover{color:var(--ink)}
 }
 /* 15 Dec night: categories live under More filters; "Updated as of" is a small note bottom right */
@@ -668,7 +679,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 
   <section class="res" id="res" aria-label="Results">
    <div class="grab" id="grab" aria-hidden="true"></div>
-   <div class="sum"><h2 id="count"></h2><label class="sort"><span id="sortL">Sort by</span> <select id="sort"><option value="time">Time</option><option value="rel">Relevance</option><option value="dist">Distance</option></select></label><button type="button" class="tofil" id="toFil"><span id="fsum"></span><b data-t="filters"></b> ▴</button><p class="upd" id="upd" hidden></p><p id="hidden"></p></div>
+   <div class="sum"><h2 id="count"></h2><label class="sort"><span id="sortL">Sort by</span> <select id="sort"><option value="time">Time</option><option value="rel">Relevance</option><option value="dist">Distance</option></select></label><button type="button" class="tofil" id="toFil"><span id="fsum"></span><b data-t="filters"></b> ▴</button><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
    <div class="cards" id="cards"></div>
   </section>
  </main>
