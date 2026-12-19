@@ -680,8 +680,8 @@ $('ageU').addEventListener('change',()=>{const n=$('ageN');n.max=$('ageU').value
 $('sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
 $('napOn').addEventListener('change',e=>{st.nap.on=e.target.checked;render()});
 for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='napA'?'a':'b']=e.target.value;render()});
-/* Visitor stats (GoatCounter, cookieless): count language picks and clicks on a listing's Event page / Website link */
-const gc=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:true})}catch(e){}};
+/* Visitor stats (GoatCounter + Umami, cookieless): count language picks and clicks on a listing's Event page / Website link */
+const gc=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:true})}catch(e){}try{if(window.umami&&window.umami.track)window.umami.track(path.split('/')[0],{id:path,title:(title||path).slice(0,500)})}catch(e){}};
 $('langSel').addEventListener('change',e=>{st.lang=e.target.value;gc('lang-'+st.lang,'Language: '+st.lang);render()});
 for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){if(g==='lang'&&v!==st.lang)gc('lang-'+v,'Language: '+v);st[g]=v;render();if(g==='mode')refit()}});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.go');if(!a)return;const id=a.closest('[data-id]')?.dataset.id,x=id&&ITEMS.find(y=>String(y.id)===id);

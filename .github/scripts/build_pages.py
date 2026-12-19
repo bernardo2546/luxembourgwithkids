@@ -498,6 +498,7 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None):
 </footer>
 </div>
 <script data-goatcounter="https://random2134521.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="4ceccd8c-327b-4453-84e9-713bbf9d0961"></script>
 </body>
 </html>
 '''
