@@ -56,3 +56,14 @@ h2{font-size:22px;margin:30px 0 12px;font-weight:900}
 footer{margin-top:40px;padding-block:24px 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
 footer a{color:var(--mute)}
+/* guides and About (19 Dec) */
+.tblw{overflow-x:auto;margin:0 0 18px}
+table.gt{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden;font-size:.92rem}
+table.gt th,table.gt td{padding:8px 10px;text-align:left;border-bottom:1px solid #f1e4d8;vertical-align:top}
+table.gt th{background:#fdeee3;font-weight:800}
+.gi{margin:0 0 14px;overflow:hidden}
+.gi h3{margin:0 0 6px}
+.gi .gimg{float:right;margin:0 0 8px 14px;border-radius:12px;object-fit:cover;max-width:40%}
+.hero .by{font-size:.9rem;opacity:.8}
+.about .me{width:120px;height:120px;border-radius:50%;object-fit:cover;float:right;margin:0 0 10px 18px}
+@media(max-width:600px){.gi .gimg{float:none;margin:0 0 8px;max-width:100%;width:100%;height:auto}.about .me{width:84px;height:84px}}
