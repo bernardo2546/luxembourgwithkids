@@ -473,6 +473,7 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None, image=None, 
     lds = ''.join('<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>' for j in (ld or []))
     nav = ''.join(f'<a href="{rel(path, p_cat(lang, c))}">{esc(CAT[c][1][lang][1])}</a>' for c in CATS)
     nav2 = ''.join(f'<a href="{rel(path, p_list(lang, k))}">{esc(LISTS[k][lang][1])}</a>' for k in LIST_ORDER)
+    nav4 = ''.join(f'<a href="{rel(path, p_guide(lang, k))}">{esc(GUIDES[k]["t"][lang][1])}</a>' for k in GLIVE)
     nav3 = ''.join(f'<a href="{rel(path, p_town(lang, t))}">{esc(town_name(t, lang))}</a>' for t in TOWN_PAGES[:24])
     v = f'?v={V}' if V else ''
     return f'''<!DOCTYPE html>
@@ -505,8 +506,9 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None, image=None, 
 <nav aria-label="{esc(s['byType'])}">{nav}</nav>
 <nav aria-label="{esc(s['ideas'])}">{nav2}</nav>
 <nav aria-label="{esc(s['byTown'])}">{nav3}</nav>
+<nav aria-label="{esc(GT[lang]['guides'])}">{nav4}</nav>
 <p>{esc(s['foot'])} {esc(s['updL'].format(d=fdate(UPD, lang, True, False)))}.</p>
-<p><a href="{rel(path, 'legal.html')}#imprint">{esc(s['legal'])}</a> · <a href="{rel(path, 'legal.html')}#privacy">{esc(s['privacy'])}</a></p>
+<p><a href="{rel(path, p_about(lang))}">{esc(_ab(lang, 'abT'))}</a> · <a href="{rel(path, 'legal.html')}#imprint">{esc(s['legal'])}</a> · <a href="{rel(path, 'legal.html')}#privacy">{esc(s['privacy'])}</a></p>
 </footer>
 </div>
 <script data-goatcounter="https://random2134521.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -561,6 +563,123 @@ def list_items(k):
         return ev_sort([x for x in EVENTS if x['io'] == 'out' and within(x, TODAY, H30)]), pl_sort([x for x in PLACES if x['io'] == 'out']), None
 LISTX = {k: list_items(k) for k in LIST_ORDER}
 
+# ---------------------------------------------------------------- guides and About page (19 Dec)
+# Guides are ranked lists for the searches parents type ("indoor play Luxembourg"). Every line comes from the listing
+# itself (description, hours, price, ages); nothing is guessed. Items with the most confirmed facts come first.
+def _ab(lang, key):
+    """Who am I texts, taken from the map app so both stay the same."""
+    src = open(os.path.join(SITE, 'app.js'), encoding='utf-8').read()
+    line = next((ln for ln in src.split('\n') if ln.startswith(lang + ':{')), '')
+    m = re.search(key + r":'((?:[^'\\]|\\.)*)'", line)
+    return m.group(1).replace("\\'", "'") if m else ''
+WA_CHANNEL = 'https://whatsapp.com/channel/0029Vb9zANk6mYPRzJeEno2u'
+ABOUT_SLUG = {'en': 'about', 'fr': 'a-propos', 'de': 'ueber-uns', 'lb': 'iwwer-eis', 'pt': 'sobre'}
+def p_about(l): return f'{l}/{ABOUT_SLUG[l]}/'
+def p_guide(l, k): return f'{l}/guide/{GUIDES[k]["t"][l][0]}/'
+GT = {  # shared guide and About strings
+ 'en': dict(guides='Guides for parents', town='Town', at='at a glance', n_ok='{n} places, with ages, prices and opening hours taken from each official page. Updated {d}.',
+            n_okE='{n} places and events, with dates, ages and prices taken from each official page. Updated {d}.', site='Official website', map='Show on the map',
+            q1='How many {nn} are there in Luxembourg?', a1='Luxembourg with kids lists {n} {nn}, for example {ex}.', q2='Where can I go with a baby?',
+            a2='These welcome children from their first year: {ex}.', q3='What is there in Luxembourg City?', a3='{ex}.', by='By {who}, a dad in Luxembourg',
+            mH='How the listings are made', m1='Every listing comes from a public event agenda or the venue’s own website, and links back to it.',
+            m2='Nothing is guessed: if a page doesn’t give the hours, price or ages, the listing says so.',
+            m3='Pages are rebuilt every night, so past events disappear and “this weekend” stays current.', m4='The site is free, with no ads and no paid listings.',
+            contact='Contact and legal notice'),
+ 'fr': dict(guides='Guides pour les parents', town='Commune', at='en un coup d’œil', n_ok='{n} adresses, avec âges, prix et horaires repris de chaque page officielle. Mis à jour le {d}.',
+            n_okE='{n} lieux et événements, avec dates, âges et prix repris de chaque page officielle. Mis à jour le {d}.', site='Site officiel', map='Voir sur la carte',
+            q1='Combien de {nn} au Luxembourg ?', a1='Luxembourg with kids recense {n} {nn}, par exemple {ex}.', q2='Où aller avec un bébé ?',
+            a2='Ces adresses accueillent les enfants dès leur première année : {ex}.', q3='Que trouver à Luxembourg-Ville ?', a3='{ex}.', by='Par {who}, papa au Luxembourg',
+            mH='Comment les fiches sont faites', m1='Chaque fiche provient d’un agenda public ou du site officiel du lieu, et renvoie vers lui.',
+            m2='Rien n’est deviné : si la page ne donne pas les horaires, le prix ou l’âge, la fiche le dit.',
+            m3='Les pages sont refaites chaque nuit : les événements passés disparaissent et « ce week-end » reste à jour.', m4='Le site est gratuit, sans publicité et sans fiches payantes.',
+            contact='Contact et mentions légales'),
+ 'de': dict(guides='Ratgeber für Eltern', town='Ort', at='auf einen Blick', n_ok='{n} Adressen, mit Alter, Preisen und Öffnungszeiten von der jeweiligen offiziellen Seite. Aktualisiert am {d}.',
+            n_okE='{n} Orte und Veranstaltungen, mit Daten, Alter und Preisen von der jeweiligen offiziellen Seite. Aktualisiert am {d}.', site='Offizielle Website', map='Auf der Karte zeigen',
+            q1='Wie viele {nn} gibt es in Luxemburg?', a1='Luxembourg with kids listet {n} {nn}, zum Beispiel {ex}.', q2='Wohin mit einem Baby?',
+            a2='Diese Adressen empfangen Kinder schon im ersten Lebensjahr: {ex}.', q3='Was gibt es in Luxemburg-Stadt?', a3='{ex}.', by='Von {who}, Papa in Luxemburg',
+            mH='Wie die Einträge entstehen', m1='Jeder Eintrag stammt aus einem öffentlichen Veranstaltungskalender oder von der Website des Ortes und verlinkt dorthin.',
+            m2='Nichts wird geraten: Nennt die Seite keine Öffnungszeiten, Preise oder Altersangaben, steht das so im Eintrag.',
+            m3='Die Seiten werden jede Nacht neu erstellt: vergangene Termine verschwinden und „dieses Wochenende“ bleibt aktuell.', m4='Die Seite ist kostenlos, ohne Werbung und ohne bezahlte Einträge.',
+            contact='Kontakt und Impressum'),
+ 'lb': dict(guides='Guiden fir Elteren', town='Uertschaft', at='op ee Bléck', n_ok='{n} Adressen, mat Alter, Präisser an Öffnungszäiten vun der jeweileger offizieller Säit. Aktualiséiert den {d}.',
+            n_okE='{n} Plazen an Evenementer, mat Datumer, Alter a Präisser vun der jeweileger offizieller Säit. Aktualiséiert den {d}.', site='Offiziell Websäit', map='Op der Kaart weisen',
+            q1='Wéi vill {nn} gëtt et zu Lëtzebuerg?', a1='Luxembourg with kids weist {n} {nn}, zum Beispill {ex}.', q2='Wouhin mat engem Bëbee?',
+            a2='Dës Adresse sinn och fir Kanner am éischte Joer: {ex}.', q3='Wat gëtt et an der Stad?', a3='{ex}.', by='Vum {who}, Papp zu Lëtzebuerg',
+            mH='Wéi d’Fichen entstinn', m1='All Fiche kënnt aus engem ëffentlechen Agenda oder vun der Websäit vun der Plaz, a verlinkt dohin.',
+            m2='Näischt gëtt geroden: wann d’Säit keng Öffnungszäiten, Präisser oder Alter nennt, steet dat an der Fiche.',
+            m3='D’Säite ginn all Nuecht nei gemaach: vergaangen Evenementer verschwannen an „dëse Weekend“ bleift aktuell.', m4='De Site ass gratis, ouni Reklamm an ouni bezuelte Fichen.',
+            contact='Kontakt an Impressum'),
+ 'pt': dict(guides='Guias para pais', town='Localidade', at='num relance', n_ok='{n} locais, com idades, preços e horários retirados de cada página oficial. Atualizado a {d}.',
+            n_okE='{n} locais e eventos, com datas, idades e preços retirados de cada página oficial. Atualizado a {d}.', site='Site oficial', map='Ver no mapa',
+            q1='Quantas opções há no Luxemburgo?', a1='O Luxembourg with kids lista {n} {nn}, por exemplo {ex}.', q2='Onde ir com um bebé?',
+            a2='Estes locais recebem crianças desde o primeiro ano: {ex}.', q3='O que há na Cidade do Luxemburgo?', a3='{ex}.', by='Por {who}, pai no Luxemburgo',
+            mH='Como as fichas são feitas', m1='Cada ficha vem de uma agenda pública ou do site oficial do local, com ligação para ele.',
+            m2='Nada é adivinhado: se a página não indica horários, preço ou idades, a ficha diz isso.',
+            m3='As páginas são refeitas todas as noites: os eventos passados desaparecem e «este fim de semana» está sempre atualizado.', m4='O site é gratuito, sem publicidade e sem fichas pagas.',
+            contact='Contacto e informação legal'),
+}
+GUIDES = {
+ 'indoor': {'f': lambda x: x['kind'] != 'event' and x['cat'] == 'play' and x['io'] == 'in' and (x.get('sub') or '') in ('indoor play', 'indoor playground', 'trampoline park', 'play café', 'baby gym', 'role-play city', ''),
+  't': {'en': ('indoor-play-centres', 'Indoor play centres in Luxembourg: a guide for parents'), 'fr': ('aires-de-jeux-couvertes', 'Aires de jeux couvertes au Luxembourg : le guide des parents'),
+        'de': ('indoorspielplaetze', 'Indoorspielplätze in Luxemburg: ein Ratgeber für Eltern'), 'lb': ('indoor-spillplazen', 'Indoor-Spillplazen zu Lëtzebuerg: e Guide fir Elteren'),
+        'pt': ('parques-infantis-cobertos', 'Parques infantis cobertos no Luxemburgo: guia para pais')},
+  'nn': {'en': 'indoor play centres', 'fr': 'aires de jeux couvertes', 'de': 'Indoorspielplätze', 'lb': 'Indoor-Spillplazen', 'pt': 'parques infantis cobertos'},
+  'i': {'en': 'Soft play, climbing frames, trampoline parks and play cafés for cold or rainy days, from toddlers up.',
+        'fr': 'Structures de jeux, trampolines et cafés-jeux pour les jours froids ou pluvieux, dès les tout-petits.',
+        'de': 'Spiellandschaften, Trampolinparks und Spielcafés für kalte oder verregnete Tage, schon für die Kleinsten.',
+        'lb': 'Spilllandschaften, Trampolinsparken a Spillcafeeën fir kal oder verreent Deeg, och fir déi Klengst.',
+        'pt': 'Estruturas de brincar, parques de trampolins e cafés para brincar, para dias frios ou chuvosos, desde os mais pequenos.'}},
+ 'playgrounds': {'f': lambda x: x['kind'] != 'event' and (x.get('sub') or '') in ('park and playground', 'playground'),
+  't': {'en': ('playgrounds-parks', 'Playgrounds and parks in Luxembourg: a guide for parents'), 'fr': ('aires-de-jeux-parcs', 'Aires de jeux et parcs au Luxembourg : le guide des parents'),
+        'de': ('spielplaetze-parks', 'Spielplätze und Parks in Luxemburg: ein Ratgeber für Eltern'), 'lb': ('spillplazen-parken', 'Spillplazen a Parken zu Lëtzebuerg: e Guide fir Elteren'),
+        'pt': ('parques-infantis-jardins', 'Parques infantis e jardins no Luxemburgo: guia para pais')},
+  'nn': {'en': 'playgrounds and parks', 'fr': 'aires de jeux et parcs', 'de': 'Spielplätze und Parks', 'lb': 'Spillplazen a Parken', 'pt': 'parques infantis e jardins'},
+  'i': {'en': 'Public playgrounds, parks and farms where children can run, climb and see animals.',
+        'fr': 'Aires de jeux publiques, parcs et fermes où les enfants peuvent courir, grimper et voir des animaux.',
+        'de': 'Öffentliche Spielplätze, Parks und Bauernhöfe, wo Kinder rennen, klettern und Tiere sehen können.',
+        'lb': 'Ëffentlech Spillplazen, Parken a Bauerenhäff, wou Kanner kënne lafen, klammen an Déiere gesinn.',
+        'pt': 'Parques infantis públicos, jardins e quintas onde as crianças podem correr, trepar e ver animais.'}},
+ 'pools': {'f': lambda x: x['kind'] != 'event' and x['cat'] == 'swim',
+  't': {'en': ('family-swimming-pools', 'Family swimming pools in Luxembourg: a guide for parents'), 'fr': ('piscines-familles', 'Piscines pour les familles au Luxembourg : le guide des parents'),
+        'de': ('familienbaeder', 'Familienbäder in Luxemburg: ein Ratgeber für Eltern'), 'lb': ('schwemme-fir-familljen', 'Schwämme fir Familljen zu Lëtzebuerg: e Guide fir Elteren'),
+        'pt': ('piscinas-familias', 'Piscinas para famílias no Luxemburgo: guia para pais')},
+  'nn': {'en': 'family swimming pools', 'fr': 'piscines familiales', 'de': 'Familienbäder', 'lb': 'Schwämme fir Familljen', 'pt': 'piscinas para famílias'},
+  'i': {'en': 'Public and leisure pools for families, plus baby swimming.', 'fr': 'Piscines publiques et de loisirs pour les familles, et bébés nageurs.',
+        'de': 'Öffentliche Schwimmbäder und Freizeitbäder für Familien, dazu Babyschwimmen.', 'lb': 'Ëffentlech Schwämmen a Fräizäitbieder fir Familljen, an och Bëbeeschwammen.',
+        'pt': 'Piscinas públicas e de lazer para famílias, e natação para bebés.'}},
+ 'museums': {'f': lambda x: x['kind'] != 'event' and x['cat'] == 'museum' and bool(re.search(r'\bfree\b', x.get('price') or '', re.I)),
+  't': {'en': ('museums-free-for-children', 'Museums free for children in Luxembourg'), 'fr': ('musees-gratuits-enfants', 'Musées gratuits pour les enfants au Luxembourg'),
+        'de': ('museen-kostenlos-fuer-kinder', 'Museen mit freiem Eintritt für Kinder in Luxemburg'), 'lb': ('museeen-gratis-fir-kanner', 'Muséeën, gratis fir Kanner, zu Lëtzebuerg'),
+        'pt': ('museus-gratis-criancas', 'Museus gratuitos para crianças no Luxemburgo')},
+  'nn': {'en': 'museums free for children', 'fr': 'musées gratuits pour les enfants', 'de': 'Museen mit freiem Eintritt für Kinder', 'lb': 'Muséeën, déi fir Kanner gratis sinn', 'pt': 'museus gratuitos para crianças'},
+  'i': {'en': 'Museums where children get in free, as stated on each official page.', 'fr': 'Musées où l’entrée est gratuite pour les enfants, selon la page officielle de chacun.',
+        'de': 'Museen, in denen Kinder laut offizieller Seite keinen Eintritt zahlen.', 'lb': 'Muséeën, wou Kanner laut der offizieller Säit gratis erakommen.',
+        'pt': 'Museus onde as crianças entram de graça, segundo a página oficial de cada um.'}},
+ 'xmas': {'f': lambda x: x['cat'] == 'xmas' and (x['kind'] != 'event' or within(x, TODAY, H30)),
+  't': {'en': ('christmas-markets-with-kids', 'Christmas markets and winter fun with kids in Luxembourg'), 'fr': ('marches-de-noel-enfants', 'Marchés de Noël et plaisirs d’hiver avec les enfants au Luxembourg'),
+        'de': ('weihnachtsmaerkte-mit-kindern', 'Weihnachtsmärkte und Winterspaß mit Kindern in Luxemburg'), 'lb': ('chreschtmaert-mat-kanner', 'Chrëschtmäert a Wanterspaass mat Kanner zu Lëtzebuerg'),
+        'pt': ('mercados-de-natal-criancas', 'Mercados de Natal e diversão de inverno com crianças no Luxemburgo')},
+  'nn': {'en': 'Christmas markets and winter activities', 'fr': 'marchés de Noël et activités d’hiver', 'de': 'Weihnachtsmärkte und Winteraktivitäten', 'lb': 'Chrëschtmäert a Wanteraktivitéiten', 'pt': 'mercados de Natal e atividades de inverno'},
+  'i': {'en': 'Christmas markets, ice rinks and winter events that welcome children this season.', 'fr': 'Marchés de Noël, patinoires et événements d’hiver qui accueillent les enfants cette saison.',
+        'de': 'Weihnachtsmärkte, Eisbahnen und Winterveranstaltungen für Kinder in dieser Saison.', 'lb': 'Chrëschtmäert, Äisbunnen a Wanterevenementer fir Kanner dës Saison.',
+        'pt': 'Mercados de Natal, pistas de gelo e eventos de inverno para crianças nesta época.'}},
+}
+GUIDE_ORDER = ['indoor', 'playgrounds', 'pools', 'museums', 'xmas']
+for g in GUIDES.values():
+    for l in LANGS:
+        g['t'][l] = (slugify(g['t'][l][0]), g['t'][l][1])
+def _facts(x):  # how much the listing confirms: used to put the best-documented places first
+    p = (x.get('price') or '').lower()
+    h = (x['_occ'][0][1] or '').lower() if x['_occ'] else ''
+    return (bool(x.get('d')) + bool(thumb(x)) + bool(p and 'check' not in p) + bool(h and 'not confirmed' not in h and 'check' not in h) + bool(x.get('url')))
+GITEMS = {}
+for k in GUIDE_ORDER:
+    xs = [x for x in LIVE if GUIDES[k]['f'](x)]
+    xs.sort(key=lambda x: (-_facts(x), x['kind'] == 'event', L('en', x['t']).lower()))
+    if len(xs) >= 3:
+        GITEMS[k] = xs
+GLIVE = [k for k in GUIDE_ORDER if k in GITEMS]
+
 # ---------------------------------------------------------------- build
 for d in GEN_DIRS:
     shutil.rmtree(os.path.join(SITE, d), ignore_errors=True)
@@ -582,6 +701,8 @@ for lang in LANGS:
         f'<li><a style="--c:{CAT[c][0]}" href="{rel(path, p_cat(lang, c))}"><i></i>{esc(CAT[c][1][lang][1])} <small>{len(BYCAT[c])}</small></a></li>' for c in CATS) + '</ul>'
     body += f'<h2>{esc(s["ideas"])}</h2><ul class="chips">' + ''.join(
         f'<li><a href="{rel(path, p_list(lang, k))}">{esc(LISTS[k][lang][1])} <small>{len(LISTX[k][0]) + len(LISTX[k][1])}</small></a></li>' for k in LIST_ORDER) + '</ul>'
+    body += f'<h2>{esc(GT[lang]["guides"])}</h2><ul class="chips">' + ''.join(
+        f'<li><a href="{rel(path, p_guide(lang, k))}">{esc(GUIDES[k]["t"][lang][1])} <small>{len(GITEMS[k])}</small></a></li>' for k in GLIVE) + '</ul>'
     body += f'<h2>{esc(s["byTown"])}</h2><ul class="chips">' + ''.join(
         f'<li><a href="{rel(path, p_town(lang, t))}">{esc(town_name(t, lang))} <small>{TOWNS[t]}</small></a></li>' for t in TOWN_PAGES) + '</ul>'
     # FAQ: every answer is worked out from the listings
@@ -755,6 +876,76 @@ for x in LIVE:
         write(path, page(lang, path, title, md, body, alts, ld, image=img_abs(th) if th else None, doc_title=dtitle, crumbs=[(s['home'], p_hub(lang)), (cname, p_cat(lang, x['cat']))] if x['cat'] in CAT else [(s['home'], p_hub(lang))]))
     PAGES.append((p_act('en', x), alts, 'weekly'))
 
+# ---------------------------------------------------------------- guides and About pages
+PERSON = {'@type': 'Person', 'name': 'Bernardo', 'image': BASE + 'img/bernardo.jpg', 'url': BASE + p_about('en')}
+ORG = {'@type': 'Organization', 'name': 'Luxembourg with kids', 'url': BASE, 'logo': BASE + 'icons/icon-512.png', 'sameAs': [WA_CHANNEL], 'founder': PERSON}
+for lang in LANGS:
+    s, g = S[lang], GT[lang]
+    dlong = fdate(UPD, lang, True, False)
+    crumbs = [(s['home'], p_hub(lang))]
+    # About
+    path = p_about(lang)
+    t = _ab(lang, 'abT') or 'About'
+    paras = ''.join(f'<p>{esc(_ab(lang, k))}</p>' for k in ('ab1', 'ab2', 'ab3') if _ab(lang, k))
+    body = (f'<section class="hero about"><img class="me" src="{rel(path, "img/bernardo.jpg")}" alt="Bernardo" width="120" height="120">'
+            f'<h1>{esc(_ab(lang, "abH") or t)}</h1>{paras}'
+            f'<a class="btn" href="{WA_CHANNEL}" target="_blank" rel="noopener">{esc(_ab(lang, "abW"))}</a></section>'
+            f'<div class="box" style="margin-top:18px"><h2>{esc(g["mH"])}</h2><ul>' + ''.join(f'<li>{esc(g[m])}</li>' for m in ('m1', 'm2', 'm3', 'm4')) + '</ul>'
+            f'<p><a href="{rel(path, "legal.html")}#imprint">{esc(g["contact"])} →</a></p></div>')
+    ld = [{'@context': 'https://schema.org', '@type': 'AboutPage', 'url': BASE + path, 'inLanguage': HTML_LANG[lang], 'name': t,
+           'mainEntity': ORG, 'dateModified': UPD.isoformat()}]
+    desc = _ab(lang, 'ab1') + ' ' + _ab(lang, 'ab2')
+    write(path, page(lang, path, t, desc, body, {l: p_about(l) for l in LANGS}, ld, crumbs, image=BASE + 'img/bernardo.jpg', doc_title=f'{t}: Bernardo · {s["brand"]}'))
+    PAGES.append((path, {l: p_about(l) for l in LANGS}, 'monthly'))
+    # guides
+    for k in GLIVE:
+        G, xs = GUIDES[k], GITEMS[k]
+        path = p_guide(lang, k)
+        title = G['t'][lang][1]
+        has_ev = any(x['kind'] == 'event' for x in xs)
+        lead = G['i'][lang] + ' ' + g['n_okE' if has_ev else 'n_ok'].format(n=len(xs), d=dlong)
+        rows = ''.join(f'<tr><td><a href="#g{i + 1}">{esc(L(lang, x["t"]))}</a></td><td>{esc(town_name(x["_town"], lang))}</td><td>{esc(age_txt(x["a"], lang))}</td>'
+                       f'<td>{esc(L(lang, x.get("price") or ""))}</td><td>{esc(s["ein" if x["io"] == "in" else "eout"])}</td></tr>' for i, x in enumerate(xs))
+        tbl = (f'<h2>{esc(title.split(":")[0].split(" :")[0])}: {esc(g["at"])}</h2><div class="tblw"><table class="gt"><thead><tr><th>{esc(G["nn"][lang][:1].upper() + G["nn"][lang][1:])}</th>'
+               f'<th>{esc(g["town"])}</th><th>{esc(s["age"])}</th><th>{esc(s["price"])}</th><th>{esc(s["type"])}</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        items = ''
+        for i, x in enumerate(xs):
+            th = thumb(x)
+            hrs = when_txt(x, lang) if x['kind'] == 'event' else L(lang, x['_occ'][0][1])
+            facts = [(s['when'] if x['kind'] == 'event' else s['hours'], hrs), (s['age'], age_txt(x['a'], lang))]
+            if x.get('price'):
+                facts.append((s['price'], L(lang, x['price'])))
+            where = ', '.join(v for v in [x.get('venue'), x.get('address'), town_name(x['_town'], lang)] if v)
+            facts.append((s['where'], where))
+            links = (f'<a class="btn" href="{rel(path, "")}?id={esc(x["id"])}&amp;lang={lang}">🗺️ {esc(g["map"])}</a> '
+                     + (f'<a class="btn ghost" href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(g["site"])} →</a>' if x.get('url') else ''))
+            img = f'<img class="gimg" src="{esc(img_src(path, th))}" alt="" loading="lazy" width="160" height="110" onerror="this.remove()">' if th else ''
+            items += (f'<article class="gi box" id="g{i + 1}">{img}<h3>{i + 1}. <a href="{rel(path, p_act(lang, x))}">{esc(L(lang, x["t"]))}</a></h3>'
+                      + (f'<p>{esc(L(lang, x.get("d") or ""))}</p>' if x.get('d') else '')
+                      + '<dl class="facts">' + ''.join(f'<dt>{esc(a)}</dt><dd>{esc(b)}</dd>' for a, b in facts) + f'</dl><p class="cta">{links}</p></article>')
+        nn = G['nn'][lang]
+        babies = [x for x in xs if x['a'][0] <= 12]
+        city = [x for x in xs if x['_town'] == 'Luxembourg']
+        faq = [(g['q1'].format(nn=nn), g['a1'].format(n=len(xs), nn=nn, ex=ex_names(xs, lang, 4)))]
+        if babies:
+            faq.append((g['q2'], g['a2'].format(ex=ex_names(babies, lang, 5))))
+        if city:
+            faq.append((g['q3'], g['a3'].format(ex=ex_names(city, lang, 6))))
+        faq_html = f'<h2>{esc(s["faq"])}</h2><div class="faq">' + ''.join(f'<details open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq) + '</div>'
+        others = ''.join(f'<li><a href="{rel(path, p_guide(lang, o))}">{esc(GUIDES[o]["t"][lang][1])}</a></li>' for o in GLIVE if o != k)
+        body = (f'<section class="hero"><h1>{esc(title)}</h1><p>{esc(lead)}</p><p class="by">{esc(g["by"].format(who="Bernardo"))} · '
+                f'<a href="{rel(path, p_about(lang))}">{esc(_ab(lang, "abT"))}</a></p>'
+                f'<a class="btn" href="{rel(path, "")}?lang={lang}">🗺️ {esc(s["openMap"])}</a> <span class="upd">{esc(s["upd"].format(d=dlong))}</span></section>'
+                f'{tbl}{items}{faq_html}<h2>{esc(g["guides"])}</h2><ul class="chips">{others}</ul>')
+        ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': title, 'description': lead, 'inLanguage': HTML_LANG[lang], 'url': BASE + path,
+               'mainEntityOfPage': BASE + path, 'dateModified': UPD.isoformat(), 'author': PERSON, 'publisher': {k2: v for k2, v in ORG.items() if k2 != 'founder'}},
+              item_list_ld(title, path, xs, lang),
+              {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]
+        alts = {l: p_guide(l, k) for l in LANGS}
+        img0 = next((img_abs(thumb(x)) for x in xs if thumb(x)), None)
+        write(path, page(lang, path, title, lead, body, alts, ld, crumbs, image=img0))
+        PAGES.append((path, alts, 'daily'))
+
 # ---------------------------------------------------------------- sitemap, llms.txt
 seen_p = set()
 with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
@@ -781,7 +972,8 @@ ll = [f'# {s["brand"]}', '',
       f'- [Things to do with kids in Luxembourg]({BASE}en/): overview, this weekend, FAQ',
       f'- [Que faire avec des enfants au Luxembourg]({BASE}fr/)', f'- [Was mit Kindern in Luxemburg unternehmen]({BASE}de/)',
       f'- [Wat mat Kanner zu Lëtzebuerg maachen]({BASE}lb/)', f'- [O que fazer com crianças no Luxemburgo]({BASE}pt/)', f'- [Interactive map]({BASE}): filter by age, date and travel time from home', '',
-      '## Ideas', ''] + [f'- [{LISTS[k]["en"][1]}]({BASE + p_list("en", k)})' for k in LIST_ORDER] + ['', '## By type of activity', ''] + \
+      '## Ideas', ''] + [f'- [{LISTS[k]["en"][1]}]({BASE + p_list("en", k)})' for k in LIST_ORDER] + ['', '## Guides for parents', ''] + [f'- [{GUIDES[k]["t"]["en"][1]}]({BASE + p_guide("en", k)}): {len(GITEMS[k])} places' for k in GLIVE] + \
+     ['', f'- [About: who makes this site and how listings are checked]({BASE + p_about("en")})', ''] + ['', '## By type of activity', ''] + \
      [f'- [{CAT[c][1]["en"][1]} in Luxembourg]({BASE + p_cat("en", c)}): {len(BYCAT[c])} listings' for c in CATS] + ['', '## By town', ''] + \
      [f'- [Things to do with kids in {town_name(t, "en")}]({BASE + p_town("en", t)})' for t in TOWN_PAGES] + ['', '## Optional', '',
       f'- [Sitemap]({BASE}sitemap.xml): every activity page in five languages', '']
