@@ -452,7 +452,7 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None):
     hl = ''.join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{BASE + p}">' for l, p in alts.items())
     hl += f'<link rel="alternate" hreflang="x-default" href="{BASE + alts.get("en", path)}">'
     CUR = ' aria-current="page"'
-    sw = ''.join(f'<a href="{rel(path, p)}" hreflang="{l}" lang="{l}"{CUR if l == lang else ""}>{l.upper()}</a>' for l, p in alts.items())
+    sw = ''.join(f'<a href="{rel(path, p)}" hreflang="{l}" lang="{l}"{CUR if l == lang else ""}>{"LU" if l == "lb" else l.upper()}</a>' for l, p in alts.items())
     cr = ''
     if crumbs:
         cr = '<nav class="crumbs" aria-label="Breadcrumb">' + ' › '.join(f'<a href="{rel(path, p)}">{esc(n)}</a>' for n, p in crumbs) + '</nav>'
@@ -476,6 +476,7 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None):
 <meta property="og:description" content="{esc(desc[:300])}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}icons/icon-512.png">
 <meta property="og:locale" content="{ {'en': 'en_GB', 'fr': 'fr_LU', 'de': 'de_LU', 'lb': 'lb_LU', 'pt': 'pt_PT'}[lang] }">
 <meta name="theme-color" content="#fff8f0">
+<meta name="color-scheme" content="only light">
 <link rel="icon" type="image/png" sizes="192x192" href="{rel(path, 'icons/icon-192.png')}">
 <link rel="apple-touch-icon" href="{rel(path, 'icons/apple-touch-icon.png')}">
 <link rel="stylesheet" href="{rel(path, 'fonts/nunito/nunito.css')}">

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6fbf4">
+<meta name="color-scheme" content="only light">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,12 +25,12 @@
 <link rel="stylesheet" href="fonts/nunito/nunito.css">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:only light;
 --bg:light-dark(#fff8f0,#17130f);--ink:light-dark(#2d2420,#f6ece3);--mute:light-dark(#76665c,#b9a99c);
 --card:light-dark(#ffffff,#221c17);--soft:light-dark(#fdeedd,#2c241d);--line:light-dark(#f0dfcc,#3a3027);
 --coral:light-dark(#f2604f,#ff7d6d);--coralink:#ffffff;--teal:light-dark(#178f86,#3cc4b8);--sun:#ffc54d;--green:light-dark(#2f8a50,#5fcf86);
 --shadow:0 10px 30px light-dark(rgba(120,70,30,.12),rgba(0,0,0,.4))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;overflow-x:clip}
@@ -111,12 +112,10 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .upd{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:6px}
 .upd::before{content:'';width:8px;height:8px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 3px rgba(47,179,107,.2)}
 .upd[hidden]{display:none}
-.pg{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-4px -4px 10px;border-radius:12px;scrollbar-width:none}
-.pg::-webkit-scrollbar{display:none}
-.pg img.p{flex:0 0 100%;height:150px;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--soft)}
-.pg.many img.p{flex-basis:86%}
+.pg{margin:-4px -4px 10px;border-radius:12px;overflow:hidden}
+.pg .sl{height:160px}
 .pg0{display:none;flex:0 0 100%;height:110px;border-radius:12px;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
-.pg:not(:has(img.p)) .pg0{display:flex}
+.pg:not(:has(.sl)) .pg0{display:flex}
 .pg0 img{width:64px;height:64px;border-radius:50%;background:#fff;object-fit:contain;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .pg0 b{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;font-size:28px}
 .pp .tn{color:var(--mute);font-size:13px}
@@ -124,7 +123,6 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .pp .it b{display:block;font-size:14px;line-height:1.25}
 .pp .it span{color:var(--mute);font-size:13px}
 .pp .tr{font-weight:800;font-size:13px;margin-top:8px}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1)}}
 :root[data-theme=dark] .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1)}
 .maplibregl-ctrl-group{background:var(--card)}
 
@@ -132,6 +130,9 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px}
 .sum h2{margin:0;font-size:24px;font-weight:900;letter-spacing:-.01em}
 .sum p{margin:0;color:var(--mute);font-size:14px}
+.sort{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.sort select{font:inherit;font-weight:800;color:var(--ink);background:transparent;border:0;border-radius:8px;padding:2px 2px;cursor:pointer;min-height:28px;touch-action:manipulation}
+.sort select:focus-visible{outline:2px solid var(--coral)}
 .linkbtn{background:none;border:0;color:var(--coral);font-weight:800;cursor:pointer;padding:0;min-height:32px;font-size:14px}
 .cards{display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border-radius:22px;padding:16px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 14px;cursor:pointer;box-shadow:0 2px 10px light-dark(rgba(120,70,30,.07),rgba(0,0,0,.3));border:2px solid transparent;transition:border-color .15s}
@@ -483,20 +484,106 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .pp .itw .it{padding-right:46px}
 .pp .ext{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:var(--coralink)}
 .pp .ext:hover{filter:brightness(1.08)}
+/* activity card, design H */
+.card.hc{display:grid;grid-template-columns:150px minmax(0,1fr);padding:0;gap:0;overflow:hidden}
+.hph{position:relative;min-height:170px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,var(--card)),color-mix(in srgb,var(--c) 12%,var(--card)));display:grid;place-items:center}
+.hph .sl{position:absolute;inset:0}.hph .fba{position:absolute;inset:0;background:center/cover no-repeat}
+/* Photo slider (cards and pin card): swipe, or click the arrows; dots show which photo */
+.sl{position:relative;overflow:hidden;background:var(--soft)}
+.slt{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slt::-webkit-scrollbar{display:none}
+.slt img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
+.sla{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;min-height:0;padding:0 0 3px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#222;font:700 22px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25);opacity:.9;z-index:1}
+.sla:hover{opacity:1}.slp{left:6px}.sln{right:6px}
+.sld{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.sld i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.5)}
+.sld i.on{background:#fff;transform:scale(1.25)}
+@media(hover:hover){.sl .sla{opacity:0;transition:opacity .15s}.sl:hover .sla,.sla:focus-visible{opacity:.92}}
+.slc .sla{width:26px;height:26px;font-size:19px}
+.hb{padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hcat{font-size:12px;font-weight:900;color:color-mix(in srgb,var(--c) 85%,var(--ink))}
+.card.hc h3{font-size:16px}
+.hvn{font-size:13px;color:var(--mute);font-weight:600}
+.hq{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px;font-weight:700;margin-top:4px}
+.hq span{display:flex;gap:5px;align-items:center;min-width:0}.hq svg{flex:none;width:16px;height:16px;color:var(--mute)}
+.hq .over{color:var(--coral)}.hq .wh{grid-column:1/-1}
+.hpb{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:6px;padding-top:6px;border-top:1px solid var(--line)}
+.hpb b{font-size:20px;font-weight:900;color:light-dark(#8a5a00,#ffd98a)}.hpb b.b0{color:var(--green)}.hpb b.b4{font-size:13px;color:var(--mute)}
+.hpb small{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;display:block}
+@media(max-width:640px){.card.hc{grid-template-columns:112px minmax(0,1fr)}.hq{grid-template-columns:1fr}.hpb{flex-wrap:wrap}.hpb .go{min-height:40px;font-size:13px}}
+/* 17 Dec: simpler UI. Desktop shows When / Age / Max trip; inside-or-out, time of day and car or bus sit under More filters.
+   Settings save themselves, so only "Reset to default" remains (shown once something differs). Language is one dropdown. */
+@media(min-width:761px){
+ .lwpanel .ctl{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr)}
+ .lwpanel .f-when{grid-area:auto}.lwpanel .f-age{grid-area:auto}.lwpanel .f-trip{grid-column:auto;grid-row:auto}
+ .lwpanel .f-when>label{display:flex}
+ .lwpanel .ctl{align-items:start}.lwpanel .f-when{order:-1}.lwpanel .ctl>.f-age>input,.lwpanel .ctl>.f-trip .trip{margin-top:6px}
+ /* 18 Dec: time of day, inside/out and car/bus are always shown (row 2); More filters holds categories and nap */
+ .lwpanel .f-tod{order:1;grid-area:auto}.lwpanel .f-io{order:2;grid-area:auto}.lwpanel .f-mode{order:3}.lwpanel .vrow{order:4}.lwpanel .more{order:5}
+ .lwpanel .napf{order:4}.lwpanel .more .catrow{order:5}
+ .lwpanel .more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;align-items:end;padding-top:4px}
+ .lwpanel .more[hidden]{display:none}
+ .lwpanel .more>.f{display:flex;flex-direction:column;gap:4px}
+ .lwpanel .more .t{font-size:12px}
+ .lwpanel .ctl>.f-tod,.lwpanel .ctl>.f-io,.lwpanel .ctl>.f-mode{display:flex;flex-direction:column;gap:2px}
+ .lwpanel #io,.lwpanel #mode{height:34px;width:100%;margin-top:4px}.lwpanel #io button,.lwpanel #mode button{flex:1;min-height:28px;font-size:12px;padding:0 6px;white-space:nowrap}
+ .lwpanel .ctl>.f-tod .tr{height:22px;margin:10px 0 0}
+ /* sliders on one line: age and trip tracks start at the same height */
+ .lwpanel .ctl>.f-trip .trip{height:22px}.lwpanel #age{margin-top:6px}
+ .lwpanel .ctl>.f>[data-t=io]{display:flex}
+ .lwpanel .more .catrow{grid-column:1/-1}
+ .lwpanel .wd{display:none}.lwpanel .wt{padding-right:6px}
+ .ftr .lsel{display:block;height:44px;border:0;border-radius:999px;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.15);font:900 14px/1 inherit;color:var(--ink);padding:0 10px 0 14px;cursor:pointer}
+ #lang{display:none!important}
+}
+@media(max-width:760px){
+ .more,.more[hidden]{display:contents}
+ .ctl .f-age{order:1}.ctl .f-trip{order:2}.ctl .f-mode{order:3}.ctl .f-when{order:4}.ctl .f-io{order:5}.ctl .f-tod{order:6}.ctl .catrow{order:7}.ctl .napf{order:8}.ctl .vrow{order:9}
+ .f-mode>.t{display:none}
+}
+/* 17 Dec: compact cards. Category, title, place, date, then one fact line (trip · inside/out · ages · price) and a small link */
+.card.hc{grid-template-columns:120px minmax(0,1fr)}
+.card.hc .hph{min-height:0}
+.card.hc .hb{padding:10px 12px;gap:2px}
+.card.hc h3{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hl{font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hwh{display:flex;align-items:center;gap:4px;font-weight:700;color:var(--ink)}.hwh svg{flex:none;width:14px;height:14px;color:var(--mute)}.hwh span{overflow:hidden;text-overflow:ellipsis}
+.hf{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:12.5px;font-weight:700;margin-top:3px}
+.hf>span{display:inline-flex;align-items:center;gap:3px}.hf svg{width:15px;height:15px;color:var(--mute)}
+.hf .over{color:var(--coral)}
+.hf b{font-weight:900;color:light-dark(#8a5a00,#ffd98a)}.hf b.b0{color:var(--green)}.hf b.b4{color:var(--mute);font-weight:700}
+.hgo{margin-left:auto;font-weight:900;font-size:12.5px;color:var(--coral);text-decoration:none;white-space:nowrap}
+.hgo:hover{text-decoration:underline}
+@media(max-width:640px){.card.hc{grid-template-columns:96px minmax(0,1fr)}.hgo{min-height:32px;display:inline-flex;align-items:center}}
+/* phone sheet (18 Dec): at full height it stops below the quick chips, so its handle and header never hide under them; the handle and header stay pinned while the list scrolls */
+@media(max-width:760px){
+ .res{top:calc(130px + env(safe-area-inset-top))}
+ .res .grab{height:30px}
+ .res .grab::after{top:11px;width:52px;margin-left:-26px;background:light-dark(#b9d3b3,#5a4a3c)}
+ .res .sum{position:sticky;top:30px;z-index:3;background:var(--bg);margin:0 -12px;padding:0 12px 8px}
+ .res.full .sum{box-shadow:0 8px 12px -10px rgba(30,70,40,.35)}
+}
+
+/* Who am I (restored 18 Dec): photo button in the header, link in the footer, popover card */
+.abtn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--card);color:var(--ink);border-radius:999px;min-height:42px;padding:0 14px 0 6px;font:800 14px/1 inherit;cursor:pointer;box-shadow:var(--shadow);flex:none}
+.abtn img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--coral)}
+.ablink{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+#about{margin:auto;border:0;border-radius:24px;padding:0;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--card);color:var(--ink)}
+.abwa{display:inline-flex;align-items:center;gap:8px;margin-top:4px;background:#25a35a;color:#fff;text-decoration:none;font-weight:900;font-size:15px;border-radius:999px;padding:10px 18px}.abwa:hover{background:#1f8f4e}
+#about::backdrop{background:rgba(0,0,0,.3)}
+.about{padding:24px;position:relative}.about h3{margin:6px 0 10px;font-size:22px;font-weight:900}.about p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.about .x{position:absolute;top:12px;right:12px;border:0;background:var(--soft);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+@media(max-width:760px){.top .abtn{display:grid;place-items:center;width:40px;min-height:40px;height:40px;padding:0;margin-left:4px;box-shadow:none;background:none}.top .abtn span{display:none}.top .abtn img{width:36px;height:36px}.wxchip .wd~.wd{display:none}}
+@media(max-width:380px){.wxchip .wd{display:none}}@media(max-width:340px){.top .abtn{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header class="top">
   <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f2604f"/><path d="M27.5 6.2c-1-1.4-3.2-1-3.2.8 0 1.5 1.8 2.6 3.2 3.6 1.4-1 3.2-2.1 3.2-3.6 0-1.8-2.2-2.2-3.2-.8z" fill="#ffc54d"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12.5 15v8.5M12.5 23.5l-2.6 6M12.5 23.5l2.6 6M12.5 16.5l-3.5 5M12.5 16.5l5.5 4.2h2.5l3.5-2"/><path d="M23.5 19.5v5M23.5 24.5l-1.8 4.6M23.5 24.5l1.8 4.6M23.5 20l2.6 3.5"/></g><circle cx="12.5" cy="10.6" r="3" fill="#fff"/><circle cx="23.5" cy="15.8" r="2.4" fill="#fff"/></svg><span class="lt">Luxembourg with kids</span></a>
-  <button type="button" class="dgbtn" id="dgBtn" popovertarget="dgPop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="#fff"/><path d="M8.6 7.8c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.6 1 1.6 2 2.7 2.5.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.3-.9 1.8-.7.4-1.6.6-3.6-.3-2.300-1-3.900-3.400-4.100-3.700-.2-.3-1-1.4-1-2.7 0-.7.2-1.200.4-1.500z" fill="#25a35a"/></svg></button>
-  <button type="button" class="mfil" id="mFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="filters"></span></button><select id="langSel" class="lsel" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="lb">LB</option><option value="pt">PT</option><option value="zh">中文</option></select>
-  <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LB</button><button type="button" data-v="pt" lang="pt-PT">PT</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
+  <button type="button" class="mfil" id="mFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="filters"></span></button><button type="button" class="abtn" popovertarget="about"><img src="img/bernardo.jpg" alt="" width="28" height="28"><span data-t="abT"></span></button><select id="langSel" class="lsel" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="lb">LU</option><option value="pt">PT</option><option value="zh">中文</option></select>
+  <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LU</button><button type="button" data-v="pt" lang="pt-PT">PT</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
  </header>
- <div id="dgPop" popover><div class="digest">
-    <h3 data-t="dgT"></h3>
-    <p data-t="dgP"></p>
-   </div></div>
 
  <section class="hero">
   <h1 data-t="h1">What shall we do today?</h1>
@@ -507,11 +594,12 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  <div class="ctl" id="ctl">
   <div class="mhead"><b data-t="filters"></b><button type="button" id="mFilX" aria-label="Close">×</button></div>
   <div class="f f-age"><label for="age"><span data-t="age"></span> <b id="ageV" class="ev" role="button" tabindex="0"></b><span class="ed" id="ageE" hidden><input type="number" id="ageN" min="0" max="144" inputmode="numeric" aria-label="Exact age"><select id="ageU" aria-label="Unit"><option value="m"></option><option value="y"></option></select></span></label><input type="range" id="age" min="0" max="144" step="1" value="12"></div>
-  <div class="f f-trip"><label for="max"><span data-t="trip"></span> <b id="maxV" class="ev" role="button" tabindex="0"></b><span class="ed" id="maxE" hidden><input type="number" id="maxN" min="10" max="75" inputmode="numeric" aria-label="Exact minutes"> <span id="maxU"></span></span></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="20"><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div></div>
+  <div class="f f-trip"><label for="max"><span data-t="trip"></span> <b id="maxV" class="ev" role="button" tabindex="0"></b><span class="ed" id="maxE" hidden><input type="number" id="maxN" min="10" max="75" inputmode="numeric" aria-label="Exact minutes"> <span id="maxU"></span></span></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="20"></div></div>
   <div class="f s f-when"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="tm" data-t="tomorrow"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option><option value="cu" data-t="custom"></option></select><span class="cdates" id="cdates" hidden><input type="date" id="cdA"><span aria-hidden="true">–</span><input type="date" id="cdB"></span></div>
-  <div class="f s f-io"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
   <div class="f f-tod"><span class="t"><span data-t="tod"></span> <b id="trV"></b></span><div class="tr"><div class="rail"><b id="trFill"></b></div><input type="range" id="trA" min="0" max="24" step="0.5" value="0" aria-label="From"><input type="range" id="trB" min="0" max="24" step="0.5" value="24" aria-label="Until"></div></div>
-  <div class="vrow"><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="more"></button><span class="vsp"></span><button type="button" class="vb" id="vLoad" hidden></button><button type="button" class="vb" id="vSave"></button><button type="button" class="vb" id="vReset"></button></div>
+  <div class="f s f-io"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
+  <div class="f s f-mode"><span class="t" data-t="by"></span><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div>
+  <div class="vrow"><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="more"></button><span class="vsp"></span><button type="button" class="vb" id="vReset" hidden></button></div>
   <div class="more" id="more" hidden>
   <div class="catrow"><span class="t" id="catsL"></span><div class="cats" id="cats"></div></div>
   <div class="f s napf"><span class="t" data-t="napT"></span><div class="nap"><input type="checkbox" id="napOn" aria-label="Skip nap time"><select id="napA" aria-label="Nap starts"></select><span>–</span><select id="napB" aria-label="Nap ends"></select></div></div>
@@ -533,12 +621,17 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 
   <section class="res" id="res" aria-label="Results">
    <div class="grab" id="grab" aria-hidden="true"></div>
-   <div class="sum"><h2 id="count"></h2><button type="button" class="tofil" id="toFil"><span id="fsum"></span><b data-t="filters"></b> ▴</button><p class="upd" id="upd" hidden></p><p id="hidden"></p></div>
+   <div class="sum"><h2 id="count"></h2><label class="sort"><span id="sortL">Sort by</span> <select id="sort"><option value="time">Time</option><option value="rel">Relevance</option><option value="dist">Distance</option></select></label><button type="button" class="tofil" id="toFil"><span id="fsum"></span><b data-t="filters"></b> ▴</button><p class="upd" id="upd" hidden></p><p id="hidden"></p></div>
    <div class="cards" id="cards"></div>
   </section>
  </main>
- <footer><nav class="browse" aria-label="Browse all activities"><a href="en/" hreflang="en">Things to do with kids in Luxembourg</a> · <a href="fr/" hreflang="fr">Sorties en famille au Luxembourg</a> · <a href="de/" hreflang="de">Ausflüge mit Kindern in Luxemburg</a> · <a href="lb/" hreflang="lb">Mat Kanner zu Lëtzebuerg</a> · <a href="pt/" hreflang="pt">Passeios com crianças no Luxemburgo</a></nav><noscript><p>The map needs JavaScript. You can browse every activity as a list instead: <a href="en/">English</a>, <a href="fr/">Français</a>, <a href="de/">Deutsch</a>, <a href="lb/">Lëtzebuergesch</a>, <a href="pt/">Português</a>.</p></noscript><span data-t="foot"></span> <a href="legal.html#imprint" data-t="imprint"></a> · <a href="legal.html#privacy" data-t="privacy"></a></footer>
+ <footer><nav class="browse" aria-label="Browse all activities"><a href="en/" hreflang="en">Things to do with kids in Luxembourg</a> · <a href="fr/" hreflang="fr">Sorties en famille au Luxembourg</a> · <a href="de/" hreflang="de">Ausflüge mit Kindern in Luxemburg</a> · <a href="lb/" hreflang="lb">Mat Kanner zu Lëtzebuerg</a> · <a href="pt/" hreflang="pt">Passeios com crianças no Luxemburgo</a></nav><noscript><p>The map needs JavaScript. You can browse every activity as a list instead: <a href="en/">English</a>, <a href="fr/">Français</a>, <a href="de/">Deutsch</a>, <a href="lb/">Lëtzebuergesch</a>, <a href="pt/">Português</a>.</p></noscript><span data-t="foot"></span> <button type="button" class="ablink" popovertarget="about" data-t="abT"></button> · <a href="legal.html#imprint" data-t="imprint"></a> · <a href="legal.html#privacy" data-t="privacy"></a></footer>
 </div>
+ <div id="about" popover><div class="about"><button type="button" class="x" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
+ <img class="abimg" src="img/bernardo.jpg" alt="Bernardo" width="96" height="96">
+ <h3 data-t="abT"></h3><p><b data-t="abH"></b></p><p data-t="ab1"></p><p data-t="ab2"></p><p data-t="ab3"></p>
+ <a class="abwa" href="https://whatsapp.com/channel/0029Vb9zANk6mYPRzJeEno2u" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="abW"></span></a>
+ </div></div>
 <script src="lib/maplibre-gl.js?v=__V__"></script>
 <script src="lib/pmtiles.js?v=__V__"></script>
 <script>
