@@ -607,6 +607,19 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .mtools{top:calc(134px + var(--qph,0px) + env(safe-area-inset-top))}
  .maplibregl-ctrl-top-right{top:calc(190px + var(--qph,0px) + env(safe-area-inset-top))!important}
 }
+@media(max-width:760px){
+ /* design A (19 Dec): one bar = weather · address · filter button, chips under it */
+ .top .hero{position:static;max-width:none;flex:none;overflow:visible;top:auto;left:auto;z-index:auto}
+ .top .addr{flex:1;min-width:0}.top .addr input{min-height:40px;height:40px;background:#f1f6ef;box-shadow:none;padding-left:14px}
+ .top .mfil{margin-left:0}.mtools{display:none}
+ .top .addr .aloc{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;display:grid;place-items:center}
+ .top .addr .aloc.on{background:#e3eefd}.top .addr input{padding-right:40px}
+ .top .wt b i,.top .wcar{display:none}.top .wt{padding:4px 2px 4px 0;gap:4px}
+ .qk{top:calc(76px + env(safe-area-inset-top))}.qk{gap:6px}.qk button,.qk label{min-height:36px;padding:0 10px;font-size:13.5px}.qk button[hidden]{display:none}.qk button i{display:none}
+ .qp{top:calc(120px + env(safe-area-inset-top))}
+ .maplibregl-ctrl-top-right{top:calc(122px + var(--qph,0px) + env(safe-area-inset-top))!important}
+ .mhead{gap:8px}.mhead b{flex:1}.mhead .abtn{box-shadow:none;background:var(--soft);min-height:40px;font-size:13px;padding:0 12px 0 8px;width:auto;border-radius:999px}.mhead .lsel{box-shadow:none;background:var(--soft);height:40px}
+}
 @media(prefers-reduced-motion:reduce){.aloc.busy svg{animation:none}}
 </style>
 </head>

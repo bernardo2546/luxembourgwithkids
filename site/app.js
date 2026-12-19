@@ -842,18 +842,22 @@ const LANG=$('lang'),LANGMK=document.createComment('lang');LANG.before(LANGMK);
 const LSEL=$('langSel'),LSELMK=document.createComment('lsel');LSEL.before(LSELMK);
 const ABTN=document.querySelector('.top .abtn'),ABMK=document.createComment('abtn');ABTN.before(ABMK);  // Who am I photo button
 const FTR=document.createElement('div');FTR.className='ftr';  // desktop: Who am I + language dropdown, top right of the page
-function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);LSELMK.after(LSEL);ABMK.after(ABTN);FTR.remove();PANEL.remove()}
- else{document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FTR.append(ABTN,LSEL);document.body.appendChild(FTR);LANG.classList.add('flang')}
+const ADDR=$('addrF'),ADDRMK=document.createComment('addr');ADDR.before(ADDRMK);
+/* 19 Dec (Bernardo picked design A): on phones one bar holds weather, address and the filter button; language and Who am I sit in the filter page header */
+function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);FTR.remove();PANEL.remove();
+  const top=document.querySelector('.top'),hero=document.querySelector('.hero');top.prepend(hero);hero.after(ADDR);document.querySelector('.mhead b').after(ABTN,LSEL)}
+ else{ADDRMK.after(ADDR);document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FTR.append(ABTN,LSEL);document.body.appendChild(FTR);LANG.classList.add('flang')}
  LANG.classList.toggle('flang',!MOB.matches)}
-const QK=document.createElement('div');QK.className='qk';QK.innerHTML='<label class="qkw"><span id="qkW"></span> <i>▾</i><select id="qkWs" aria-label="When"></select></label><button type="button" data-f="age"><span id="qkA"></span> <i>▾</i></button><button type="button" data-f="max"><span id="qkT"></span> <i>▾</i></button>';
+const QK=document.createElement('div');QK.className='qk';QK.innerHTML='<label class="qkw"><span id="qkW"></span> <i>▾</i><select id="qkWs" aria-label="When"></select></label><button type="button" data-f="age"><span id="qkA"></span> <i>▾</i></button><button type="button" data-f="max"><span id="qkT"></span> <i>▾</i></button><button type="button" data-f="tod" id="qkTb"><span id="qkR"></span> <i>▾</i></button>';
 document.body.appendChild(QK);
-/* 19 Dec (Bernardo): on phones, age and trip open a small slider right under the chips instead of the filter page,
-   and on Today the time-of-day slider shows there too. The real controls move in and out, so they keep working the same. */
+/* 19 Dec (Bernardo): on phones, the age, trip and time chips open a small slider right under the chips instead of the filter page
+   (the time chip only on Today). The real controls move in and out, so they keep working the same. */
 const QP=document.createElement('div');QP.className='qp';QP.hidden=true;document.body.appendChild(QP);
 const QPF={};['f-age','f-trip','f-mode','f-tod'].forEach(c=>{const el=document.querySelector('.ctl>.'+c),mk=document.createComment(c);el.before(mk);QPF[c]=[el,mk]});
 let qpOpen=null;  // 'age', 'max' or null
 function qpSync(){const show=MOB.matches&&!document.body.classList.contains('fopen');
- const want=!show?[]:[...(qpOpen==='age'?['f-age']:qpOpen==='max'?['f-trip','f-mode']:[]),...(st.when==='0'?['f-tod']:[])];
+ if(qpOpen==='tod'&&st.when!=='0')qpOpen=null;$('qkTb').hidden=st.when!=='0';  // the time chip only shows on Today
+ const want=!show?[]:qpOpen==='age'?['f-age']:qpOpen==='max'?['f-trip','f-mode']:qpOpen==='tod'?['f-tod']:[];
  const cur=[...QP.children].map(e=>[...e.classList].find(c=>c in QPF));
  if(cur.join()!==want.join()){for(const c in QPF){const[el,mk]=QPF[c];if(el.parentNode===QP&&!want.includes(c))mk.after(el)}want.forEach(c=>QP.appendChild(QPF[c][0]))}
  QP.hidden=!want.length;QK.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===qpOpen));
@@ -863,7 +867,7 @@ window.LWK_QP=qpSync;
 document.addEventListener('pointerdown',e=>{if(qpOpen&&!e.target.closest('.qp,.qk')){qpOpen=null;qpSync()}});
 $('qkWs').addEventListener('change',e=>{st.when=e.target.value;if(st.when==='0')st.trAuto=true;if(st.when==='cu')fopen(true);render();qpSync()});
 function qkSync(){const w=$('when'),ws=$('qkWs');if(!ws)return;ws.innerHTML=w.innerHTML;ws.value=w.value;const o=w.options[w.selectedIndex];
- $('qkW').textContent='📅 '+(o?o.text:'');$('qkA').textContent='👶 '+$('ageV').textContent;$('qkT').textContent=(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent;
+ $('qkW').textContent='📅 '+(o?o.text:'');$('qkA').textContent='👶 '+$('ageV').textContent;$('qkT').textContent=(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent;$('qkR').textContent='🕘 '+$('trV').textContent.replace(/–24:00$/,'');
  $('fsum').textContent=[o?o.text:'',$('ageV').textContent,(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent].join(' · ');}
 {const mo=new MutationObserver(qkSync),o={subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']};mo.observe($('ctl'),o);mo.observe(QP,o)}
 function layout(){panelize();qkSync();qpSync();const f=document.querySelector('footer');if(f&&f.parentNode!==$('res'))$('res').appendChild(f);
