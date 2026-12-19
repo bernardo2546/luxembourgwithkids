@@ -795,18 +795,25 @@ function setSheet(i){sheetI=Math.max(0,Math.min(2,i));const r=$('res');r.style.t
  const down=e=>{if(!MOB.matches)return;y0=e.clientY;tgt=e.target;moved=false;base=r.offsetHeight-sheetPx(sheetI);t0=Date.now();r.style.transition='none'};
  const move=e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>6)moved=true;if(!moved)return;e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],base+dy))+'px)'};
  const up=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(!moved){if(tgt&&tgt.closest('.grab'))setSheet(sheetI===2?0:sheetI+1);else setSheet(sheetI);return}
-  const fast=Math.abs(dy)/(Date.now()-t0)>0.5;if(fast)setSheet(sheetI+(dy<0?1:-1));else{const vis=r.offsetHeight-(base+dy);let best=0;[0,1,2].forEach(i=>{if(Math.abs(sheetPx(i)-vis)<Math.abs(sheetPx(best)-vis))best=i});setSheet(best)}};
+  snap(dy,base,t0)};
+ /* after a drag: a quick flick moves one step, otherwise settle at the nearest height */
+ function snap(dy,b,t){const fast=Math.abs(dy)/(Date.now()-t)>0.5;if(fast)setSheet(sheetI+(dy<0?1:-1));else{const vis=r.offsetHeight-(b+dy);let best=0;[0,1,2].forEach(i=>{if(Math.abs(sheetPx(i)-vis)<Math.abs(sheetPx(best)-vis))best=i});setSheet(best)}}
  for(const el of [$('grab'),r.querySelector('.sum')])el.addEventListener('pointerdown',down);
  addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
- /* at full height, pulling down on the list once it is scrolled to the top drags the sheet down (as in Maps) */
- let ty=null,tdrag=false,tt0=0,tbase=0;
- r.addEventListener('touchstart',e=>{if(!MOB.matches||sheetI!==2||e.target.closest('.grab,.sum')||e.touches.length>1){ty=null;return}ty=e.touches[0].clientY;tdrag=false;tt0=Date.now();tbase=r.offsetHeight-sheetPx(2)},{passive:true});
- r.addEventListener('touchmove',e=>{if(ty==null)return;const dy=e.touches[0].clientY-ty;
-  if(!tdrag){if(dy>6&&r.scrollTop<=0){tdrag=true;ty=e.touches[0].clientY;tt0=Date.now();r.style.transition='none'}else{if(Math.abs(dy)>6)ty=null;return}}
-  e.preventDefault();r.style.transform='translateY('+Math.max(0,tbase+e.touches[0].clientY-ty)+'px)'},{passive:false});
- const tend=e=>{if(ty==null||!tdrag){ty=null;return}const dy=e.changedTouches[0].clientY-ty;ty=null;tdrag=false;
-  const H=r.offsetHeight,fast=dy/(Date.now()-tt0)>0.5;setSheet(dy>H*0.6?0:(fast||dy>H*0.2)?1:2)};
+ /* touch anywhere on the sheet drags it up or down. Below full height the sheet does not scroll, so any vertical swipe moves it;
+    at full height the list scrolls, and pulling down once it is at the top drags the sheet down (as in Maps).
+    Sideways swipes are left alone so the photo sliders keep working. */
+ let ty=null,tx=0,tdrag=false,tt0=0,tbase=0,tlast=0;
+ r.addEventListener('touchstart',e=>{if(!MOB.matches||e.target.closest('.grab,.sum')||e.touches.length>1){ty=null;return}ty=e.touches[0].clientY;tx=e.touches[0].clientX;tdrag=false;tt0=Date.now();tbase=r.offsetHeight-sheetPx(sheetI)},{passive:true});
+ r.addEventListener('touchmove',e=>{if(ty==null)return;if(e.touches.length>1){ty=null;return}const dy=e.touches[0].clientY-ty,dx=e.touches[0].clientX-tx;
+  if(!tdrag){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){ty=null;return}if(Math.abs(dy)<=6)return;
+   if(sheetI===2&&(dy<0||r.scrollTop>0)){ty=null;return}
+   tdrag=true;ty=e.touches[0].clientY;tt0=Date.now();r.style.transition='none'}
+  e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],tbase+e.touches[0].clientY-ty))+'px)'},{passive:false});
+ const tend=e=>{if(ty==null||!tdrag){ty=null;return}const dy=e.changedTouches[0].clientY-ty;ty=null;tdrag=false;tlast=Date.now();snap(dy,tbase,tt0)};
  r.addEventListener('touchend',tend);r.addEventListener('touchcancel',tend);
+ /* a drag that ends on a card must not also open it */
+ r.addEventListener('click',e=>{if(Date.now()-tlast<400){e.stopPropagation();e.preventDefault()}},true);
 })();
 const fopen=o=>{document.body.classList.toggle('fopen',o);if(o)$('ctl').scrollTop=0};
 $('mFil').addEventListener('click',()=>fopen(true));$('mFilX').addEventListener('click',()=>fopen(false));$('mShow').addEventListener('click',()=>{fopen(false);setSheet(1)});
