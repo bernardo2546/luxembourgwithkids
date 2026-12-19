@@ -667,7 +667,7 @@ function words(){
  {const J=JSON.stringify,ch=VIEWK.some(k=>k!=='tr'&&k!=='trAuto'&&J(st[k]??DEF[k]??null)!==J(DEF[k]??null))||(!st.trAuto&&J(st.tr)!==J(DEF.tr));$('vReset').hidden=!ch;$('vReset').textContent='↺ '+t('vReset')}
  const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');const t0=trStart();$('trA').value=t0;$('trB').value=st.tr[1];$('trV').textContent=t0<=0&&st.tr[1]>=24?t('anyT'):hm(t0)+'–'+hm(st.tr[1]);$('trFill').style.cssText='left:'+(t0/24*100)+'%;right:'+(100-st.tr[1]/24*100)+'%';
  $('hint').textContent=t('drag');
- {const so=$('sort');if(so){so.value=st.sort in SORTS?st.sort:'time';[...so.options].forEach(o=>o.textContent=t({time:'sTime',rel:'sRel',dist:'sDist'}[o.value]));$('sortL').textContent=t('sortL')}}$('addr').placeholder=st.home&&st.home.gps?'📍 '+t('near'):t('addr');{const al=$('aLoc');if(al)al.setAttribute('aria-label',t('near'))}
+ {const so=$('sort');if(so){so.value=st.sort in SORTS?st.sort:'time';[...so.options].forEach(o=>o.textContent=t({time:'sTime',rel:'sRel',dist:'sDist'}[o.value]));$('sortL').textContent=t('sortL')}}$('addr').placeholder=st.home&&st.home.gps?'📍 '+t('near'):st.home&&st.home.name||t('addr');{const al=$('aLoc');if(al)al.setAttribute('aria-label',t('near'))}
  if(window.LWK_QP)window.LWK_QP();  // phones: show the time slider under the chips on Today
  const hl=$('homeL');if(hl)hl.textContent=st.home?t('home'):ORIGINS[0][0];  // default start point is Luxembourg-Gare, labelled as such
 }
@@ -741,10 +741,18 @@ const geoLabel=p=>[[p.street||p.name,p.housenumber].filter(Boolean).join(' '),[p
 function geoSearch(q){const my=++geoSeq;
  return fetch('https://photon.komoot.io/api/?limit=10&lat=49.61&lon=6.13&location_bias_scale=0.6&bbox=5.6,49.3,6.7,50.25&q='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{if(my!==geoSeq)return geoRes;
   const seen=new Set();geoRes=(j.features||[]).map(f=>({lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],p:f.properties||{}})).filter(x=>{const k=geoLabel(x.p);if(!k||seen.has(k))return false;seen.add(k);return true})
-   .map(x=>(x.s=(x.p.countrycode==='LU'?0:1000)+((x.p.name||'').toLowerCase()===q.toLowerCase()?0:100)+km(49.61,6.13,x.lat,x.lon),x)).sort((x,y)=>x.s-y.s).slice(0,5);return geoRes})}
+   .map((x,i)=>(x.i=i,x));geoRes=geoRank(q,geoRes).slice(0,5);return geoRes})}
+const geoRank=(q,r)=>r.map(x=>(x.s=(x.p.countrycode==='LU'?0:1000)-geoMatch(q,x.p)*10+x.i,x)).sort((x,y)=>x.s-y.s);
+/* how well a result matches what was typed: house number, postcode, street words, exact name. Keeps Photon's own order as the tie-break (not distance from the city centre, which pushed exact addresses down) */
+function geoMatch(q,p){const n=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),tk=n(q).split(/[^a-z0-9]+/).filter(Boolean),has=w=>tk.includes(n(w)),nums=tk.filter(w=>/^\d/.test(w));let m=0;
+ if(p.housenumber){if(has(p.housenumber))m+=3;else if(nums.some(w=>w!==n(p.postcode)&&w.length<4))m-=2}else if(nums.some(w=>w!==n(p.postcode)&&w.length<4))m-=1;
+ if(p.postcode&&has(p.postcode))m+=2;
+ const sw=n(p.street||p.name).split(/[^a-z0-9]+/).filter(w=>w.length>2);if(sw.length)m+=3*sw.filter(w=>tk.includes(w)).length/sw.length;
+ if(p.city&&n(p.city).split(/[^a-z0-9]+/).every(w=>tk.includes(w)))m+=1;
+ if(n(p.name)===n(q))m+=2;return m}
 function geoShow(){const L=$('addrL');L.innerHTML=geoRes.map((r,i)=>'<li role="option" data-i="'+i+'">'+esc(geoLabel(r.p))+'</li>').join('');L.hidden=!geoRes.length}
 function geoPick(r){$('addrL').hidden=true;$('addr').value='';$('addr').placeholder=geoLabel(r.p);st.home={name:geoLabel(r.p),lat:r.lat,lon:r.lon};locOn(false);render();if(map)map.easeTo({center:[r.lon,r.lat],zoom:Math.max(map.getZoom(),10)})}
-$('addr').addEventListener('input',()=>{clearTimeout(geoT);$('addr').classList.remove('bad');const q=$('addr').value.trim();if(q.length<3){$('addrL').hidden=true;return}geoT=setTimeout(()=>geoSearch(q).then(geoShow).catch(()=>{}),300)});
+$('addr').addEventListener('input',()=>{clearTimeout(geoT);$('addr').classList.remove('bad');const q=$('addr').value.trim();if(q.length<3){$('addrL').hidden=true;return}if(geoRes.length&&!$('addrL').hidden){geoRes=geoRank(q,geoRes);geoShow()}geoT=setTimeout(()=>geoSearch(q).then(geoShow).catch(()=>{}),300)});
 $('addrL').addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();geoPick(geoRes[+li.dataset.i])}});
 $('addr').addEventListener('blur',()=>setTimeout(()=>{$('addrL').hidden=true},150));
 $('addrF').addEventListener('submit',e=>{e.preventDefault();const q=$('addr').value.trim();if(!q)return;clearTimeout(geoT);
