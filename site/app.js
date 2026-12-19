@@ -498,7 +498,7 @@ function popHtml(g){
  '<div class="tr">'+t('car')+' '+x.tt.car+' '+t('min')+' · '+t('bus')+' '+x.tt.pt+' '+t('min')+'</div></div>';
 }
 function openPop(k){const m=markers[k];if(!m)return;popup._key=k;popup.setLngLat(m.getLngLat()).setHTML(popHtml(m._items)).addTo(map)}
-document.addEventListener('click',e=>{const b=e.target.closest('.pp .it');if(!b)return;if(MOB.matches)setSheet(1);st.sel=b.dataset.id;renderList();const c=document.querySelector('.card[data-id="'+b.dataset.id+'"]');if(c)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+document.addEventListener('click',e=>{const b=e.target.closest('.pp .it');if(!b)return;if(MOB.matches)setSheet(SFULL);st.sel=b.dataset.id;renderList();const c=document.querySelector('.card[data-id="'+b.dataset.id+'"]');if(c)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 
 /* ---------- list ---------- */
 const dayTxt=d=>key(d)===key(TODAY)?t('today'):key(d)===key(addD(TODAY,1))?t('tomorrow'):fmt(d,{weekday:'short',day:'numeric',month:'short'});
@@ -797,16 +797,17 @@ try{initMap()}catch(e){$('load').textContent='Map could not start: '+e.message}
 render();
 /* ---------- phone layout: full-screen map, bottom sheet, filter panel, menu ---------- */
 const MOB=matchMedia('(max-width:760px)');
-const SHEET=[148,0.5,1];let sheetI=0;
+const SHEET=[148,1];let sheetI=0;  // two heights on phones: peek or full (no half step, Bernardo 19 Dec)
+const SFULL=SHEET.length-1;
 function sheetPx(i){const H=$('res').offsetHeight||innerHeight;const v=SHEET[i];return v>1?v:Math.round(H*v)}
-function setSheet(i){sheetI=Math.max(0,Math.min(2,i));const r=$('res');r.style.transition='';r.style.transform=MOB.matches?'translateY('+(r.offsetHeight-sheetPx(sheetI))+'px)':'';r.classList.toggle('full',sheetI===2);if(sheetI<2)r.scrollTop=0}
+function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.style.transition='';r.style.transform=MOB.matches?'translateY('+(r.offsetHeight-sheetPx(sheetI))+'px)':'';r.classList.toggle('full',sheetI===SFULL);if(sheetI<SFULL)r.scrollTop=0}
 (function(){const r=$('res');let y0=null,t0=0,base=0,moved=false,tgt=null;
  const down=e=>{if(!MOB.matches)return;y0=e.clientY;tgt=e.target;moved=false;base=r.offsetHeight-sheetPx(sheetI);t0=Date.now();r.style.transition='none'};
  const move=e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>6)moved=true;if(!moved)return;e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],base+dy))+'px)'};
- const up=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(!moved){if(tgt&&tgt.closest('.grab'))setSheet(sheetI===2?0:sheetI+1);else setSheet(sheetI);return}
+ const up=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(!moved){if(tgt&&tgt.closest('.grab'))setSheet(sheetI===SFULL?0:sheetI+1);else setSheet(sheetI);return}
   snap(dy,base,t0)};
  /* after a drag: a quick flick moves one step, otherwise settle at the nearest height */
- function snap(dy,b,t){const fast=Math.abs(dy)/(Date.now()-t)>0.5;if(fast)setSheet(sheetI+(dy<0?1:-1));else{const vis=r.offsetHeight-(b+dy);let best=0;[0,1,2].forEach(i=>{if(Math.abs(sheetPx(i)-vis)<Math.abs(sheetPx(best)-vis))best=i});setSheet(best)}}
+ function snap(dy,b,t){const fast=Math.abs(dy)/(Date.now()-t)>0.5;if(fast)setSheet(sheetI+(dy<0?1:-1));else{const vis=r.offsetHeight-(b+dy);let best=0;SHEET.forEach((_,i)=>{if(Math.abs(sheetPx(i)-vis)<Math.abs(sheetPx(best)-vis))best=i});setSheet(best)}}
  for(const el of [$('grab'),r.querySelector('.sum')])el.addEventListener('pointerdown',down);
  addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
  /* touch anywhere on the sheet drags it up or down. Below full height the sheet does not scroll, so any vertical swipe moves it;
@@ -816,7 +817,7 @@ function setSheet(i){sheetI=Math.max(0,Math.min(2,i));const r=$('res');r.style.t
  r.addEventListener('touchstart',e=>{if(!MOB.matches||e.target.closest('.grab,.sum')||e.touches.length>1){ty=null;return}ty=e.touches[0].clientY;tx=e.touches[0].clientX;tdrag=false;tt0=Date.now();tbase=r.offsetHeight-sheetPx(sheetI)},{passive:true});
  r.addEventListener('touchmove',e=>{if(ty==null)return;if(e.touches.length>1){ty=null;return}const dy=e.touches[0].clientY-ty,dx=e.touches[0].clientX-tx;
   if(!tdrag){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){ty=null;return}if(Math.abs(dy)<=6)return;
-   if(sheetI===2&&(dy<0||r.scrollTop>0)){ty=null;return}
+   if(sheetI===SFULL&&(dy<0||r.scrollTop>0)){ty=null;return}
    tdrag=true;ty=e.touches[0].clientY;tt0=Date.now();r.style.transition='none'}
   e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],tbase+e.touches[0].clientY-ty))+'px)'},{passive:false});
  const tend=e=>{if(ty==null||!tdrag){ty=null;return}const dy=e.changedTouches[0].clientY-ty;ty=null;tdrag=false;tlast=Date.now();snap(dy,tbase,tt0)};
@@ -825,7 +826,7 @@ function setSheet(i){sheetI=Math.max(0,Math.min(2,i));const r=$('res');r.style.t
  r.addEventListener('click',e=>{if(Date.now()-tlast<400){e.stopPropagation();e.preventDefault()}},true);
 })();
 const fopen=o=>{document.body.classList.toggle('fopen',o);if(o)$('ctl').scrollTop=0;if(typeof qpSync==='function')qpSync()};
-$('mFil').addEventListener('click',()=>fopen(true));$('mFilX').addEventListener('click',()=>fopen(false));$('mShow').addEventListener('click',()=>{fopen(false);setSheet(1)});
+$('mFil').addEventListener('click',()=>fopen(true));$('mFilX').addEventListener('click',()=>fopen(false));$('mShow').addEventListener('click',()=>{fopen(false);setSheet(SFULL)});
 $('lang').addEventListener('click',()=>{if(MOB.matches)document.querySelector('.top').classList.remove('open')});
 let meMk=null;
 function locate(){if(!navigator.geolocation)return;locBusy(true);navigator.geolocation.getCurrentPosition(p=>{locBusy(false);locOn(true);const ll=[p.coords.longitude,p.coords.latitude];st.home={name:t('near'),lat:ll[1],lon:ll[0],gps:1};const a=$('addr');a.value='';$('addrL').hidden=true;render();if(map){if(!meMk){const el=document.createElement('div');el.className='me';el.setAttribute('aria-label',t('near'));meMk=new maplibregl.Marker({element:el})}meMk.setLngLat(ll).addTo(map);map.easeTo({center:ll,zoom:Math.max(map.getZoom(),12)})}},e=>{locBusy(false);locOn(false);if(e&&e.code===1){const h=$('hint');h.textContent=t('locErr');clearTimeout(locate._t);locate._t=setTimeout(()=>{h.textContent=t('drag')},6000)}},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
