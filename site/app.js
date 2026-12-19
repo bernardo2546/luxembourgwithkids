@@ -40,7 +40,7 @@ function classify(x){
  if(c==='parents'){if(s==='play'||s==='baby group')return 'playsess';if(s==="parents' meeting"||s==='parent talk')return 'meet';
   if(/becoming|health|nutrition|sleep|finance|education|transition|media|emotion|well-being/.test(s))return 'talks';return 'classes'}
  if(c==='play'){if(/indoor|play café|baby gym|role-play/.test(s))return 'indoor';if(/trampoline|adventure/.test(s))return 'jump';
-  if(/bowling|arcade|escape|immersive/.test(s)||has(/escape game/))return 'games';return 'plmore'}
+  if(/bowling|arcade|escape|immersive|laser|minigolf/.test(s)||has(/escape game/))return 'games';return 'plmore'}
  if(c==='animals'){if(/playground/.test(s))return 'playg';if(/farm|animal|butterfly|nature centre/.test(s))return 'farm';return 'nature'}
  if(c==='xmas')return 'xmas';
  if(c==='party'){if(s==='show')return 'shows';if(s==='tradition')return 'markets';return 'carnival'}

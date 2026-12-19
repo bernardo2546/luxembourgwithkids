@@ -25121,5 +25121,499 @@
   "photos": [
    "https://medias.supermiro.com/images/events/s/9eb41ea32ebc4569653f1a4e765822cb.webp"
   ]
+ },
+ {
+  "id": "lwk-allin-bowling",
+  "cat": "play",
+  "t": "All In Family Fun Center bowling, Heiderscheid",
+  "kind": "place",
+  "venue": "All In Family Fun Center",
+  "town": "Heiderscheid",
+  "lat": 49.88594,
+  "lon": 5.98347,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Modern bowling alley with several lanes, good for families and kids' birthday parties.",
+  "url": "https://www.all-in.lu/",
+  "lang": "",
+  "logo": "all-in.lu",
+  "sub": "bowling",
+  "organiser": "All In Family Fun Center",
+  "address": "22 Am Clemensbongert, L-9158",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.fsn1.your-objectstorage.com/media/all-in-family-fun-center-heiderscheid_06.jpg",
+   "https://imxplatform-cust-lux.fsn1.your-objectstorage.com/media/partnerclient/poi/whatsapp-image-2026-08-09-at-204554-2_1.jpeg"
+  ]
+ },
+ {
+  "id": "lwk-beaufort-bowling",
+  "cat": "play",
+  "t": "Bowling alley at Beaufort youth hostel",
+  "kind": "place",
+  "venue": "Auberge de jeunesse Beaufort",
+  "town": "Beaufort",
+  "lat": 49.83828,
+  "lon": 6.2955,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Open all year, book ahead by phone or email"
+   }
+  ],
+  "price": "€40 per hour for up to 10 people (€30 for hostel guests and members)",
+  "priceBand": "€20 to €40",
+  "d": "Bowling lane inside the youth hostel, rented by the hour for families and groups. Free parking.",
+  "url": "https://www.visitluxembourg.com/place/bowling-alley",
+  "lang": "",
+  "logo": "youthhostels.lu",
+  "sub": "bowling",
+  "organiser": "Youth Hostels Luxembourg",
+  "address": "55 route de Dillingen, L-6315",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2026_05_21-ort_mullerthal_jour_1-low-029_pk37463-gross.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2026_05_21-ort_mullerthal_jour_1-low-031_pk37476-gross.jpg"
+  ]
+ },
+ {
+  "id": "lwk-strike-howald",
+  "cat": "play",
+  "t": "Strike bowling and games, Howald",
+  "kind": "place",
+  "venue": "Strike Bowling and Games Center",
+  "town": "Howald",
+  "lat": 49.57702,
+  "lon": 6.13762,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "14 bowling lanes over two floors, plus arcade games, pinball, pool tables and darts, and a restaurant with a kids' menu.",
+  "url": "https://chronicle.lu/directory/indoor-sports/strike-bowling-and-games-center",
+  "lang": "",
+  "logo": "chronicle.lu",
+  "sub": "bowling",
+  "organiser": "Strike",
+  "address": "105 rue des Bruyères, L-1274",
+  "country": "LU",
+  "photos": [
+   "https://www.chronicle.lu/images/2025/Jan/20250117_Srtike-opening-10-AS-900-600.jpg"
+  ]
+ },
+ {
+  "id": "lwk-iamwow",
+  "cat": "play",
+  "t": "I AM WOW bowling, City Concorde",
+  "kind": "place",
+  "venue": "I AM WOW (City Concorde, level -1)",
+  "town": "Bertrange",
+  "lat": 49.6015,
+  "lon": 6.0647,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Games: Mon to Fri 14:00 to 22:00, Sat 11:00 to 23:00, Sun 10:00 to 20:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Seven bowling lanes with ramps for young children, plus indoor boules, billiards, shuffleboard and table football, and a restaurant.",
+  "url": "https://concorde.lu/en/?p=140067",
+  "lang": "",
+  "logo": "concorde.lu",
+  "sub": "bowling",
+  "organiser": "City Concorde",
+  "address": "80 route de Longwy, L-8060",
+  "country": "LU",
+  "photos": [
+   "https://www.chronicle.lu/images/2024/Dec/20241216_I-AM-WOW-1-HOM-600-400.jpg"
+  ]
+ },
+ {
+  "id": "lwk-lasergame-bertrange",
+  "cat": "play",
+  "t": "Laser Game Evolution, Bertrange",
+  "kind": "place",
+  "venue": "Lasergame Evolution Luxembourg",
+  "town": "Bertrange",
+  "lat": 49.6037,
+  "lon": 6.0718,
+  "a": [
+   96,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Mon 14:00 to 21:00, Tue to Thu 14:00 to 22:00, Fri 14:00 to 23:00, Sat 10:00 to 23:00, Sun 10:00 to 21:00"
+   }
+  ],
+  "price": "€12 per 20-minute game, 3 games €27; booking for 4 players or more",
+  "priceBand": "€10 to €20",
+  "d": "Laser game in a multi-level maze from age 8, plus virtual reality open to all ages. Popular for birthday parties.",
+  "url": "https://luxembourg.lasergame-evolution.lu",
+  "lang": "",
+  "logo": "lasergame-evolution.lu",
+  "sub": "laser game",
+  "organiser": "Lasergame Evolution",
+  "address": "3 rue Pletzer, L-8080",
+  "country": "LU",
+  "photos": [
+   "https://luxembourg.lasergame-evolution.lu/wp-content/uploads/sites/101/2026/07/b94a89f6e7551033994f3ae11d3cc67fc7ab00a1.png"
+  ]
+ },
+ {
+  "id": "lwk-gamer-bertrange",
+  "cat": "play",
+  "t": "Gamer duel games, Bertrange",
+  "kind": "place",
+  "venue": "Gamer",
+  "town": "Bertrange",
+  "lat": 49.60195,
+  "lon": 6.0652,
+  "a": [
+   132,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Thu and Fri 17:00 to 21:00, Sat 14:00 to 22:00, Sun 12:00 to 18:00"
+   }
+  ],
+  "price": "From €25 per player, soft drinks included; €10 off per child on Thu and Sun",
+  "priceBand": "€20 to €40",
+  "d": "20 indoor duel games (throwing, shooting hoops, quizzes, music) played one on one within your group. From age 11 and 140 cm.",
+  "url": "https://www.gamer.now/en/luxembourg/activities",
+  "lang": "",
+  "logo": "gamer.now",
+  "sub": "arcade games",
+  "organiser": "Gamer",
+  "address": "80 route de Longwy, L-8060",
+  "country": "LU"
+ },
+ {
+  "id": "lwk-216k-escape",
+  "cat": "play",
+  "t": "216k Escape Room, Luxembourg City",
+  "kind": "place",
+  "venue": "216k Escape Room Luxembourg",
+  "town": "Luxembourg-Cessange",
+  "lat": 49.59505,
+  "lon": 6.11186,
+  "a": [
+   96,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Mon to Sat 14:00 to 20:00, closed Sun; book ahead"
+   }
+  ],
+  "price": "€80 to €200 per team of 2 to 6",
+  "priceBand": "€40 and over",
+  "d": "Escape rooms for teams of 2 to 6, children from about age 8, with kids' birthday party packages.",
+  "url": "https://www.216k-escaperoom.com/",
+  "lang": "",
+  "logo": "216k-escaperoom.com",
+  "sub": "escape room",
+  "organiser": "216k Escape Room",
+  "address": "59 rue de Cessange, L-1320",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.fsn1.your-objectstorage.com/media/img_20210428_135529.jpg",
+   "https://imxplatform-cust-lux.fsn1.your-objectstorage.com/media/img_20210428_125801.jpg"
+  ]
+ },
+ {
+  "id": "lwk-minigolf-petrusse",
+  "cat": "play",
+  "t": "Minigolf in the Pétrusse valley",
+  "kind": "place",
+  "venue": "Minigolf Luxembourg",
+  "town": "Luxembourg City",
+  "lat": 49.6062885,
+  "lon": 6.1351274,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Sun to Thu 11:00 to 20:00, Fri and Sat 11:00 to 22:00; may close in winter or bad weather, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "12-hole minigolf in the green Pétrusse valley, below the old town. Easy to combine with a walk or the Pétrusse casemates.",
+  "url": "https://www.minigolf.lu",
+  "lang": "",
+  "logo": "minigolf.lu",
+  "sub": "minigolf",
+  "organiser": "Minigolf Luxembourg",
+  "address": "Vallée de la Pétrusse, L-2320",
+  "country": "LU",
+  "photos": [
+   "https://assets.app.luxembourg-city.com/data/thumbs/799b93e0-9242-11f1-a766-799e8cd60214.jpg",
+   "https://assets.app.luxembourg-city.com/data/thumbs/b54fade0-9242-11f1-8eaa-e32634480c5a.jpg"
+  ]
+ },
+ {
+  "id": "lwk-minigolf-ettelbruck",
+  "cat": "play",
+  "t": "Minigolf Ettelbruck",
+  "kind": "place",
+  "venue": "Minigolf Ettelbruck (Camping d'Ettelbruck)",
+  "town": "Ettelbruck",
+  "lat": 49.84499,
+  "lon": 6.10207,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Hours and season not published, check before you go"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "12-hole outdoor minigolf beside the Alzette, with a snack chalet and club rental.",
+  "url": "https://www.visitluxembourg.com/place/minigolf-ettelbruck",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "minigolf",
+  "organiser": "Ville d'Ettelbruck",
+  "address": "38 avenue Grande-Duchesse Charlotte, L-9013",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.fsn1.your-objectstorage.com/media/ettelbruck_minigolf_ville-dettelbruck-4.jpg"
+  ]
+ },
+ {
+  "id": "lwk-minigolf-remich",
+  "cat": "play",
+  "t": "Minigolf Remich",
+  "kind": "place",
+  "venue": "Mini-Golf Remich",
+  "town": "Remich",
+  "lat": 49.54175,
+  "lon": 6.36751,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-20",
+    "time": "17:00 to 20:00"
+   }
+  ],
+  "price": "Adults €8, students €6, children up to 12 €3",
+  "priceBand": "under €10",
+  "d": "18-hole minigolf on the Moselle promenade. Closed in bad weather.",
+  "url": "https://www.visitmoselle.lu/place/minigolf-remich",
+  "lang": "",
+  "logo": "visitmoselle.lu",
+  "sub": "minigolf",
+  "organiser": "Syndicat d'initiative Remich",
+  "address": "Esplanade de la Moselle, L-5559",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/minigolf-remich-anna-katina.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/images/Moselle/mini-golf-remich-renata-lusso.png"
+  ]
+ },
+ {
+  "id": "lwk-easygolf-mondorf",
+  "cat": "play",
+  "t": "Easy-Golf minigolf, Mondorf-les-Bains",
+  "kind": "place",
+  "venue": "Easy-Golf (Parc Thermal)",
+  "town": "Mondorf-les-Bains",
+  "lat": 49.50314,
+  "lon": 6.28016,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-04-01",
+    "to": "2027-10-31",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "Adults €7, students €5, children up to 11 €3",
+  "priceBand": "under €10",
+  "d": "18-hole minigolf in the spa park, about 90 minutes a round, with club rental. Open April to October.",
+  "url": "https://www.visitmoselle.lu/place/easy-golf",
+  "lang": "",
+  "logo": "visitmoselle.lu",
+  "sub": "minigolf",
+  "organiser": "Visit Mondorf",
+  "address": "26 avenue des Bains, L-5610",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/Easy%20Golf%20-%20Visit%20Mondorf.jpg"
+  ]
+ },
+ {
+  "id": "lwk-minigolf-fuussekaul",
+  "cat": "play",
+  "t": "Minigolf at Camping Fuussekaul, Heiderscheid",
+  "kind": "place",
+  "venue": "Camping Fuussekaul",
+  "town": "Heiderscheid",
+  "lat": 49.87782,
+  "lon": 5.99313,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Hours and season not published, check before you go"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Minigolf among the trees behind the campsite reception; clubs and balls from reception against a deposit.",
+  "url": "http://www.fuussekaul.lu",
+  "lang": "",
+  "logo": "fuussekaul.lu",
+  "sub": "minigolf",
+  "organiser": "Camping Fuussekaul",
+  "address": "4 Fuussekaul, L-9156",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/mini-golf-at-camping-fuussekaul-heiderscheid-luxembourg_1.jpg"
+  ]
+ },
+ {
+  "id": "lwk-trampoline-echternach",
+  "cat": "play",
+  "t": "Trampolines at Echternach lake",
+  "kind": "place",
+  "venue": "Youth hostel Echternach",
+  "town": "Echternach",
+  "lat": 49.80154,
+  "lon": 6.41602,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-28",
+    "to": "2027-09-30",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "€3 per child (€2 for hostel guests and members)",
+  "priceBand": "under €10",
+  "d": "Ten supervised outdoor trampolines by the lake, run by the youth hostel; parents can sit on the terrace. Easter to end of September.",
+  "url": "https://mullerthal.lu/place/trampoline-park-lake-of-echternach",
+  "lang": "",
+  "logo": "youthhostels.lu",
+  "sub": "trampoline park",
+  "organiser": "Youth Hostels Luxembourg",
+  "address": "100 rue Grégoire Schouppe, L-6479",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/youth-hostel-echternach-trampoline-9.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/youth-hostel-echternach-trampoline-10.jpg"
+  ]
+ },
+ {
+  "id": "lwk-skatepark-peitruss",
+  "cat": "sport",
+  "t": "Skatepark Péitruss",
+  "kind": "place",
+  "venue": "Skatepark Péitruss",
+  "town": "Luxembourg City",
+  "lat": 49.6060883,
+  "lon": 6.1352701,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-03-20",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Big skatepark with a street course, plaza and bowl over 2,500 m² in the Pétrusse valley, for skateboards, scooters, BMX and rollers.",
+  "url": "http://www.skatepark.lu",
+  "lang": "",
+  "logo": "skatepark.lu",
+  "sub": "skatepark",
+  "organiser": "Ville de Luxembourg",
+  "address": "Rue Saint-Quirin, L-2327",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/images/Luxembourg/skatepark_petrussvalley_luxembourcity_3thomaslinkel-large-1_1.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/images/Luxembourg/skatepark_petrussvalley_luxembourcity_5thomaslinkel-large.jpg"
+  ]
  }
 ]
