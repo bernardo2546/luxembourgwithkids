@@ -36,6 +36,9 @@ jobs:
       - name: Save the live sitemap (to tell search engines only about new pages after deploy)
         continue-on-error: true
         run: curl -fsSL --max-time 30 -o /tmp/old-sitemap.xml "https://$(cat site/CNAME)/sitemap.xml" || true
+      - name: Pre-compute the car reach area for the default start point (small file for a faster first visit)
+        continue-on-error: true
+        run: node .github/scripts/build_reach0.mjs site
       - name: Build browse pages, sitemap and llms.txt for search engines and AI assistants
         env:
           LWK_V: ${{ github.sha }}

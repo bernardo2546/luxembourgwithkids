@@ -95,7 +95,8 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .clu{border:3px solid #fff;border-radius:50%;background:#3b2a24;color:#fff;font:900 15px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 0 0 6px rgba(59,42,36,.18),0 3px 8px rgba(0,0,0,.25);transition:transform .15s}
 .clu:hover{transform:scale(1.08)}
 .maplibregl-marker.home{z-index:3}
-.maplibregl-popup{z-index:10}  /* an open pin card always sits above every pin, the start pin included */
+.maplibregl-popup{z-index:10}
+@media(max-width:760px){.maplibregl-popup-content{max-height:calc(100svh - 345px);overflow:auto;overscroll-behavior:contain}}  /* phones: the pin card never runs under the list */  /* an open pin card always sits above every pin, the start pin included */
 .pin{width:44px;height:54px;cursor:pointer;filter:drop-shadow(0 3px 3px rgba(0,0,0,.28))}
 .pin .bd{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#fff;border:4px solid var(--c);display:grid;place-items:center;overflow:hidden;font:900 15px/1 system-ui,sans-serif;color:#fff}
 .pin .bd.tx{background:var(--c)}
@@ -485,6 +486,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .fx{flex:1 0 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px -12px 0;padding:2px 12px 4px;touch-action:pan-x}
 .fx::-webkit-scrollbar{display:none}
 .fx:empty{display:none}
+.fxc.fxs{border-color:var(--coral,#ff6f4e);color:var(--coral,#ff6f4e)}.fxc.fxs:active{transform:scale(.96)}
 .fxc{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;background:var(--card,#fff);border:1.5px solid var(--line);font-family:inherit;font-weight:800;font-size:14px;line-height:1;color:var(--ink);white-space:nowrap;cursor:pointer}
 .fxc small{font-weight:800;font-size:12px;color:var(--mute)}
 .fxc.on{background:var(--ink);border-color:var(--ink);color:#fff}.fxc.on small{color:#cfe3d3}
@@ -520,13 +522,17 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .slt{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .slt::-webkit-scrollbar{display:none}
 .slt img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
-.sla{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;min-height:0;padding:0 0 3px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#222;font:700 22px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25);opacity:.9;z-index:1}
+.sla{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:0;padding:0 0 3px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#222;font:700 25px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25);opacity:.9;z-index:1}
+.sla::after{content:'';position:absolute;inset:-6px;border-radius:50%}  /* bigger touch area than the visible circle (about 46-48 px) */
 .sla:hover{opacity:1}.slp{left:6px}.sln{right:6px}
 .sld{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:5px;pointer-events:none}
 .sld i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.5)}
 .sld i.on{background:#fff;transform:scale(1.25)}
 @media(hover:hover){.sl .sla{opacity:0;transition:opacity .15s}.sl:hover .sla,.sla:focus-visible{opacity:.92}}
-.slc .sla{width:26px;height:26px;font-size:19px}
+.card.hc{position:relative}.hrep{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:32px;height:32px;color:#9aa5ad;border-radius:50%;z-index:1}.hrep:hover,.hrep:focus-visible{color:var(--ink);background:rgba(0,0,0,.05)}
+.card.hc:has(.hrep) .hcat{padding-right:30px}
+.prep{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12.5px;color:#6b7780;text-decoration:none}.prep:hover{color:var(--ink);text-decoration:underline}
+.slc .sla{width:34px;height:34px;font-size:23px}.slc .slp{left:4px}.slc .sln{right:4px}
 .hb{padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .hcat{font-size:12px;font-weight:900;color:color-mix(in srgb,var(--c) 85%,var(--ink))}
 .card.hc h3{font-size:16px}
@@ -679,7 +685,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 
   <section class="res" id="res" aria-label="Results">
    <div class="grab" id="grab" aria-hidden="true"></div>
-   <div class="sum"><h2 id="count"></h2><label class="sort"><span id="sortL">Sort by</span> <select id="sort"><option value="time">Time</option><option value="rel">Relevance</option><option value="dist">Distance</option></select></label><button type="button" class="tofil" id="toFil"><span id="fsum"></span><b data-t="filters"></b> ▴</button><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
+   <div class="sum"><h2 id="count" aria-live="polite"></h2><label class="sort"><span id="sortL">Sort by</span> <select id="sort"><option value="time">Time</option><option value="rel">Relevance</option><option value="dist">Distance</option></select></label><button type="button" class="tofil" id="toFil"><span id="fsum"></span><b data-t="filters"></b> ▴</button><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
    <div class="cards" id="cards"></div>
   </section>
  </main>
