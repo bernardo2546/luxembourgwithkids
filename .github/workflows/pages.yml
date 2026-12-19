@@ -33,6 +33,9 @@ jobs:
           UPD=$(git log -1 --format=%ct -- site/data)
           sed -i "s/__UPD__/${UPD}/g" site/index.html
           echo "LWK_UPD=${UPD}" >> "$GITHUB_ENV"
+      - name: Save the live sitemap (to tell search engines only about new pages after deploy)
+        continue-on-error: true
+        run: curl -fsSL --max-time 30 -o /tmp/old-sitemap.xml "https://$(cat site/CNAME)/sitemap.xml" || true
       - name: Build browse pages, sitemap and llms.txt for search engines and AI assistants
         env:
           LWK_V: ${{ github.sha }}
@@ -43,3 +46,6 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Tell Bing and other IndexNow search engines about new and changed pages
+        continue-on-error: true
+        run: python3 .github/scripts/indexnow.py site
