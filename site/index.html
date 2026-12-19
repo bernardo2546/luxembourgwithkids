@@ -293,6 +293,7 @@ footer .browse{margin-bottom:8px;line-height:1.9}
  .hint{bottom:160px;left:12px;max-width:calc(100% - 90px)}
  .res{position:fixed;left:0;right:0;bottom:0;top:64px;z-index:10;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.2);overflow:hidden;padding:0 12px calc(24px + env(safe-area-inset-bottom));transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform}
  .res.full{overflow:auto;overscroll-behavior:contain}
+ .res:not(.full){touch-action:pan-x}  /* vertical swipes anywhere on the sheet move it (app.js) */
  .grab{display:block;position:sticky;top:0;z-index:3;height:26px;margin:0 -12px;background:var(--bg);cursor:grab;touch-action:none}
  .grab::after{content:"";position:absolute;left:50%;top:9px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--line)}
  .res .sum{touch-action:none;padding-bottom:8px}
