@@ -1,56 +1,5 @@
 [
  {
-  "id": "ef-f2402944",
-  "cat": "parents",
-  "t": "Meet and play, family edition",
-  "kind": "event",
-  "venue": "Eltereforum Niederanven",
-  "town": "Niederanven",
-  "lat": 49.6490927,
-  "lon": 6.2451749,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2027-01-15",
-    "to": "2027-01-15",
-    "time": "09:00 to 11:30"
-   },
-   {
-    "from": "2027-01-22",
-    "to": "2027-01-22",
-    "time": "09:00 to 11:30"
-   },
-   {
-    "from": "2027-01-29",
-    "to": "2027-01-29",
-    "time": "09:00 to 11:30"
-   },
-   {
-    "from": "2027-02-05",
-    "to": "2027-02-05",
-    "time": "09:00 to 11:30"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=f2402944-806a-4ee2-a8c9-5e15f18911de",
-  "lang": "LU FR EN DE",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "128 route de Trèves, L-6960",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
- },
- {
   "id": "ef-7243a897",
   "cat": "parents",
   "t": "Meet and play",
@@ -316,9 +265,19 @@
     "time": "10:00 to 12:00"
    },
    {
+    "from": "2027-01-15",
+    "to": "2027-01-15",
+    "time": "09:00 to 11:30"
+   },
+   {
     "from": "2027-01-19",
     "to": "2027-01-19",
     "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-01-22",
+    "to": "2027-01-22",
+    "time": "09:00 to 11:30"
    },
    {
     "from": "2027-01-26",
@@ -326,9 +285,19 @@
     "time": "10:00 to 12:00"
    },
    {
+    "from": "2027-01-29",
+    "to": "2027-01-29",
+    "time": "09:00 to 11:30"
+   },
+   {
     "from": "2027-02-02",
     "to": "2027-02-02",
     "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-02-05",
+    "to": "2027-02-05",
+    "time": "09:00 to 11:30"
    }
   ],
   "price": "Free, registration needed",
@@ -646,14 +615,14 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-17",
-    "to": "2026-12-17",
-    "time": "10:00 to 12:00"
-   },
-   {
     "from": "2027-01-09",
     "to": "2027-01-09",
     "time": "09:00 to 12:00"
+   },
+   {
+    "from": "2027-01-11",
+    "to": "2027-01-11",
+    "time": "16:00 to 18:00"
    },
    {
     "from": "2027-01-14",
@@ -661,14 +630,29 @@
     "time": "10:00 to 12:00"
    },
    {
+    "from": "2027-01-18",
+    "to": "2027-01-18",
+    "time": "16:00 to 18:00"
+   },
+   {
     "from": "2027-01-21",
     "to": "2027-01-21",
     "time": "10:00 to 12:00"
    },
    {
+    "from": "2027-01-25",
+    "to": "2027-01-25",
+    "time": "16:00 to 18:00"
+   },
+   {
     "from": "2027-01-28",
     "to": "2027-01-28",
     "time": "10:00 to 12:00"
+   },
+   {
+    "from": "2027-02-01",
+    "to": "2027-02-01",
+    "time": "16:00 to 18:00"
    },
    {
     "from": "2027-02-04",
@@ -969,42 +953,6 @@
   ]
  },
  {
-  "id": "ef-ba556ab4",
-  "cat": "parents",
-  "t": "Play group",
-  "kind": "event",
-  "venue": "Eltereforum Marnach",
-  "town": "Marnach",
-  "lat": 50.049726,
-  "lon": 6.0719682,
-  "a": [
-   0,
-   48
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-18",
-    "to": "2026-12-18",
-    "time": "10:00 to 12:00"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=ba556ab4-0111-4015-8995-8d7037c3cebf",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "2 Marbuergerstrooss, L-9764",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
- },
- {
   "id": "ef-1f18e386",
   "cat": "parents",
   "t": "Introducing solids",
@@ -1094,6 +1042,56 @@
    {
     "from": "2026-12-21",
     "to": "2026-12-21",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-01-11",
+    "to": "2027-01-11",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-01-18",
+    "to": "2027-01-18",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-02-01",
+    "to": "2027-02-01",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-02-15",
+    "to": "2027-02-15",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-02-22",
+    "to": "2027-02-22",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-03-01",
+    "to": "2027-03-01",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-03-08",
+    "to": "2027-03-08",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-03-15",
+    "to": "2027-03-15",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-03-22",
+    "to": "2027-03-22",
+    "time": "09:30 to 10:30"
+   },
+   {
+    "from": "2027-03-29",
+    "to": "2027-03-29",
     "time": "09:30 to 10:30"
    }
   ],
@@ -2207,87 +2205,6 @@
   ]
  },
  {
-  "id": "ef-1d6f4771",
-  "cat": "parents",
-  "t": "Parent and baby group",
-  "kind": "event",
-  "venue": "Eltereforum Differdange",
-  "town": "Differdange",
-  "lat": 49.5224696,
-  "lon": 5.8940249,
-  "a": [
-   0,
-   12
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2027-01-11",
-    "to": "2027-01-11",
-    "time": "09:30 to 10:30"
-   },
-   {
-    "from": "2027-01-18",
-    "to": "2027-01-18",
-    "time": "09:30 to 10:30"
-   },
-   {
-    "from": "2027-02-01",
-    "to": "2027-02-01",
-    "time": "09:30 to 10:30"
-   },
-   {
-    "from": "2027-02-15",
-    "to": "2027-02-15",
-    "time": "09:30 to 10:30"
-   },
-   {
-    "from": "2027-02-22",
-    "to": "2027-02-22",
-    "time": "09:30 to 10:30"
-   },
-   {
-    "from": "2027-03-01",
-    "to": "2027-03-01",
-    "time": "09:30 to 10:30"
-   },
-   {
-    "from": "2027-03-08",
-    "to": "2027-03-08",
-    "time": "09:30 to 10:30"
-   },
-   {
-    "from": "2027-03-15",
-    "to": "2027-03-15",
-    "time": "09:30 to 10:30"
-   },
-   {
-    "from": "2027-03-22",
-    "to": "2027-03-22",
-    "time": "09:30 to 10:30"
-   },
-   {
-    "from": "2027-03-29",
-    "to": "2027-03-29",
-    "time": "09:30 to 10:30"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=1d6f4771-607a-4505-9fca-7b34935e0f25",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/s3tfqmr28kq2aa8nw5dbbvyw.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/ocfrt8kwf2aqewwlade333pk.jpg"
-  ]
- },
- {
   "id": "ef-34727b93",
   "cat": "parents",
   "t": "Parents' meeting",
@@ -2584,57 +2501,6 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
- },
- {
-  "id": "ef-14090a26",
-  "cat": "parents",
-  "t": "Meet and play, family edition",
-  "kind": "event",
-  "venue": "Eltereforum Bertrange",
-  "town": "Bertrange",
-  "lat": 49.6108833,
-  "lon": 6.0519732,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2027-01-11",
-    "to": "2027-01-11",
-    "time": "16:00 to 18:00"
-   },
-   {
-    "from": "2027-01-18",
-    "to": "2027-01-18",
-    "time": "16:00 to 18:00"
-   },
-   {
-    "from": "2027-01-25",
-    "to": "2027-01-25",
-    "time": "16:00 to 18:00"
-   },
-   {
-    "from": "2027-02-01",
-    "to": "2027-02-01",
-    "time": "16:00 to 18:00"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=14090a26-e98b-4f74-8263-ba3cea484bc9",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "10 rue de Luxembourg, L-8077",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/aslcjfjmnjt303k0zfci78os.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/j5p4vtoukr4js15df6k99gwq.jpg"
   ]
  },
  {
@@ -3297,8 +3163,8 @@
     "time": "18:30 to 20:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Finances session for parents.",
   "url": "https://eltereforum.lu/en/notre-agenda?activity-date=16eb618c-623c-4cd2-a24e-40997f2b4986",
   "lang": "LU FR",
@@ -3429,8 +3295,8 @@
     "time": "09:00 to 12:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Relaxed meet-up for parents; children welcome.",
   "url": "https://eltereforum.lu/en/notre-agenda?activity-date=22eb6cc2-4614-4da0-9a32-96ea3bde7314",
   "lang": "LU FR",
@@ -3777,8 +3643,8 @@
     "time": "15:30 to 16:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Creative session for parents and children.",
   "url": "https://eltereforum.lu/en/notre-agenda?activity-date=f229ae87-ee40-4cde-99b1-61f69dd8c653",
   "lang": "LU FR DE EN",
@@ -7388,8 +7254,8 @@
     "time": "See listing"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "From €10 children, €14 adults, under 3 free",
+  "priceBand": "€10 to €20",
   "d": "One-hour family magic show with 22 characters and costume changes.",
   "url": "https://gridx.lu/en/agenda/list/magic-show-2026",
   "lang": "",
@@ -7640,8 +7506,8 @@
     "time": "20:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€16 to €20, young people €8 to €9",
+  "priceBand": "€10 to €20",
   "d": "Wordless masked theatre about a family growing up.",
   "url": "https://theatre.esch.lu/event/hokuspokus-3/",
   "lang": "No words",
@@ -7673,8 +7539,8 @@
     "time": "19:30 to 22:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€15 adults, €10 children and students",
+  "priceBand": "€10 to €20",
   "d": "Gala concert themed on animals and creatures, with the youth band.",
   "url": "https://www.junglinster.lu/agenda/eventdetail/2027-01-16/turbulente-galaconcert-vun-deieren-a-kreaturen-126114111118",
   "lang": "",
@@ -7706,8 +7572,8 @@
     "time": "17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€15, free for children 12 and under",
+  "priceBand": "€10 to €20",
   "d": "Orchestra and dance school rework Tchaikovsky ballet music.",
   "url": "https://schifflange.lu/evenements/neijoersconcert-2027/",
   "lang": "",
@@ -7779,8 +7645,8 @@
     "time": "15:00 or 19:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€20 adults, €8 young people",
+  "priceBand": "€10 to €20",
   "d": "Solo dance-theatre piece made for young audiences, from age 7.",
   "url": "https://theatres.lu/chottodesh",
   "lang": "",
@@ -7849,8 +7715,8 @@
     "time": "16:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€15 adults, €8 children",
+  "priceBand": "€10 to €20",
   "d": "Dance and wordplay for children from 8. In Luxembourgish.",
   "url": "https://www.kinneksbond.lu/fr/event/encyclopedie",
   "lang": "LU",
@@ -7884,8 +7750,8 @@
     "time": "17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€37 to €42, children up to 14 €35 to €40",
+  "priceBand": "€20 to €40",
   "d": "Family musical after Andersen’s Snow Queen. In German.",
   "url": "https://trifolion.lu/fr/programmation/schneekoenigin-das-musical/",
   "lang": "DE",
@@ -7919,8 +7785,8 @@
     "time": "16:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€12, reduced €6",
+  "priceBand": "€10 to €20",
   "d": "Circus about copying and becoming original, by Animal Religion.",
   "url": "https://www.neimenster.lu/en/events/to-copy/",
   "lang": "",
@@ -7954,8 +7820,8 @@
     "time": "From 11:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€15, reduced €9",
+  "priceBand": "€10 to €20",
   "d": "Festival of adventurous music and sound for young audiences from age 5.",
   "url": "https://www.neimenster.lu/en/events/big-bang-festival-2027/",
   "lang": "",
@@ -8424,8 +8290,8 @@
     "time": "14:00 to 18:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Children €4, adults €6",
+  "priceBand": "under €10",
   "d": "Children’s carnival ball with music, games and costumes. Come dressed up.",
   "url": "https://www.strassen.lu/fr/culture-sports-loisirs/manifestations-culturelles/agenda/event/2027-02-21/kannerfuesbal-2027",
   "lang": "LU",
@@ -8457,8 +8323,8 @@
     "time": "14:00 to 18:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Children under 12 €3, adults €5",
+  "priceBand": "under €10",
   "d": "Children’s carnival ball with music, games and costumes. Come dressed up.",
   "url": "https://ettelbruck.lu/citoyen/events/kannerfuesbal/",
   "lang": "LU",
@@ -9202,8 +9068,8 @@
     "time": "From 13:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Kids’ runs up to age 11: €6",
+  "priceBand": "under €10",
   "d": "New Year’s Eve run through the old town with bambini and children’s races before the main race.",
   "url": "https://silvesterlauf.de/event/silvesterlauf/",
   "lang": "DE",
@@ -9235,8 +9101,8 @@
     "time": "16:00 or 17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€20 adults, €6 children",
+  "priceBand": "€10 to €20",
   "d": "Shakespeare for 1 to 4 year olds in the Petit Théâtre.",
   "url": "https://maison-culture-arlon.be/event/baby-macbeth/",
   "lang": "EN",
@@ -9648,8 +9514,8 @@
     "time": "Mon 12:00 to 22:00, Tue to Fri 8:00 to 22:00, Sat and Sun 10:00 to 19:00; closes 18:00 on 24 and 31 Dec; closed 25–26 Dec and 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5.50 adults, €3 up to 17",
+  "priceBand": "under €10",
   "d": "National sports and aquatic centre with a leisure pool, children’s pool and slides.",
   "url": "https://www.coque.lu",
   "lang": "",
@@ -9941,8 +9807,8 @@
     "time": "Daily 8:00 to 21:30 (Tue from 7:00); 17 Dec until 17:00, 31 Dec until 16:00; closed 24–25 Dec"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "2 hours: €8 adults, €5.50 age 6 to 16, under 6 free",
+  "priceBand": "under €10",
   "d": "Pool in the north with a baby swimming programme and a children’s pool.",
   "url": "https://www.aquanatour.lu",
   "lang": "",
@@ -10314,8 +10180,8 @@
     "time": "Until 21 March 2027: Tue 13:00 to 17:00, Wed and Thu 13:00 to 18:00, Fri and Sat 13:00 to 18:30, Sun 10:00 to 18:00, closed Mon"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€7 adults, €6 pupils and students, skate hire €4",
+  "priceBand": "under €10",
   "d": "Covered outdoor ice rink, open in winter.",
   "url": "http://www.icepark-beaufort.lu/",
   "lang": "",
@@ -10766,8 +10632,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5 adults, €3 teens and students",
+  "priceBand": "under €10",
   "d": "Big WWII museum with vehicles and dioramas.",
   "url": "http://www.mnhm.net/",
   "lang": "",
@@ -10878,8 +10744,8 @@
   ],
   "io": "in",
   "s": [],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Small aviation museum with planes to look at up close.",
   "url": "http://www.fligermusee.lu/",
   "lang": "",
@@ -10925,8 +10791,8 @@
     "time": "Tue to Sun 14:00 to 18:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5 adults, children free",
+  "priceBand": "under €10",
   "d": "Folklore and toy museum in an old winegrower’s house.",
   "url": "https://musee-possen.lu/",
   "lang": "",
@@ -10963,8 +10829,8 @@
     "time": "Daily 10:00 to 18:00 (holiday closures not listed)"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€13 adults, €4 children 6 to 12",
+  "priceBand": "€10 to €20",
   "d": "Fairy-tale hilltop castle. Steep paths, carry a baby carrier rather than a pram.",
   "url": "http://www.castle-vianden.lu",
   "lang": "",
@@ -11000,8 +10866,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€8 adults, €5 age 6 to 17, under 6 free",
+  "priceBand": "under €10",
   "d": "Medieval ruin and Renaissance castle in the Mullerthal.",
   "url": "http://www.beaufortcastles.lu",
   "lang": "",
@@ -11033,8 +10899,8 @@
     "time": "Winter (to 31 March): daily 11:00 to 16:00, last entry 15:30, open on holidays"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€7 adults, €4 children 6 to 12, under 6 free",
+  "priceBand": "under €10",
   "d": "Huge castle ruin above the Sûre valley, with audio guides for kids.",
   "url": "http://www.castle-bourscheid.lu/",
   "lang": "",
@@ -11072,8 +10938,8 @@
     "time": "Wed to Sun 12:00 to 18:00 (closed Mon and Tue)"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€6 adults, free up to 21",
+  "priceBand": "under €10",
   "d": "Famous photo exhibition in Clervaux castle, UNESCO Memory of the World.",
   "url": "http://steichencollections.lu",
   "lang": "",
@@ -11144,8 +11010,8 @@
     "time": "Open April to October, hours not confirmed, check the website"
    }
   ],
-  "price": "Paid entry",
-  "priceBand": "unknown",
+  "price": "€17 adults, €13 children 3 to 14, under 3 free (dated day ticket)",
+  "priceBand": "€10 to €20",
   "d": "Fairy-tale park with animals, a little train and playgrounds.",
   "url": "http://www.parc-merveilleux.lu/",
   "lang": "",
@@ -11218,8 +11084,8 @@
     "time": "Open April to October, hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€10 adults, €7 children from 3, under 3 free",
+  "priceBand": "€10 to €20",
   "d": "Tropical greenhouse full of free-flying butterflies. Seasonal.",
   "url": "http://www.papillons.lu/",
   "lang": "",
@@ -11257,8 +11123,8 @@
     "time": "Reopens 16 January 2027, hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€9 adults, €7 children 4 to 12, €9 age 13 to 17, under 4 free",
+  "priceBand": "under €10",
   "d": "Sensory walking park: barefoot path, mazes and sound games.",
   "url": "http://www.sennesraich.lu/",
   "lang": "",
@@ -11392,8 +11258,8 @@
   ],
   "io": "out",
   "s": [],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Ages 4 to 6 free, 7 to 9 €15, 10 to 15 €18, 16+ €21",
+  "priceBand": "€20 to €40",
   "d": "Tree-top rope course with routes for younger children.",
   "url": "http://www.steinfort-adventure.lu/",
   "lang": "",
@@ -12318,8 +12184,8 @@
     "time": "10:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€30 for the full course (6 sessions)",
+  "priceBand": "€20 to €40",
   "d": "Course series for parents in their baby’s first year: bonding, everyday questions and sharing with other parents. Made for parental leave.",
   "url": "https://www.supermiro.lu/en/events/666053-bibeba-bindung-a-bezeiung-an-der-elterenzait-course-for-parents-of-children-aged-0-1",
   "lang": "LU",
@@ -12353,8 +12219,8 @@
     "time": "09:00, mornings"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€80 per morning, €280 for all four mornings",
+  "priceBand": "€40 and over",
   "d": "Four themed science mornings before Christmas, such as Santa’s chemistry lab. Ages 5 to 11.",
   "url": "https://www.supermiro.lu/en/events/665419-christmas-science-workshops-christmas-science-camp",
   "lang": "EN",
@@ -12462,8 +12328,8 @@
     "time": "16:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "A fun guided tour of the current exhibitions, made for children. Parents welcome.",
   "url": "https://www.supermiro.lu/en/events/659423-tours-children-s-tour-fr-konschthal",
   "lang": "FR",
@@ -12490,7 +12356,7 @@
   "lat": 49.9666687,
   "lon": 5.9243062,
   "a": [
-   24,
+   48,
    144
   ],
   "io": "in",
@@ -12514,8 +12380,8 @@
     "time": "Guided tour 11:15 and 14:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€7",
+  "priceBand": "under €10",
   "d": "Hands-on children’s museum exhibition about love, with play stations.",
   "url": "https://www.supermiro.lu/en/events/659077-love-a-journey-into-the-land-of-love",
   "lang": "",
@@ -12830,8 +12696,8 @@
   "lat": 49.6017735,
   "lon": 6.0646703,
   "a": [
-   24,
-   120
+   0,
+   132
   ],
   "io": "in",
   "s": [
@@ -12841,8 +12707,8 @@
     "time": "Mon to Fri 09:00 to 18:00, Sat 09:00 to 19:00, Sun 10:00 to 18:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Children 2+ €12.50 (60 min), babies 9 to 23 months €5, adults €5",
+  "priceBand": "€10 to €20",
   "d": "Immersive mini-city where children play firefighter, doctor, pilot or baker.",
   "url": "https://www.supermiro.lu/en/deals/4166-spilly-an-immersive-mini-city-for-your-kids",
   "lang": "",
@@ -13110,8 +12976,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€15.50 adults, €10.30 children (gear not included)",
+  "priceBand": "€10 to €20",
   "d": "Big indoor climbing wall with courses for children.",
   "url": "https://www.supermiro.lu/en/deals/421-up-mur-descalade-de-la-dcoque-luxembourg",
   "lang": "",
@@ -13216,7 +13082,7 @@
   "lat": 49.6517577,
   "lon": 6.1279131,
   "a": [
-   72,
+   96,
    216
   ],
   "io": "in",
@@ -13227,8 +13093,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "30 min €16 (weekends €18), 60 min €25 (weekends €27)",
+  "priceBand": "€10 to €20",
   "d": "Interactive rooms where you move, think and work together.",
   "url": "https://www.supermiro.lu/en/deals/4175-galaxy-game-immersive-challenges-to-try-in-luxembourg",
   "lang": "",
@@ -13881,8 +13747,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€7 adults, €4 age 6 to 17, under 6 free",
+  "priceBand": "under €10",
   "d": "Castle ruins on a cliff above Larochette.",
   "url": "https://www.supermiro.lu/en/deals/140-how-high-is-it-sir-chateau-de-larochette-angelsberg",
   "lang": "",
@@ -14905,8 +14771,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€10 adults, €5 under 18 and students",
+  "priceBand": "€10 to €20",
   "d": "Pool with water slide and diving boards by the vineyards. Outdoor part in summer.",
   "url": "https://www.supermiro.lu/en/deals/229-swimming-in-front-of-the-vineyards-in-grevenmacher-piscine-de-grevenmacher-grevenmacher",
   "lang": "",
@@ -16456,8 +16322,8 @@
     "time": "Mon to Sat 10:00 to 12:00 and 14:00 to 17:00, Sun 14:00 to 17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€3 adults, free under 21",
+  "priceBand": "under €10",
   "d": "Watch how wool is woven into cloth at the Upper-Sûre Nature Park Centre.",
   "url": "https://www.visitluxembourg.com/place/ancient-cloth-factory-duch-vum-sei",
   "lang": "",
@@ -16530,8 +16396,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€9 adults, €5 age 6 to 17, under 6 free",
+  "priceBand": "under €10",
   "d": "Guided visit of an old copper mine and its small museum.",
   "url": "https://www.visitluxembourg.com/place/copper-mine-museum-stolzembourg",
   "lang": "",
@@ -16644,8 +16510,8 @@
     "time": "Fri to Sun 10:00 to 17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€3 adults, €1.50 children up to 12",
+  "priceBand": "under €10",
   "d": "90,000 litre freshwater aquarium full of river fish.",
   "url": "https://www.visitluxembourg.com/place/aquarium-wasserbillig",
   "lang": "",
@@ -16859,7 +16725,7 @@
   "lat": 49.801513,
   "lon": 6.416022,
   "a": [
-   0,
+   60,
    144
   ],
   "io": "in",
@@ -16910,8 +16776,8 @@
     "time": "Saturdays 13:00 to 17:00, May to November (not running in winter)"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Free ride-on miniature train for children.",
   "url": "https://www.visitluxembourg.com/place/miniaturetrain-millebunn",
   "lang": "",
@@ -16995,8 +16861,8 @@
     "time": "Tue 14:15 to 21:00, Wed 12:15 to 14:00 and 16:15 to 20:15, Thu 15:00 to 21:00, Fri 12:15 to 14:00 and 16:15 to 21:00, Sat 14:15 to 19:00, Sun 8:15 to 12:00, closed Mon"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5 adults, €3.50 age 3 to 17 (1.5 hours)",
+  "priceBand": "under €10",
   "d": "Municipal indoor pool.",
   "url": "https://www.visitluxembourg.com/place/swimming-pool-steinfort",
   "lang": "",
@@ -17106,8 +16972,8 @@
     "time": "Tue to Sun 11:00 to 17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€6 adults, free up to 25",
+  "priceBand": "under €10",
   "d": "Museum on Victor Hugo with multimedia and holograms.",
   "url": "https://www.visitluxembourg.com/place/victor-hugo-house-literary-museum",
   "lang": "",
@@ -17184,8 +17050,8 @@
     "time": "Wed to Sun 11:00 to 17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 adults, €1 children under 12",
+  "priceBand": "under €10",
   "d": "Museum on the history of Vianden and its people.",
   "url": "https://www.visitluxembourg.com/place/vianden-city-history-museum",
   "lang": "",
@@ -17405,8 +17271,8 @@
     "time": "Tue and Thu 16:00 to 19:30, Sat 9:00 to 18:00, Sun 8:00 to 12:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€2",
+  "priceBand": "under €10",
   "d": "Local indoor pool.",
   "url": "https://www.visitluxembourg.com/place/swimming-pool-dreiborn",
   "lang": "",
@@ -17589,8 +17455,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€8 adults, free for children and students",
+  "priceBand": "under €10",
   "d": "Old ploughs, tractors and crafts, many still working.",
   "url": "https://www.visitluxembourg.com/place/rural-museum-peppange",
   "lang": "",
@@ -18158,8 +18024,8 @@
     "time": "From 16:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Christmas village with a bakery workshop and a snow slide under fairy lights.",
   "url": "https://www.visitluxembourg.com/event/chreschtduerf-christmas-village-at-robbesscheier",
   "lang": "",
@@ -18230,8 +18096,8 @@
     "time": "11:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€121 for 5 sessions",
+  "priceBand": "€40 and over",
   "d": "Yoga for parents with their babies.",
   "url": "https://www.visitluxembourg.com/event/babyyoga",
   "lang": "",
@@ -18362,8 +18228,8 @@
     "time": "14:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Craft, glue and paint winter decorations at the museum.",
   "url": "https://www.echo.lu/en/experiences/workshop-winterzauber-1tW1LO",
   "lang": "",
@@ -18398,8 +18264,8 @@
     "time": "see website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5",
+  "priceBand": "under €10",
   "d": "Explore, grasp, crawl and wonder in the Tree of Stories.",
   "url": "https://www.echo.lu/en/experiences/in-the-root-system-KIrx-Y",
   "lang": "",
@@ -18434,8 +18300,8 @@
     "time": "see website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5",
+  "priceBand": "under €10",
   "d": "Get inspired by party settings and create your own celebration.",
   "url": "https://www.echo.lu/en/experiences/partylab-hr1na7",
   "lang": "",
@@ -18470,8 +18336,8 @@
     "time": "see website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5",
+  "priceBand": "under €10",
   "d": "Discover the symbolism of candles in a hands-on workshop.",
   "url": "https://www.echo.lu/en/experiences/a-candle-for-you-5vwP3b",
   "lang": "",
@@ -18506,8 +18372,8 @@
     "time": "see website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5",
+  "priceBand": "under €10",
   "d": "Adventure through a tree full of stories.",
   "url": "https://www.echo.lu/en/experiences/guided-discovery-tour-tree-of-tales-MbXdUi",
   "lang": "",
@@ -18545,8 +18411,8 @@
     "time": "14:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€25",
+  "priceBand": "€20 to €40",
   "d": "Bake in the old museum bakery.",
   "url": "https://www.echo.lu/en/experiences/the-bakery-opens-its-doors--6Qshk",
   "lang": "",
@@ -18580,8 +18446,8 @@
     "time": "Wed 15:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Special guided tour of the exhibition for children.",
   "url": "https://www.echo.lu/en/experiences/visites-pour-enfants-AICVep",
   "lang": "",
@@ -18619,8 +18485,8 @@
     "time": "10:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€8",
+  "priceBand": "under €10",
   "d": "Workshop on the old mining sites.",
   "url": "https://www.echo.lu/en/experiences/mission-reinvent-the-mining-architecture-of-the-minett-j81CsP",
   "lang": "",
@@ -18658,8 +18524,8 @@
     "time": "Thu 15:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Music and movement for toddlers with a parent.",
   "url": "https://www.echo.lu/en/experiences/rhythmik-workshop-2-LYg0ox",
   "lang": "",
@@ -18694,8 +18560,8 @@
     "time": "10:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€30",
+  "priceBand": "€20 to €40",
   "d": "Three-Saturday film workshop.",
   "url": "https://www.echo.lu/en/experiences/the-seventh-art-in-all-its-forms-IoOJGp",
   "lang": "",
@@ -18766,8 +18632,8 @@
     "time": "14:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Craft workshop with two little green aliens.",
   "url": "https://www.echo.lu/en/experiences/workshop-bien-le-bonjour-depuis-l-espace-TSeXoa",
   "lang": "",
@@ -18802,8 +18668,8 @@
     "time": "14:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Nature decorations and bird feeders.",
   "url": "https://www.echo.lu/en/experiences/winterliche-naturschatze-4JBMos",
   "lang": "",
@@ -18874,8 +18740,8 @@
     "time": "15:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Discover nature together with mum, dad or another adult.",
   "url": "https://www.echo.lu/en/experiences/waldwichtel-Oh__20",
   "lang": "",
@@ -18910,8 +18776,8 @@
     "time": "10:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Show based on the new Gruffalo granny book.",
   "url": "https://www.echo.lu/en/experiences/d-gruffelo-grousi--R2Jao",
   "lang": "",
@@ -18946,8 +18812,8 @@
     "time": "16:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€12, under 26 €6",
+  "priceBand": "€10 to €20",
   "d": "Family play by Marc-Uwe Kling.",
   "url": "https://www.echo.lu/en/experiences/das-klugscheisserchen-c23kFK",
   "lang": "",
@@ -18985,8 +18851,8 @@
     "time": "Tue 15:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Children read aloud to a dog for 30 minutes.",
   "url": "https://www.echo.lu/en/experiences/lieshond-n35N8A",
   "lang": "",
@@ -19021,8 +18887,8 @@
     "time": "18:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Opening of the Rotondes Wimmelbuch exhibition.",
   "url": "https://www.echo.lu/en/experiences/vernissage-get-lost-js02Xh",
   "lang": "",
@@ -19057,8 +18923,8 @@
     "time": "10:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Picture-book reading with author Vera Schares.",
   "url": "https://www.echo.lu/en/experiences/liesung-mat-der-autorin-vum-de-bobby-huet-angscht-zfz5Of",
   "lang": "",
@@ -19093,8 +18959,8 @@
     "time": "15:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Children €8, adults €16",
+  "priceBand": "€10 to €20",
   "d": "Luxembourgish musical story by Trio Dora.",
   "url": "https://www.echo.lu/en/experiences/d-mina-an-d-starefra-XtFMCv",
   "lang": "",
@@ -19165,8 +19031,8 @@
     "time": "10:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€20, young people €10",
+  "priceBand": "€10 to €20",
   "d": "Family concert about Beethoven.",
   "url": "https://www.echo.lu/en/experiences/darf-man-das-Xzl6Tr",
   "lang": "",
@@ -19200,8 +19066,8 @@
     "time": "14:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€3",
+  "priceBand": "under €10",
   "d": "Games, music and animation in costume.",
   "url": "https://www.echo.lu/en/experiences/carnival-party-for-children-6-36YT",
   "lang": "",
@@ -19237,8 +19103,8 @@
     "time": "09:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Come in costume for a carnival film morning.",
   "url": "https://www.echo.lu/en/experiences/kinozauber-IeQta8",
   "lang": "",
@@ -19273,8 +19139,8 @@
     "time": "09:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Come in costume for a carnival film morning.",
   "url": "https://www.echo.lu/en/experiences/kinozauber-hJaBf1",
   "lang": "",
@@ -19309,8 +19175,8 @@
     "time": "14:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Calm creative drawing for parents and children.",
   "url": "https://www.echo.lu/en/experiences/zenart-family-FNOot-",
   "lang": "",
@@ -19345,8 +19211,8 @@
     "time": "14:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Make a mosaic heart.",
   "url": "https://www.echo.lu/en/experiences/workshop-grand-coeur-en-mosaique-3iIaRz",
   "lang": "",
@@ -19381,8 +19247,8 @@
     "time": "15:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€49",
+  "priceBand": "€40 and over",
   "d": "Make natural products together.",
   "url": "https://www.echo.lu/en/experiences/family-natural-cosmetics-workshop-uMCu4f",
   "lang": "",
@@ -19418,8 +19284,8 @@
     "time": "10:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Drawing with the author of Muffin and Tört.",
   "url": "https://www.echo.lu/en/experiences/zeechenworkshop-muffin-und-tort-CyWzFn",
   "lang": "",
@@ -19454,8 +19320,8 @@
     "time": "14:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€8",
+  "priceBand": "under €10",
   "d": "Embroidery on architecture photos by Anna Krieps.",
   "url": "https://www.echo.lu/en/experiences/architektur-besticken-2fCYth",
   "lang": "",
@@ -19491,8 +19357,8 @@
     "time": "11:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€10",
+  "priceBand": "€10 to €20",
   "d": "Intimate musical journey for the very young.",
   "url": "https://www.echo.lu/en/experiences/moon-bird-Qf48Zn",
   "lang": "",
@@ -19527,8 +19393,8 @@
     "time": "10:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€20",
+  "priceBand": "€10 to €20",
   "d": "Two-Saturday workshop.",
   "url": "https://www.echo.lu/en/experiences/your-turn-to-play-F749sN",
   "lang": "",
@@ -19563,8 +19429,8 @@
     "time": "14:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Intergenerational writing workshop for kids and parents.",
   "url": "https://www.echo.lu/en/experiences/schreifworkshop-mat-der-autorin-manon-della-siega-bKRgBm",
   "lang": "",
@@ -19599,8 +19465,8 @@
     "time": "10:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€12, reduced €6",
+  "priceBand": "€10 to €20",
   "d": "Dance show about a doll that comes alive.",
   "url": "https://www.echo.lu/en/experiences/coppelia-eng-ongeweinlech-popp-ICB7M5",
   "lang": "",
@@ -19636,8 +19502,8 @@
     "time": "10:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€12, reduced €6",
+  "priceBand": "€10 to €20",
   "d": "Interactive music and theatre performance about water.",
   "url": "https://www.echo.lu/en/experiences/splash-mGt1R3",
   "lang": "",
@@ -19672,8 +19538,8 @@
     "time": "19:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Acrobatic show by Aramelo.",
   "url": "https://www.echo.lu/en/experiences/salto-xxl-unlimited-edition-AnUkCu",
   "lang": "",
@@ -19708,8 +19574,8 @@
     "time": "10:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€10",
+  "priceBand": "€10 to €20",
   "d": "Immersive storytelling with the children.",
   "url": "https://www.echo.lu/en/experiences/touching-stories-welubi-s-unir-c-est-se-relayer-4s0-Cg",
   "lang": "",
@@ -19744,8 +19610,8 @@
     "time": "see website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5",
+  "priceBand": "under €10",
   "d": "Craft colourful party decorations.",
   "url": "https://www.echo.lu/en/experiences/make-your-own-celebration-1CWotb",
   "lang": "",
@@ -19780,8 +19646,8 @@
     "time": "14:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Craft with recycled materials.",
   "url": "https://www.echo.lu/en/experiences/workshop-manie-des-lievres-dcwUMm",
   "lang": "",
@@ -19852,8 +19718,8 @@
     "time": "10:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€10",
+  "priceBand": "€10 to €20",
   "d": "Make your own magazine cover.",
   "url": "https://www.echo.lu/en/experiences/star-portraits-srN1qN",
   "lang": "",
@@ -19888,8 +19754,8 @@
     "time": "10:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€12, reduced €6",
+  "priceBand": "€10 to €20",
   "d": "Luxembourgish show for little ones.",
   "url": "https://www.echo.lu/en/experiences/de-maulef-an-de-koup-L7anXg",
   "lang": "",
@@ -19924,8 +19790,8 @@
     "time": "see website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€16, children €8",
+  "priceBand": "€10 to €20",
   "d": "Family baroque concert.",
   "url": "https://www.echo.lu/en/experiences/e-barockfest-fir-jidderen-17r6um",
   "lang": "",
@@ -19959,8 +19825,8 @@
     "time": "15:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€12",
+  "priceBand": "€10 to €20",
   "d": "Interactive journey through jazz.",
   "url": "https://www.echo.lu/en/experiences/jazz-lab-8ALkON",
   "lang": "",
@@ -20135,7 +20001,7 @@
   "lon": 6.25264,
   "a": [
    18,
-   48
+   36
   ],
   "io": "in",
   "s": [
@@ -20503,8 +20369,8 @@
     "time": "10:00 to 18:00"
    }
   ],
-  "price": "Check prices on the website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Weekend makers’ market with handmade gifts and art, in Rotondes’ family-friendly halls.",
   "url": "https://www.visitluxembourg.com/event/super-maart-christmas-edition",
   "lang": "",
@@ -24639,8 +24505,8 @@
     "time": "10:00 to 18:00 on selected days, check website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€12",
+  "priceBand": "€10 to €20",
   "d": "Lots of bouncy castles for children of all ages, with food and drinks. Children must be supervised by an adult.",
   "url": "https://www.echo.lu/en/experiences/bouncy-castle-event-AUx1lI",
   "lang": "",
@@ -24852,8 +24718,8 @@
     "time": "14:00 to 18:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Family sports afternoon with try-out activities, entertainment and food, run by the town and local clubs.",
   "url": "https://www.echo.lu/en/experiences/ettelbreck-wibbelt-3NLxlm",
   "lang": "",
@@ -24921,8 +24787,8 @@
     "time": "10:00 to 12:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€10",
+  "priceBand": "€10 to €20",
   "d": "Children learn to work with light and composition and take home their own Polaroid photos.",
   "url": "https://www.echo.lu/en/experiences/capture-the-moment-with-a-polaroid-_tCrSD",
   "lang": "",
@@ -25880,7 +25746,7 @@
     "time": "Daily 10:00 to 17:00"
    }
   ],
-  "price": "Adults €5, under 21 free",
+  "price": "€5 adults, free under 21",
   "priceBand": "under €10",
   "d": "Scale models of Luxembourg castles inside Clervaux Castle. A second part covers the Battle of the Bulge with uniforms, weapons and dioramas.",
   "url": "https://www.visitluxembourg.com/place/exhibition-of-models-of-ancient-castles-clervaux",
@@ -25925,7 +25791,7 @@
     "time": "Mon to Fri 11:00 to 17:00, weekends and holidays 10:00 to 18:00"
    }
   ],
-  "price": "Return: adults €9.50, children under 14 €5. One way: adults €6.50, children €3.50",
+  "price": "Return €9.50 adults, €5 children under 14",
   "priceBand": "under €10",
   "d": "The only chairlift in Luxembourg, up over the Our valley to a café terrace with views of Vianden Castle.",
   "url": "https://www.visitluxembourg.com/place/chairlift-vianden",
@@ -25960,8 +25826,8 @@
     "time": "Tue to Sun and holidays, 15:00 to 17:00 (only the September dates are published so far)"
    }
   ],
-  "price": "Adults €8, children up to 12 €4, under 4 free",
-  "priceBand": "under €10",
+  "price": "€10 adults, €5 children up to 12, under 4 free",
+  "priceBand": "€10 to €20",
   "d": "Quiet nature tour on a solar-powered boat around the reservoir, with a stop at the Burfelt forest centre.",
   "url": "https://www.visitluxembourg.com/place/das-solarboot-in-lultzhausen",
   "lang": "",
@@ -26013,8 +25879,8 @@
     ]
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€3.50 adults, €2 age 7 to 18, under 7 free",
+  "priceBand": "under €10",
   "d": "55 m water tower with an interactive exhibition on drinking water and geology, and a climb to the top for the view.",
   "url": "https://www.visitluxembourg.com/place/aquatower-berdorf",
   "lang": "",
@@ -26067,7 +25933,7 @@
     ]
    }
   ],
-  "price": "Adults €5, under 21 free",
+  "price": "€5 adults, free under 21",
   "priceBand": "under €10",
   "d": "Part science centre, part museum about electricity and batteries, in the house of inventor Henri Tudor.",
   "url": "https://www.visitluxembourg.com/place/tudor-museum-rosport",
