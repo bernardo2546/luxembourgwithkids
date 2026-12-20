@@ -58,7 +58,7 @@ ITEMS.forEach(x=>{if(!x.c0){x.c0=x.cat;x.sc=classify(x);x.cat=SUBG[x.sc]}});
 const CATS=GROUPS.map(g=>g[0]).filter(c=>ITEMS.some(x=>x.cat===c));
 const SUBS=GROUPS.flatMap(([g,ss])=>ss.map(s=>s[0])).filter(k=>ITEMS.some(x=>x.sc===k));
 const subsOf=g=>SUBS.filter(k=>SUBG[k]===g);
-let CNT={};  // how many listings of each type match the other filters (shown next to each type)
+let CNT={},GCNT={};  // how many listings of each type match the other filters (shown next to each type)
 const TODAY=(()=>{const n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate());const min=new Date(2026,11,14);return t<min?min:t})();
 const ORIGINS=[['Luxembourg-Gare',49.6000,6.1340],['Kirchberg',49.6278,6.1597],['Strassen',49.6197,6.0721],['Bertrange',49.6106,6.0502],['Hesperange',49.5730,6.1616],['Bettembourg',49.5169,6.1055],['Esch-sur-Alzette',49.4960,5.9850],['Differdange',49.5208,5.8892],['Mersch',49.7490,6.1060],['Ettelbruck',49.8470,6.0985],['Wiltz',49.9667,5.9321]];
 const COL={parents:'#e5508f',play:'#f08a24',out:'#2f8a50',water:'#0a96d6',sport:'#14a38b',culture:'#7b61e0',season:'#d6453d',shopping:'#5c6b7a'};
@@ -229,7 +229,7 @@ const rainy=d=>{const i=Math.round((d-TODAY)/864e5);const w=WX[i];return!!w&&w[3
 function compute(){
  if(st.mode==='car')crRequest();
  const h=home(),[a,b]=win();
- CNT={};
+ CNT={};GCNT={};
  return ITEMS.map(it=>{
   const k=km(h.lat,h.lon,it.lat,it.lon),tt=trip(k),occ=nextOcc(it,a,b,true),any=occ||nextOcc(it,a,b,false);
   let mins=tt[st.mode];
@@ -237,7 +237,7 @@ function compute(){
   const ageOk=st.age2!=null?it.a[0]<=st.age2&&it.a[1]>=st.age:st.age>=it.a[0]&&st.age<=it.a[1],near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io;
   const ok=!!occ&&ageOk&&near&&ioOk;if(ok)CNT[it.sc]=(CNT[it.sc]||0)+1;
   return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok};
- }).filter(it=>!st.off.includes(it.sc)).map(x=>{x.ok0=x.ok;x.ok=x.ok&&fxPass(x);return x});
+ }).map(x=>{if(x.ok&&fxPass(x))GCNT[x.cat]=(GCNT[x.cat]||0)+1;return x}).filter(it=>!st.off.includes(it.sc)).map(x=>{x.ok0=x.ok;x.ok=x.ok&&fxPass(x);return x});
 }
 /* Quick chips above the list (19 Dec, Bernardo picked design B): parents cast a wide net with the filters, then narrow
    the results in one tap. Each chip shows how many results remain if it is added; they combine (Events/Places exclude
@@ -246,20 +246,45 @@ const FX=[
  ['free','💶','fxFree',x=>bracket(x.price)===0],
  ['in','🏠','fxIn',x=>x.io==='in'],
  ['soon','⏱️','fxSoon',x=>x.kind==='event'&&!!x.occ&&key(x.occ.d)===key(TODAY)&&startMin(x)-nowMin()<=120,()=>st.when==='0'],  // events on today that start within 2 hours or are already on
- ['near','📍','fxNear',x=>typeof x.mins==='number'&&x.mins<=10,()=>st.max>10],
- ['ev','🎟️','fxEv',x=>x.kind==='event'],
- ['pl','🏛️','fxPl',x=>x.kind==='place']];
-const fxOn=()=>{if(!Array.isArray(st.fx))st.fx=[];return FX.filter(f=>st.fx.includes(f[0])&&(!f[4]||f[4]()))};
+ ['near','📍','fxNear',x=>typeof x.mins==='number'&&x.mins<=10,()=>st.max>10]];
+// 20 Dec (Bernardo): Events and Places chips removed ("they don't really make sense"); a Categories ▾ dropdown sits in the row instead
+const fxOn=()=>{if(!Array.isArray(st.fx))st.fx=[];st.fx=st.fx.filter(k=>FX.some(f=>f[0]===k));return FX.filter(f=>st.fx.includes(f[0])&&(!f[4]||f[4]()))};
 const fxPass=x=>fxOn().every(f=>f[3](x));
 function renderFx(R){
  const el=$('fx');if(!el)return;
  const on=fxOn(),base=R.filter(x=>x.ok0);
- el.innerHTML=(R.some(x=>x.ok)?'<button type="button" class="fxc fxs" id="surp" title="'+esc(t('surT'))+'"><span aria-hidden="true">🎲</span> '+esc(t('sur'))+'</button>':'')+FX.filter(f=>!f[4]||f[4]()).map(f=>{const a=st.fx.includes(f[0]);
+ el.innerHTML=(R.some(x=>x.ok)?'<button type="button" class="fxc fxs" id="surp" title="'+esc(t('surT'))+'"><span aria-hidden="true">🎲</span> '+esc(t('sur'))+'</button>':'')+catChip()+FX.filter(f=>!f[4]||f[4]()).map(f=>{const a=st.fx.includes(f[0]);
    const n=a?0:base.filter(x=>on.filter(o=>!(f[0]==='ev'&&o[0]==='pl'||f[0]==='pl'&&o[0]==='ev')).every(o=>o[3](x))&&f[3](x)).length;
    return '<button type="button" class="fxc'+(a?' on':'')+'" data-fx="'+f[0]+'" aria-pressed="'+a+'"'+(!a&&!n?' disabled':'')+'><span aria-hidden="true">'+f[1]+'</span> '+esc(t(f[2]))+' <small>'+(a?'✓':n)+'</small></button>'}).join('')+
   (on.length>1?'<button type="button" class="fxc fxx" data-fx="">✕ '+esc(t('fxClr'))+'</button>':'');
  el.setAttribute('aria-label',t('fxL'));
+ if($('catPop')&&!$('catPop').hidden)renderCatPop();
 }
+/* 20 Dec (Bernardo): a Categories ▾ chip in the quick row opens a small checklist of the 8 categories (same st.off as
+   the category chips under More filters), so parents can adjust categories without opening the filters. */
+const catsOn=()=>CATS.filter(g=>gState(g)!=='off');
+function catChip(){const n=catsOn().length,all=n===CATS.length,o=$('catPop')&&!$('catPop').hidden;
+ return '<button type="button" class="fxc fxcat'+(all?'':' on')+'" id="catB" aria-haspopup="true" aria-expanded="'+o+'" aria-controls="catPop"><span aria-hidden="true">🧩</span> '+esc(t('cats'))+(all?'':' <small>'+n+'/'+CATS.length+'</small>')+' <span class="car" aria-hidden="true">▾</span></button>'}
+function renderCatPop(){let p=$('catPop');if(!p){p=document.createElement('div');p.className='catpop';p.id='catPop';p.hidden=true;p.setAttribute('role','group');document.body.appendChild(p);
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+   if(d.all){st.off=d.all==='1'?[]:SUBS.slice()}
+   else if(d.g){const ss=subsOf(d.g),on=gState(d.g)!=='on';st.off=st.off.filter(k=>!ss.includes(k));if(!on)st.off=st.off.concat(ss)}
+   render()})}
+ const all=catsOn().length===CATS.length;
+ p.setAttribute('aria-label',t('cats'));
+ p.innerHTML='<button type="button" class="cpa" data-all="'+(all?'0':'1')+'">'+esc(t(all?'selNone':'selAll'))+'</button>'
+  +CATS.map(g=>{const s=gState(g);return '<button type="button" class="cpr '+s+'" data-g="'+g+'" role="checkbox" aria-checked="'+(s==='on'?'true':s==='mixed'?'mixed':'false')+'"><i aria-hidden="true">'+(s==='on'?'✓':s==='mixed'?'–':'')+'</i><span aria-hidden="true">'+(GE[g]||'')+'</span> '+esc(cn(g))+' <small>'+(GCNT[g]||0)+'</small></button>'}).join('');
+ catPlace()}
+function catPlace(){const b=$('catB'),p=$('catPop');if(!b||!p||p.hidden)return;const r=b.getBoundingClientRect();
+ const below=innerHeight-r.bottom-12,above=r.top-12,up=below<240&&above>below;
+ p.style.maxHeight=Math.max(160,up?above:below)+'px';
+ p.style.top=up?'':(r.bottom+6)+'px';p.style.bottom=up?(innerHeight-r.top+6)+'px':'';
+ p.style.left=Math.max(8,Math.min(r.left,innerWidth-p.offsetWidth-8))+'px'}
+function catSet(o){if(o)renderCatPop();const p=$('catPop');if(!p)return;p.hidden=!o;const b=$('catB');if(b)b.setAttribute('aria-expanded',o);if(o)catPlace()}
+document.addEventListener('click',e=>{if($('catPop')&&!$('catPop').hidden&&!e.composedPath().some(n=>n.id==='catB'||n.id==='catPop'))catSet(false)});  // composedPath: the tapped row is rebuilt by render()
+document.addEventListener('scroll',e=>{if(e.target!==$('catPop'))catSet(false)},{capture:true,passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('catPop')&&!$('catPop').hidden){catSet(false);$('catB')&&$('catB').focus()}});
+addEventListener('resize',()=>catSet(false));
 /* ---------- map ---------- */
 let map,popup,homeMk,markers={};
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'};  // 18 Dec (Bernardo): always light, even on phones set to dark mode
@@ -774,7 +799,8 @@ function surprise(){
  st.sel=null;selCard(x.id);
  if(!MOB.matches){const c=document.querySelector('.card[data-id="'+x.id+'"]');if(c)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 }
-$('fx').addEventListener('click',e=>{if(e.target.closest('#surp')){e.stopImmediatePropagation();surprise()}},true);
+$('fx').addEventListener('click',e=>{if(e.target.closest('#surp')){e.stopImmediatePropagation();surprise()}
+ else if(e.target.closest('#catB')){e.stopImmediatePropagation();catSet($('catPop')?$('catPop').hidden:true)}},true);
 const refit=()=>{if(map)map.fitBounds(boundsFor(),{padding:fpad(40)})};
 if($('from'))$('from').addEventListener('change',e=>{if(e.target.value==='')return;st.from=+e.target.value;st.home=null;locOn(false);render();refit()});
 $('when').addEventListener('change',e=>{st.when=e.target.value;if(st.when==='0')st.trAuto=true;render()});
