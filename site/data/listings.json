@@ -8317,8 +8317,8 @@
     "time": "Tue to Fri 8:00 to 21:30, Sat 8:00 to 20:00, Sun 8:00 to 12:00, closed Mon; 24 Dec until 12:00, 31 Dec until 18:00; closed 25–26 Dec and 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€1.70 age 3 to 14, €3.40 from 15, under 3 free",
+  "priceBand": "under €10",
   "d": "City-centre pool with a warm water area.",
   "url": "https://www.vdl.lu/piscines.html",
   "lang": "",
@@ -8364,8 +8364,8 @@
     "time": "Mon 16:00 to 20:00, Tue and Thu 12:30 to 20:00, Fri 16:00 to 20:00, Sat 8:00 to 20:00, Sun 8:00 to 12:00, closed Wed"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€1.70 age 3 to 14, €3.40 from 15, under 3 free",
+  "priceBand": "under €10",
   "d": "City pool with a learner pool, run by the Ville de Luxembourg.",
   "url": "http://www.vdl.lu/piscines.html",
   "lang": "",
@@ -8404,8 +8404,8 @@
     "time": "Sat 10:00 to 18:00, Sun 8:00 to 12:00 (big pool, weekends only); 24 Dec until 12:00, 31 Dec until 18:00; closed 25–26 Dec and 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€1.70 age 3 to 14, €3.40 from 15, under 3 free",
+  "priceBand": "under €10",
   "d": "City pool in Belair with a children’s pool.",
   "url": "https://www.vdl.lu/fr/visiter/loisirs-et-sport/piscines",
   "lang": "",
@@ -8476,8 +8476,8 @@
     "time": "Mon to Fri 9:00 to 21:00, Sat, Sun and holidays 9:30 to 19:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5 age 4 to 15, €6 adults, under 4 free",
+  "priceBand": "under €10",
   "d": "Water park with slides, a wave pool and a toddler splash area.",
   "url": "https://www.vert-marine.info/aquasud/",
   "lang": "",
@@ -8593,8 +8593,8 @@
     "time": "School weeks: Mon, Wed, Fri 11:30 to 13:30 and 15:30 to 22:00, Tue and Thu 11:30 to 22:00; school holidays: Mon to Fri 8:00 to 22:00; Sat 9:00 to 20:00, Sun 9:00 to 17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€2.70 children, €5 adults for 1.5 hours, under 6 free",
+  "priceBand": "under €10",
   "d": "Municipal pool with a learner pool.",
   "url": "http://www.schwemm.lu/",
   "lang": "",
@@ -8635,8 +8635,8 @@
     "time": "Mon, Wed, Fri 12:00 to 14:00 and 16:00 to 20:30, Tue and Thu 12:00 to 20:30, Sat 10:00 to 20:30, Sun 9:00 to 19:30; closed 24–26 Dec, 31 Dec and 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5 children, €5.50 adults for 1 hour (2025 prices)",
+  "priceBand": "under €10",
   "d": "Pool with a leisure area and a children’s pool.",
   "url": "http://www.reidener-schwemm.lu",
   "lang": "",
@@ -8662,8 +8662,8 @@
   ],
   "io": "in",
   "s": [],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 under 18, €8 adults for up to 4 hours, under 2 free",
+  "priceBand": "under €10",
   "d": "Pool by the Moselle.",
   "url": "http://www.remich.lu/piscine",
   "lang": "",
@@ -8727,13 +8727,7 @@
    144
   ],
   "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
-   }
-  ],
+  "s": [],
   "price": "Check website",
   "priceBand": "unknown",
   "d": "Indoor pool next to the Beaufort ice park.",
@@ -8766,13 +8760,7 @@
    144
   ],
   "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
-   }
-  ],
+  "s": [],
   "price": "Check website",
   "priceBand": "unknown",
   "d": "Municipal pool in Wiltz.",
@@ -8821,39 +8809,6 @@
   ]
  },
  {
-  "id": "pl-cpiscine",
-  "cat": "swim",
-  "t": "C-Piscine (baby and toddler swimming)",
-  "kind": "place",
-  "venue": "C-Piscine",
-  "town": "Leudelange",
-  "lat": 49.56453,
-  "lon": 6.07875,
-  "a": [
-   4,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Private pool with baby swimming and children’s swim classes.",
-  "url": "https://www.c-piscine.com/fr/",
-  "lang": "",
-  "logo": "c-piscine.com",
-  "sub": "baby swimming",
-  "organiser": "C-Piscine",
-  "address": "Leudelange",
-  "country": "LU",
-  "photos": []
- },
- {
   "id": "pl-kockel",
   "cat": "sport",
   "t": "Kockelscheuer ice rink",
@@ -8885,8 +8840,8 @@
     "time": "Public skating: Tue and Thu 12:00 to 21:00, Wed 12:00 to 19:45 (to 21:00 in school holidays), Fri 12:00 to 23:00, Sat 10:00 to 23:00, Sun 10:00 to 21:00, closed Mon; 24 and 31 Dec until 18:00; closed 25 Dec"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 under 18, €5 adults, skate hire €3.50",
+  "priceBand": "under €10",
   "d": "Year-round indoor ice rink with public sessions and skate hire.",
   "url": "http://www.kockelscheuer.com",
   "lang": "",
@@ -9265,8 +9220,8 @@
     "time": "Mon to Fri 9:00 to 17:00, Sat, Sun and holidays 10:00 to 18:00; closed 25–26 Dec and 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€10 age 6 to 17, €17 adults, under 6 free",
+  "priceBand": "€10 to €20",
   "d": "Hands-on science centre with shows and hundreds of experiments.",
   "url": "http://www.science-center.lu/",
   "lang": "",
@@ -9314,8 +9269,8 @@
     "time": "October to March: only the 2nd Sunday of the month, by reservation, guided tours 14:30 and 15:30; closed 24 Dec to 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€8 children, €10 students, €14 adults (booked online)",
+  "priceBand": "€10 to €20",
   "d": "Ride a mine train into the old iron mine.",
   "url": "http://www.mnm.lu",
   "lang": "",
@@ -9350,8 +9305,8 @@
     "time": "Train 1900 runs May to September"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free access, train rides cost extra",
+  "priceBand": "free",
   "d": "Heritage steam train and mine train. Summer season only.",
   "url": "http://minettpark.lu/",
   "lang": "",
@@ -9420,13 +9375,28 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2026-12-26",
+    "to": "2027-03-27",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "except": [
+     "2027-01-01"
+    ],
+    "time": "Mon to Fri 14:00 to 18:00, last entry 17:00"
+   },
+   {
+    "from": "2027-03-28",
+    "to": "2027-10-31",
+    "time": "Daily 14:00 to 18:00, last entry 17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€7 adults, children up to 12 free",
+  "priceBand": "under €10",
   "d": "Old farm museum showing rural life in the Éislek.",
   "url": "http://www.museebinsfeld.lu/",
   "lang": "",
@@ -9468,8 +9438,8 @@
     "time": "Tue to Sun 10:00 to 18:00, last mine entry 16:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 age 4 to 11, €6 age 12 to 17, €10 adults",
+  "priceBand": "€10 to €20",
   "d": "Old slate quarry with a small train ride.",
   "url": "http://www.ardoise.lu/",
   "lang": "",
@@ -9618,9 +9588,9 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2027-04-01",
+    "to": "2027-10-31",
+    "time": "Daily 10:00 to 18:00, last entry 17:00"
    }
   ],
   "price": "€8 adults, €5 age 6 to 17, under 6 free",
@@ -9762,9 +9732,9 @@
   "io": "out",
   "s": [
    {
-    "from": "2027-04-01",
-    "to": "2027-10-31",
-    "time": "Open April to October, hours not confirmed, check the website"
+    "from": "2027-03-20",
+    "to": "2027-10-10",
+    "time": "Daily, ticket desks 9:30 to 18:00, park closes 19:00 (2026 hours)"
    }
   ],
   "price": "€17 adults, €13 children 3 to 14, under 3 free (dated day ticket)",
@@ -9836,9 +9806,9 @@
   "io": "in",
   "s": [
    {
-    "from": "2027-04-01",
+    "from": "2027-03-26",
     "to": "2027-10-31",
-    "time": "Open April to October, hours not confirmed, check the website"
+    "time": "Reopens 26 March, hours not confirmed, check the website"
    }
   ],
   "price": "€10 adults, €7 children from 3, under 3 free",
@@ -9877,7 +9847,7 @@
    {
     "from": "2027-01-16",
     "to": "2027-03-20",
-    "time": "Reopens 16 January 2027, hours not confirmed, check the website"
+    "time": "Reopens 16 January 2027, 10:00 to 17:00, last entry 16:00"
    }
   ],
   "price": "€9 adults, €7 children 4 to 12, €9 age 13 to 17, under 4 free",
@@ -10412,8 +10382,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Membership",
-  "priceBand": "unknown",
+  "price": "€35 per family and year",
+  "priceBand": "€20 to €40",
   "d": "Children’s library with Dutch books and story times.",
   "url": "http://www.jeugdbibliotheek.lu/",
   "lang": "",
@@ -10440,13 +10410,21 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-04",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon, Tue, Thu and Fri 16:00 to 18:00, Wed 16:00 to 19:00, Sat 14:00 to 18:00, outside school holidays",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
-  "price": "Membership",
-  "priceBand": "unknown",
+  "price": "€40 membership",
+  "priceBand": "€40 and over",
   "d": "French-language children’s library with story times.",
   "url": "http://www.iletaitunefois.lu/",
   "lang": "",
@@ -10475,7 +10453,14 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Tue and Thu 9:00 to 11:30 and 14:00 to 18:00, Wed 14:00 to 17:00, Fri 13:00 to 17:00, Sat 9:00 to 11:30 and 14:00 to 17:00",
+    "dow": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -10508,7 +10493,15 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon 14:00 to 19:00, Tue to Fri 10:00 to 18:00, Sat 10:00 to 16:00, other hours until 3 January",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -10607,7 +10600,11 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Tue 16:00 to 18:00, Sat 10:00 to 12:00",
+    "dow": [
+     2,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -10640,7 +10637,13 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Tue and Thu 10:00 to 14:00 and 16:00 to 19:00, Fri and Sat 9:00 to 12:00",
+    "dow": [
+     2,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -10675,7 +10678,13 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon, Tue and Thu 16:00 to 19:00, Sat 9:00 to 12:00",
+    "dow": [
+     1,
+     2,
+     4,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -10708,7 +10717,13 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Wed 12:00 to 18:00, Thu 12:00 to 19:00, Fri 10:00 to 16:00, Sat 9:00 to 13:00",
+    "dow": [
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -10741,7 +10756,13 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Tue 13:00 to 17:00, Wed 18:00 to 20:00, Thu 14:00 to 18:00, Sat 10:00 to 12:00",
+    "dow": [
+     2,
+     3,
+     4,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -11428,7 +11449,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon, Wed and Fri 12:00 to 22:00, Tue and Thu 16:00 to 22:00, Sat and Sun 10:00 to 19:00"
    }
   ],
   "price": "€15.50 adults, €10.30 children (gear not included)",
@@ -13212,29 +13233,29 @@
   "kind": "place",
   "venue": "Piscine de Grevenmacher",
   "town": "Grevenmacher",
-  "lat": 49.6779002,
-  "lon": 6.445357,
+  "lat": 49.682862,
+  "lon": 6.450208,
   "a": [
    0,
    144
   ],
-  "io": "in",
+  "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2027-05-01",
+    "to": "2027-09-30",
+    "time": "Summer season, daily 10:00 to 19:30"
    }
   ],
-  "price": "€10 adults, €5 under 18 and students",
+  "price": "€5 under 18, €10 adult per day",
   "priceBand": "€10 to €20",
-  "d": "Pool with water slide and diving boards by the vineyards. Outdoor part in summer.",
-  "url": "https://www.supermiro.lu/en/deals/229-swimming-in-front-of-the-vineyards-in-grevenmacher-piscine-de-grevenmacher-grevenmacher",
+  "d": "Heated outdoor pool with a slide, a paddling pool and a non-swimmer pool.",
+  "url": "https://www.visitluxembourg.com/place/swimming-pool-grevenmacher",
   "lang": "",
-  "logo": "supermiro.lu",
+  "logo": "visitluxembourg.com",
   "sub": "pool",
   "organiser": "Piscine de Grevenmacher",
-  "address": "route du Vin, L-6794",
+  "address": "Kurzacht, L-6740",
   "country": "LU",
   "photos": [
    "https://medias.supermiro.com/images/good-spots/sq_ins_229_1775658299@2x.png",
@@ -13529,7 +13550,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon to Fri 14:00 to 18:00, Sat and Sun 10:00 to 20:00"
    }
   ],
   "price": "Ages 1 to 3 €4.50, ages 4+ €8.50",
@@ -13571,8 +13592,8 @@
     "time": "Daily 11:00 to 19:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Laser game €13 for 20 min, bowling €49 per lane and hour",
+  "priceBand": "€40 and over",
   "d": "Indoor leisure centre in the Knauf shopping centre with bowling, arcade games, VR and laser game. Better for older siblings.",
   "url": "https://www.arkadium.lu/",
   "lang": "",
@@ -13780,7 +13801,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Wed, Fri, Sat and Sun 10:00 to 19:00, school holidays daily 10:00 to 21:30, closed 1 January"
    }
   ],
   "price": "€14 per hour (Baby Jump sessions for little ones)",
@@ -14297,7 +14318,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Food hall Mon to Wed 7:00 to 23:00, Thu to Sat 7:00 to 24:00, Sun 7:00 to 18:00"
    }
   ],
   "price": "Free entry",
@@ -14399,7 +14420,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon to Sat 8:00 to 20:00, Sun 8:00 to 19:00"
    }
   ],
   "price": "Free entry",
@@ -14675,7 +14696,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon to Sat 8:00 to 19:30, Sun 8:00 to 13:00, closed on public holidays"
    }
   ],
   "price": "Free entry",
@@ -15191,8 +15212,8 @@
     "time": "Sat 13:30 to 15:30 and 16:00 to 18:00, Sun 14:30 to 16:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Course €9 age 5 to 8, €15 from 9, €23 adults",
+  "priceBand": "€20 to €40",
   "d": "Public indoor climbing sessions at the youth hostel by the lake.",
   "url": "https://www.visitluxembourg.com/place/climbing-at-the-youth-hostel-echternach",
   "lang": "",
@@ -16099,8 +16120,8 @@
     "time": "Mon 14:00 to 21:00, Tue to Fri 7:00 to 21:00, Sat and Sun 8:00 to 18:45"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 age 4 to 11, €5 age 12 to 17, €6.50 adults, under 4 free",
+  "priceBand": "under €10",
   "d": "Walferdange's leisure pool.",
   "url": "https://www.visitluxembourg.com/place/pidal",
   "lang": "",
@@ -16359,11 +16380,11 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon 17:00 to 19:30, Tue 16:00 to 19:30, Wed 17:00 to 20:00, Thu 15:00 to 19:30, Fri 16:00 to 20:00, Sat 14:00 to 18:00, Sun 7:30 to 12:00; school holidays Mon to Fri 14:00 to 19:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€1.50 children, €3 adults",
+  "priceBand": "under €10",
   "d": "Covered pool with a children's pool.",
   "url": "https://www.visitluxembourg.com/place/swimming-pool-diekirch",
   "lang": "",
@@ -23287,8 +23308,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€45 per lane for the first hour, shoes included, up to 7 people",
+  "priceBand": "€40 and over",
   "d": "Modern bowling alley with several lanes, good for families and kids' birthday parties.",
   "url": "https://www.all-in.lu/",
   "lang": "",
@@ -23529,7 +23550,7 @@
    {
     "from": "2026-12-19",
     "to": "2027-03-20",
-    "time": "Sun to Thu 11:00 to 20:00, Fri and Sat 11:00 to 22:00; may close in winter or bad weather, check the website"
+    "time": "Sun to Wed 11:00 to 20:00, Thu to Sat 11:00 to 22:00; may close in winter or bad weather, check the website"
    }
   ],
   "price": "Check website",
@@ -26620,43 +26641,6 @@
   ]
  },
  {
-  "id": "vg-pool-grevenmacher",
-  "cat": "swim",
-  "t": "Outdoor swimming pool Grevenmacher",
-  "kind": "place",
-  "venue": "Schwämm Gréiwemaacher",
-  "town": "Grevenmacher",
-  "lat": 49.682862,
-  "lon": 6.450208,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2027-05-01",
-    "to": "2027-09-30",
-    "time": "Summer season, daily 10:00 to 19:30"
-   }
-  ],
-  "price": "€5 under 18, €10 adult per day",
-  "priceBand": "€10 to €20",
-  "d": "Heated outdoor pool with a slide, a paddling pool and a non-swimmer pool.",
-  "url": "https://www.visitluxembourg.com/place/swimming-pool-grevenmacher",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "swimming pool",
-  "organiser": "Schwämm Gréiwemaacher",
-  "address": "Kurzacht, L-6740",
-  "country": "LU",
-  "photos": [
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/grevenmacher-16_ville-de-grevenmacher-heller-large.jpeg",
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages29499-resize-1680x1050x100.jpg",
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages29498-resize-1680x1050x100.jpg"
-  ]
- },
- {
   "id": "vg-pedal-boats",
   "cat": "play",
   "t": "Pedal boats on Echternach lake",
@@ -26788,8 +26772,8 @@
     ]
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€11 age 5 to 11, €13 adults, under 5 free (2026 prices)",
+  "priceBand": "€10 to €20",
   "d": "Ride an old steam train between Pétange and Fond-de-Gras. In high summer it also runs on Thursdays.",
   "url": "https://www.visitluxembourg.com/place/historical-steam-train-train-1900",
   "lang": "",
@@ -26828,8 +26812,8 @@
     ]
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€8 age 5 to 11, €10 adults, under 5 free (2026 prices)",
+  "priceBand": "€10 to €20",
   "d": "Narrow-gauge train pulled by an 1897 steam engine, then underground through a 1.4 km mine tunnel to Lasauvage.",
   "url": "https://www.visitluxembourg.com/place/minieresbunn-fond-de-gras",
   "lang": "",
