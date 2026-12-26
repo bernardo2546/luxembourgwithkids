@@ -1,5 +1,5 @@
 // Luxembourg with kids: driving-time worker.
-// Loads the road network (data/roads.bin.gz, built from OpenStreetMap via Overture Maps see tools/roads/README.md),
+// Loads the road network (data/roads.bin.gz, built from OpenStreetMap via Overture Maps),
 // runs Dijkstra from the home pin and returns a grid of driving minutes (~250 m cells) that the page turns into the
 // "reachable by car" area and uses for each pin's car time. Speeds come from road speed limits (or the usual default for
 // that road type) and there is no traffic, so times are estimates. Everything runs in the visitor's browser: no API, no key.
