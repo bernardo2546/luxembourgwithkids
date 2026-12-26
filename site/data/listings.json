@@ -11378,8 +11378,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Contemporary art centre with play installations and workshops for families.",
   "url": "https://www.supermiro.lu/en/deals/1051-artistic-games-casino-luxembourg-forum-dart-contemporain-luxembourg",
   "lang": "",
@@ -11754,12 +11754,20 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2026-12-26",
+    "to": "2027-01-03",
+    "time": "Daily 9:45 to 17:00",
+    "except": [
+     "2027-01-01"
+    ]
+   },
+   {
+    "from": "2027-01-04",
+    "to": "2027-03-27",
+    "time": "Daily from 10:45, last entry 14:45"
    }
   ],
-  "price": "€11",
+  "price": "€5.50 age 4 to 12, €11 adults, under 4 free",
   "priceBand": "€10 to €20",
   "d": "Underground fortress tunnels. Not pram friendly, bring a carrier.",
   "url": "https://www.supermiro.lu/en/deals/4025-a-treasure-hidden-under-the-city-casemates-du-bock-luxembourg",
@@ -11832,9 +11840,16 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Wed and Thu 14:00 to 23:00, Fri and Sat 14:00 to 1:00, Sun 10:00 to 20:00",
+    "dow": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "€3 to €20",
@@ -12023,9 +12038,17 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-02",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Tue to Sun 10:00 to 18:00",
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -12062,9 +12085,19 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Wed, Fri, Sat and Sun 11:00 to 18:00, Thu 11:00 to 20:00",
+    "dow": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ],
+    "except": [
+     "2027-01-01"
+    ]
    }
   ],
   "price": "Free",
@@ -12106,8 +12139,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€2 age 6 to 11, €6 adults, under 6 free",
+  "priceBand": "under €10",
   "d": "Roman sculptures and finds, with family trails.",
   "url": "https://www.supermiro.lu/en/deals/2547-ave-cesar-le-musee-archeologique-darlon-arlon",
   "lang": "",
@@ -12140,13 +12173,13 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Daily 9:00 to 17:00, by reservation only"
    }
   ],
-  "price": "€8",
-  "priceBand": "under €10",
+  "price": "€7 age 6 to 12, €10.50 adults, up to 5 free",
+  "priceBand": "€10 to €20",
   "d": "Interactive dairy and milk discovery centre with 45 stations.",
   "url": "https://www.supermiro.lu/en/deals/236-live-with-milk-vitarium-roost-bissen",
   "lang": "",
@@ -12184,8 +12217,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5 adults, free up to age 21",
+  "priceBand": "under €10",
   "d": "Climb the old blast furnace; seasonal guided visits.",
   "url": "https://www.supermiro.lu/en/deals/2726-steel-what-belval-cite-des-sciences-hauts-fourneaux-esch-sur-alzette",
   "lang": "",
@@ -12218,9 +12251,15 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2026-12-26",
+    "to": "2027-03-14",
+    "time": "Thu to Sun 10:00 to 16:00, last entry 15:30",
+    "dow": [
+     0,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "€7 adults, €4 age 6 to 17, under 6 free",
@@ -12292,7 +12331,7 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-06",
     "to": "2027-03-20",
     "time": "Hours not confirmed, check the website"
    }
@@ -13208,8 +13247,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 age 4 to 15, €6 from 16 for 1.5 hours, under 4 free",
+  "priceBand": "under €10",
   "d": "Indoor and outdoor pools with a children’s area.",
   "url": "https://www.supermiro.lu/en/deals/3856-syrdall-is-the-holy-grail-indoor-and-outdoor-swimming-pool-syrdall-schwemm-nidderaanwen",
   "lang": "",
@@ -13281,7 +13320,7 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-05",
     "to": "2027-03-20",
     "time": "Hours not confirmed, check the website"
    }
@@ -13320,7 +13359,7 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-05",
     "to": "2027-03-20",
     "time": "Hours not confirmed, check the website"
    }
@@ -14867,9 +14906,25 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2027-04-04",
+    "to": "2027-07-11",
+    "time": "Guided tour at 14:00, book online",
+    "dow": [
+     0
+    ]
+   },
+   {
+    "from": "2027-07-15",
+    "to": "2027-08-31",
+    "time": "Guided tour at 14:00, book online"
+   },
+   {
+    "from": "2027-09-05",
+    "to": "2027-10-31",
+    "time": "Guided tour at 14:00, book online",
+    "dow": [
+     0
+    ]
    }
   ],
   "price": "€9 adults, €5 age 6 to 17, under 6 free",
@@ -14906,13 +14961,21 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2027-03-27",
+    "to": "2027-09-26",
+    "time": "Tue to Sun 10:00 to 12:00 and 13:00 to 17:00",
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "One of the most important Roman villas north of the Alps, by Echternach lake.",
   "url": "https://www.visitluxembourg.com/place/gallo-roman-site-echternach",
   "lang": "",
@@ -14945,9 +15008,12 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Sun 14:00 to 17:15"
+    "from": "2027-05-01",
+    "to": "2027-10-15",
+    "time": "Sun 14:00 to 17:15",
+    "dow": [
+     0
+    ]
    }
   ],
   "price": "Check website",
@@ -15129,14 +15195,14 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Daily 8:00 to 22:00"
+    "time": "Daily 8:00 to 22:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Luxembourg's biggest bouldering gym.",
+  "price": "€10 children, €15 adults",
+  "priceBand": "€10 to €20",
+  "d": "Luxembourg’s biggest bouldering gym. Kids area for all ages, other areas from 12, or younger with a permit.",
   "url": "https://www.visitluxembourg.com/place/blocx-urban-fitness",
   "lang": "",
   "logo": "visitluxembourg.com",
@@ -15482,9 +15548,9 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "By appointment only"
    }
   ],
   "price": "Check website",
@@ -15777,9 +15843,9 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon to Wed 10:00 to 16:00, Thu 10:00 to 18:00, Fri 15:00 to 18:00, first and last weekend of the month"
    }
   ],
   "price": "Check website",
@@ -16042,11 +16108,17 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Thu to Sun 14:00 to 18:00"
+    "time": "Thu to Sun 14:00 to 18:00",
+    "dow": [
+     0,
+     4,
+     5,
+     6
+    ]
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Museum of work and local industrial history.",
   "url": "https://www.visitluxembourg.com/place/muar-musee-aarbecht",
   "lang": "",
@@ -16159,8 +16231,8 @@
     "time": "Daily 10:00 to 18:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Museum on the Schengen agreement and borders.",
   "url": "https://www.visitluxembourg.com/place/schengen-museum",
   "lang": "",
@@ -16339,9 +16411,9 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Visits on request only"
    }
   ],
   "price": "Check website",
@@ -16461,8 +16533,8 @@
     "time": "Tue and Thu 14:00 to 20:30, Wed 11:30 to 13:00 and 16:00 to 20:30, Fri 16:00 to 20:30, Sat 12:00 to 18:00, Sun 8:00 to 18:00, closed Mon"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 age 3 to 15, €6 from 16 for 1 hour, under 3 free",
+  "priceBand": "under €10",
   "d": "Leisure pool for families.",
   "url": "https://www.visitluxembourg.com/place/den-nordpool",
   "lang": "",
@@ -18450,27 +18522,27 @@
    {
     "from": "2027-01-12",
     "to": "2027-01-12",
-    "time": "see website"
+    "time": "13:00 to 14:30, course fully booked"
    },
    {
     "from": "2027-01-19",
     "to": "2027-01-19",
-    "time": "see website"
+    "time": "13:00 to 14:30, course fully booked"
    },
    {
     "from": "2027-01-26",
     "to": "2027-01-26",
-    "time": "see website"
+    "time": "13:00 to 14:30, course fully booked"
    },
    {
     "from": "2027-02-02",
     "to": "2027-02-02",
-    "time": "see website"
+    "time": "13:00 to 14:30, course fully booked"
    },
    {
     "from": "2027-02-16",
     "to": "2027-02-16",
-    "time": "see website"
+    "time": "13:00 to 14:30, course fully booked"
    }
   ],
   "price": "Paid course, registration needed (check website)",
@@ -26864,5 +26936,384 @@
   "photos": [
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/kutschenmuseum-peppange-mike-zenari.png"
   ]
+ },
+ {
+  "id": "vd-boy-konen",
+  "cat": "sport",
+  "t": "Bike park Boy Konen",
+  "kind": "place",
+  "venue": "Bike park Boy Konen",
+  "town": "Luxembourg-Cessange",
+  "lat": 49.58036,
+  "lon": 6.09294,
+  "a": [
+   72,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Daily 10:00 to 21:00"
+   }
+  ],
+  "price": "Check website",
+  "d": "Mountain bike tracks from easy to hard, a pump track and a 200 m BMX track. From age 6, children up to 12 need an adult with them. Helmet required.",
+  "url": "https://www.vdl.lu/en/node/20936",
+  "lang": "",
+  "logo": "vdl.lu",
+  "sub": "bike",
+  "organiser": "City of Luxembourg",
+  "address": "3 rue des Sports",
+  "country": "LU",
+  "photos": [
+   "https://www.vdl.lu/sites/default/files/styles/max_width_1400/public/media/image/2018-09/SPO_bike_park_boy_konen_19.9.2018_1.JPG",
+   "https://www.vdl.lu/sites/default/files/styles/max_width_1400/public/media/image/2018-09/SPO_bike_park_boy_konen_19.9.2018_4.JPG",
+   "https://www.vdl.lu/sites/default/files/styles/max_width_1400/public/media/image/2018-09/SPO_bike_park_boy_konen_19.9.2018_3.JPG"
+  ],
+  "priceBand": "unknown"
+ },
+ {
+  "id": "vg-pump-belvaux",
+  "cat": "sport",
+  "t": "Pump track Belvaux",
+  "kind": "place",
+  "venue": "Pump Track Belvaux",
+  "town": "Belvaux",
+  "lat": 49.50881,
+  "lon": 5.92604,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Daily 7:00 to 22:00"
+   }
+  ],
+  "price": "Free",
+  "d": "Bike course with jumps, steps and some very steep banked turns. Bring a bike and helmet.",
+  "url": "https://www.visitluxembourg.com/place/pumptrack-sanem",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "bike",
+  "organiser": "Pump Track Belvaux",
+  "address": "2 rue de la Poste, L-4477",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/pY2vCW5PDFo/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9odHRwc2FwcHZpc2l0bHV4ZW1ib3VyZ2NvbWltYWdlczI5ODA2LXJlc2l6ZS0xNjgweDEwNTB4MTAwLmpwZw"
+  ],
+  "priceBand": "free"
+ },
+ {
+  "id": "vg-maerchewee",
+  "cat": "animals",
+  "t": "Mäerchewee fairy tale path",
+  "kind": "place",
+  "venue": "Vëlosschoul car park",
+  "town": "Differdange",
+  "lat": 49.517756,
+  "lon": 5.884769,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "d": "Walk of 1 km through the forest with six stations of wooden sculptures from fairy tales such as Hansel and Gretel and Rapunzel, with small challenges. Slippery when wet, wear sturdy shoes.",
+  "url": "https://www.visitluxembourg.com/tour/fairytale-path-maerchewee-differdange",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "walk",
+  "organiser": "City of Differdange",
+  "address": "rue Metzkimmert",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/YnIO2LMPzDg/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy82NTIxMzg4Ni8uanBn",
+   "https://www.visitluxembourg.com/images/7apfty6WkQE/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy82NTIxMzkwNy8uanBn",
+   "https://www.visitluxembourg.com/images/7heZa0C6cNg/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy82NTIxMzg4Ny8uanBn"
+  ],
+  "priceBand": "free"
+ },
+ {
+  "id": "vg-kaweechelcherspad",
+  "cat": "animals",
+  "t": "Kaweechelcherspad squirrel trail",
+  "kind": "place",
+  "venue": "Kaweechelcherspad",
+  "town": "Schifflange",
+  "lat": 49.500813,
+  "lon": 6.012529,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "d": "Nature trail of 1.4 km about the squirrel and where it lives.",
+  "url": "https://www.visitminett.lu/tour/nature-trail-kaweechelcherspad-schifflange",
+  "lang": "",
+  "logo": "visitminett.lu",
+  "sub": "walk",
+  "organiser": "Visit Minett",
+  "address": "rue du Parc, L-3814",
+  "country": "LU",
+  "photos": [
+   "https://www.visitminett.lu/images/VIOzrYUOYzs/rs:fill:2500:0/cb:/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy81ODMyODI3MS8uanBn"
+  ],
+  "priceBand": "free"
+ },
+ {
+  "id": "vg-mam-robi",
+  "cat": "animals",
+  "t": "Forest adventure trail Mam Robi duerch de Bësch",
+  "kind": "place",
+  "venue": "Hosingen Parc",
+  "town": "Hosingen",
+  "lat": 49.993209,
+  "lon": 6.100002,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "d": "Circular walk of about 3 km with nine stations by Robi the forest elf: climbing, balancing and spotting animals. Hunting season runs from mid-October to about February, check the hunt dates.",
+  "url": "https://www.visit-eislek.lu/tour/circular-walk-forest-adventure-mam-robi-duerch-de-besch-1",
+  "lang": "",
+  "logo": "visit-eislek.lu",
+  "sub": "walk",
+  "organiser": "Visit Éislek",
+  "address": "Am Parc",
+  "country": "LU",
+  "photos": [
+   "https://www.visit-eislek.lu/images/18OF5ThMtNU/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy85MjE2ODAxMS8uanBn",
+   "https://www.visit-eislek.lu/images/eTJEIYTtlFI/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy85MjE2ODIyNS8uanBn",
+   "https://www.visit-eislek.lu/images/EHwftt_rzVk/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy85MjE2ODIyNi8uanBn"
+  ],
+  "priceBand": "free"
+ },
+ {
+  "id": "vg-joffer-margot",
+  "cat": "animals",
+  "t": "Joffer Margot nature trail",
+  "kind": "place",
+  "venue": "Konsdrëfermillen car park",
+  "town": "Consdorf",
+  "lat": 49.778877,
+  "lon": 6.327862,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "d": "An owl leads you through the nature of the Mullerthal, with boards about animals and plants. Up to 6.9 km, shorter routes possible, flyer at the tourist office.",
+  "url": "https://www.mullerthal.lu/tour/nature-walk-joffer-margot-1",
+  "lang": "",
+  "logo": "mullerthal.lu",
+  "sub": "walk",
+  "organiser": "Mullerthal Region",
+  "address": "rue du Mullerthal, L-6211",
+  "country": "LU",
+  "photos": [
+   "https://www.mullerthal.lu/images/TpCqb_nivUg/rs:fill:2500:0/cb:/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy81ODMyOTA4NC8uanBn",
+   "https://www.mullerthal.lu/images/-488SwVeiUc/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy81ODMyOTA4NS8uanBn"
+  ],
+  "priceBand": "free"
+ },
+ {
+  "id": "yh-lultzhausen-boats",
+  "cat": "sport",
+  "t": "Kayak and paddleboard hire, Lultzhausen",
+  "kind": "place",
+  "venue": "Youth hostel Lultzhausen",
+  "town": "Lultzhausen",
+  "lat": 49.909218,
+  "lon": 5.889609,
+  "a": [
+   60,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-05-29",
+    "to": "2027-06-06",
+    "time": "10:00 to 17:00"
+   },
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-27",
+    "time": "10:00 to 17:00",
+    "dow": [
+     0,
+     6
+    ]
+   },
+   {
+    "from": "2027-07-01",
+    "to": "2027-09-12",
+    "time": "10:00 to 17:00"
+   }
+  ],
+  "price": "€22 kayak or SUP, €38 canoe for 3 hours",
+  "d": "Hire kayaks, canoes and stand-up paddleboards on the Upper Sûre lake. From age 5, under 18 only with an adult. Deposit of €100 per hire.",
+  "url": "https://youthhostels.lu/en/activities/water-sports/opening-hours-and-prices-watersports-lultzhausen",
+  "lang": "",
+  "logo": "youthhostels.lu",
+  "sub": "water sports",
+  "organiser": "Youth Hostels Luxembourg",
+  "address": "20 An der Driicht, L-9666",
+  "country": "LU",
+  "photos": [
+   "https://youthhostels.lu/wp-content/uploads/2025/08/20-Youth-hostel-Lultzhausen-water-sports-21-1024x683.jpg",
+   "https://youthhostels.lu/wp-content/uploads/2025/08/10-Youth-hostel-Lultzhausen-water-sports-15-1024x768.jpg"
+  ],
+  "priceBand": "€20 to €40"
+ },
+ {
+  "id": "coque-kids-gym",
+  "cat": "sport",
+  "t": "Kids Gym at d’Coque (3 to 7)",
+  "kind": "place",
+  "venue": "d’Coque",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6234081,
+  "lon": 6.1519474,
+  "a": [
+   36,
+   95
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-09",
+    "to": "2027-03-28",
+    "time": "Sat 10:30 (3 to 4) and 11:30 (5 to 7), Sun 9:15 and 10:15 (3 to 4), 11:15 (5 to 7)",
+    "dow": [
+     0,
+     6
+    ]
+   }
+  ],
+  "price": "€150 for 10 sessions",
+  "d": "Weekly movement class of 45 minutes in two age groups. Register for the whole course, exact course dates on the website.",
+  "url": "https://coque.lu/en/cours-fitness/kids-gym",
+  "lang": "",
+  "logo": "coque.lu",
+  "sub": "sports class",
+  "organiser": "d’Coque",
+  "address": "2 rue Léon Hengen, L-1745",
+  "country": "LU",
+  "photos": [
+   "https://medias.supermiro.com/images/good-spots/sq_ins_4033_1744380349@2x.jpg"
+  ],
+  "priceBand": "€40 and over"
+ },
+ {
+  "id": "ing-mini-minimarathon",
+  "cat": "sport",
+  "t": "Mini Minimarathon at the ING Night Marathon",
+  "kind": "event",
+  "venue": "Luxexpo The Box",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6361,
+  "lon": 6.1731,
+  "a": [
+   60,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-05-08",
+    "to": "2027-05-08",
+    "time": "19:40"
+   }
+  ],
+  "price": "€22",
+  "d": "A 1 km run for children born before 8 May 2022. Register by 24 March 2027, places are limited.",
+  "url": "https://www.ing-night-marathon.lu/en/disciplines/mini-minimarathon.html",
+  "lang": "",
+  "logo": "ing-night-marathon.lu",
+  "sub": "run",
+  "organiser": "ING Night Marathon",
+  "address": "10 circuit de la Foire Internationale, L-1347",
+  "country": "LU",
+  "photos": [],
+  "priceBand": "€20 to €40"
+ },
+ {
+  "id": "vg-pool-wiltz",
+  "cat": "swim",
+  "t": "Indoor pool Wiltz",
+  "kind": "place",
+  "venue": "Lycée du Nord",
+  "town": "Wiltz",
+  "lat": 49.963947,
+  "lon": 5.927301,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-04",
+    "to": "2027-03-20",
+    "time": "Mon, Wed and Fri 16:30 to 21:00, last entry 19:45, closed in school holidays",
+    "dow": [
+     1,
+     3,
+     5
+    ]
+   }
+  ],
+  "price": "€1 children, €2 students from 12 and adults",
+  "d": "Public indoor pool at the school. Swim caps are compulsory.",
+  "url": "https://www.wiltz.lu/de/lokales-leben/sport-freizeit/schwimmbader",
+  "lang": "",
+  "logo": "wiltz.lu",
+  "sub": "swimming pool",
+  "organiser": "Town of Wiltz",
+  "address": "rue Général Patton, L-9551",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/X_w4iKIUCWY/rs:fill:2500:0/cb:/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9JbmRvb3IlMjBwb29sJTIwV2lsdHouanBn"
+  ],
+  "priceBand": "under €10"
  }
 ]
