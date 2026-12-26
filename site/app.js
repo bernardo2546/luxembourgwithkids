@@ -153,7 +153,7 @@ const isFree=p=>/^free/i.test(p);
 const BR={en:['Free','0-10 €','10-20 €','20+ €','Price on website'],fr:['Gratuit','0-10 €','10-20 €','20+ €','Prix sur le site'],de:['Gratis','0-10 €','10-20 €','20+ €','Preis auf der Webseite'],lb:['Gratis','0-10 €','10-20 €','20+ €','Präis op der Websäit'],zh:['免费','0-10 €','10-20 €','20+ €','价格见官网'],pt:['Grátis','0-10 €','10-20 €','20+ €','Preço no site']};
 const bracket=p=>{if(isFree(p))return 0;const n=(p.match(/€\s?\d+(?:[.,]\d+)?/g)||[]).map(s=>parseFloat(s.replace(/[€\s]/g,'').replace(',','.')));if(!n.length)return 4;const v=Math.max(...n);return v<10?1:v<=20?2:3};
 const priceTag=p=>{const b=bracket(p);return '<span class="price b'+b+'" title="'+esc(L(p))+'">'+BR[st.lang][b]+'</span>'};
-const PHOTOS=window.LWK_PHOTOS||{};
+const PHOTOS=window.LWK_PHOTOS||{},MOREPH=(window.LWK_MOREPH||{}).photos||{},PHCR=(window.LWK_MOREPH||{}).credits||{};  // extra photos per listing id, and the credit some licences ask for (photo URL -> [author, licence, page])
 const photo=x=>{const p=PHOTOS[x.id]||(/^ef\d/.test(x.id)&&PHOTOS.ef);return p?'<div class="ph"><img alt="'+esc(L(x.t))+'" onerror="this.remove()" loading="lazy" src="'+p+'">'+badge(x,'lg')+'</div>':'<div class="ph none" style="--c:'+COL[x.cat]+'">'+badge(x,'lg')+'</div>'};
 // Listing sites (aggregators) are where we found an item, not who runs it, so their logo never stands for a place:
 // pins show the place's own photo instead, and cards fall back to initials.
@@ -521,18 +521,21 @@ function drawMap(R){
  if(popup.isOpen()&&popup._key&&!groups[popup._key])popup.remove();
  else if(popup.isOpen()&&popup._key)popup.setHTML(popHtml(markers[popup._key]._items));
 }
-// Photos of one listing: the chosen card photo first, then the rest of its photos (up to 5, deduped).
+// Photos of one listing: the chosen card photo first, then the rest of its photos, then the extra ones (up to 5, deduped).
 const PHMAX=5;
-function phs(x){const a=[];[PHOTOS[x.id],...(x.photos||[])].forEach(p=>{if(p&&!a.includes(p))a.push(p)});if(!a.length&&/^ef\d/.test(x.id)&&PHOTOS.ef)a.push(PHOTOS.ef);return a.slice(0,PHMAX)}
+function phs(x){const a=[];[PHOTOS[x.id],...(x.photos||[]),...(MOREPH[x.id]||[])].forEach(p=>{if(p&&!a.includes(p))a.push(p)});if(!a.length&&/^ef\d/.test(x.id)&&PHOTOS.ef)a.push(PHOTOS.ef);return a.slice(0,PHMAX)}
 // Photo slider used on cards and in the pin card: swipe on touch screens, arrows and dots to click through.
 // Broken photos drop out (with their dot); with none left the slider goes and the fallback behind it shows.
 function slider(ps,cls,alt){  // alt: what the photos show (the activity or place name), read out by screen readers
  if(!ps.length)return'';
  const many=ps.length>1;
  return '<div class="sl '+cls+'"><div class="slt">'+ps.map((p,i)=>'<img alt="'+esc(alt?(i?alt+' · '+t('phA')+' '+(i+1):alt):'')+'" draggable="false" decoding="async" loading="lazy" onerror="slErr(this)" src="'+esc(p)+'">').join('')+'</div>'+
- (many?'<button type="button" class="sla slp" aria-label="'+esc(t('phP'))+'">‹</button><button type="button" class="sla sln" aria-label="'+esc(t('phN'))+'">›</button><div class="sld" aria-hidden="true">'+ps.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+'</div>';
+ (many?'<button type="button" class="sla slp" aria-label="'+esc(t('phP'))+'">‹</button><button type="button" class="sla sln" aria-label="'+esc(t('phN'))+'">›</button><div class="sld" aria-hidden="true">'+ps.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+slCr(ps[0])+'</div>';
 }
-const slDots=s=>{const tr=s.querySelector('.slt'),d=s.querySelector('.sld');if(!tr||!d)return;const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));[...d.children].forEach((e,j)=>e.classList.toggle('on',j===i))};
+// Photographer credit for the photo on show, linking to its page (author, licence).
+function slCr(u){const c=PHCR[u];return c?'<a class="slc0" target="_blank" rel="noopener" href="'+esc(c[2])+'">© '+esc(c[0])+' · '+esc(c[1])+'</a>':''}
+const slDots=s=>{const tr=s.querySelector('.slt'),d=s.querySelector('.sld');if(!tr)return;const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(d)[...d.children].forEach((e,j)=>e.classList.toggle('on',j===i));
+ const im=tr.children[i],h=im?slCr(im.getAttribute('src')):'',o=s.querySelector('.slc0');if(s._cr===h)return;s._cr=h;if(o)o.remove();if(h)s.insertAdjacentHTML('beforeend',h)};
 window.slErr=img=>{const s=img.closest('.sl');if(!s){img.remove();return}const tr=img.parentNode,i=[...tr.children].indexOf(img);img.remove();const d=s.querySelector('.sld');if(d&&d.children[i])d.children[i].remove();
  const n=tr.children.length;if(n<2)s.querySelectorAll('.sla,.sld').forEach(e=>e.remove());if(!n)s.remove();else slDots(s)};
 document.addEventListener('click',e=>{const b=e.target.closest('.sla');if(!b)return;e.preventDefault();e.stopPropagation();
