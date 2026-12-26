@@ -153,42 +153,6 @@
   ]
  },
  {
-  "id": "ef-0ce64a7f",
-  "cat": "parents",
-  "t": "Parents meeting",
-  "kind": "event",
-  "venue": "Eltereforum Ettelbruck",
-  "town": "Ettelbruck",
-  "lat": 49.8459583,
-  "lon": 6.0994466,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-21",
-    "to": "2026-12-21",
-    "time": "15:00 to 17:00"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Relaxed meet-up for parents; children welcome.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=0ce64a7f-77a9-45e4-95fc-94c187f55537",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "parents' meeting",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "1 place Marie-Thérèse, L-9064",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
- },
- {
   "id": "ef-0939b004",
   "cat": "parents",
   "t": "Meet and play, baby edition 0 to 12 months",
@@ -325,11 +289,6 @@
   ],
   "io": "in",
   "s": [
-   {
-    "from": "2026-12-23",
-    "to": "2026-12-23",
-    "time": "09:00 to 11:00"
-   },
    {
     "from": "2027-01-07",
     "to": "2027-01-07",
@@ -645,42 +604,6 @@
   ]
  },
  {
-  "id": "ef-d285c966",
-  "cat": "parents",
-  "t": "A little break from family routine, with playtime for kids",
-  "kind": "event",
-  "venue": "Eltereforum Esch-Belval",
-  "town": "Esch-sur-Alzette (Belval)",
-  "lat": 49.5016,
-  "lon": 5.9468,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "09:30 to 12:00"
-   }
-  ],
-  "price": "Free, registration needed (some dates on waiting list)",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=d285c966-7e93-492e-8bc6-b90a4ce316aa",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "5 rue de la Fonte, L-4364",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
- },
- {
   "id": "ef-9b3171e7",
   "cat": "parents",
   "t": "Parent and baby group",
@@ -695,11 +618,6 @@
   ],
   "io": "in",
   "s": [
-   {
-    "from": "2026-12-21",
-    "to": "2026-12-21",
-    "time": "09:30 to 10:30"
-   },
    {
     "from": "2027-01-11",
     "to": "2027-01-11",
@@ -767,114 +685,6 @@
   ]
  },
  {
-  "id": "ef-8f0ba0fd",
-  "cat": "parents",
-  "t": "Play group",
-  "kind": "event",
-  "venue": "Eltereforum Esch-Belval",
-  "town": "Esch-sur-Alzette (Belval)",
-  "lat": 49.5016,
-  "lon": 5.9468,
-  "a": [
-   0,
-   48
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-21",
-    "to": "2026-12-21",
-    "time": "10:00 to 11:30"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Play session for parents and little ones, with toys and other families.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=8f0ba0fd-b108-4381-a23d-5d9f1b874a34",
-  "lang": "LU DE FR EN",
-  "logo": "eltereforum",
-  "sub": "play",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "5 rue de la Fonte, L-4364",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
- },
- {
-  "id": "ef-187cfb09",
-  "cat": "parents",
-  "t": "Casual gathering",
-  "kind": "event",
-  "venue": "Eltereforum Differdange",
-  "town": "Differdange",
-  "lat": 49.5224696,
-  "lon": 5.8940249,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-21",
-    "to": "2026-12-21",
-    "time": "10:30 to 11:30"
-   }
-  ],
-  "price": "Free, registration needed",
-  "priceBand": "free",
-  "d": "Relaxed meet-up for parents; children welcome.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=187cfb09-8705-4d8f-8dc5-31e490939bc8",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "parents' meeting",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/s3tfqmr28kq2aa8nw5dbbvyw.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/ocfrt8kwf2aqewwlade333pk.jpg"
-  ]
- },
- {
-  "id": "ef-82cf6c07",
-  "cat": "parents",
-  "t": "Bye bye 2026 get-together",
-  "kind": "event",
-  "venue": "Eltereforum Bettembourg",
-  "town": "Bettembourg",
-  "lat": 49.5214426,
-  "lon": 6.1004912,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-21",
-    "to": "2026-12-21",
-    "time": "14:00 to 16:00"
-   }
-  ],
-  "price": "Free, registration needed (some dates on waiting list)",
-  "priceBand": "free",
-  "d": "Relaxed meet-up for parents; children welcome.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=82cf6c07-413e-4832-b4f2-94fdbb20a4a0",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "parents' meeting",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "13 rue du Nord, L-3261",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
- },
- {
   "id": "ef-7b637aab",
   "cat": "parents",
   "t": "Play group (0 to 4 years): discover the Activity Box",
@@ -890,8 +700,133 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-22",
-    "to": "2026-12-22",
+    "from": "2027-01-12",
+    "to": "2027-01-12",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-01-19",
+    "to": "2027-01-19",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-01-26",
+    "to": "2027-01-26",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-02-02",
+    "to": "2027-02-02",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-02-09",
+    "to": "2027-02-09",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-02-16",
+    "to": "2027-02-16",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-02-23",
+    "to": "2027-02-23",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-03-02",
+    "to": "2027-03-02",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-03-09",
+    "to": "2027-03-09",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-03-16",
+    "to": "2027-03-16",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-03-23",
+    "to": "2027-03-23",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-03-30",
+    "to": "2027-03-30",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-04-06",
+    "to": "2027-04-06",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-04-13",
+    "to": "2027-04-13",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-04-20",
+    "to": "2027-04-20",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-04-27",
+    "to": "2027-04-27",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-05-04",
+    "to": "2027-05-04",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-05-11",
+    "to": "2027-05-11",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-05-18",
+    "to": "2027-05-18",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-05-25",
+    "to": "2027-05-25",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-06-08",
+    "to": "2027-06-08",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-06-15",
+    "to": "2027-06-15",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-06-22",
+    "to": "2027-06-22",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-06-29",
+    "to": "2027-06-29",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-07-06",
+    "to": "2027-07-06",
+    "time": "09:30 to 11:30"
+   },
+   {
+    "from": "2027-07-13",
+    "to": "2027-07-13",
     "time": "09:30 to 11:30"
    }
   ],
@@ -925,11 +860,6 @@
   ],
   "io": "in",
   "s": [
-   {
-    "from": "2026-12-22",
-    "to": "2026-12-22",
-    "time": "10:00 to 12:00"
-   },
    {
     "from": "2027-01-08",
     "to": "2027-01-08",
@@ -1102,11 +1032,6 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-22",
-    "to": "2026-12-22",
-    "time": "14:00 to 16:00"
-   },
-   {
     "from": "2027-01-12",
     "to": "2027-01-12",
     "time": "14:00 to 16:00"
@@ -1119,6 +1044,41 @@
    {
     "from": "2027-01-26",
     "to": "2027-01-26",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-02-02",
+    "to": "2027-02-02",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-02-09",
+    "to": "2027-02-09",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-02-16",
+    "to": "2027-02-16",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-02-23",
+    "to": "2027-02-23",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-03-02",
+    "to": "2027-03-02",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-03-09",
+    "to": "2027-03-09",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-03-16",
+    "to": "2027-03-16",
     "time": "14:00 to 16:00"
    }
   ],
@@ -1135,42 +1095,6 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
- },
- {
-  "id": "ef-144d74a1",
-  "cat": "parents",
-  "t": "Parents meet-up special: a relaxed Christmas season with children",
-  "kind": "event",
-  "venue": "Eltereforum Differdange",
-  "town": "Differdange",
-  "lat": 49.5224696,
-  "lon": 5.8940249,
-  "a": [
-   12,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-23",
-    "to": "2026-12-23",
-    "time": "09:30 to 11:30"
-   }
-  ],
-  "price": "Free, registration needed (some dates on waiting list)",
-  "priceBand": "free",
-  "d": "Creative session for parents and children.",
-  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=144d74a1-28ff-4ec7-adfd-f55acea1859b",
-  "lang": "LU FR DE EN",
-  "logo": "eltereforum",
-  "sub": "creativity",
-  "organiser": "Eltereforum (Ministry of Education)",
-  "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU",
-  "photos": [
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/s3tfqmr28kq2aa8nw5dbbvyw.jpg",
-   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/ocfrt8kwf2aqewwlade333pk.jpg"
   ]
  },
  {
@@ -4513,259 +4437,6 @@
   ]
  },
  {
-  "id": "lc-tuffi1",
-  "cat": "museum",
-  "t": "Tuffi Pro workshop (6 to 10): birds and poems",
-  "kind": "event",
-  "venue": "Villa Vauban",
-  "town": "Luxembourg City",
-  "lat": 49.6131,
-  "lon": 6.1226,
-  "a": [
-   72,
-   120
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "10:30 to 11:30"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Art workshop for 6 to 10 year olds around twelve bird poems.",
-  "url": "https://www.luxembourg-city.com/en/what-s-on/event/tuffi-pro-atelier-6-10-abby-salvadori-8dxp2z",
-  "lang": "LU",
-  "logo": "luxembourg-city.com",
-  "sub": "workshop",
-  "organiser": "Villa Vauban",
-  "address": "18 avenue Émile Reuter, L-2420",
-  "country": "LU",
-  "photos": [
-   "https://assets.app.luxembourg-city.com/data/thumbs/4af80730-ef97-11f1-b986-e1e163249528.jpg",
-   "https://medias.supermiro.com/images/good-spots/sq_ins_2155_1761925464@2x.jpg",
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/villa-vauban-neumannconsult_01.jpg",
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/villa-vauban-3.jpg"
-  ]
- },
- {
-  "id": "lc-starendaler",
-  "cat": "music",
-  "t": "D’Märche vun de Stärendaler",
-  "kind": "event",
-  "venue": "Philharmonie Luxembourg",
-  "town": "Luxembourg-Kirchberg",
-  "lat": 49.6184,
-  "lon": 6.1423,
-  "a": [
-   24,
-   60
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "11:00"
-   },
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "11:00"
-   }
-  ],
-  "price": "€12 child, €18 adult",
-  "priceBand": "€10 to €20",
-  "d": "Interactive musical fairy tale about a girl with a big heart. In Luxembourgish.",
-  "url": "https://www.luxembourg-city.com/en/what-s-on/event/d-marche-vun-de-starendaler-6fpjug",
-  "lang": "LU",
-  "logo": "luxembourg-city.com",
-  "sub": "concert",
-  "organiser": "Philharmonie Luxembourg",
-  "address": "1 place de l'Europe, L-1499",
-  "country": "LU",
-  "photos": [
-   "https://assets.app.luxembourg-city.com/data/thumbs/1f7629d0-e499-11f1-b7e8-39f6003f20be.jpg"
-  ]
- },
- {
-  "id": "lc-buvette",
-  "cat": "xmas",
-  "t": "Buvette Navidad: Xmas Family Furore",
-  "kind": "event",
-  "venue": "Rotondes",
-  "town": "Luxembourg-Bonnevoie",
-  "lat": 49.6014,
-  "lon": 6.1367,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "13:00 to 19:00"
-   }
-  ],
-  "price": "€10",
-  "priceBand": "€10 to €20",
-  "d": "Family Christmas party with DJ sets, shows, dance and circus workshops.",
-  "url": "https://www.luxembourg-city.com/en/what-s-on/event/buvette-navidad-xmass-family-furore-qx-jfs",
-  "lang": "",
-  "logo": "luxembourg-city.com",
-  "sub": "party",
-  "organiser": "Rotondes and De Gudde Wëllen",
-  "address": "3 place des Rotondes, L-2448",
-  "country": "LU",
-  "photos": [
-   "https://assets.app.luxembourg-city.com/data/thumbs/970cc6d0-e6f2-11f1-b43a-b9b4c1b843f6.jpg"
-  ]
- },
- {
-  "id": "lc-sapin",
-  "cat": "music",
-  "t": "Mon beau sapin (Cinema Paradiso)",
-  "kind": "event",
-  "venue": "Cinémathèque, Théâtre des Capucins",
-  "town": "Luxembourg City",
-  "lat": 49.611,
-  "lon": 6.1295,
-  "a": [
-   36,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "15:00 to 16:00"
-   }
-  ],
-  "price": "€3.70 adult, €2.40 reduced, €1.50 Kulturpass",
-  "priceBand": "under €10",
-  "d": "Five wordless animated shorts about winter and Christmas, from age 3.",
-  "url": "https://www.luxembourg-city.com/en/what-s-on/event/mon-beau-sapin-cinema-paradiso-5izotp",
-  "lang": "FR",
-  "logo": "luxembourg-city.com",
-  "sub": "cinema",
-  "organiser": "Cinémathèque de la Ville de Luxembourg",
-  "address": "9 place du Théâtre, L-2613",
-  "country": "LU",
-  "photos": [
-   "https://assets.app.luxembourg-city.com/data/thumbs/23c5f1d0-e499-11f1-8ad6-bd5011ccbf18.jpg"
-  ]
- },
- {
-  "id": "lc-gruffalo",
-  "cat": "music",
-  "t": "Gruffalo, de père en fils (Cinema Paradiso)",
-  "kind": "event",
-  "venue": "Cinémathèque, Théâtre des Capucins",
-  "town": "Luxembourg City",
-  "lat": 49.611,
-  "lon": 6.1295,
-  "a": [
-   60,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "16:15 to 17:30"
-   }
-  ],
-  "price": "€3.70 adult, €2.40 reduced",
-  "priceBand": "under €10",
-  "d": "Two Gruffalo animated films, with the City library. In French, from age 5.",
-  "url": "https://www.luxembourg-city.com/en/what-s-on/event/gruffalo-de-pere-en-fils-cinema-paradiso-pu33ov",
-  "lang": "FR",
-  "logo": "luxembourg-city.com",
-  "sub": "cinema",
-  "organiser": "Cinémathèque de la Ville de Luxembourg",
-  "address": "9 place du Théâtre, L-2613",
-  "country": "LU",
-  "photos": [
-   "https://assets.app.luxembourg-city.com/data/thumbs/24128720-e499-11f1-b255-bd44f3e3f57d.jpg"
-  ]
- },
- {
-  "id": "lc-santa",
-  "cat": "music",
-  "t": "Plötzlich Santa (Cinema Paradiso)",
-  "kind": "event",
-  "venue": "Cinémathèque, Théâtre des Capucins",
-  "town": "Luxembourg City",
-  "lat": 49.611,
-  "lon": 6.1295,
-  "a": [
-   60,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-21",
-    "to": "2026-12-21",
-    "time": "16:00 to 17:10"
-   }
-  ],
-  "price": "€3.70 adult, €2.40 reduced",
-  "priceBand": "under €10",
-  "d": "Norwegian Christmas family film in German.",
-  "url": "https://www.luxembourg-city.com/en/what-s-on/event/plotzlich-santa-cinema-paradiso-k6-pol",
-  "lang": "DE",
-  "logo": "luxembourg-city.com",
-  "sub": "cinema",
-  "organiser": "Cinémathèque de la Ville de Luxembourg",
-  "address": "9 place du Théâtre, L-2613",
-  "country": "LU",
-  "photos": [
-   "https://assets.app.luxembourg-city.com/data/thumbs/25041810-e499-11f1-bf8b-9f9bd3891227.jpg"
-  ]
- },
- {
-  "id": "lc-muppets",
-  "cat": "music",
-  "t": "Noël chez les Muppets (Cinema Paradiso)",
-  "kind": "event",
-  "venue": "Cinémathèque, Théâtre des Capucins",
-  "town": "Luxembourg City",
-  "lat": 49.611,
-  "lon": 6.1295,
-  "a": [
-   72,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-23",
-    "to": "2026-12-23",
-    "time": "16:00 to 17:30"
-   }
-  ],
-  "price": "€3.70 adult, €2.40 reduced",
-  "priceBand": "under €10",
-  "d": "The Muppet Christmas Carol in French, from age 6.",
-  "url": "https://www.luxembourg-city.com/en/what-s-on/event/noel-chez-les-muppets-cinema-paradiso-1fgotd",
-  "lang": "FR",
-  "logo": "luxembourg-city.com",
-  "sub": "cinema",
-  "organiser": "Cinémathèque de la Ville de Luxembourg",
-  "address": "9 place du Théâtre, L-2613",
-  "country": "LU",
-  "photos": [
-   "https://assets.app.luxembourg-city.com/data/thumbs/27df14c0-e499-11f1-a7d4-b36dcdcb156b.jpg"
-  ]
- },
- {
   "id": "lc-mudamini",
   "cat": "museum",
   "t": "Mudamini workshop: milk carton prints",
@@ -4780,11 +4451,6 @@
   ],
   "io": "in",
   "s": [
-   {
-    "from": "2026-12-22",
-    "to": "2026-12-22",
-    "time": "10:00 to 12:00"
-   },
    {
     "from": "2027-02-11",
     "to": "2027-02-11",
@@ -5196,8 +4862,8 @@
     "time": "10:30, 11:15 or 12:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Picture-book reading and museum discovery: what happens at night in the museum? In French.",
   "url": "https://www.luxembourg-city.com/en/what-s-on/event/cette-nuit-la-au-musee-2mauj1",
   "lang": "FR",
@@ -5303,7 +4969,7 @@
    {
     "from": "2027-01-23",
     "to": "2027-01-23",
-    "time": "10:00 to 16:45, 45 minute labs"
+    "time": "DE and LU 10:00, 11:00 or 12:00; FR and EN 14:00, 15:00 or 16:00"
    }
   ],
   "price": "€30 per lab",
@@ -6497,6 +6163,16 @@
     "from": "2027-03-20",
     "to": "2027-03-20",
     "time": "10:30"
+   },
+   {
+    "from": "2027-03-21",
+    "to": "2027-03-21",
+    "time": "10:30"
+   },
+   {
+    "from": "2027-03-22",
+    "to": "2027-03-22",
+    "time": "10:00"
    }
   ],
   "price": "€14 child, €20 adult",
@@ -6537,6 +6213,11 @@
     "from": "2027-03-21",
     "to": "2027-03-21",
     "time": "11:00 or 15:00"
+   },
+   {
+    "from": "2027-03-23",
+    "to": "2027-03-23",
+    "time": "15:00"
    }
   ],
   "price": "€8 up to 26, €14 adults",
@@ -6551,41 +6232,6 @@
   "country": "LU",
   "photos": [
    "https://assets.app.luxembourg-city.com/data/thumbs/7b3ce510-e499-11f1-ac2e-f5fd6a3c94d2.jpg"
-  ]
- },
- {
-  "id": "lc-grinch",
-  "cat": "music",
-  "t": "How the Grinch Stole Christmas (Afternoon Adventures)",
-  "kind": "event",
-  "venue": "Cinémathèque, Théâtre des Capucins",
-  "town": "Luxembourg City",
-  "lat": 49.611,
-  "lon": 6.1295,
-  "a": [
-   96,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "16:00 to 17:45"
-   }
-  ],
-  "price": "€3.70 adult, €2.40 reduced",
-  "priceBand": "under €10",
-  "d": "Classic Christmas film in English with French subtitles, from age 8.",
-  "url": "https://www.luxembourg-city.com/en/what-s-on/event/how-the-grinch-stole-christmas-afternoon-adventures-fmkbxo",
-  "lang": "EN",
-  "logo": "luxembourg-city.com",
-  "sub": "cinema",
-  "organiser": "Cinémathèque de la Ville de Luxembourg",
-  "address": "9 place du Théâtre, L-2613",
-  "country": "LU",
-  "photos": [
-   "https://assets.app.luxembourg-city.com/data/thumbs/20757890-e499-11f1-a46b-a10c68b84b97.jpg"
   ]
  },
  {
@@ -6709,11 +6355,6 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-19",
-    "to": "2026-12-20",
-    "time": "09:30 to 16:30"
-   },
-   {
     "from": "2026-12-21",
     "to": "2027-01-03",
     "time": "09:30 to 16:30, 24 and 31 Dec until 12:00, closed 25 Dec and 1 Jan"
@@ -6735,187 +6376,6 @@
    "https://www.visitluxembourg.com/images/KaOI2A3dTH0/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5mc24xLnlvdXItb2JqZWN0c3RvcmFnZS5jb20vbWVkaWEvYXRhbGVuYWRleHBob3RvZ3JhcGh5XzE1LmpwZw",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/atalenadexphotography_6-2.jpg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/atalenadexphotography_15.jpg"
-  ]
- },
- {
-  "id": "sit-steinfort",
-  "cat": "xmas",
-  "t": "Steinfort Christmas market (25th edition)",
-  "kind": "event",
-  "venue": "Steinfort town centre",
-  "town": "Steinfort",
-  "lat": 49.6612,
-  "lon": 5.918,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "16:00 to 23:00"
-   },
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "15:00 to 21:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "About 40 chalets run by local associations, on the third Advent weekend.",
-  "url": "https://www.steinfort.lu/fr/culture-et-loisirs/manifestations-phares/marche-de-noel",
-  "lang": "",
-  "logo": "steinfort.lu",
-  "sub": "christmas market",
-  "organiser": "Commune de Steinfort",
-  "address": "Steinfort",
-  "country": "LU",
-  "photos": [
-   "https://www.steinfort.lu/media/d3bc383b-29cd-4f3c-823f-a93c8dd8c6f0/2026-stengeforter-chreschtmaart-fb-header-event.jpg"
-  ]
- },
- {
-  "id": "sit-diekirchxm",
-  "cat": "xmas",
-  "t": "Diekirch Christmas market",
-  "kind": "event",
-  "venue": "Diekirch town centre",
-  "town": "Diekirch",
-  "lat": 49.8686,
-  "lon": 6.1587,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "11:00 to 22:00"
-   },
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "11:00 to 19:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Christmas market in the pedestrian zone with concerts and activities for all ages.",
-  "url": "https://diekirch.lu/fr/commune-de-diekirch/actualites-agenda/agenda/details?eventID=203095&cHash=76c6ce28ef905d01d816e2f515912da2",
-  "lang": "",
-  "logo": "diekirch.lu",
-  "sub": "christmas market",
-  "organiser": "Ville de Diekirch",
-  "address": "Grand-Rue",
-  "country": "LU",
-  "photos": []
- },
- {
-  "id": "sit-clervauxvin",
-  "cat": "xmas",
-  "t": "Advent chalet afternoon with kids’ craft workshop",
-  "kind": "event",
-  "venue": "Place Benelux",
-  "town": "Clervaux",
-  "lat": 50.0547,
-  "lon": 6.0313,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "15:00 to 19:00"
-   }
-  ],
-  "price": "Free workshop",
-  "priceBand": "free",
-  "d": "Hot drinks, Christmas songs and a free craft workshop for children on Place Benelux.",
-  "url": "https://www.clervaux.lu/fr/agenda/ficheevenement/2026-12-19/mulled-wine-afternoon-at-the-advent-chalet-b-rckr-apres-midi-vin-chaud-au-chalet-de-lavent-2026-12-19-15-00",
-  "lang": "",
-  "logo": "clervaux.lu",
-  "sub": "christmas market",
-  "organiser": "Jeunesse Ischpelt",
-  "address": "Place Benelux",
-  "country": "LU",
-  "photos": []
- },
- {
-  "id": "sit-magic",
-  "cat": "party",
-  "t": "Magic show at GRIDX",
-  "kind": "event",
-  "venue": "GRIDX",
-  "town": "Wickrange",
-  "lat": 49.5397,
-  "lon": 6.022,
-  "a": [
-   36,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-23",
-    "time": "See listing"
-   }
-  ],
-  "price": "From €10 children, €14 adults, under 3 free",
-  "priceBand": "€10 to €20",
-  "d": "One-hour family magic show with 22 characters and costume changes.",
-  "url": "https://gridx.lu/en/agenda/list/magic-show-2026",
-  "lang": "",
-  "logo": "gridx",
-  "sub": "show",
-  "organiser": "GRIDX",
-  "address": "1 Rue de la Libération",
-  "country": "LU",
-  "photos": [
-   "https://storageaccountdigit93d1.blob.core.windows.net/grid-x/eb994549-a0e8-41d6-8f8e-f46c41ede891.jpg"
-  ]
- },
- {
-  "id": "sit-orbit",
-  "cat": "music",
-  "t": "Orbit (puppet and physical theatre)",
-  "kind": "event",
-  "venue": "neimënster",
-  "town": "Luxembourg-Grund",
-  "lat": 49.6101,
-  "lon": 6.1365,
-  "a": [
-   36,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-20",
-    "time": "16:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Wordless family puppet piece made of movement, objects and light.",
-  "url": "https://www.neimenster.lu/en/events/matyas-toth-2/",
-  "lang": "No words",
-  "logo": "neimenster",
-  "sub": "show",
-  "organiser": "neimënster",
-  "address": "28 rue Münster, L-2160",
-  "country": "LU",
-  "photos": [
-   "https://www.neimenster.lu/wp-content/uploads/2026/10/27177-1.webp"
   ]
  },
  {
@@ -8161,41 +7621,6 @@
   ]
  },
  {
-  "id": "sit-saarlouis",
-  "cat": "xmas",
-  "t": "Saarlouis Christmas market",
-  "kind": "event",
-  "venue": "Kleiner Markt",
-  "town": "Saarlouis",
-  "lat": 49.3137,
-  "lon": 6.7516,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-23",
-    "time": "Sun to Thu 11:00 to 22:00, Fri and Sat until 23:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "More than 50 decorated huts in the old fortress town.",
-  "url": "https://www.weihnachtsmarkt-saarlouis.de/",
-  "lang": "DE",
-  "logo": "weihnachtsmarkt-saarlouis.de",
-  "sub": "christmas market",
-  "organiser": "Stadt Saarlouis",
-  "address": "Kleiner Markt",
-  "country": "DE",
-  "photos": [
-   "https://weihnachtsmarkt-saarlouis.de/assets/img/og-bild.jpg"
-  ]
- },
- {
   "id": "sit-traben",
   "cat": "xmas",
   "t": "Mosel wine Christmas market in cellars",
@@ -8264,110 +7689,6 @@
   "photos": [
    "https://saint-nicolas.nancy.fr/fileadmin/Saint-Nicolas/accueil/saint-nicolas-1920.jpg",
    "https://saint-nicolas.nancy.fr/fileadmin/Saint-Nicolas/edition-2026/wfsn/2026-revivre-le-defile-1920.jpg"
-  ]
- },
- {
-  "id": "sit-trierxm",
-  "cat": "xmas",
-  "t": "Trier Christmas market",
-  "kind": "event",
-  "venue": "Trier Hauptmarkt and Domfreihof",
-  "town": "Trier",
-  "lat": 49.7568,
-  "lon": 6.6412,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-22",
-    "time": "Daily, see listing"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Germany’s oldest city: craft stalls, puppet theatre and ornament making with kids on the Domfreihof stage.",
-  "url": "https://www.trierer-weihnachtsmarkt.de/allgemein",
-  "lang": "DE",
-  "logo": "trierer-weihnachtsmarkt.de",
-  "sub": "christmas market",
-  "organiser": "Stadt Trier",
-  "address": "Hauptmarkt",
-  "country": "DE",
-  "photos": []
- },
- {
-  "id": "sit-merzig",
-  "cat": "xmas",
-  "t": "Merzig Christmas market",
-  "kind": "event",
-  "venue": "Stadthaus Merzig",
-  "town": "Merzig",
-  "lat": 49.4436,
-  "lon": 6.6375,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-24",
-    "time": "Daily, see listing"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Reindeer sleigh, St Nicholas visit and a children’s programme.",
-  "url": "https://www.merzig.de/tourismus-kultur/merzig-leuchtet-auf/weihnachtsmarkt-am-stadthaus/",
-  "lang": "DE",
-  "logo": "merzig.de",
-  "sub": "christmas market",
-  "organiser": "Kreisstadt Merzig",
-  "address": "Poststraße 20",
-  "country": "DE",
-  "photos": [
-   "https://www.merzig.de/merzig/uploads/2025/02/Merziger-Weihnachtsmarkt-2024-1.jpg",
-   "https://www.merzig.de/merzig/uploads/2021/11/Weihnachtsmarkt-aus-der-Luft.jpg"
-  ]
- },
- {
-  "id": "sit-wittlich",
-  "cat": "xmas",
-  "t": "Wittlich Christmas days",
-  "kind": "event",
-  "venue": "Platz an der Lieser",
-  "town": "Wittlich",
-  "lat": 49.9862,
-  "lon": 6.8897,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-20",
-    "time": "Mon to Sat 11:00 to 19:30, Sun from 13:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Christmas market on the tree-lined Platz an der Lieser.",
-  "url": "https://www.wittlich.de/de/leben-in-wittlich/kultur/veranstaltungen/wittlicher-weihnachtstage/",
-  "lang": "DE",
-  "logo": "wittlich.de",
-  "sub": "christmas market",
-  "organiser": "Stadt Wittlich",
-  "address": "Platz an der Lieser",
-  "country": "DE",
-  "photos": [
-   "https://www.wittlich.de/bilder/veranstaltungen/weihnachtstage/banner-weihnachtstage2.jpg?resize=64cca5:780x350c&cid=4lm.qg1"
   ]
  },
  {
@@ -8442,41 +7763,6 @@
   ]
  },
  {
-  "id": "sit-stingbert",
-  "cat": "xmas",
-  "t": "St. Ingbert Christmas market",
-  "kind": "event",
-  "venue": "Marktplatz St. Ingbert",
-  "town": "St. Ingbert",
-  "lat": 49.2767,
-  "lon": 7.1155,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-18",
-    "to": "2026-12-20",
-    "time": "See listing"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Christmas village with a stage programme and hands-on activities for children.",
-  "url": "https://www.st-ingbert.de/veranstaltung/st-ingberter-weihnachtsmarkt-2/",
-  "lang": "DE",
-  "logo": "st-ingbert.de",
-  "sub": "christmas market",
-  "organiser": "Stadt St. Ingbert",
-  "address": "Marktplatz",
-  "country": "DE",
-  "photos": [
-   "https://www.st-ingbert.de/wp-content/uploads/2026/11/Weihnachtsmarkt_St.-Ingbert.png"
-  ]
- },
- {
   "id": "sit-weihnachtscircus",
   "cat": "xmas",
   "t": "Trierer Weihnachtscircus: Circus on Ice",
@@ -8510,121 +7796,6 @@
   "photos": [
    "https://messepark-trier.de/wp-content/uploads/Trierer-Weihnachtscircus-Messepark-Trier-Event.jpg",
    "https://messepark-trier.de/wp-content/uploads/Trierer-Weihnachtscircus.jpg"
-  ]
- },
- {
-  "id": "sit-metzxmas",
-  "cat": "music",
-  "t": "Christmas family concert, Orchestre national de Metz",
-  "kind": "event",
-  "venue": "Arsenal, Cité musicale-Metz",
-  "town": "Metz",
-  "lat": 49.1159,
-  "lon": 6.1712,
-  "a": [
-   72,
-   216
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "See listing"
-   }
-  ],
-  "price": "€6 to €10",
-  "priceBand": "€10 to €20",
-  "d": "Christmas music for ages 6 and up while an artist draws in sand.",
-  "url": "https://www.citemusicale-metz.fr/fr/programmation/saison-26-27/en-famille/concert-de-noel-4",
-  "lang": "FR",
-  "logo": "citemusicale-metz.fr",
-  "sub": "concert",
-  "organiser": "Cité musicale-Metz",
-  "address": "3 avenue Ney",
-  "country": "FR",
-  "photos": [
-   "https://www.citemusicale-metz.fr/assets/q90-w2500-h1384/c38a17a8/concert_de_noel_jp.png"
-  ]
- },
- {
-  "id": "sit-tufa",
-  "cat": "music",
-  "t": "Pinguine können keinen Käsekuchen backen",
-  "kind": "event",
-  "venue": "TUFA Trier",
-  "town": "Trier",
-  "lat": 49.7536,
-  "lon": 6.6457,
-  "a": [
-   60,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "16:00"
-   },
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "11:00"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Christmas children’s play by Ulrich Hub, from age 5. In German.",
-  "url": "https://tufa-trier.de/de/veranstaltungskalender/tufa-weihnachtsmaerchen-pinguine-koennen-keinen-kaesekuchen-backen-von-ulrich-hub-gijwan5ub84plgcb34ra927v",
-  "lang": "DE",
-  "logo": "tufa-trier.de",
-  "sub": "show",
-  "organiser": "TUFA Trier",
-  "address": "Wechselstraße 4",
-  "country": "DE",
-  "photos": [
-   "https://cdn.tufa-trier.de/KJW_Pinguine_Kaesekuchen_Final_komprimiert_3bd1943d81.jpg"
-  ]
- },
- {
-  "id": "sit-trierconcert",
-  "cat": "music",
-  "t": "Lichter. Stimmen. Weihnachten. (family sing-along)",
-  "kind": "event",
-  "venue": "Theater Trier",
-  "town": "Trier",
-  "lat": 49.7547,
-  "lon": 6.6418,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "18:00"
-   },
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "11:00 or 16:00"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Family Christmas sing-along concert with the children’s choir and orchestra.",
-  "url": "https://www.theater-trier.de/produktionen/weihnachtskonzert-lichter-stimmen-weihnachten.html",
-  "lang": "DE",
-  "logo": "theater-trier.de",
-  "sub": "concert",
-  "organiser": "Theater Trier",
-  "address": "Am Augustinerhof 1",
-  "country": "DE",
-  "photos": [
-   "https://www.theater-trier.de/uploads/Spielzeit%2026-27/01_Produktionen/00_Titelfotos/Theater%20Trier_Weihnachtskonzert%202025_Foto%20%C2%A9%20Theater%20Trier%20%2817%29.jpg?default&v=to2t9q"
   ]
  },
  {
@@ -9146,8 +8317,8 @@
     "time": "Tue to Fri 8:00 to 21:30, Sat 8:00 to 20:00, Sun 8:00 to 12:00, closed Mon; 24 Dec until 12:00, 31 Dec until 18:00; closed 25–26 Dec and 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€1.70 age 3 to 14, €3.40 from 15, under 3 free",
+  "priceBand": "under €10",
   "d": "City-centre pool with a warm water area.",
   "url": "https://www.vdl.lu/piscines.html",
   "lang": "",
@@ -9193,8 +8364,8 @@
     "time": "Mon 16:00 to 20:00, Tue and Thu 12:30 to 20:00, Fri 16:00 to 20:00, Sat 8:00 to 20:00, Sun 8:00 to 12:00, closed Wed"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€1.70 age 3 to 14, €3.40 from 15, under 3 free",
+  "priceBand": "under €10",
   "d": "City pool with a learner pool, run by the Ville de Luxembourg.",
   "url": "http://www.vdl.lu/piscines.html",
   "lang": "",
@@ -9233,8 +8404,8 @@
     "time": "Sat 10:00 to 18:00, Sun 8:00 to 12:00 (big pool, weekends only); 24 Dec until 12:00, 31 Dec until 18:00; closed 25–26 Dec and 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€1.70 age 3 to 14, €3.40 from 15, under 3 free",
+  "priceBand": "under €10",
   "d": "City pool in Belair with a children’s pool.",
   "url": "https://www.vdl.lu/fr/visiter/loisirs-et-sport/piscines",
   "lang": "",
@@ -9305,8 +8476,8 @@
     "time": "Mon to Fri 9:00 to 21:00, Sat, Sun and holidays 9:30 to 19:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5 age 4 to 15, €6 adults, under 4 free",
+  "priceBand": "under €10",
   "d": "Water park with slides, a wave pool and a toddler splash area.",
   "url": "https://www.vert-marine.info/aquasud/",
   "lang": "",
@@ -9422,8 +8593,8 @@
     "time": "School weeks: Mon, Wed, Fri 11:30 to 13:30 and 15:30 to 22:00, Tue and Thu 11:30 to 22:00; school holidays: Mon to Fri 8:00 to 22:00; Sat 9:00 to 20:00, Sun 9:00 to 17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€2.70 children, €5 adults for 1.5 hours, under 6 free",
+  "priceBand": "under €10",
   "d": "Municipal pool with a learner pool.",
   "url": "http://www.schwemm.lu/",
   "lang": "",
@@ -9464,8 +8635,8 @@
     "time": "Mon, Wed, Fri 12:00 to 14:00 and 16:00 to 20:30, Tue and Thu 12:00 to 20:30, Sat 10:00 to 20:30, Sun 9:00 to 19:30; closed 24–26 Dec, 31 Dec and 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5 children, €5.50 adults for 1 hour (2025 prices)",
+  "priceBand": "under €10",
   "d": "Pool with a leisure area and a children’s pool.",
   "url": "http://www.reidener-schwemm.lu",
   "lang": "",
@@ -9491,8 +8662,8 @@
   ],
   "io": "in",
   "s": [],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 under 18, €8 adults for up to 4 hours, under 2 free",
+  "priceBand": "under €10",
   "d": "Pool by the Moselle.",
   "url": "http://www.remich.lu/piscine",
   "lang": "",
@@ -9556,13 +8727,7 @@
    144
   ],
   "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
-   }
-  ],
+  "s": [],
   "price": "Check website",
   "priceBand": "unknown",
   "d": "Indoor pool next to the Beaufort ice park.",
@@ -9595,13 +8760,7 @@
    144
   ],
   "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
-   }
-  ],
+  "s": [],
   "price": "Check website",
   "priceBand": "unknown",
   "d": "Municipal pool in Wiltz.",
@@ -9650,39 +8809,6 @@
   ]
  },
  {
-  "id": "pl-cpiscine",
-  "cat": "swim",
-  "t": "C-Piscine (baby and toddler swimming)",
-  "kind": "place",
-  "venue": "C-Piscine",
-  "town": "Leudelange",
-  "lat": 49.56453,
-  "lon": 6.07875,
-  "a": [
-   4,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Private pool with baby swimming and children’s swim classes.",
-  "url": "https://www.c-piscine.com/fr/",
-  "lang": "",
-  "logo": "c-piscine.com",
-  "sub": "baby swimming",
-  "organiser": "C-Piscine",
-  "address": "Leudelange",
-  "country": "LU",
-  "photos": []
- },
- {
   "id": "pl-kockel",
   "cat": "sport",
   "t": "Kockelscheuer ice rink",
@@ -9714,8 +8840,8 @@
     "time": "Public skating: Tue and Thu 12:00 to 21:00, Wed 12:00 to 19:45 (to 21:00 in school holidays), Fri 12:00 to 23:00, Sat 10:00 to 23:00, Sun 10:00 to 21:00, closed Mon; 24 and 31 Dec until 18:00; closed 25 Dec"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 under 18, €5 adults, skate hire €3.50",
+  "priceBand": "under €10",
   "d": "Year-round indoor ice rink with public sessions and skate hire.",
   "url": "http://www.kockelscheuer.com",
   "lang": "",
@@ -9937,7 +9063,10 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Tue to Sun 10:00 to 18:00, Thu until 20:00"
+    "time": "Tue to Sun 10:00 to 18:00, Thu until 20:00",
+    "except": [
+     "2027-01-01"
+    ]
    }
   ],
   "price": "Adults €5, under 21 free",
@@ -9973,7 +9102,10 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Wed to Mon 10:00 to 18:00, Fri until 21:00"
+    "time": "Wed to Mon 10:00 to 18:00, Fri until 21:00",
+    "except": [
+     "2027-01-01"
+    ]
    }
   ],
   "price": "Adults €5, under 21 free",
@@ -10088,8 +9220,8 @@
     "time": "Mon to Fri 9:00 to 17:00, Sat, Sun and holidays 10:00 to 18:00; closed 25–26 Dec and 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€10 age 6 to 17, €17 adults, under 6 free",
+  "priceBand": "€10 to €20",
   "d": "Hands-on science centre with shows and hundreds of experiments.",
   "url": "http://www.science-center.lu/",
   "lang": "",
@@ -10137,8 +9269,8 @@
     "time": "October to March: only the 2nd Sunday of the month, by reservation, guided tours 14:30 and 15:30; closed 24 Dec to 1 Jan"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€8 children, €10 students, €14 adults (booked online)",
+  "priceBand": "€10 to €20",
   "d": "Ride a mine train into the old iron mine.",
   "url": "http://www.mnm.lu",
   "lang": "",
@@ -10173,8 +9305,8 @@
     "time": "Train 1900 runs May to September"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free access, train rides cost extra",
+  "priceBand": "free",
   "d": "Heritage steam train and mine train. Summer season only.",
   "url": "http://minettpark.lu/",
   "lang": "",
@@ -10243,13 +9375,28 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2026-12-26",
+    "to": "2027-03-27",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "except": [
+     "2027-01-01"
+    ],
+    "time": "Mon to Fri 14:00 to 18:00, last entry 17:00"
+   },
+   {
+    "from": "2027-03-28",
+    "to": "2027-10-31",
+    "time": "Daily 14:00 to 18:00, last entry 17:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€7 adults, children up to 12 free",
+  "priceBand": "under €10",
   "d": "Old farm museum showing rural life in the Éislek.",
   "url": "http://www.museebinsfeld.lu/",
   "lang": "",
@@ -10291,8 +9438,8 @@
     "time": "Tue to Sun 10:00 to 18:00, last mine entry 16:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 age 4 to 11, €6 age 12 to 17, €10 adults",
+  "priceBand": "€10 to €20",
   "d": "Old slate quarry with a small train ride.",
   "url": "http://www.ardoise.lu/",
   "lang": "",
@@ -10441,9 +9588,9 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2027-04-01",
+    "to": "2027-10-31",
+    "time": "Daily 10:00 to 18:00, last entry 17:00"
    }
   ],
   "price": "€8 adults, €5 age 6 to 17, under 6 free",
@@ -10585,9 +9732,9 @@
   "io": "out",
   "s": [
    {
-    "from": "2027-04-01",
-    "to": "2027-10-31",
-    "time": "Open April to October, hours not confirmed, check the website"
+    "from": "2027-03-20",
+    "to": "2027-10-10",
+    "time": "Daily, ticket desks 9:30 to 18:00, park closes 19:00 (2026 hours)"
    }
   ],
   "price": "€17 adults, €13 children 3 to 14, under 3 free (dated day ticket)",
@@ -10659,9 +9806,9 @@
   "io": "in",
   "s": [
    {
-    "from": "2027-04-01",
+    "from": "2027-03-26",
     "to": "2027-10-31",
-    "time": "Open April to October, hours not confirmed, check the website"
+    "time": "Reopens 26 March, hours not confirmed, check the website"
    }
   ],
   "price": "€10 adults, €7 children from 3, under 3 free",
@@ -10700,7 +9847,7 @@
    {
     "from": "2027-01-16",
     "to": "2027-03-20",
-    "time": "Reopens 16 January 2027, hours not confirmed, check the website"
+    "time": "Reopens 16 January 2027, 10:00 to 17:00, last entry 16:00"
    }
   ],
   "price": "€9 adults, €7 children 4 to 12, €9 age 13 to 17, under 4 free",
@@ -11235,8 +10382,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Membership",
-  "priceBand": "unknown",
+  "price": "€35 per family and year",
+  "priceBand": "€20 to €40",
   "d": "Children’s library with Dutch books and story times.",
   "url": "http://www.jeugdbibliotheek.lu/",
   "lang": "",
@@ -11263,13 +10410,21 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-04",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon, Tue, Thu and Fri 16:00 to 18:00, Wed 16:00 to 19:00, Sat 14:00 to 18:00, outside school holidays",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
-  "price": "Membership",
-  "priceBand": "unknown",
+  "price": "€40 membership",
+  "priceBand": "€40 and over",
   "d": "French-language children’s library with story times.",
   "url": "http://www.iletaitunefois.lu/",
   "lang": "",
@@ -11298,7 +10453,14 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Tue and Thu 9:00 to 11:30 and 14:00 to 18:00, Wed 14:00 to 17:00, Fri 13:00 to 17:00, Sat 9:00 to 11:30 and 14:00 to 17:00",
+    "dow": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -11331,7 +10493,15 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon 14:00 to 19:00, Tue to Fri 10:00 to 18:00, Sat 10:00 to 16:00, other hours until 3 January",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -11430,7 +10600,11 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Tue 16:00 to 18:00, Sat 10:00 to 12:00",
+    "dow": [
+     2,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -11463,7 +10637,13 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Tue and Thu 10:00 to 14:00 and 16:00 to 19:00, Fri and Sat 9:00 to 12:00",
+    "dow": [
+     2,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -11498,7 +10678,13 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon, Tue and Thu 16:00 to 19:00, Sat 9:00 to 12:00",
+    "dow": [
+     1,
+     2,
+     4,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -11531,7 +10717,13 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Wed 12:00 to 18:00, Thu 12:00 to 19:00, Fri 10:00 to 16:00, Sat 9:00 to 13:00",
+    "dow": [
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -11564,7 +10756,13 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Tue 13:00 to 17:00, Wed 18:00 to 20:00, Thu 14:00 to 18:00, Sat 10:00 to 12:00",
+    "dow": [
+     2,
+     3,
+     4,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -11611,117 +10809,6 @@
   "address": "Troisvierges",
   "country": "LU",
   "photos": []
- },
- {
-  "id": "sm-cloche-santa",
-  "cat": "xmas",
-  "t": "Meet Santa Claus at Cloche d’Or",
-  "kind": "event",
-  "venue": "Cloche d’Or Shopping Center",
-  "town": "Luxembourg-Gasperich",
-  "lat": 49.583,
-  "lon": 6.1237,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-20",
-    "time": "From 14:00"
-   },
-   {
-    "from": "2026-12-23",
-    "to": "2026-12-23",
-    "time": "From 14:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Santa waits in his Christmas cabin on level 1 to hear children’s wishes.",
-  "url": "https://www.supermiro.lu/en/events/666725-meet-santa-claus-at-cloche-d-or",
-  "lang": "",
-  "logo": "supermiro.lu",
-  "sub": "christmas",
-  "organiser": "Cloche d’Or Experience",
-  "address": "25 boulevard F.W. Raiffeisen, L-2411",
-  "country": "LU",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/cd1af0f4b55de70331dc84e5be5ab51a.webp"
-  ]
- },
- {
-  "id": "sm-cloche-ws",
-  "cat": "xmas",
-  "t": "Christmas workshops and shows for kids at Cloche d’Or",
-  "kind": "event",
-  "venue": "Cloche d’Or Shopping Center",
-  "town": "Luxembourg-Gasperich",
-  "lat": 49.583,
-  "lon": 6.1237,
-  "a": [
-   36,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-20",
-    "time": "From 14:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Weekend Christmas craft workshops and a Christmas parade with costumed characters.",
-  "url": "https://www.supermiro.lu/en/events/666353-christmas-workshops-at-cloche-d-or-for-the-kids",
-  "lang": "",
-  "logo": "supermiro.lu",
-  "sub": "christmas",
-  "organiser": "Cloche d’Or Experience",
-  "address": "25 boulevard F.W. Raiffeisen, L-2411",
-  "country": "LU",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/b21dc5af27590d32421b63ab00c37c1f.webp"
-  ]
- },
- {
-  "id": "sm-belval-express",
-  "cat": "xmas",
-  "t": "Belval Express Christmas train",
-  "kind": "event",
-  "venue": "Belval Plaza Shopping Center",
-  "town": "Esch-sur-Alzette (Belval)",
-  "lat": 49.50122,
-  "lon": 5.94559,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-23",
-    "time": "Shop opening hours; Santa visits 19, 20 and 23 Dec from 11:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "A little Christmas train for families, with visits from Santa.",
-  "url": "https://www.supermiro.lu/en/events/666375-all-aboard-for-christmas-at-belval-plaza",
-  "lang": "",
-  "logo": "supermiro.lu",
-  "sub": "christmas",
-  "organiser": "Belval Plaza",
-  "address": "7 avenue du Rock’n’Roll, L-4361",
-  "country": "LU",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/bab32ad7ff8dbb5060ea9b048edb940a.webp",
-   "https://medias.supermiro.com/images/events/g/8e4b5a803a9c0c4cfe2941a6a80d908d.webp"
-  ]
  },
  {
   "id": "sm-bibeba",
@@ -11776,80 +10863,6 @@
   "country": "LU",
   "photos": [
    "https://medias.supermiro.com/images/events/s/xbf-1795942385-427177.jpg"
-  ]
- },
- {
-  "id": "sm-xmas-science",
-  "cat": "museum",
-  "t": "Christmas Science Camp (mornings)",
-  "kind": "event",
-  "venue": "Laborartorium",
-  "town": "Livange (Roeser)",
-  "lat": 49.534179,
-  "lon": 6.126082,
-  "a": [
-   60,
-   132
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-21",
-    "to": "2026-12-24",
-    "time": "09:00, mornings"
-   }
-  ],
-  "price": "€80 per morning, €280 for all four mornings",
-  "priceBand": "€40 and over",
-  "d": "Four themed science mornings before Christmas, such as Santa’s chemistry lab. Ages 5 to 11.",
-  "url": "https://www.supermiro.lu/en/events/665419-christmas-science-workshops-christmas-science-camp",
-  "lang": "EN",
-  "logo": "supermiro.lu",
-  "sub": "workshop",
-  "organiser": "Junior Einsteins Science Club",
-  "address": "24 rue Geespelt, L-3378",
-  "country": "LU",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/17a4991c816c2865edece8d1246ea7dd.webp",
-   "https://medias.supermiro.com/images/events/g/642515158cd219d6ba9e87ce7b9c7b8f.webp",
-   "https://medias.supermiro.com/images/events/g/bc5e44fea40208a710753642be806b94.webp",
-   "https://medias.supermiro.com/images/events/g/630d6193c9ba1742058934e7a98b9f09.webp",
-   "https://medias.supermiro.com/images/events/g/1edb1676a247c12497c2b3d98dedd89d.webp"
-  ]
- },
- {
-  "id": "sm-giusy",
-  "cat": "library",
-  "t": "Free interactive story workshop (3+)",
-  "kind": "event",
-  "venue": "Il était une fois asbl",
-  "town": "Luxembourg-Gasperich",
-  "lat": 49.59188,
-  "lon": 6.12518,
-  "a": [
-   36,
-   96
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "16:30"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Games and discoveries around a Christmas picture book.",
-  "url": "https://www.supermiro.lu/en/events/662132-free-interactive-workshop-for-children-3-led-by-giusy",
-  "lang": "IT FR",
-  "logo": "supermiro.lu",
-  "sub": "story time",
-  "organiser": "Il était une fois asbl",
-  "address": "6 rue Tony Bourg",
-  "country": "LU",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/xbf-1793030494-414676.jpg"
   ]
  },
  {
@@ -11942,21 +10955,48 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2026-12-29",
-    "dow": [
-     6
-    ],
-    "time": "Guided tour 11:15 and 14:30"
-   },
-   {
-    "from": "2026-12-22",
-    "to": "2026-12-22",
-    "time": "Guided tour 11:15 and 14:30"
-   },
-   {
     "from": "2026-12-29",
     "to": "2026-12-29",
+    "time": "Guided tour 11:15 and 14:30"
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "time": "Guided tour 11:15 and 14:30"
+   },
+   {
+    "from": "2027-01-09",
+    "to": "2027-01-09",
+    "time": "Guided tour 11:15 and 14:30"
+   },
+   {
+    "from": "2027-01-16",
+    "to": "2027-01-16",
+    "time": "Guided tour 11:15 and 14:30"
+   },
+   {
+    "from": "2027-01-23",
+    "to": "2027-01-23",
+    "time": "Guided tour 11:15 and 14:30"
+   },
+   {
+    "from": "2027-01-30",
+    "to": "2027-01-30",
+    "time": "Guided tour 11:15 and 14:30"
+   },
+   {
+    "from": "2027-02-06",
+    "to": "2027-02-06",
+    "time": "Guided tour 11:15 and 14:30"
+   },
+   {
+    "from": "2027-02-09",
+    "to": "2027-02-09",
+    "time": "Guided tour 11:15 and 14:30"
+   },
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
     "time": "Guided tour 11:15 and 14:30"
    }
   ],
@@ -11968,45 +11008,10 @@
   "logo": "supermiro.lu",
   "sub": "exhibition",
   "organiser": "Kannermusée PLOMM",
-  "address": "19 rue Charles Lambert, L-9540",
+  "address": "19 rue Charles Lambert, L-9537",
   "country": "LU",
   "photos": [
    "https://medias.supermiro.com/images/events/s/xbs-1790956192-883994.jpg"
-  ]
- },
- {
-  "id": "sm-mystery",
-  "cat": "museum",
-  "t": "Museum mystery (ages 11 to 13)",
-  "kind": "event",
-  "venue": "Natur Musée",
-  "town": "Luxembourg-Grund",
-  "lat": 49.609584,
-  "lon": 6.1356412,
-  "a": [
-   132,
-   156
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-22",
-    "to": "2026-12-22",
-    "time": "14:00"
-   }
-  ],
-  "price": "€5",
-  "priceBand": "under €10",
-  "d": "A rare fossil has been stolen: gather clues and solve the case.",
-  "url": "https://www.supermiro.lu/en/events/652298-museum-mystery-for-ages-11-13",
-  "lang": "",
-  "logo": "supermiro.lu",
-  "sub": "workshop",
-  "organiser": "Natur Musée",
-  "address": "25 rue Münster, L-2160",
-  "country": "LU",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/xbs-1786355424-462317.jpg"
   ]
  },
  {
@@ -12373,8 +11378,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Contemporary art centre with play installations and workshops for families.",
   "url": "https://www.supermiro.lu/en/deals/1051-artistic-games-casino-luxembourg-forum-dart-contemporain-luxembourg",
   "lang": "",
@@ -12444,7 +11449,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon, Wed and Fri 12:00 to 22:00, Tue and Thu 16:00 to 22:00, Sat and Sun 10:00 to 19:00"
    }
   ],
   "price": "€15.50 adults, €10.30 children (gear not included)",
@@ -12749,12 +11754,20 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2026-12-26",
+    "to": "2027-01-03",
+    "time": "Daily 9:45 to 17:00",
+    "except": [
+     "2027-01-01"
+    ]
+   },
+   {
+    "from": "2027-01-04",
+    "to": "2027-03-27",
+    "time": "Daily from 10:45, last entry 14:45"
    }
   ],
-  "price": "€11",
+  "price": "€5.50 age 4 to 12, €11 adults, under 4 free",
   "priceBand": "€10 to €20",
   "d": "Underground fortress tunnels. Not pram friendly, bring a carrier.",
   "url": "https://www.supermiro.lu/en/deals/4025-a-treasure-hidden-under-the-city-casemates-du-bock-luxembourg",
@@ -12827,9 +11840,16 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Wed and Thu 14:00 to 23:00, Fri and Sat 14:00 to 1:00, Sun 10:00 to 20:00",
+    "dow": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "€3 to €20",
@@ -13018,9 +12038,17 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-02",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Tue to Sun 10:00 to 18:00",
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "Free",
@@ -13057,9 +12085,19 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Wed, Fri, Sat and Sun 11:00 to 18:00, Thu 11:00 to 20:00",
+    "dow": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ],
+    "except": [
+     "2027-01-01"
+    ]
    }
   ],
   "price": "Free",
@@ -13101,8 +12139,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€2 age 6 to 11, €6 adults, under 6 free",
+  "priceBand": "under €10",
   "d": "Roman sculptures and finds, with family trails.",
   "url": "https://www.supermiro.lu/en/deals/2547-ave-cesar-le-musee-archeologique-darlon-arlon",
   "lang": "",
@@ -13135,13 +12173,13 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Daily 9:00 to 17:00, by reservation only"
    }
   ],
-  "price": "€8",
-  "priceBand": "under €10",
+  "price": "€7 age 6 to 12, €10.50 adults, up to 5 free",
+  "priceBand": "€10 to €20",
   "d": "Interactive dairy and milk discovery centre with 45 stations.",
   "url": "https://www.supermiro.lu/en/deals/236-live-with-milk-vitarium-roost-bissen",
   "lang": "",
@@ -13179,8 +12217,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€5 adults, free up to age 21",
+  "priceBand": "under €10",
   "d": "Climb the old blast furnace; seasonal guided visits.",
   "url": "https://www.supermiro.lu/en/deals/2726-steel-what-belval-cite-des-sciences-hauts-fourneaux-esch-sur-alzette",
   "lang": "",
@@ -13213,9 +12251,15 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2026-12-26",
+    "to": "2027-03-14",
+    "time": "Thu to Sun 10:00 to 16:00, last entry 15:30",
+    "dow": [
+     0,
+     4,
+     5,
+     6
+    ]
    }
   ],
   "price": "€7 adults, €4 age 6 to 17, under 6 free",
@@ -13287,7 +12331,7 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-06",
     "to": "2027-03-20",
     "time": "Hours not confirmed, check the website"
    }
@@ -14203,8 +13247,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 age 4 to 15, €6 from 16 for 1.5 hours, under 4 free",
+  "priceBand": "under €10",
   "d": "Indoor and outdoor pools with a children’s area.",
   "url": "https://www.supermiro.lu/en/deals/3856-syrdall-is-the-holy-grail-indoor-and-outdoor-swimming-pool-syrdall-schwemm-nidderaanwen",
   "lang": "",
@@ -14228,29 +13272,29 @@
   "kind": "place",
   "venue": "Piscine de Grevenmacher",
   "town": "Grevenmacher",
-  "lat": 49.6779002,
-  "lon": 6.445357,
+  "lat": 49.682862,
+  "lon": 6.450208,
   "a": [
    0,
    144
   ],
-  "io": "in",
+  "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2027-05-01",
+    "to": "2027-09-30",
+    "time": "Summer season, daily 10:00 to 19:30"
    }
   ],
-  "price": "€10 adults, €5 under 18 and students",
+  "price": "€5 under 18, €10 adult per day",
   "priceBand": "€10 to €20",
-  "d": "Pool with water slide and diving boards by the vineyards. Outdoor part in summer.",
-  "url": "https://www.supermiro.lu/en/deals/229-swimming-in-front-of-the-vineyards-in-grevenmacher-piscine-de-grevenmacher-grevenmacher",
+  "d": "Heated outdoor pool with a slide, a paddling pool and a non-swimmer pool.",
+  "url": "https://www.visitluxembourg.com/place/swimming-pool-grevenmacher",
   "lang": "",
-  "logo": "supermiro.lu",
+  "logo": "visitluxembourg.com",
   "sub": "pool",
   "organiser": "Piscine de Grevenmacher",
-  "address": "route du Vin, L-6794",
+  "address": "Kurzacht, L-6740",
   "country": "LU",
   "photos": [
    "https://medias.supermiro.com/images/good-spots/sq_ins_229_1775658299@2x.png",
@@ -14276,7 +13320,7 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-05",
     "to": "2027-03-20",
     "time": "Hours not confirmed, check the website"
    }
@@ -14315,7 +13359,7 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2027-01-05",
     "to": "2027-03-20",
     "time": "Hours not confirmed, check the website"
    }
@@ -14545,7 +13589,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon to Fri 14:00 to 18:00, Sat and Sun 10:00 to 20:00"
    }
   ],
   "price": "Ages 1 to 3 €4.50, ages 4+ €8.50",
@@ -14587,8 +13631,8 @@
     "time": "Daily 11:00 to 19:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Laser game €13 for 20 min, bowling €49 per lane and hour",
+  "priceBand": "€40 and over",
   "d": "Indoor leisure centre in the Knauf shopping centre with bowling, arcade games, VR and laser game. Better for older siblings.",
   "url": "https://www.arkadium.lu/",
   "lang": "",
@@ -14796,7 +13840,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Wed, Fri, Sat and Sun 10:00 to 19:00, school holidays daily 10:00 to 21:30, closed 1 January"
    }
   ],
   "price": "€14 per hour (Baby Jump sessions for little ones)",
@@ -15313,7 +14357,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Food hall Mon to Wed 7:00 to 23:00, Thu to Sat 7:00 to 24:00, Sun 7:00 to 18:00"
    }
   ],
   "price": "Free entry",
@@ -15415,7 +14459,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon to Sat 8:00 to 20:00, Sun 8:00 to 19:00"
    }
   ],
   "price": "Free entry",
@@ -15691,7 +14735,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon to Sat 8:00 to 19:30, Sun 8:00 to 13:00, closed on public holidays"
    }
   ],
   "price": "Free entry",
@@ -15862,9 +14906,25 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2027-04-04",
+    "to": "2027-07-11",
+    "time": "Guided tour at 14:00, book online",
+    "dow": [
+     0
+    ]
+   },
+   {
+    "from": "2027-07-15",
+    "to": "2027-08-31",
+    "time": "Guided tour at 14:00, book online"
+   },
+   {
+    "from": "2027-09-05",
+    "to": "2027-10-31",
+    "time": "Guided tour at 14:00, book online",
+    "dow": [
+     0
+    ]
    }
   ],
   "price": "€9 adults, €5 age 6 to 17, under 6 free",
@@ -15901,13 +14961,21 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "from": "2027-03-27",
+    "to": "2027-09-26",
+    "time": "Tue to Sun 10:00 to 12:00 and 13:00 to 17:00",
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "One of the most important Roman villas north of the Alps, by Echternach lake.",
   "url": "https://www.visitluxembourg.com/place/gallo-roman-site-echternach",
   "lang": "",
@@ -15940,9 +15008,12 @@
   "io": "out",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "Sun 14:00 to 17:15"
+    "from": "2027-05-01",
+    "to": "2027-10-15",
+    "time": "Sun 14:00 to 17:15",
+    "dow": [
+     0
+    ]
    }
   ],
   "price": "Check website",
@@ -16124,14 +15195,14 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Daily 8:00 to 22:00"
+    "time": "Daily 8:00 to 22:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Luxembourg's biggest bouldering gym.",
+  "price": "€10 children, €15 adults",
+  "priceBand": "€10 to €20",
+  "d": "Luxembourg’s biggest bouldering gym. Kids area for all ages, other areas from 12, or younger with a permit.",
   "url": "https://www.visitluxembourg.com/place/blocx-urban-fitness",
   "lang": "",
   "logo": "visitluxembourg.com",
@@ -16207,8 +15278,8 @@
     "time": "Sat 13:30 to 15:30 and 16:00 to 18:00, Sun 14:30 to 16:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Course €9 age 5 to 8, €15 from 9, €23 adults",
+  "priceBand": "€20 to €40",
   "d": "Public indoor climbing sessions at the youth hostel by the lake.",
   "url": "https://www.visitluxembourg.com/place/climbing-at-the-youth-hostel-echternach",
   "lang": "",
@@ -16477,9 +15548,9 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "By appointment only"
    }
   ],
   "price": "Check website",
@@ -16772,9 +15843,9 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon to Wed 10:00 to 16:00, Thu 10:00 to 18:00, Fri 15:00 to 18:00, first and last weekend of the month"
    }
   ],
   "price": "Check website",
@@ -17037,11 +16108,17 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Thu to Sun 14:00 to 18:00"
+    "time": "Thu to Sun 14:00 to 18:00",
+    "dow": [
+     0,
+     4,
+     5,
+     6
+    ]
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Museum of work and local industrial history.",
   "url": "https://www.visitluxembourg.com/place/muar-musee-aarbecht",
   "lang": "",
@@ -17115,8 +16192,8 @@
     "time": "Mon 14:00 to 21:00, Tue to Fri 7:00 to 21:00, Sat and Sun 8:00 to 18:45"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 age 4 to 11, €5 age 12 to 17, €6.50 adults, under 4 free",
+  "priceBand": "under €10",
   "d": "Walferdange's leisure pool.",
   "url": "https://www.visitluxembourg.com/place/pidal",
   "lang": "",
@@ -17154,8 +16231,8 @@
     "time": "Daily 10:00 to 18:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Museum on the Schengen agreement and borders.",
   "url": "https://www.visitluxembourg.com/place/schengen-museum",
   "lang": "",
@@ -17334,9 +16411,9 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-26",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Visits on request only"
    }
   ],
   "price": "Check website",
@@ -17375,11 +16452,11 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Hours not confirmed, check the website"
+    "time": "Mon 17:00 to 19:30, Tue 16:00 to 19:30, Wed 17:00 to 20:00, Thu 15:00 to 19:30, Fri 16:00 to 20:00, Sat 14:00 to 18:00, Sun 7:30 to 12:00; school holidays Mon to Fri 14:00 to 19:30"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€1.50 children, €3 adults",
+  "priceBand": "under €10",
   "d": "Covered pool with a children's pool.",
   "url": "https://www.visitluxembourg.com/place/swimming-pool-diekirch",
   "lang": "",
@@ -17456,8 +16533,8 @@
     "time": "Tue and Thu 14:00 to 20:30, Wed 11:30 to 13:00 and 16:00 to 20:30, Fri 16:00 to 20:30, Sat 12:00 to 18:00, Sun 8:00 to 18:00, closed Mon"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€4 age 3 to 15, €6 from 16 for 1 hour, under 3 free",
+  "priceBand": "under €10",
   "d": "Leisure pool for families.",
   "url": "https://www.visitluxembourg.com/place/den-nordpool",
   "lang": "",
@@ -17473,39 +16550,6 @@
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/nodrdpool4.jpg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/nordpool3.jpg"
   ]
- },
- {
-  "id": "vle-artistes-en-herbe",
-  "cat": "museum",
-  "t": "Artistes en herbe, drawing class for kids (full)",
-  "kind": "event",
-  "venue": "Aalt Stadhaus",
-  "town": "Differdange",
-  "lat": 49.521,
-  "lon": 5.88769,
-  "a": [
-   60,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "14:00"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Drawing class for children with Léa Valet. Fully booked.",
-  "url": "https://www.visitluxembourg.com/event/artistes-en-herbe",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "",
-  "organiser": "Aalt Stadhaus",
-  "address": "",
-  "country": "LU",
-  "photos": []
  },
  {
   "id": "vle-babyyoga",
@@ -17640,60 +16684,64 @@
   "photos": []
  },
  {
-  "id": "echo-workshop-winterzauber-1tW1LO",
-  "cat": "museum",
-  "t": "Winterzauber kids' workshop",
-  "kind": "event",
-  "venue": "Musée d’Histoire[s] Diekirch",
-  "town": "Diekirch",
-  "lat": 49.86889,
-  "lon": 6.16166,
-  "a": [
-   48,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-19",
-    "time": "14:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Craft, glue and paint winter decorations at the museum.",
-  "url": "https://www.echo.lu/en/experiences/workshop-winterzauber-1tW1LO",
-  "lang": "",
-  "logo": "echo.lu",
-  "sub": "",
-  "organiser": "Musée d’Histoire[s] Diekirch",
-  "address": "",
-  "country": "LU",
-  "photos": [
-   "https://storage.googleapis.com/lu-echo-prod-experiences/Ooxv6gOETIHgXJ569xvi/workshop-winterzauber-1tW1LO/share_3a_main.jpg",
-   "https://storage.googleapis.com/lu-echo-prod-experiences/Ooxv6gOETIHgXJ569xvi/workshop-winterzauber-1tW1LO/media_3a_main.jpg"
-  ]
- },
- {
   "id": "echo-in-the-root-system-KIrx-Y",
   "cat": "museum",
   "t": "In the Root System (exhibition for little ones)",
   "kind": "event",
   "venue": "Kannermusée PLOMM",
   "town": "Wiltz",
-  "lat": 50.0006,
-  "lon": 5.9988,
+  "lat": 49.9666687,
+  "lon": 5.9243062,
   "a": [
    0,
-   72
+   48
   ],
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-01-09",
+    "to": "2027-01-09",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-01-16",
+    "to": "2027-01-16",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-01-23",
+    "to": "2027-01-23",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-01-30",
+    "to": "2027-01-30",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-02-06",
+    "to": "2027-02-06",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-02-09",
+    "to": "2027-02-09",
+    "time": "10:30 to 12:00"
+   },
+   {
+    "from": "2027-02-13",
     "to": "2027-02-13",
-    "time": "see website"
+    "time": "10:30 to 12:00"
    }
   ],
   "price": "€5",
@@ -17704,7 +16752,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "Kannermusée PLOMM",
-  "address": "",
+  "address": "19 rue Charles Lambert, L-9537",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/XJptU1E_CwxL9RRZTDIY/in-the-root-system-KIrx-Y/share_Programm_Wurzelwerk-small_main.jpg",
@@ -17718,18 +16766,58 @@
   "kind": "event",
   "venue": "Kannermusée PLOMM",
   "town": "Wiltz",
-  "lat": 50.0006,
-  "lon": 5.9988,
+  "lat": 49.9666687,
+  "lon": 5.9243062,
   "a": [
-   36,
+   48,
    144
   ],
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "time": "10:00, 13:00 or 14:30"
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "time": "10:00, 13:00 or 14:30"
+   },
+   {
+    "from": "2027-01-09",
+    "to": "2027-01-09",
+    "time": "10:00, 13:00 or 14:30"
+   },
+   {
+    "from": "2027-01-16",
+    "to": "2027-01-16",
+    "time": "10:00, 13:00 or 14:30"
+   },
+   {
+    "from": "2027-01-23",
+    "to": "2027-01-23",
+    "time": "10:00, 13:00 or 14:30"
+   },
+   {
+    "from": "2027-01-30",
+    "to": "2027-01-30",
+    "time": "10:00, 13:00 or 14:30"
+   },
+   {
+    "from": "2027-02-06",
+    "to": "2027-02-06",
+    "time": "10:00, 13:00 or 14:30"
+   },
+   {
+    "from": "2027-02-09",
+    "to": "2027-02-09",
+    "time": "10:00, 13:00 or 14:30"
+   },
+   {
+    "from": "2027-02-13",
     "to": "2027-02-13",
-    "time": "see website"
+    "time": "10:00, 13:00 or 14:30"
    }
   ],
   "price": "€5",
@@ -17740,7 +16828,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "Kannermusée PLOMM",
-  "address": "",
+  "address": "19 rue Charles Lambert, L-9537",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/XJptU1E_CwxL9RRZTDIY/partylab-hr1na7/share_Programm_Partylab-small_main.jpg",
@@ -17754,18 +16842,38 @@
   "kind": "event",
   "venue": "Kannermusée PLOMM",
   "town": "Wiltz",
-  "lat": 50.0006,
-  "lon": 5.9988,
+  "lat": 49.9666687,
+  "lon": 5.9243062,
   "a": [
-   36,
+   72,
    144
   ],
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "time": "10:00 or 12:45"
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "time": "10:00 or 12:45"
+   },
+   {
+    "from": "2027-02-06",
+    "to": "2027-02-06",
+    "time": "10:00 or 12:45"
+   },
+   {
+    "from": "2027-02-09",
+    "to": "2027-02-09",
+    "time": "10:00 or 12:45"
+   },
+   {
+    "from": "2027-02-13",
     "to": "2027-02-13",
-    "time": "see website"
+    "time": "10:00 or 12:45"
    }
   ],
   "price": "€5",
@@ -17776,7 +16884,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "Kannermusée PLOMM",
-  "address": "",
+  "address": "19 rue Charles Lambert, L-9537",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/XJptU1E_CwxL9RRZTDIY/a-candle-for-you-5vwP3b/share_Programm_Eine_Kerze_fur_dich-small_main.jpg",
@@ -17790,18 +16898,58 @@
   "kind": "event",
   "venue": "Kannermusée PLOMM",
   "town": "Wiltz",
-  "lat": 50.0006,
-  "lon": 5.9988,
+  "lat": 49.9666687,
+  "lon": 5.9243062,
   "a": [
-   24,
-   120
+   4,
+   96
   ],
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "time": "13:15 or 15:15"
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "time": "13:15 or 15:15"
+   },
+   {
+    "from": "2027-01-09",
+    "to": "2027-01-09",
+    "time": "13:15 or 15:15"
+   },
+   {
+    "from": "2027-01-16",
+    "to": "2027-01-16",
+    "time": "13:15 or 15:15"
+   },
+   {
+    "from": "2027-01-23",
+    "to": "2027-01-23",
+    "time": "13:15 or 15:15"
+   },
+   {
+    "from": "2027-01-30",
+    "to": "2027-01-30",
+    "time": "13:15 or 15:15"
+   },
+   {
+    "from": "2027-02-06",
+    "to": "2027-02-06",
+    "time": "13:15 or 15:15"
+   },
+   {
+    "from": "2027-02-09",
+    "to": "2027-02-09",
+    "time": "13:15 or 15:15"
+   },
+   {
+    "from": "2027-02-13",
     "to": "2027-02-13",
-    "time": "see website"
+    "time": "13:15 or 15:15"
    }
   ],
   "price": "€5",
@@ -17812,7 +16960,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "Kannermusée PLOMM",
-  "address": "",
+  "address": "19 rue Charles Lambert, L-9537",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/XJptU1E_CwxL9RRZTDIY/guided-discovery-tour-tree-of-tales-MbXdUi/Baum_main.png",
@@ -17820,41 +16968,6 @@
    "https://storage.googleapis.com/lu-echo-prod-experiences/XJptU1E_CwxL9RRZTDIY/guided-discovery-tour-tree-of-tales-MbXdUi/media_Kanner_Plomm_WEB_Sturm-31_main.jpg",
    "https://storage.googleapis.com/lu-echo-prod-experiences/XJptU1E_CwxL9RRZTDIY/guided-discovery-tour-tree-of-tales-MbXdUi/media_Kanner_Plomm_WEB_Sturm-61_main.jpg",
    "https://storage.googleapis.com/lu-echo-prod-experiences/XJptU1E_CwxL9RRZTDIY/guided-discovery-tour-tree-of-tales-MbXdUi/media_Kanner_Plomm_WEB_Sturm-6_main.jpg"
-  ]
- },
- {
-  "id": "echo-the-bakery-opens-its-doors--6Qshk",
-  "cat": "museum",
-  "t": "The bakery opens its doors (kids' workshop)",
-  "kind": "event",
-  "venue": "Musée A Possen",
-  "town": "Bech-Kleinmacher",
-  "lat": 49.52891,
-  "lon": 6.35419,
-  "a": [
-   48,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "14:00"
-   }
-  ],
-  "price": "€25",
-  "priceBand": "€20 to €40",
-  "d": "Bake in the old museum bakery.",
-  "url": "https://www.echo.lu/en/experiences/the-bakery-opens-its-doors--6Qshk",
-  "lang": "",
-  "logo": "echo.lu",
-  "sub": "",
-  "organiser": "Musée A Possen",
-  "address": "",
-  "country": "LU",
-  "photos": [
-   "https://storage.googleapis.com/lu-echo-prod-experiences/ppdu-5XqIkTAke8doeV7/the-bakery-opens-its-doors--6Qshk/20220222-A_Possen-BechKl-Visit-Moselle-Luxembourg-Pancake-Photographie-1-low_main.jpg"
   ]
  },
  {
@@ -17897,53 +17010,14 @@
   ]
  },
  {
-  "id": "echo-mission-reinvent-the-mining-architecture-of-the-minett-j81CsP",
-  "cat": "museum",
-  "t": "Reinvent the Minett mining architecture (workshop)",
-  "kind": "event",
-  "venue": "Konschthal Esch",
-  "town": "Esch-sur-Alzette",
-  "lat": 49.49111428,
-  "lon": 5.97558867,
-  "a": [
-   72,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-23",
-    "to": "2026-12-23",
-    "time": "10:00"
-   }
-  ],
-  "price": "€8",
-  "priceBand": "under €10",
-  "d": "Workshop on the old mining sites.",
-  "url": "https://www.echo.lu/en/experiences/mission-reinvent-the-mining-architecture-of-the-minett-j81CsP",
-  "lang": "",
-  "logo": "echo.lu",
-  "sub": "",
-  "organiser": "Konschthal Esch",
-  "address": "",
-  "country": "LU",
-  "photos": [
-   "https://storage.googleapis.com/lu-echo-prod-experiences/92R30627fCdAnxXKDTIq/mission-reinvent-the-mining-architecture-of-the-minett-j81CsP/share_Echoes-of-Ruins-Kannerworkshop_main.jpg",
-   "https://storage.googleapis.com/lu-echo-prod-experiences/92R30627fCdAnxXKDTIq/mission-reinvent-the-mining-architecture-of-the-minett-j81CsP/media_Echoes-of-Ruins-Kannerworkshop_main.jpg",
-   "https://medias.supermiro.com/images/good-spots/sq_ins_3862_1747315027@2x.png",
-   "https://medias.supermiro.com/images/business/68c2245f9b6a74ad232e9bf0525c8177.webp",
-   "https://medias.supermiro.com/images/business/b582027a6877ab1d56118cb4197dba14.webp"
-  ]
- },
- {
   "id": "echo-rhythmik-workshop-2-LYg0ox",
   "cat": "parents",
   "t": "Rhythmik workshop for little ones",
   "kind": "event",
   "venue": "ErwuesseBildung",
   "town": "Luxembourg City",
-  "lat": 49.6116,
-  "lon": 6.13,
+  "lat": 49.60779,
+  "lon": 6.12313,
   "a": [
    12,
    48
@@ -17952,8 +17026,58 @@
   "s": [
    {
     "from": "2027-01-07",
-    "to": "2027-03-18",
-    "time": "Thu 15:00"
+    "to": "2027-01-07",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-01-21",
+    "to": "2027-01-21",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-02-04",
+    "to": "2027-02-04",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-02-25",
+    "to": "2027-02-25",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-03-11",
+    "to": "2027-03-11",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-04-22",
+    "to": "2027-04-22",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-05-13",
+    "to": "2027-05-13",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-05-27",
+    "to": "2027-05-27",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-06-17",
+    "to": "2027-06-17",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-07-01",
+    "to": "2027-07-01",
+    "time": "15:00 to 16:00"
    }
   ],
   "price": "Free",
@@ -17964,7 +17088,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "ErwuesseBildung",
-  "address": "",
+  "address": "5 avenue Marie-Thérèse, L-2132",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/rhythmik-workshop-2-LYg0ox/share_Gray-Collage-Enjoy-Coffee-Instagram-Post-2_main.jpg",
@@ -18086,8 +17210,8 @@
   "kind": "event",
   "venue": "ErwuesseBildung",
   "town": "Luxembourg City",
-  "lat": 49.6116,
-  "lon": 6.13,
+  "lat": 49.60779,
+  "lon": 6.12313,
   "a": [
    36,
    144
@@ -18108,7 +17232,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "ErwuesseBildung",
-  "address": "",
+  "address": "5 avenue Marie-Thérèse, L-2132",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/winterliche-naturschatze-4JBMos/share_Naturdeko-1536x1024_main.jpg",
@@ -18133,6 +17257,11 @@
    {
     "from": "2027-01-17",
     "to": "2027-01-17",
+    "time": "10:00"
+   },
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
     "time": "10:00"
    }
   ],
@@ -18269,8 +17398,8 @@
   "kind": "event",
   "venue": "ErwuesseBildung",
   "town": "Luxembourg City",
-  "lat": 49.6116,
-  "lon": 6.13,
+  "lat": 49.60779,
+  "lon": 6.12313,
   "a": [
    60,
    120
@@ -18291,7 +17420,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "ErwuesseBildung",
-  "address": "",
+  "address": "5 avenue Marie-Thérèse, L-2132",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/lieshond-n35N8A/share_Lieshond-1536x1024_main.jpg",
@@ -18341,8 +17470,8 @@
   "kind": "event",
   "venue": "ErwuesseBildung",
   "town": "Luxembourg City",
-  "lat": 49.6116,
-  "lon": 6.13,
+  "lat": 49.60779,
+  "lon": 6.12313,
   "a": [
    36,
    96
@@ -18363,7 +17492,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "ErwuesseBildung",
-  "address": "",
+  "address": "5 avenue Marie-Thérèse, L-2132",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/liesung-mat-der-autorin-vum-de-bobby-huet-angscht-zfz5Of/share_De-bobby-huet-Angscht_main.png",
@@ -18422,9 +17551,44 @@
   "io": "in",
   "s": [
    {
-    "from": "2026-12-14",
-    "to": "2027-03-20",
-    "time": "see website"
+    "from": "2027-01-30",
+    "to": "2027-01-30",
+    "time": "09:00"
+   },
+   {
+    "from": "2027-02-12",
+    "to": "2027-02-12",
+    "time": "09:00"
+   },
+   {
+    "from": "2027-02-16",
+    "to": "2027-02-16",
+    "time": "14:00"
+   },
+   {
+    "from": "2027-03-30",
+    "to": "2027-03-30",
+    "time": "09:00"
+   },
+   {
+    "from": "2027-03-31",
+    "to": "2027-03-31",
+    "time": "09:00"
+   },
+   {
+    "from": "2027-05-16",
+    "to": "2027-05-16",
+    "time": "09:00"
+   },
+   {
+    "from": "2027-06-04",
+    "to": "2027-06-04",
+    "time": "09:00"
+   },
+   {
+    "from": "2027-06-05",
+    "to": "2027-06-05",
+    "time": "09:00"
    }
   ],
   "price": "Check website",
@@ -18521,8 +17685,8 @@
   "kind": "event",
   "venue": "ErwuesseBildung",
   "town": "Luxembourg City",
-  "lat": 49.6116,
-  "lon": 6.13,
+  "lat": 49.60779,
+  "lon": 6.12313,
   "a": [
    36,
    96
@@ -18543,7 +17707,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "ErwuesseBildung",
-  "address": "",
+  "address": "5 avenue Marie-Thérèse, L-2132",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/kinozauber-IeQta8/share_Kinozauber-1536x1024_main.jpg",
@@ -18665,8 +17829,8 @@
   "kind": "event",
   "venue": "ErwuesseBildung",
   "town": "Luxembourg City",
-  "lat": 49.6116,
-  "lon": 6.13,
+  "lat": 49.60779,
+  "lon": 6.12313,
   "a": [
    60,
    144
@@ -18687,7 +17851,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "ErwuesseBildung",
-  "address": "",
+  "address": "5 avenue Marie-Thérèse, L-2132",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/family-natural-cosmetics-workshop-uMCu4f/NaturalProducts_main.jpg",
@@ -18702,8 +17866,8 @@
   "kind": "event",
   "venue": "ErwuesseBildung",
   "town": "Luxembourg City",
-  "lat": 49.6116,
-  "lon": 6.13,
+  "lat": 49.60779,
+  "lon": 6.12313,
   "a": [
    48,
    120
@@ -18724,7 +17888,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "ErwuesseBildung",
-  "address": "",
+  "address": "5 avenue Marie-Thérèse, L-2132",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/zeechenworkshop-muffin-und-tort-CyWzFn/share_Zeechenworkshop-1536x1024_main.png",
@@ -18775,8 +17939,8 @@
   "kind": "event",
   "venue": "Kannermusée PLOMM",
   "town": "Wiltz",
-  "lat": 50.0006,
-  "lon": 5.9988,
+  "lat": 49.9666687,
+  "lon": 5.9243062,
   "a": [
    0,
    48
@@ -18786,7 +17950,7 @@
    {
     "from": "2027-02-13",
     "to": "2027-02-13",
-    "time": "11:00"
+    "time": "11:00, 13:30 or 15:00"
    }
   ],
   "price": "€10",
@@ -18797,7 +17961,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "Kannermusée PLOMM",
-  "address": "",
+  "address": "19 rue Charles Lambert, L-9537",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/XJptU1E_CwxL9RRZTDIY/moon-bird-Qf48Zn/share_Programm_Moon_Bird-small_main.jpg",
@@ -18810,9 +17974,9 @@
   "t": "Your turn to play! (photo workshop)",
   "kind": "event",
   "venue": "Centre National de l'Audiovisuel (CNA)",
-  "town": "Luxembourg",
-  "lat": 49.634691,
-  "lon": 6.216204,
+  "town": "Dudelange",
+  "lat": 49.474399,
+  "lon": 6.082809,
   "a": [
    96,
    144
@@ -18833,7 +17997,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "Centre National de l'Audiovisuel (CNA)",
-  "address": "",
+  "address": "1b rue du Centenaire, L-3475",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/Ah_3qGvUb_Z39FeMwyaX/your-turn-to-play-F749sN/share_A-toi-de-jouer_main.jpg",
@@ -18847,8 +18011,8 @@
   "kind": "event",
   "venue": "ErwuesseBildung",
   "town": "Luxembourg City",
-  "lat": 49.6116,
-  "lon": 6.13,
+  "lat": 49.60779,
+  "lon": 6.12313,
   "a": [
    72,
    144
@@ -18869,7 +18033,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "ErwuesseBildung",
-  "address": "",
+  "address": "5 avenue Marie-Thérèse, L-2132",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/schreifworkshop-mat-der-autorin-manon-della-siega-bKRgBm/share_Schreiben-1536x1024_main.png",
@@ -18992,8 +18156,8 @@
   "kind": "event",
   "venue": "Kannermusée PLOMM",
   "town": "Wiltz",
-  "lat": 50.0006,
-  "lon": 5.9988,
+  "lat": 49.9666687,
+  "lon": 5.9243062,
   "a": [
    24,
    96
@@ -19003,7 +18167,7 @@
    {
     "from": "2027-03-06",
     "to": "2027-03-06",
-    "time": "10:30"
+    "time": "10:30 or 13:15"
    }
   ],
   "price": "€10",
@@ -19014,7 +18178,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "Kannermusée PLOMM",
-  "address": "",
+  "address": "19 rue Charles Lambert, L-9537",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/XJptU1E_CwxL9RRZTDIY/touching-stories-welubi-s-unir-c-est-se-relayer-4s0-Cg/share_Programm_TS_Hinger-small_main.jpg",
@@ -19028,18 +18192,31 @@
   "kind": "event",
   "venue": "Kannermusée PLOMM",
   "town": "Wiltz",
-  "lat": 50.0006,
-  "lon": 5.9988,
+  "lat": 49.9666687,
+  "lon": 5.9243062,
   "a": [
-   36,
+   48,
    144
   ],
   "io": "in",
   "s": [
    {
     "from": "2027-03-06",
-    "to": "2027-03-20",
-    "time": "see website"
+    "to": "2027-06-12",
+    "time": "10:00, 13:00 or 14:30",
+    "dow": [
+     6
+    ]
+   },
+   {
+    "from": "2027-03-30",
+    "to": "2027-03-30",
+    "time": "10:00, 13:00 or 14:30"
+   },
+   {
+    "from": "2027-06-01",
+    "to": "2027-06-01",
+    "time": "10:00, 13:00 or 14:30"
    }
   ],
   "price": "€5",
@@ -19050,7 +18227,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "Kannermusée PLOMM",
-  "address": "",
+  "address": "19 rue Charles Lambert, L-9537",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/XJptU1E_CwxL9RRZTDIY/make-your-own-celebration-1CWotb/share_Programm_Bastel_dir_ein_Fest-small_main.jpg",
@@ -19135,9 +18312,9 @@
   "t": "Star portraits (photo workshop)",
   "kind": "event",
   "venue": "Centre National de l'Audiovisuel (CNA)",
-  "town": "Luxembourg",
-  "lat": 49.634691,
-  "lon": 6.216204,
+  "town": "Dudelange",
+  "lat": 49.474399,
+  "lon": 6.082809,
   "a": [
    96,
    144
@@ -19147,6 +18324,11 @@
    {
     "from": "2027-03-20",
     "to": "2027-03-20",
+    "time": "10:00"
+   },
+   {
+    "from": "2027-04-17",
+    "to": "2027-04-17",
     "time": "10:00"
    }
   ],
@@ -19158,7 +18340,7 @@
   "logo": "echo.lu",
   "sub": "",
   "organiser": "Centre National de l'Audiovisuel (CNA)",
-  "address": "",
+  "address": "1b rue du Centenaire, L-3475",
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/Ah_3qGvUb_Z39FeMwyaX/star-portraits-srN1qN/share_Portraits-de-stars_comp_main.jpg",
@@ -19218,8 +18400,13 @@
   "s": [
    {
     "from": "2027-03-20",
+    "to": "2027-03-20",
+    "time": "16:00"
+   },
+   {
+    "from": "2027-03-21",
     "to": "2027-03-21",
-    "time": "see website"
+    "time": "11:00 or 15:00"
    }
   ],
   "price": "€16, children €8",
@@ -19254,6 +18441,16 @@
    {
     "from": "2027-03-21",
     "to": "2027-03-21",
+    "time": "15:00"
+   },
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
+    "time": "15:00"
+   },
+   {
+    "from": "2027-05-02",
+    "to": "2027-05-02",
     "time": "15:00"
    }
   ],
@@ -19325,27 +18522,27 @@
    {
     "from": "2027-01-12",
     "to": "2027-01-12",
-    "time": "see website"
+    "time": "13:00 to 14:30, course fully booked"
    },
    {
     "from": "2027-01-19",
     "to": "2027-01-19",
-    "time": "see website"
+    "time": "13:00 to 14:30, course fully booked"
    },
    {
     "from": "2027-01-26",
     "to": "2027-01-26",
-    "time": "see website"
+    "time": "13:00 to 14:30, course fully booked"
    },
    {
     "from": "2027-02-02",
     "to": "2027-02-02",
-    "time": "see website"
+    "time": "13:00 to 14:30, course fully booked"
    },
    {
     "from": "2027-02-16",
     "to": "2027-02-16",
-    "time": "see website"
+    "time": "13:00 to 14:30, course fully booked"
    }
   ],
   "price": "Paid course, registration needed (check website)",
@@ -19705,16 +18902,6 @@
      "2026-12-31",
      "2027-01-01"
     ]
-   },
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "Festival 14:00 to 21:00"
-   },
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "Festival 14:00 to 20:00"
    }
   ],
   "price": "Check prices on the website",
@@ -19733,146 +18920,6 @@
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/remich-chreschtmoart-2023-byms-0029-enhanced-nr.jpg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/c_ville-de-remich-3.webp",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/remich-chreschtmoart-2023-byms-0075-enhanced-nr.jpg"
-  ]
- },
- {
-  "id": "wd-topaze",
-  "cat": "xmas",
-  "t": "Hobby Christmas market at Topaze",
-  "kind": "event",
-  "venue": "Topaze Shopping Center",
-  "town": "Mersch",
-  "lat": 49.7577,
-  "lon": 6.0986,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-15",
-    "to": "2026-12-24",
-    "time": "09:00 to 19:00 (Sun 20 Dec 14:00 to 18:00)"
-   }
-  ],
-  "price": "Free entry",
-  "priceBand": "free",
-  "d": "About 40 hobby makers selling handmade gifts and decorations in wooden chalets inside the mall.",
-  "url": "https://www.visitluxembourg.com/event/christmas-market-at-topaze-2026",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "christmas market",
-  "organiser": "Hobbykënschtler Lëtzebuerg",
-  "address": "route de Colmar-Berg, L-7525",
-  "country": "LU",
-  "photos": [
-   "https://www.visitluxembourg.com/images/w8gw8CktP9Y/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9KUWUxbmlmaUlza0FwV0ZkSGNoZS9jaHJpc3RtYXMtbWFya2V0LWF0LXRvcGF6ZS0yMDI2LVFqeUc3aC9GbHllci0yLVRPUC1DLTIwMjZfbWFpbi5qcGc"
-  ]
- },
- {
-  "id": "wd-supermaart",
-  "cat": "xmas",
-  "t": "Super Maart Christmas edition",
-  "kind": "event",
-  "venue": "Rotondes",
-  "town": "Luxembourg-Bonnevoie",
-  "lat": 49.6014,
-  "lon": 6.1367,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-20",
-    "time": "10:00 to 18:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Weekend makers’ market with handmade gifts and art, in Rotondes’ family-friendly halls.",
-  "url": "https://www.visitluxembourg.com/event/super-maart-christmas-edition",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "makers market",
-  "organiser": "Rotondes",
-  "address": "3 Place des Rotondes, L-2448",
-  "country": "LU",
-  "photos": [
-   "https://www.visitluxembourg.com/images/yS4rXDOXhSw/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9wSU51NG1TTURPM25weDlEZXJYUi9zdXBlci1tYWFydC1jaHJpc3RtYXMtZWRpdGlvbi1mS3N3d0IvU3VwZXItTWFhcnQtMS1waG90b19FcmljX0VuZ2VsX1dFQl9tYWluLmpwZw"
-  ]
- },
- {
-  "id": "wd-artvent",
-  "cat": "xmas",
-  "t": "ARTvent winter art weekends",
-  "kind": "event",
-  "venue": "neimënster",
-  "town": "Luxembourg-Grund",
-  "lat": 49.6101,
-  "lon": 6.1365,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-20",
-    "time": "10:00 to 18:00"
-   }
-  ],
-  "price": "Check prices on the website",
-  "priceBand": "unknown",
-  "d": "Artists show winter-themed work (art, music, theatre) in the abbey studios; easy pram stroll in the Grund.",
-  "url": "https://www.visitluxembourg.com/event/artvent",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "art market",
-  "organiser": "neimënster",
-  "address": "28 rue Münster, L-2160",
-  "country": "LU",
-  "photos": [
-   "https://www.visitluxembourg.com/images/x2LFUXD596Q/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9jQTM1RnZLamR4ZkJnTTJHeVlqOXphL2FydHZlbnQtdDNHM3hSLzI3MDYxX21haW4uanBn"
-  ]
- },
- {
-  "id": "wd-videdressing",
-  "cat": "fair",
-  "t": "Christmas vide-dressing, Dudelange",
-  "kind": "event",
-  "venue": "Centre Hild",
-  "town": "Dudelange",
-  "lat": 49.4807,
-  "lon": 6.0857,
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "10:00 to 17:00"
-   }
-  ],
-  "price": "Free entry",
-  "priceBand": "free",
-  "d": "Indoor second-hand clothes market, including kids’ clothes and shoes.",
-  "url": "https://www.visitluxembourg.com/event/chreschtlechen-vide-dressing-diddeleng",
-  "lang": "",
-  "logo": "visitluxembourg.com",
-  "sub": "flea market",
-  "organiser": "Floumaart.lu",
-  "address": "11 avenue Grande-Duchesse Charlotte, L-3441",
-  "country": "LU",
-  "photos": [
-   "https://www.visitluxembourg.com/images/3-v0urX4qho/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy9jeFdHajNBTUxjYVhxR2hid1liLS9jaHJlc2NodGxlY2hlbi12aWRlLWRyZXNzaW5nLWRpZGRlbGVuZy00ckNfTFkvZmxvdW1hYXJ0LTU2LTU4LTlkOTQ5NWRkX21haW4uanBn"
   ]
  },
  {
@@ -21603,8 +20650,8 @@
   "kind": "event",
   "venue": "ErwuesseBildung",
   "town": "Luxembourg",
-  "lat": 49.6116,
-  "lon": 6.13,
+  "lat": 49.60779,
+  "lon": 6.12313,
   "a": [
    72,
    144
@@ -21638,8 +20685,8 @@
   "kind": "event",
   "venue": "ErwuesseBildung",
   "town": "Luxembourg",
-  "lat": 49.6116,
-  "lon": 6.13,
+  "lat": 49.60779,
+  "lon": 6.12313,
   "a": [
    36,
    144
@@ -21652,8 +20699,8 @@
     "time": "10:00 to 11:30"
    }
   ],
-  "price": "Check prices on the website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Morning on brothers and sisters: kids do their own activity while parents get expert tips on sibling bonds and conflicts.",
   "url": "https://www.vdl.lu/en/whats-on/alles-wat-een-iwwert-dgeschwester-bezeiung-wesse-muss",
   "lang": "LU",
@@ -22041,8 +21088,8 @@
     "time": "From 10:00"
    }
   ],
-  "price": "Check prices on the website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "Outdoor festival “for headbanging kids and grooving parents”: concerts, workshops and sound installations.",
   "url": "https://www.vdl.lu/en/whats-on/mini-picelectronic-am-park",
   "lang": "",
@@ -22146,8 +21193,8 @@
     "time": "From 10:00"
    }
   ],
-  "price": "Check prices on the website",
-  "priceBand": "unknown",
+  "price": "Free",
+  "priceBand": "free",
   "d": "A weekend of retro gaming, board and role-playing games and pop culture at Rotondes.",
   "url": "https://www.vdl.lu/en/whats-on/geek-foire",
   "lang": "",
@@ -22191,71 +21238,6 @@
   "priceBand": "free"
  },
  {
-  "id": "hansel",
-  "cat": "music",
-  "t": "Hänsel a Gréidel",
-  "kind": "event",
-  "venue": "Grand Théâtre",
-  "town": "Luxembourg-Limpertsberg",
-  "lat": 49.617,
-  "lon": 6.1261,
-  "a": [
-   60,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-19",
-    "time": "18:30"
-   },
-   {
-    "from": "2026-12-20",
-    "to": "2026-12-20",
-    "time": "11:00 or 15:00"
-   },
-   {
-    "from": "2026-12-22",
-    "to": "2026-12-22",
-    "time": "15:00 or 18:30"
-   }
-  ],
-  "price": "€20 adult, €8 young people",
-  "d": "Hansel and Gretel on the big stage.",
-  "url": "https://www.luxembourg-city.com/en/what-s-on/event/hansel-a-greidel-8pz-6a",
-  "logo": "theatres",
-  "priceBand": "€10 to €20"
- },
- {
-  "id": "alva",
-  "cat": "music",
-  "t": "Alva, l’elfe de Noël",
-  "kind": "event",
-  "venue": "Philharmonie",
-  "town": "Luxembourg-Kirchberg",
-  "lat": 49.6184,
-  "lon": 6.1423,
-  "a": [
-   24,
-   48
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-20",
-    "time": "10:30, 14:30 or 16:30"
-   }
-  ],
-  "price": "€14 child, €20 adult",
-  "d": "Winter tale with music for 2 to 4 year olds. In French. Check dates on the Philharmonie site.",
-  "url": "https://www.philharmonie.lu/media/zwaieazd/01_kids_26-27_web_single_pages.pdf",
-  "lang": "FR",
-  "logo": "philharmonie",
-  "priceBand": "€10 to €20"
- },
- {
   "id": "snowy",
   "cat": "museum",
   "t": "Museum break: snowy fingertips",
@@ -22281,11 +21263,14 @@
     "time": "14:00 or 15:00"
    }
   ],
-  "price": "Check website",
-  "d": "Paint a winter landscape with your fingertips.",
-  "url": "https://www.visitluxembourg.com/event/museum-break-snowy-fingertips",
+  "price": "Free, booking required",
+  "d": "Paint a winter landscape with your fingertips. From age 3. In Luxembourgish on 29 December, in English on 2 January.",
+  "url": "https://citymuseum.lu/en/events/#museum-break",
   "logo": "citymuseum",
-  "priceBand": "unknown"
+  "priceBand": "free",
+  "lang": "LU EN",
+  "address": "14 rue du Saint-Esprit, L-1475",
+  "country": "LU"
  },
  {
   "id": "ef-8bbcfec4",
@@ -23433,6 +22418,11 @@
   "io": "in",
   "s": [
    {
+    "from": "2027-04-16",
+    "to": "2027-04-16",
+    "time": "09:30 or 10:45"
+   },
+   {
     "from": "2027-04-17",
     "to": "2027-04-17",
     "time": "10:30 or 14:30"
@@ -23441,6 +22431,11 @@
     "from": "2027-04-18",
     "to": "2027-04-18",
     "time": "10:30 or 14:30"
+   },
+   {
+    "from": "2027-04-19",
+    "to": "2027-04-19",
+    "time": "09:30 or 10:45"
    }
   ],
   "price": "€14, €7 young people, €1.50 with Kulturpass",
@@ -24275,6 +23270,11 @@
     "from": "2027-06-12",
     "to": "2027-06-12",
     "time": "15:00"
+   },
+   {
+    "from": "2027-06-13",
+    "to": "2027-06-13",
+    "time": "11:00 or 15:00"
    }
   ],
   "price": "€8 child, €16 adult",
@@ -24360,41 +23360,6 @@
   ]
  },
  {
-  "id": "sm-kirchberg-parade",
-  "cat": "xmas",
-  "t": "Christmas parade at Kirchberg Shopping Centre",
-  "kind": "event",
-  "venue": "Kirchberg Shopping Center (Auchan)",
-  "town": "Luxembourg-Kirchberg",
-  "lat": 49.63362,
-  "lon": 6.16989,
-  "address": "5 rue Alphonse Weicker, L-2721",
-  "country": "LU",
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-19",
-    "to": "2026-12-20",
-    "time": "Parade 14:00, 15:30 and 17:20 (40 min each); Santa 14:00 to 18:00"
-   }
-  ],
-  "price": "Free",
-  "priceBand": "free",
-  "d": "Christmas parade through the shopping centre, with Santa Claus and his elf at the Christmas tree.",
-  "url": "https://www.supermiro.lu/en/events/666720-the-christmas-parade-at-kirchberg-shopping-center",
-  "lang": "",
-  "logo": "supermiro.lu",
-  "sub": "parade",
-  "organiser": "Kirchberg Shopping Center",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/9eb41ea32ebc4569653f1a4e765822cb.webp"
-  ]
- },
- {
   "id": "lwk-allin-bowling",
   "cat": "play",
   "t": "All In Family Fun Center bowling, Heiderscheid",
@@ -24415,8 +23380,8 @@
     "time": "Hours not confirmed, check the website"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "€45 per lane for the first hour, shoes included, up to 7 people",
+  "priceBand": "€40 and over",
   "d": "Modern bowling alley with several lanes, good for families and kids' birthday parties.",
   "url": "https://www.all-in.lu/",
   "lang": "",
@@ -24657,7 +23622,7 @@
    {
     "from": "2026-12-19",
     "to": "2027-03-20",
-    "time": "Sun to Thu 11:00 to 20:00, Fri and Sat 11:00 to 22:00; may close in winter or bad weather, check the website"
+    "time": "Sun to Wed 11:00 to 20:00, Thu to Sat 11:00 to 22:00; may close in winter or bad weather, check the website"
    }
   ],
   "price": "Check website",
@@ -25455,5 +24420,2900 @@
   "photos": [
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages28107-resize-1680x1050x100.jpg"
   ]
+ },
+ {
+  "id": "cm-lac-magique",
+  "cat": "museum",
+  "t": "Museum break: the magic lake",
+  "kind": "event",
+  "venue": "Lëtzebuerg City Museum",
+  "town": "Luxembourg City",
+  "lat": 49.6102,
+  "lon": 6.1337,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "time": "14:00 to 16:00"
+   }
+  ],
+  "price": "Free, booking required",
+  "priceBand": "free",
+  "d": "Draw with white pastel, then paint over it in blue and watch a frozen lake appear. In French and English, from age 3.",
+  "url": "https://citymuseum.lu/en/events/#museum-break",
+  "lang": "FR EN",
+  "logo": "citymuseum",
+  "sub": "workshop",
+  "organiser": "Lëtzebuerg City Museum",
+  "address": "14 rue du Saint-Esprit, L-1475",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/dF1E8TeFDSr9k1fhPyEDRw/museum-break-le-lac-magique-Deg6x1/Le-lac-magique_mod_main.jpg"
+  ]
+ },
+ {
+  "id": "cm-lutin",
+  "cat": "museum",
+  "t": "Museum break: make a Christmas elf",
+  "kind": "event",
+  "venue": "Lëtzebuerg City Museum",
+  "town": "Luxembourg City",
+  "lat": 49.6102,
+  "lon": 6.1337,
+  "a": [
+   48,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "time": "10:15 or 11:15"
+   }
+  ],
+  "price": "Free, booking required",
+  "priceBand": "free",
+  "d": "Turn a sock into a cheeky Christmas elf with fabric, salt and wool. Children come with a parent, from age 4.",
+  "url": "https://citymuseum.lu/en/events/#museum-break",
+  "lang": "LU FR DE EN",
+  "logo": "citymuseum",
+  "sub": "workshop",
+  "organiser": "Lëtzebuerg City Museum",
+  "address": "14 rue du Saint-Esprit, L-1475",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/dF1E8TeFDSr9k1fhPyEDRw/museum-break-lutin-de-noel-gQac9V/Lutin-de-Noel_main.jpg"
+  ]
+ },
+ {
+  "id": "vv-snow-monsters",
+  "cat": "museum",
+  "t": "Villa Noël: little snow monsters",
+  "kind": "event",
+  "venue": "Villa Vauban",
+  "town": "Luxembourg City",
+  "lat": 49.6130203,
+  "lon": 6.1224732,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-28",
+    "to": "2026-12-28",
+    "time": "10:15 to 12:15"
+   },
+   {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "time": "10:15 to 12:15 or 14:00 to 16:00"
+   }
+  ],
+  "price": "Free, booking required",
+  "priceBand": "free",
+  "d": "Turn simple blots of paint into little monsters playing in the snow. From age 6. In French on 28 December, in English or French on 30 December.",
+  "url": "https://villavauban.lu/en/#villa-noel",
+  "lang": "FR EN",
+  "logo": "villavauban.lu",
+  "sub": "workshop",
+  "organiser": "Villa Vauban",
+  "address": "18 avenue Émile Reuter, L-2420",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "vv-perles",
+  "cat": "museum",
+  "t": "Villa Noël: winter beads",
+  "kind": "event",
+  "venue": "Villa Vauban",
+  "town": "Luxembourg City",
+  "lat": 49.6130203,
+  "lon": 6.1224732,
+  "a": [
+   96,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-28",
+    "to": "2026-12-28",
+    "time": "14:00 to 16:00"
+   }
+  ],
+  "price": "Free, booking required",
+  "priceBand": "free",
+  "d": "Make your own winter decorations out of beads and ribbon. In French and English, from age 8.",
+  "url": "https://villavauban.lu/en/#villa-noel",
+  "lang": "FR EN",
+  "logo": "villavauban.lu",
+  "sub": "workshop",
+  "organiser": "Villa Vauban",
+  "address": "18 avenue Émile Reuter, L-2420",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "vv-mandala",
+  "cat": "museum",
+  "t": "Villa Noël: frosty mandala",
+  "kind": "event",
+  "venue": "Villa Vauban",
+  "town": "Luxembourg City",
+  "lat": 49.6130203,
+  "lon": 6.1224732,
+  "a": [
+   144,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "time": "10:15 to 12:15"
+   }
+  ],
+  "price": "Free, booking required",
+  "priceBand": "free",
+  "d": "Design your own mandala step by step, colour it in and set it in a wintry scene. In Luxembourgish, from age 12.",
+  "url": "https://villavauban.lu/en/#villa-noel",
+  "lang": "LU",
+  "logo": "villavauban.lu",
+  "sub": "workshop",
+  "organiser": "Villa Vauban",
+  "address": "18 avenue Émile Reuter, L-2420",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/dF1E8TeFDSr9k1fhPyEDRw/villa-noel-frosty-mandala-sdAcpw/Frosty-Mandala_main.jpg"
+  ]
+ },
+ {
+  "id": "vv-rois",
+  "cat": "museum",
+  "t": "Three Kings Day: story, cake and crowns",
+  "kind": "event",
+  "venue": "Villa Vauban",
+  "town": "Luxembourg City",
+  "lat": 49.6130203,
+  "lon": 6.1224732,
+  "a": [
+   60,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-03",
+    "to": "2027-01-03",
+    "time": "10:15 to 12:15 or 14:00 to 16:00"
+   }
+  ],
+  "price": "Free, booking required",
+  "priceBand": "free",
+  "d": "Hear the story of the Three Kings, taste the galette des rois and make your own crown. For families with children from age 5. Morning in French, afternoon in Luxembourgish.",
+  "url": "https://villavauban.lu/en/#villa-noel",
+  "lang": "FR LU",
+  "logo": "villavauban.lu",
+  "sub": "workshop",
+  "organiser": "Villa Vauban",
+  "address": "18 avenue Émile Reuter, L-2420",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "sm-mudam-tour",
+  "cat": "museum",
+  "t": "Mudam children’s tour",
+  "kind": "event",
+  "venue": "Mudam",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6170171,
+  "lon": 6.1402384,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "time": "15:00 to 15:45"
+   }
+  ],
+  "price": "Free for children, adults pay museum entry",
+  "priceBand": "free",
+  "d": "Guided tour of the exhibitions for 6 to 12 year olds, in Luxembourgish. No experience needed.",
+  "url": "https://www.supermiro.lu/en/events/668254-children-s-tour",
+  "lang": "LU",
+  "logo": "mudam",
+  "sub": "guided tour",
+  "organiser": "Mudam",
+  "address": "3 Park Dräi Eechelen, L-1499",
+  "country": "LU",
+  "photos": [
+   "https://medias.supermiro.com/images/events/s/xbs-1797611179-102234.jpg"
+  ]
+ },
+ {
+  "id": "sm-arlon-marius",
+  "cat": "museum",
+  "t": "Christmas challenges with Marius and Galli",
+  "kind": "event",
+  "venue": "Musée Archéologique d’Arlon",
+  "town": "Arlon",
+  "lat": 49.6841099,
+  "lon": 5.81069,
+  "a": [
+   48,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-01-03",
+    "time": "During museum opening hours, closed on Mondays",
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "price": "€5 plus museum ticket",
+  "priceBand": "under €10",
+  "d": "Pick up the Christmas booklet at reception, solve the puzzles in the galleries and try to open the padlock on a chest of gifts. From age 4.",
+  "url": "https://www.supermiro.lu/en/events/666457-christmas-challenges-with-marius-and-galli",
+  "lang": "",
+  "logo": "supermiro.lu",
+  "sub": "family trail",
+  "organiser": "Musée Archéologique d’Arlon",
+  "address": "13 rue des Martyrs, 6700",
+  "country": "BE",
+  "photos": [
+   "https://medias.supermiro.com/images/events/s/xbs-1796228494-434478.jpg"
+  ]
+ },
+ {
+  "id": "sit-silvesterlauf",
+  "cat": "sport",
+  "t": "New Year’s run Saarbrücken: children’s races",
+  "kind": "event",
+  "venue": "Sportcampus Saar",
+  "town": "Saarbrücken",
+  "lat": 49.25025,
+  "lon": 7.03476,
+  "a": [
+   72,
+   180
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-27",
+    "time": "Youth 2.2 km 13:20, children 1 km 13:40"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Short races for children and teens as part of the year-end run. Late entries from 10:00 on site.",
+  "url": "https://www.silvesterlauf-sb.de/",
+  "lang": "DE",
+  "logo": "silvesterlauf-sb.de",
+  "sub": "running",
+  "organiser": "Silvesterlauf Saarbrücken",
+  "address": "Hermann-Neuberger-Straße 4, 66123",
+  "country": "DE",
+  "photos": [
+   "https://silvesterlauf-sb.de/wp-content/uploads/2026/09/Urheber-unbekannt-SZ-Wochenspiegel-edited-1.jpg"
+  ]
+ },
+ {
+  "id": "mn-biver",
+  "cat": "museum",
+  "t": "De Schräiner Biver: theatre tour",
+  "kind": "event",
+  "venue": "Nationalmusée um Fëschmaart",
+  "town": "Luxembourg City",
+  "lat": 49.61165,
+  "lon": 6.13385,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-10",
+    "to": "2027-01-10",
+    "time": "11:00"
+   }
+  ],
+  "price": "Free, booking required",
+  "priceBand": "free",
+  "d": "A carpenter leads you through how people in Luxembourg lived from the Renaissance until today. Guided tour with acting, in Luxembourgish, from age 6.",
+  "url": "https://www.nationalmusee.lu/en/programme/agenda/de-schrainer-biver",
+  "lang": "LU",
+  "logo": "mnaha",
+  "sub": "guided tour",
+  "organiser": "Nationalmusée um Fëschmaart",
+  "address": "Marché-aux-Poissons, L-2345",
+  "country": "LU",
+  "photos": [
+   "https://www.mnaha.lu/assets/images/_1200x627_crop_center-center_75_none/Schrainer-Biver.jpg"
+  ]
+ },
+ {
+  "id": "mn-ephemeral",
+  "cat": "museum",
+  "t": "Family workshop: paint like the Impressionists",
+  "kind": "event",
+  "venue": "Nationalmusée um Fëschmaart",
+  "town": "Luxembourg City",
+  "lat": 49.61165,
+  "lon": 6.13385,
+  "a": [
+   96,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-23",
+    "to": "2027-01-23",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-02-28",
+    "to": "2027-02-28",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-03-20",
+    "to": "2027-03-20",
+    "time": "14:00 to 16:00"
+   }
+  ],
+  "price": "€12, booking required",
+  "priceBand": "€10 to €20",
+  "d": "Children and adults visit the Renoir to Monet exhibition, then paint their own Impressionist picture from a photo. In French and Luxembourgish, from age 8.",
+  "url": "https://www.nationalmusee.lu/en/programme/agenda/ephemeral-atmospheres",
+  "lang": "FR LU",
+  "logo": "mnaha",
+  "sub": "workshop",
+  "organiser": "Nationalmusée um Fëschmaart",
+  "address": "Marché-aux-Poissons, L-2345",
+  "country": "LU",
+  "photos": [
+   "https://www.mnaha.lu/assets/images/_1200x627_crop_center-center_75_none/176400_atmospheres-ephemeres.jpg"
+  ]
+ },
+ {
+  "id": "sit-borrowed",
+  "cat": "museum",
+  "t": "Mudamini workshop: borrowed eyes",
+  "kind": "event",
+  "venue": "Mudam",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6170171,
+  "lon": 6.1402384,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-19",
+    "to": "2027-01-19",
+    "time": "14:30 to 16:30"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "See the Ana Vaz exhibition through the eyes of an animal: make a mask, then explore the show wearing it. For 6 to 12 year olds, 12 places.",
+  "url": "https://www.mudam.com/whats-on/events/mudamini-workshop-borrowed-eyes-19-janv-2027",
+  "lang": "LU FR DE EN",
+  "logo": "mudam",
+  "sub": "workshop",
+  "organiser": "Mudam",
+  "address": "3 Park Dräi Eechelen, L-1499",
+  "country": "LU",
+  "photos": [
+   "https://dbf642yz813mr.cloudfront.net/images/_medium/1739712/2026.11.12_MUDAM_Ana-Vaz-021.webp"
+  ]
+ },
+ {
+  "id": "echo-rhythmik-workshop-QaY_yn",
+  "cat": "music",
+  "t": "Rhythmik workshop (3 to 5)",
+  "kind": "event",
+  "venue": "ErwuesseBildung",
+  "town": "Luxembourg City",
+  "lat": 49.60779,
+  "lon": 6.12313,
+  "a": [
+   36,
+   60
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-14",
+    "to": "2027-01-14",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-01-28",
+    "to": "2027-01-28",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-02-18",
+    "to": "2027-02-18",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-03-04",
+    "to": "2027-03-04",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-03-18",
+    "to": "2027-03-18",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-04-15",
+    "to": "2027-04-15",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-04-29",
+    "to": "2027-04-29",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-05-20",
+    "to": "2027-05-20",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-06-10",
+    "to": "2027-06-10",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-06-24",
+    "to": "2027-06-24",
+    "time": "15:00 to 16:00"
+   },
+   {
+    "from": "2027-07-08",
+    "to": "2027-07-08",
+    "time": "15:00 to 16:00"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Music, dance and movement with maracas, drums and sound sticks for children aged 3 to 5. Active and calm phases, open to children with and without disabilities.",
+  "url": "https://www.echo.lu/en/experiences/rhythmik-workshop-QaY_yn",
+  "lang": "LU",
+  "logo": "echo.lu",
+  "sub": "music",
+  "organiser": "ErwuesseBildung",
+  "address": "5 avenue Marie-Thérèse, L-2132",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/AUk-8obk9cWhsbxUBPNu/rhythmik-workshop-QaY_yn/share_Gray-Collage-Enjoy-Coffee-Instagram-Post-2_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-oh-wie-schon-ist-panama-cinema-paradiso-wSSV9_",
+  "cat": "music",
+  "t": "Oh, wie schön ist Panama (Cinema Paradiso)",
+  "kind": "event",
+  "venue": "Cinémathèque, Théâtre des Capucins",
+  "town": "Luxembourg City",
+  "lat": 49.611,
+  "lon": 6.1295,
+  "a": [
+   60,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-31",
+    "to": "2027-01-31",
+    "time": "15:00"
+   }
+  ],
+  "price": "€3.70, €2.40 reduced, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "Little Bear and Little Tiger set off to find Panama, after the picture book by Janosch. 70 minutes, German version, from age 5.",
+  "url": "https://www.echo.lu/en/experiences/oh-wie-schon-ist-panama-cinema-paradiso-wSSV9_",
+  "lang": "DE",
+  "logo": "echo.lu",
+  "sub": "cinema",
+  "organiser": "Cinémathèque",
+  "address": "9 place du Théâtre, L-2613",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/wNqoZmove5SG6TRjbN97Kc/oh-wie-schon-ist-panama-cinema-paradiso-wSSV9_/share_Oh_wie_schoen_ist_Panama_02_-c-_Papa_Lo-we_Filmproduktion_GmbH_main.jpg"
+  ]
+ },
+ {
+  "id": "sit-biwer",
+  "cat": "party",
+  "t": "Kannerfuesbal Biwer",
+  "kind": "event",
+  "venue": "Centre culturel Fancy",
+  "town": "Biwer",
+  "lat": 49.70008,
+  "lon": 6.37961,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-24",
+    "to": "2027-01-24",
+    "time": "14:00 to 18:00"
+   }
+  ],
+  "price": "€5 children, €7 adults",
+  "priceBand": "under €10",
+  "d": "Children’s carnival ball with music, entertainers, food and a tombola. Come dressed up.",
+  "url": "https://www.biwer.lu/events/kannerfuesbal-3/",
+  "lang": "LU",
+  "logo": "biwer.lu",
+  "sub": "carnival",
+  "organiser": "Dëschtennis Biwer",
+  "address": "8 Schoulstrooss, L-6833",
+  "country": "LU",
+  "photos": [
+   "https://biwer.lu/wp-content/uploads/2026/12/Kannerfuesbal-2027.jpg"
+  ]
+ },
+ {
+  "id": "sit-walfer",
+  "cat": "party",
+  "t": "Kannerfuesbal Walferdange",
+  "kind": "event",
+  "venue": "Centre Prince Henri",
+  "town": "Walferdange",
+  "lat": 49.65952,
+  "lon": 6.13057,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-30",
+    "to": "2027-01-30",
+    "time": "14:30 to 18:00"
+   }
+  ],
+  "price": "€3 children, €5 adults",
+  "priceBand": "under €10",
+  "d": "Children’s carnival ball with live entertainment. Come dressed up.",
+  "url": "https://www.walfer.lu/agenda/kannerfuesbal/",
+  "lang": "LU",
+  "logo": "walfer.lu",
+  "sub": "carnival",
+  "organiser": "Mammen hëllefe Mammen Walfer",
+  "address": "3 route de Diekirch, L-7220",
+  "country": "LU",
+  "photos": [
+   "https://walfer.lu/wp-content/uploads/2026/01/Kannerfuesbal_2027_Buet_A6_1-e1795696801763.jpg"
+  ]
+ },
+ {
+  "id": "sit-boevange",
+  "cat": "party",
+  "t": "Kannerfuesbal Boevange-sur-Attert",
+  "kind": "event",
+  "venue": "Centre culturel Lëtschert",
+  "town": "Boevange-sur-Attert",
+  "lat": 49.7693,
+  "lon": 6.0226,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-30",
+    "to": "2027-01-30",
+    "time": "14:00 to 18:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Children’s carnival ball organised by the local football club. Come dressed up.",
+  "url": "https://helperknapp.lu/events/kannerfuesbal-6/",
+  "lang": "LU",
+  "logo": "helperknapp.lu",
+  "sub": "carnival",
+  "organiser": "FC Brouch",
+  "address": "Am Lëtschert, L-8711",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "sit-two",
+  "cat": "music",
+  "t": "TWO: story of a hug",
+  "kind": "event",
+  "venue": "neimënster",
+  "town": "Luxembourg-Grund",
+  "lat": 49.6101,
+  "lon": 6.1365,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-31",
+    "to": "2027-01-31",
+    "time": "16:00"
+   }
+  ],
+  "price": "€12, reduced €6, €1.50 with Kulturpass",
+  "priceBand": "€10 to €20",
+  "d": "A dreamlike show without words about two very different people who meet. 45 minutes, from age 3.",
+  "url": "https://www.neimenster.lu/en/events/two-story-of-a-hug/",
+  "lang": "",
+  "logo": "neimenster",
+  "sub": "theatre",
+  "organiser": "Compagnie Rodisio",
+  "address": "28 rue Münster, L-2160",
+  "country": "LU",
+  "photos": [
+   "https://www.neimenster.lu/wp-content/uploads/2026/06/24316-1.webp"
+  ]
+ },
+ {
+  "id": "sit-chevalexpo",
+  "cat": "fair",
+  "t": "Cheval’Expo Metz (horse show)",
+  "kind": "event",
+  "venue": "Metz Expo",
+  "town": "Metz",
+  "lat": 49.09032,
+  "lon": 6.23425,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-22",
+    "to": "2027-01-22",
+    "time": "10:30 to 19:00"
+   },
+   {
+    "from": "2027-01-23",
+    "to": "2027-01-23",
+    "time": "08:30 to 21:00"
+   },
+   {
+    "from": "2027-01-24",
+    "to": "2027-01-24",
+    "time": "08:30 to 19:00"
+   }
+  ],
+  "price": "€7 children 6 to 12, €10 adults, under 6 free",
+  "priceBand": "€10 to €20",
+  "d": "Three-day horse show and fair.",
+  "url": "https://www.evous.fr/metz/salons/cheval-expo-metz/",
+  "lang": "FR",
+  "logo": "evous.fr",
+  "sub": "animals",
+  "organiser": "Cheval’Expo",
+  "address": "rue de la Grange aux Bois, 57070",
+  "country": "FR",
+  "photos": []
+ },
+ {
+  "id": "sit-larochette",
+  "cat": "party",
+  "t": "Children’s carnival ball Larochette",
+  "kind": "event",
+  "venue": "An der Kleederfabrek",
+  "town": "Larochette",
+  "lat": 49.78564,
+  "lon": 6.22049,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-07",
+    "to": "2027-02-07",
+    "time": "14:00 to 18:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Carnival ball run by the school’s parents’ association. Come dressed up.",
+  "url": "https://www.larochette.lu/events/bal-de-carnaval/",
+  "lang": "LU FR",
+  "logo": "larochette.lu",
+  "sub": "carnival",
+  "organiser": "Parents’ association of Larochette school",
+  "address": "19 rue de Medernach, L-7619",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "sit-rosenmontag",
+  "cat": "party",
+  "t": "Trier Rose Monday parade",
+  "kind": "event",
+  "venue": "Trier city centre",
+  "town": "Trier",
+  "lat": 49.7566,
+  "lon": 6.6412,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-08",
+    "to": "2027-02-08",
+    "time": "11:11"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "The big Rose Monday carnival parade through Trier.",
+  "url": "https://atk-trier.de/veranstaltungen/rosenmontagszug/",
+  "lang": "DE",
+  "logo": "atk-trier.de",
+  "sub": "carnival",
+  "organiser": "ATK Trier",
+  "address": "Hauptmarkt, 54290",
+  "country": "DE",
+  "photos": []
+ },
+ {
+  "id": "sit-eupen-rose",
+  "cat": "party",
+  "t": "Eupen Rose Monday parade",
+  "kind": "event",
+  "venue": "Werthplatz",
+  "town": "Eupen",
+  "lat": 50.6276,
+  "lon": 6.036,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-08",
+    "to": "2027-02-08",
+    "time": "12:30"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Rose Monday carnival parade through the centre of Eupen.",
+  "url": "https://www.ostbelgien.eu/",
+  "lang": "DE",
+  "logo": "ostbelgien.eu",
+  "sub": "carnival",
+  "organiser": "Eupen",
+  "address": "Werthplatz, 4700",
+  "country": "BE",
+  "photos": []
+ },
+ {
+  "id": "sit-rumelange-buerg",
+  "cat": "party",
+  "t": "Buergbrennen bonfire, Rumelange",
+  "kind": "event",
+  "venue": "Skate park Rumelange",
+  "town": "Rumelange",
+  "lat": 49.46238,
+  "lon": 6.01639,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "time": "Torch walk 18:00, fire show 19:00, bonfire 19:30"
+   }
+  ],
+  "price": "Free, food and drinks for sale",
+  "priceBand": "free",
+  "d": "Torch walk from Moartplaz to the skate park, a fire show and then the big end-of-winter bonfire.",
+  "url": "https://www.rumelange.lu/events/buergbrennen-5/",
+  "lang": "LU",
+  "logo": "rumelange.lu",
+  "sub": "tradition",
+  "organiser": "Ville de Rumelange",
+  "address": "5 rue des Mines, L-3714",
+  "country": "LU",
+  "photos": [
+   "https://rumelange.lu/wp-content/uploads/2026/12/2027-02-13_buergbrennen_internetsite_agenda.jpg"
+  ]
+ },
+ {
+  "id": "sit-escher-cavalcade",
+  "cat": "party",
+  "t": "Escher Fuesent: carnival parade",
+  "kind": "event",
+  "venue": "Place du Brill",
+  "town": "Esch-sur-Alzette",
+  "lat": 49.49248,
+  "lon": 5.97736,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-21",
+    "to": "2027-02-21",
+    "time": "14:30"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Esch’s big carnival parade, starting from Place du Brill.",
+  "url": "https://www.fuesent.lu/",
+  "lang": "LU",
+  "logo": "fuesent.lu",
+  "sub": "carnival",
+  "organiser": "Escher Fuesent",
+  "address": "Place de la Résistance (Brill), L-4041",
+  "country": "LU",
+  "photos": [
+   "https://fuesent.lu/assets/img/og-image.jpg"
+  ]
+ },
+ {
+  "id": "sit-helmdange",
+  "cat": "party",
+  "t": "Kannerfuesbal Helmdange",
+  "kind": "event",
+  "venue": "Centre culturel Helmdange",
+  "town": "Helmdange",
+  "lat": 49.69324,
+  "lon": 6.1406,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-21",
+    "to": "2027-02-21",
+    "time": "From 14:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Big children’s carnival party. Come dressed up.",
+  "url": "https://www.lorentzweiler.lu/event/kannerfuesbal/",
+  "lang": "LU",
+  "logo": "lorentzweiler.lu",
+  "sub": "carnival",
+  "organiser": "Commune de Lorentzweiler",
+  "address": "120 route de Luxembourg, L-7373",
+  "country": "LU",
+  "photos": [
+   "https://www.lorentzweiler.lu/wp-content/uploads/2025/11/fasching.jpg"
+  ]
+ },
+ {
+  "id": "sit-clochards",
+  "cat": "party",
+  "t": "Mini Clochards-Bal, Oberkorn",
+  "kind": "event",
+  "venue": "Hall O",
+  "town": "Oberkorn",
+  "lat": 49.51541,
+  "lon": 5.89208,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-28",
+    "to": "2027-02-28",
+    "time": "15:00 to 18:00"
+   }
+  ],
+  "price": "€5",
+  "priceBand": "under €10",
+  "d": "Children’s carnival ball with entertainers and games run by the youth centre team. Come dressed up.",
+  "url": "https://megafuesend.lu/mini-clochards-bal/",
+  "lang": "LU",
+  "logo": "megafuesend.lu",
+  "sub": "carnival",
+  "organiser": "Megafuesend",
+  "address": "Avenue du Parc des Sports, L-4671",
+  "country": "LU",
+  "photos": [
+   "https://www.megafuesend.lu/wp-content/uploads/2025/10/DSCF6226-1024x683.jpg"
+  ]
+ },
+ {
+  "id": "sit-ell2",
+  "cat": "party",
+  "t": "Carnival for young and old, Ell",
+  "kind": "event",
+  "venue": "Centre Camille Ney",
+  "town": "Ell",
+  "lat": 49.76345,
+  "lon": 5.85309,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-28",
+    "to": "2027-02-28",
+    "time": "14:00 to 22:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Afternoon and evening carnival ball for all ages. Come dressed up.",
+  "url": "https://www.ell.lu/events/fuesbal/",
+  "lang": "LU",
+  "logo": "ell.lu",
+  "sub": "carnival",
+  "organiser": "Dëschtennis Ell",
+  "address": "40 Haaptstrooss, L-8530",
+  "country": "LU",
+  "photos": [
+   "https://www.ell.lu/wp-content/uploads/2026/11/Pub-Fuesbaal-2027.png"
+  ]
+ },
+ {
+  "id": "echo-l-ourse-et-l-oiseau-cinema-paradiso-pAdg9T",
+  "cat": "music",
+  "t": "L’Ourse et l’Oiseau (Cinema Paradiso)",
+  "kind": "event",
+  "venue": "Cinémathèque, Théâtre des Capucins",
+  "town": "Luxembourg City",
+  "lat": 49.611,
+  "lon": 6.1295,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-08",
+    "to": "2027-02-08",
+    "time": "15:00"
+   },
+   {
+    "from": "2027-02-14",
+    "to": "2027-02-14",
+    "time": "16:15"
+   }
+  ],
+  "price": "€3.70, €2.40 reduced, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "Four gentle animated short films about bears, birds and friendship. 41 minutes, French version, recommended from age 3.",
+  "url": "https://www.echo.lu/en/experiences/l-ourse-et-l-oiseau-cinema-paradiso-pAdg9T",
+  "lang": "FR",
+  "logo": "echo.lu",
+  "sub": "cinema",
+  "organiser": "Cinémathèque",
+  "address": "9 place du Théâtre, L-2613",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/wNqoZmove5SG6TRjbN97Kc/l-ourse-et-l-oiseau-cinema-paradiso-pAdg9T/share_E-merveillement-4-Tant-mieux-prod-copy-2_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-bmx-bandits-afternoon-adventures-LaqVW6",
+  "cat": "music",
+  "t": "BMX Bandits (Afternoon Adventures)",
+  "kind": "event",
+  "venue": "Cinémathèque, Théâtre des Capucins",
+  "town": "Luxembourg City",
+  "lat": 49.611,
+  "lon": 6.1295,
+  "a": [
+   132,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-08",
+    "to": "2027-02-08",
+    "time": "16:15"
+   }
+  ],
+  "price": "€3.70, €2.40 reduced, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "Three BMX-mad teenagers get mixed up with a gang of bank robbers. English with French subtitles, recommended from age 11.",
+  "url": "https://www.echo.lu/en/experiences/bmx-bandits-afternoon-adventures-LaqVW6",
+  "lang": "EN",
+  "logo": "echo.lu",
+  "sub": "cinema",
+  "organiser": "Cinémathèque",
+  "address": "9 place du Théâtre, L-2613",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/wNqoZmove5SG6TRjbN97Kc/bmx-bandits-afternoon-adventures-LaqVW6/BMX-Bandits_main.jfif"
+  ]
+ },
+ {
+  "id": "echo-babe-le-cochon-dans-la-ville-cinema-paradiso-dY3QSo",
+  "cat": "music",
+  "t": "Babe: Pig in the City (Cinema Paradiso)",
+  "kind": "event",
+  "venue": "Cinémathèque, Théâtre des Capucins",
+  "town": "Luxembourg City",
+  "lat": 49.611,
+  "lon": 6.1295,
+  "a": [
+   96,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-09",
+    "to": "2027-02-09",
+    "time": "16:15"
+   }
+  ],
+  "price": "€3.70, €2.40 reduced, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "Babe the little pig goes to the big city to save the farm. 97 minutes, French version, recommended from age 8.",
+  "url": "https://www.echo.lu/en/experiences/babe-le-cochon-dans-la-ville-cinema-paradiso-dY3QSo",
+  "lang": "FR",
+  "logo": "echo.lu",
+  "sub": "cinema",
+  "organiser": "Cinémathèque",
+  "address": "9 place du Théâtre, L-2613",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/wNqoZmove5SG6TRjbN97Kc/babe-le-cochon-dans-la-ville-cinema-paradiso-dY3QSo/share_Babe_5_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-bernard-und-bianca-die-mausepolizei-cinema-paradiso-3CGcUW",
+  "cat": "music",
+  "t": "Bernard und Bianca (Cinema Paradiso)",
+  "kind": "event",
+  "venue": "Cinémathèque, Théâtre des Capucins",
+  "town": "Luxembourg City",
+  "lat": 49.611,
+  "lon": 6.1295,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-10",
+    "to": "2027-02-10",
+    "time": "15:00"
+   }
+  ],
+  "price": "€3.70, €2.40 reduced, €1.50 with Kulturpass",
+  "priceBand": "under €10",
+  "d": "The Disney classic about two brave mice who rescue a little girl. 77 minutes, German version, recommended from age 6.",
+  "url": "https://www.echo.lu/en/experiences/bernard-und-bianca-die-mausepolizei-cinema-paradiso-3CGcUW",
+  "lang": "DE",
+  "logo": "echo.lu",
+  "sub": "cinema",
+  "organiser": "Cinémathèque",
+  "address": "9 place du Théâtre, L-2613",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/wNqoZmove5SG6TRjbN97Kc/bernard-und-bianca-die-mausepolizei-cinema-paradiso-3CGcUW/Bernard-und-Bianca_03_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-les-premieres-fois-du-cinema-la-petite-fabrique-du-cinema-cinema-paradiso-8aP3cO",
+  "cat": "music",
+  "t": "How cinema began: workshops, snack and Buster Keaton",
+  "kind": "event",
+  "venue": "Cinémathèque, Théâtre des Capucins",
+  "town": "Luxembourg City",
+  "lat": 49.611,
+  "lon": 6.1295,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "time": "15:00"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Creative workshops on how pictures learned to move, then the silent film Sherlock Junior with live piano. In French and English, film recommended from age 6.",
+  "url": "https://www.echo.lu/en/experiences/les-premieres-fois-du-cinema-la-petite-fabrique-du-cinema-cinema-paradiso-8aP3cO",
+  "lang": "FR EN",
+  "logo": "echo.lu",
+  "sub": "cinema",
+  "organiser": "Cinémathèque",
+  "address": "9 place du Théâtre, L-2613",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/wNqoZmove5SG6TRjbN97Kc/les-premieres-fois-du-cinema-la-petite-fabrique-du-cinema-cinema-paradiso-8aP3cO/Digital-use-Full-Res-_DSC4645_main.png"
+  ]
+ },
+ {
+  "id": "echo-keng-meck-kee-schockela-qVUi2T",
+  "cat": "music",
+  "t": "Keng Méck, kee Schockela?",
+  "kind": "event",
+  "venue": "Cube 521",
+  "town": "Marnach",
+  "lat": 50.0542,
+  "lon": 6.0617,
+  "a": [
+   96,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-24",
+    "to": "2027-03-24",
+    "time": "10:00 or 14:15"
+   }
+  ],
+  "price": "€6 under 26, €12 adults",
+  "priceBand": "€10 to €20",
+  "d": "Playful theatre about midges, wasps and other insects, and why no fruit would grow without them. In Luxembourgish, from age 8.",
+  "url": "https://www.echo.lu/en/experiences/keng-meck-kee-schockela-qVUi2T",
+  "lang": "LU",
+  "logo": "echo.lu",
+  "sub": "theatre",
+  "organiser": "Cube 521",
+  "address": "1 Driicht, L-9764",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/G577j_0c_FIUpvwzP4_p/keng-meck-kee-schockela-qVUi2T/share_Keng-Me-ck-kee-Schockela-c-Joan-Valde-s_03-WEB_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-only-flowers-UgZE1i",
+  "cat": "music",
+  "t": "Only Flowers (AGORA Theater)",
+  "kind": "event",
+  "venue": "Mierscher Theater",
+  "town": "Mersch",
+  "lat": 49.7484,
+  "lon": 6.1042,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
+    "time": "15:00"
+   }
+  ],
+  "price": "€8 child, €16 adult",
+  "priceBand": "€10 to €20",
+  "d": "Two performers answer children’s big questions with dance, music and pictures. In German. No age limit published.",
+  "url": "https://www.echo.lu/en/experiences/only-flowers-UgZE1i",
+  "lang": "DE",
+  "logo": "echo.lu",
+  "sub": "theatre",
+  "organiser": "Mierscher Theater",
+  "address": "53 rue Grande-Duchesse Charlotte, L-7520",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/w7wr2NJtM3DpeqD5gMwmWZ/only-flowers-UgZE1i/share_OnlyFlowers-05_-Monika-Isanska-WEB_main.jpeg"
+  ]
+ },
+ {
+  "id": "echo-dei-hallef-welt-by-daniel-fehr-raphael-kolly-D-Tq9k",
+  "cat": "music",
+  "t": "Déi hallef Welt (dance theatre)",
+  "kind": "event",
+  "venue": "Kulturhaus Niederanven",
+  "town": "Niederanven",
+  "lat": 49.650227,
+  "lon": 6.249104,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
+    "time": "10:30"
+   }
+  ],
+  "price": "€6 reduced, €12 full price, €1.50 with Kulturpass",
+  "priceBand": "€10 to €20",
+  "d": "A small creature in a glass house wonders whether to step outside. Dance, music and storytelling, with a colour workshop. In Luxembourgish. No age limit published.",
+  "url": "https://www.echo.lu/en/experiences/dei-hallef-welt-by-daniel-fehr-raphael-kolly-D-Tq9k",
+  "lang": "LU",
+  "logo": "echo.lu",
+  "sub": "theatre",
+  "organiser": "Kulturhaus Niederanven",
+  "address": "145 route de Trèves, L-6940",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/VxoTA8fhT-UXda4S7efv/dei-hallef-welt-by-daniel-fehr-raphael-kolly-D-Tq9k/share_DieHalbeWelt_Web_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-cannonball-rocky-Hq6W8r",
+  "cat": "music",
+  "t": "Cannonball Rocky (circus)",
+  "kind": "event",
+  "venue": "Kulturhaus Niederanven",
+  "town": "Niederanven",
+  "lat": 49.650227,
+  "lon": 6.249104,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-25",
+    "to": "2027-04-25",
+    "time": "10:30"
+   }
+  ],
+  "price": "€12 reduced, €20 full price, €1.50 with Kulturpass",
+  "priceBand": "€10 to €20",
+  "d": "The famous human cannonball Jonn Happi hands over to his best pupil, Rocky. Circus with juggling and balancing acts, in Luxembourgish. No age limit published.",
+  "url": "https://www.echo.lu/en/experiences/cannonball-rocky-Hq6W8r",
+  "lang": "LU",
+  "logo": "echo.lu",
+  "sub": "circus",
+  "organiser": "Kulturhaus Niederanven",
+  "address": "145 route de Trèves, L-6940",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/VxoTA8fhT-UXda4S7efv/cannonball-rocky-Hq6W8r/share_th_16-John-Happy-portraits-IMG_6556-20250827_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-kichegerabbels-mLle7h",
+  "cat": "music",
+  "t": "Kichegerabbels (kitchen concert), Marnach",
+  "kind": "event",
+  "venue": "Cube 521",
+  "town": "Marnach",
+  "lat": 50.0542,
+  "lon": 6.0617,
+  "a": [
+   72,
+   120
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-25",
+    "to": "2027-04-25",
+    "time": "16:00"
+   }
+  ],
+  "price": "€6 under 26, €12 adults",
+  "priceBand": "€10 to €20",
+  "d": "The kitchen crockery comes to life: chamber music, object theatre and wooden spoons. In Luxembourgish, for ages 6 to 10.",
+  "url": "https://www.echo.lu/en/experiences/kichegerabbels-mLle7h",
+  "lang": "LU",
+  "logo": "echo.lu",
+  "sub": "concert",
+  "organiser": "Kopla Bunz",
+  "address": "1 Driicht, L-9764",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/G577j_0c_FIUpvwzP4_p/kichegerabbels-mLle7h/share_Kichegerabbels-c-Bohumil-Kostohryz_03-WEB_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-kichegerabbels-hXh6OI",
+  "cat": "music",
+  "t": "Kichegerabbels (kitchen concert), Mamer",
+  "kind": "event",
+  "venue": "Kinneksbond, Centre Culturel Mamer",
+  "town": "Mamer",
+  "lat": 49.6288542,
+  "lon": 6.0309655,
+  "a": [
+   72,
+   120
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-12",
+    "time": "16:00"
+   }
+  ],
+  "price": "€8 child, €15 adult",
+  "priceBand": "€10 to €20",
+  "d": "The kitchen crockery comes to life: chamber music, object theatre and wooden spoons. In Luxembourgish, for ages 6 to 10.",
+  "url": "https://www.echo.lu/en/experiences/kichegerabbels-hXh6OI",
+  "lang": "LU",
+  "logo": "echo.lu",
+  "sub": "concert",
+  "organiser": "Kopla Bunz",
+  "address": "4 Um Kinneksbond, L-8210",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/wuM9VEReVs1q6EdQqTCYr5/kichegerabbels-hXh6OI/share_2027-06-10_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-anderse-n-pfwwQ0",
+  "cat": "music",
+  "t": "ANDERSE!N: a musical journey",
+  "kind": "event",
+  "venue": "CAPE, Centre des Arts Pluriels",
+  "town": "Ettelbruck",
+  "lat": 49.8466,
+  "lon": 6.0977,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-27",
+    "to": "2027-04-27",
+    "time": "14:30 or 16:30"
+   }
+  ],
+  "price": "€8 child, €16 adult, €1.50 with Kulturpass",
+  "priceBand": "€10 to €20",
+  "d": "A boy with a hat much too big for him sets off to become famous: the story of Hans Christian Andersen, with music. In German. No age limit published.",
+  "url": "https://www.echo.lu/en/experiences/anderse-n-pfwwQ0",
+  "lang": "DE",
+  "logo": "echo.lu",
+  "sub": "theatre",
+  "organiser": "CAPE, Centre des Arts Pluriels",
+  "address": "1 place Marie-Adélaïde, L-9001",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/wUhDV27B96vUK7bZgqmRuz/anderse-n-pfwwQ0/thumb_23215_1000_1000_0_0_crop_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-lifting-the-veil-iFnIfe",
+  "cat": "music",
+  "t": "Lifting the Veil (dance)",
+  "kind": "event",
+  "venue": "Mierscher Theater",
+  "town": "Mersch",
+  "lat": 49.7484,
+  "lon": 6.1042,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-29",
+    "to": "2027-04-29",
+    "time": "15:00"
+   }
+  ],
+  "price": "€8 child, €16 adult",
+  "priceBand": "€10 to €20",
+  "d": "Dancers appear and vanish in a wavy landscape of fabric. Dance without words by the company de Stilte. No age limit published.",
+  "url": "https://www.echo.lu/en/experiences/lifting-the-veil-iFnIfe",
+  "lang": "",
+  "logo": "echo.lu",
+  "sub": "dance",
+  "organiser": "Mierscher Theater",
+  "address": "53 rue Grande-Duchesse Charlotte, L-7520",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/w7wr2NJtM3DpeqD5gMwmWZ/lifting-the-veil-iFnIfe/share_Uit-de-Doeken-Loet-Koreman-01-WEB_main.jpeg"
+  ]
+ },
+ {
+  "id": "echo-har-be-MF6k46",
+  "cat": "music",
+  "t": "Här Bë (open-air music theatre)",
+  "kind": "event",
+  "venue": "School garden, Senningen",
+  "town": "Senningen",
+  "lat": 49.65284,
+  "lon": 6.24651,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-05-02",
+    "to": "2027-05-02",
+    "time": "10:30"
+   }
+  ],
+  "price": "€6 reduced, €12 full price, €1.50 with Kulturpass",
+  "priceBand": "€10 to €20",
+  "d": "In a herb garden, the eccentric Mr Bë heals sick plants with music. Outdoors in the school garden, opposite the traffic playground. No age limit published.",
+  "url": "https://www.echo.lu/en/experiences/har-be-MF6k46",
+  "lang": "",
+  "logo": "echo.lu",
+  "sub": "music theatre",
+  "organiser": "Kulturhaus Niederanven",
+  "address": "6 Routscheed, L-6939",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/VxoTA8fhT-UXda4S7efv/har-be-MF6k46/share_HAR-BE-c-Bohumil-KOSTOHRYZ-0260_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-eclipse-R95tJ0",
+  "cat": "music",
+  "t": "Éclipse (juggling)",
+  "kind": "event",
+  "venue": "Rotondes",
+  "town": "Luxembourg-Bonnevoie",
+  "lat": 49.6014,
+  "lon": 6.1367,
+  "a": [
+   96,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-21",
+    "to": "2027-05-21",
+    "time": "19:00"
+   },
+   {
+    "from": "2027-05-22",
+    "to": "2027-05-22",
+    "time": "19:00"
+   }
+  ],
+  "price": "€8",
+  "priceBand": "under €10",
+  "d": "A solo juggler plays tricks with light and shadow until nothing stays where it should. 50 minutes, from age 8.",
+  "url": "https://www.echo.lu/en/experiences/eclipse-R95tJ0",
+  "lang": "FR EN DE",
+  "logo": "echo.lu",
+  "sub": "circus",
+  "organiser": "Rotondes",
+  "address": "3 place des Rotondes, L-2448",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/pINu4mSMDO3npx9DerXR/eclipse-R95tJ0/share_Eclipse-Cirque_des_petites_natures-1-photo-Camille_La_Verde_cropped_WEB_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-objects-that-tell-our-stories-F9GcW1",
+  "cat": "museum",
+  "t": "Objects that tell our stories (photo workshop)",
+  "kind": "event",
+  "venue": "Centre National de l'Audiovisuel (CNA)",
+  "town": "Dudelange",
+  "lat": 49.474399,
+  "lon": 6.082809,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-22",
+    "to": "2027-05-22",
+    "time": "10:00"
+   }
+  ],
+  "price": "€10",
+  "priceBand": "€10 to €20",
+  "d": "Bring an object that matters to you and learn to photograph it so that it tells your story. For ages 6 to 12.",
+  "url": "https://www.echo.lu/en/experiences/objects-that-tell-our-stories-F9GcW1",
+  "lang": "",
+  "logo": "echo.lu",
+  "sub": "workshop",
+  "organiser": "Centre National de l'Audiovisuel (CNA)",
+  "address": "1b rue du Centenaire, L-3475",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/Ah_3qGvUb_Z39FeMwyaX/objects-that-tell-our-stories-F9GcW1/share_Ces-objets-qui-nous-racontent_comp_main.JPG"
+  ]
+ },
+ {
+  "id": "echo-the-blue-herbarium-VC6Qc5",
+  "cat": "museum",
+  "t": "The blue herbarium at CNA (photo workshop)",
+  "kind": "event",
+  "venue": "Centre National de l'Audiovisuel (CNA)",
+  "town": "Dudelange",
+  "lat": 49.474399,
+  "lon": 6.082809,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-12",
+    "time": "10:00"
+   }
+  ],
+  "price": "€10",
+  "priceBand": "€10 to €20",
+  "d": "Make blue sunlight prints of plants and flowers, without a camera. For ages 6 to 12.",
+  "url": "https://www.echo.lu/en/experiences/the-blue-herbarium-VC6Qc5",
+  "lang": "",
+  "logo": "echo.lu",
+  "sub": "workshop",
+  "organiser": "Centre National de l'Audiovisuel (CNA)",
+  "address": "1b rue du Centenaire, L-3475",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/Ah_3qGvUb_Z39FeMwyaX/the-blue-herbarium-VC6Qc5/share_L-herbier-bleu_main.jpg"
+  ]
+ },
+ {
+  "id": "echo-die-kleine-meerjungfrau-nsABhO",
+  "cat": "music",
+  "t": "Die kleine Meerjungfrau (family musical)",
+  "kind": "event",
+  "venue": "Trifolion",
+  "town": "Echternach",
+  "lat": 49.8122,
+  "lon": 6.4196,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-12",
+    "time": "15:00"
+   }
+  ],
+  "price": "€15 under 27, €25 full price, €1.50 with Kulturpass",
+  "priceBand": "€20 to €40",
+  "d": "The little mermaid gives up her voice to become human. Family musical by Musikbühne Mannheim, in German. No age limit published.",
+  "url": "https://www.echo.lu/en/experiences/die-kleine-meerjungfrau-nsABhO",
+  "lang": "DE",
+  "logo": "echo.lu",
+  "sub": "musical",
+  "organiser": "Trifolion",
+  "address": "2 Porte Saint Willibrord, L-6486",
+  "country": "LU",
+  "photos": [
+   "https://storage.googleapis.com/lu-echo-prod-experiences/vyU13xexZKuzTfkDppHWMh/die-kleine-meerjungfrau-nsABhO/share_027a_Sandra-P-ttmann_main.jpeg"
+  ]
+ },
+ {
+  "id": "sm-middleages",
+  "cat": "museum",
+  "t": "Luxembourg in the Middle Ages, kids’ edition",
+  "kind": "event",
+  "venue": "Lëtzebuerg City Museum",
+  "town": "Luxembourg City",
+  "lat": 49.6102,
+  "lon": 6.1337,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-31",
+    "to": "2027-03-31",
+    "time": "10:15 to 11:45"
+   },
+   {
+    "from": "2027-04-09",
+    "to": "2027-04-09",
+    "time": "10:15 to 11:45"
+   }
+  ],
+  "price": "Free for children, adults pay museum entry",
+  "priceBand": "free",
+  "d": "Holiday tour through medieval Luxembourg for children from age 6. In English on 31 March, in Luxembourgish on 9 April. Booking required.",
+  "url": "https://citymuseum.lu/",
+  "lang": "EN LU",
+  "logo": "citymuseum",
+  "sub": "guided tour",
+  "organiser": "Lëtzebuerg City Museum",
+  "address": "14 rue du Saint-Esprit, L-1475",
+  "country": "LU",
+  "photos": [
+   "https://medias.supermiro.com/images/events/s/xbs-1790235463-334947.jpg"
+  ]
+ },
+ {
+  "id": "sm-melusine",
+  "cat": "museum",
+  "t": "Mélusine and Siegfried (3 to 6)",
+  "kind": "event",
+  "venue": "Lëtzebuerg City Museum",
+  "town": "Luxembourg City",
+  "lat": 49.6102,
+  "lon": 6.1337,
+  "a": [
+   36,
+   72
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-06",
+    "to": "2027-04-06",
+    "time": "14:00 to 16:00"
+   },
+   {
+    "from": "2027-04-10",
+    "to": "2027-04-10",
+    "time": "14:00 to 16:00"
+   }
+  ],
+  "price": "Free for children, adults pay museum entry",
+  "priceBand": "free",
+  "d": "The legend of the mermaid Mélusine and Count Siegfried for 3 to 6 year olds. Sessions in German, Luxembourgish, French and English. Booking required.",
+  "url": "https://citymuseum.lu/",
+  "lang": "DE LU FR EN",
+  "logo": "citymuseum",
+  "sub": "storytelling",
+  "organiser": "Lëtzebuerg City Museum",
+  "address": "14 rue du Saint-Esprit, L-1475",
+  "country": "LU",
+  "photos": [
+   "https://medias.supermiro.com/images/events/s/xbs-1790235465-314549.jpg"
+  ]
+ },
+ {
+  "id": "sm-kinn-parents",
+  "cat": "music",
+  "t": "Parent and child workshop at Kinneksbond",
+  "kind": "event",
+  "venue": "Kinneksbond, Centre Culturel Mamer",
+  "town": "Mamer",
+  "lat": 49.6288542,
+  "lon": 6.0309655,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-17",
+    "to": "2027-04-17",
+    "time": "14:00 to 15:30"
+   },
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
+    "time": "14:00 to 15:30"
+   }
+  ],
+  "price": "€25 per parent and child, includes two seats for the 16:00 show",
+  "priceBand": "€20 to €40",
+  "d": "Play, move and dance like the animals in Saint-Saëns’ music, then see Carnival of the Animals by Circa. From age 3.",
+  "url": "https://kinneksbond.lu/fr/event/atelier-parents-enfants-3",
+  "lang": "",
+  "logo": "kinneksbond",
+  "sub": "workshop",
+  "organiser": "Kinneksbond",
+  "address": "4 Um Kinneksbond, L-8210",
+  "country": "LU",
+  "photos": [
+   "https://medias.supermiro.com/images/events/s/xbs-1784746581-825621.jpg"
+  ]
+ },
+ {
+  "id": "sm-kinn-kiche",
+  "cat": "music",
+  "t": "Children’s workshop around Kichegerabbels",
+  "kind": "event",
+  "venue": "Kinneksbond, Centre Culturel Mamer",
+  "town": "Mamer",
+  "lat": 49.6288542,
+  "lon": 6.0309655,
+  "a": [
+   72,
+   120
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-12",
+    "time": "14:00"
+   }
+  ],
+  "price": "€12.50",
+  "priceBand": "€10 to €20",
+  "d": "Workshop before the kitchen concert Kichegerabbels at 16:00. For ages 6 to 10.",
+  "url": "https://kinneksbond.lu/fr/agenda",
+  "lang": "",
+  "logo": "kinneksbond",
+  "sub": "workshop",
+  "organiser": "Kinneksbond",
+  "address": "4 Um Kinneksbond, L-8210",
+  "country": "LU",
+  "photos": [
+   "https://medias.supermiro.com/images/events/s/xbs-1784746611-292232.jpg"
+  ]
+ },
+ {
+  "id": "ef-a6eec526",
+  "cat": "parents",
+  "t": "First aid for children, Differdange (in French)",
+  "kind": "event",
+  "venue": "Eltereforum Differdange",
+  "town": "Differdange",
+  "lat": 49.5224696,
+  "lon": 5.8940249,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-12",
+    "to": "2027-02-12",
+    "time": "14:00 to 17:00"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Three-hour Red Cross course for parents: choking, burns, poisoning, drowning and CPR on a child. In French. Children cannot attend.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=a6eec526-e7e3-463d-aa9b-af169c098160",
+  "lang": "FR",
+  "logo": "eltereforum",
+  "sub": "health",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 rue John Ernest Dolibois, L-4573",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/6915dea5-2333-4fd8-87cb-44dbae471f0d/s3tfqmr28kq2aa8nw5dbbvyw.jpg"
+  ]
+ },
+ {
+  "id": "ef-d5687b28",
+  "cat": "parents",
+  "t": "Board games as a family, Marnach",
+  "kind": "event",
+  "venue": "Eltereforum Marnach",
+  "town": "Marnach",
+  "lat": 50.049726,
+  "lon": 6.0719682,
+  "a": [
+   12,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-19",
+    "to": "2027-02-19",
+    "time": "14:00 to 15:30"
+   },
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
+    "time": "14:00 to 15:30"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Play board games together and meet other families. For children aged 1 to 4 with a parent.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=d5687b28-e9d3-4191-b4a7-2bc43096c6b6",
+  "lang": "LU FR DE EN",
+  "logo": "eltereforum",
+  "sub": "creativity",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "2 Marbuergerstrooss, L-9764",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg"
+  ]
+ },
+ {
+  "id": "ef-35fc2635",
+  "cat": "parents",
+  "t": "Being a parent while working: how not to get overwhelmed",
+  "kind": "event",
+  "venue": "Eltereforum Esch-Belval",
+  "town": "Esch-Belval",
+  "lat": 49.5016,
+  "lon": 5.9468,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-22",
+    "to": "2027-02-22",
+    "time": "12:15 to 13:45"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Lunchtime session for parents on routines, family tasks, communication and stress. In French.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=35fc2635-8b33-426d-b5c6-73240bd0f8b9",
+  "lang": "FR",
+  "logo": "eltereforum",
+  "sub": "parents' meeting",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "5 rue de la Fonte, L-4364",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg"
+  ]
+ },
+ {
+  "id": "ef-6e84ce77",
+  "cat": "parents",
+  "t": "Family escape room: Lët’z explore! (2 to 4), Ettelbruck",
+  "kind": "event",
+  "venue": "Eltereforum Ettelbruck",
+  "town": "Ettelbruck",
+  "lat": 49.8459583,
+  "lon": 6.0994466,
+  "a": [
+   24,
+   48
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-23",
+    "to": "2027-02-23",
+    "time": "09:30 to 11:00"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Follow a mysterious map through Luxembourg, find clues and solve puzzles together as a family. In Luxembourgish.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=6e84ce77-3cdf-434d-a650-93d9a20b5b52",
+  "lang": "LU",
+  "logo": "eltereforum",
+  "sub": "language and communication",
+  "organiser": "Eltereforum (Ministry of Education)",
+  "address": "1 place Marie-Thérèse, L-9064",
+  "country": "LU",
+  "photos": [
+   "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg"
+  ]
+ },
+ {
+  "id": "ef-391a61bb",
+  "cat": "library",
+  "t": "Easter reading with donkeys",
+  "kind": "event",
+  "venue": "Beim Paco am Haff",
+  "town": "Steinsel",
+  "lat": 49.68848,
+  "lon": 6.12242,
+  "a": [
+   36,
+   84
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-20",
+    "to": "2027-03-20",
+    "time": "14:00 to 15:00"
+   }
+  ],
+  "price": "Free, registration needed",
+  "priceBand": "free",
+  "d": "Stories about a loyal donkey, read in the barn with the animals close by, then hot chocolate and tea. In Luxembourgish, for ages 3 to 7.",
+  "url": "https://eltereforum.lu/en/notre-agenda?activity-date=391a61bb-4507-4609-ba6e-a75a1c82c412",
+  "lang": "LU",
+  "logo": "eltereforum",
+  "sub": "storytelling",
+  "organiser": "ErwuesseBildung",
+  "address": "2 Im Rothfeldchen",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "vg-plomm",
+  "cat": "museum",
+  "t": "Kannermusée PLOMM (children’s museum)",
+  "kind": "place",
+  "venue": "Kannermusée PLOMM",
+  "town": "Wiltz",
+  "lat": 49.9666687,
+  "lon": 5.9243062,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "time": "10:00 to 16:30"
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-02-13",
+    "time": "10:00 to 16:30",
+    "dow": [
+     6
+    ]
+   },
+   {
+    "from": "2027-02-09",
+    "to": "2027-02-09",
+    "time": "10:00 to 16:30"
+   }
+  ],
+  "price": "€5 to €7 depending on the activity",
+  "priceBand": "under €10",
+  "d": "Hands-on museum for children up to 12, with the Tree of Tales, a temporary exhibition and craft workshops. Open to families on Saturdays, and on Tuesdays in the school holidays. Book a time slot.",
+  "url": "https://www.visitluxembourg.com/place/the-plomm-childrens-museum",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "museum",
+  "organiser": "Kannermusée PLOMM",
+  "address": "19 rue Charles Lambert, L-9537",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/plomm-ouverture-280424-15.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/plomm-ouverture-280424-04.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/plomm-ouverture-280424-14.jpg"
+  ]
+ },
+ {
+  "id": "vg-pump-junglinster",
+  "cat": "sport",
+  "t": "Pump track Junglinster",
+  "kind": "place",
+  "venue": "Pump Track Junglinster",
+  "town": "Junglinster",
+  "lat": 49.71368,
+  "lon": 6.25649,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Daily 8:00 to 20:00"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Looping bike track with bumps, waves and banked turns in the park near the Lënster Lycée. Bring a bike and helmet.",
+  "url": "https://www.visitluxembourg.com/place/pump-track-junglinster",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "bike",
+  "organiser": "Pump Track Junglinster",
+  "address": "Route d’Echternach, L-6114",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/Pump%20Track%20Junglinster%20%28Mittel%29_1.jpg"
+  ]
+ },
+ {
+  "id": "vg-bikepark-echternach",
+  "cat": "sport",
+  "t": "Bike park Echternach",
+  "kind": "place",
+  "venue": "Bike Park Echternach",
+  "town": "Echternach",
+  "lat": 49.79937,
+  "lon": 6.410072,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Daily 8:00 to 20:00"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Bike park by Echternach lake for small and big riders. Bring a bike and helmet.",
+  "url": "https://www.visitluxembourg.com/place/bike-park-echternach",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "bike",
+  "organiser": "Bike Park Echternach",
+  "address": "Lac d’Echternach, L-6460",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages14556-resize-1680x1050x100.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages14555-resize-1680x1050x100.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages14554-resize-1680x1050x100.jpg"
+  ]
+ },
+ {
+  "id": "vg-skate-echternach",
+  "cat": "sport",
+  "t": "Skatepark Echternach",
+  "kind": "place",
+  "venue": "Skatepark Echternach",
+  "town": "Echternach",
+  "lat": 49.811488,
+  "lon": 6.426819,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Skatepark in the town park. Bring a scooter, skates or a board, and a helmet.",
+  "url": "https://www.visitluxembourg.com/place/skatepark-echternach",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "skate",
+  "organiser": "Skatepark Echternach",
+  "address": "Parc municipal, L-6460",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/skatepark-c-mykyta-thill.jpeg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages14549-resize-1680x1050x100.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages14550-resize-1680x1050x100.jpg"
+  ]
+ },
+ {
+  "id": "vg-minigolf-clervaux",
+  "cat": "play",
+  "t": "Minigolf Clervaux",
+  "kind": "place",
+  "venue": "Minigolf Clervaux",
+  "town": "Clervaux",
+  "lat": 50.0549693,
+  "lon": 6.0239884,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Open all year, hours not confirmed, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "New 18-hole minigolf next to the campsite.",
+  "url": "https://www.visitluxembourg.com/place/minigolf-clervaux",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "minigolf",
+  "organiser": "Minigolf Clervaux",
+  "address": "33 Klatzewee, L-9714",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages24872-resize-1680x1050x100.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages24867-resize-1680x1050x100.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages24868-resize-1680x1050x100.jpg"
+  ]
+ },
+ {
+  "id": "vg-kulturhuef-kino",
+  "cat": "music",
+  "t": "Kulturhuef Kino, Grevenmacher",
+  "kind": "place",
+  "venue": "Kulturhuef Kino",
+  "town": "Grevenmacher",
+  "lat": 49.6834552,
+  "lon": 6.4488813,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "See the programme for film times"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Regional cinema with a mixed programme and Cinemini, special screenings for the youngest.",
+  "url": "https://www.visitluxembourg.com/place/kulturhuef-kino",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "cinema",
+  "organiser": "Kulturhuef Kino",
+  "address": "54 route de Trèves, L-6793",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/20220222-kulturhuef_grevenmvisit-moselle-luxembourg_pancake-photographie-1-47.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/20220222-kulturhuef_grevenmvisit-moselle-luxembourg_pancake-photographie-1-46.jpg"
+  ]
+ },
+ {
+  "id": "vg-pool-vianden",
+  "cat": "swim",
+  "t": "Vianden outdoor pool",
+  "kind": "place",
+  "venue": "Vianden outdoor pool",
+  "town": "Vianden",
+  "lat": 49.93771,
+  "lon": 6.20995,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-05-14",
+    "to": "2027-09-20",
+    "time": "Daily 10:00 to 19:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Heated outdoor pool with a 65 m slide, a paddling pool, a big lawn and a view of the castle. Until 1 July only the 50 m pool is open, for swimmers only.",
+  "url": "https://www.visitluxembourg.com/place/vianden-outdoor-pool",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "swimming pool",
+  "organiser": "Vianden outdoor pool",
+  "address": "Rue du Sanatorium, L-9425",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/vianden_schwimmbad_visit-vianden-41.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/vianden_schwimmbad_visit-vianden-31.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/vianden_schwimmbad_visit-vianden-91.jpg"
+  ]
+ },
+ {
+  "id": "vg-pool-rosport",
+  "cat": "swim",
+  "t": "Outdoor swimming pool Rosport",
+  "kind": "place",
+  "venue": "Camping du Barrage",
+  "town": "Rosport",
+  "lat": 49.809023,
+  "lon": 6.504207,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-07-01",
+    "to": "2027-08-31",
+    "time": "Daily 11:00 to 19:00"
+   }
+  ],
+  "price": "€4 child, €5 adult per day",
+  "priceBand": "under €10",
+  "d": "Small outdoor pool at the campsite, open to everyone in summer.",
+  "url": "https://www.visitluxembourg.com/place/outdoor-swimming-pool-rosport",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "swimming pool",
+  "organiser": "Camping du Barrage",
+  "address": "1 rue du Camping, L-6580",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/dsc_7989.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/dsc_8025.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/dsc_8030.jpg"
+  ]
+ },
+ {
+  "id": "vg-pedal-boats",
+  "cat": "play",
+  "t": "Pedal boats on Echternach lake",
+  "kind": "place",
+  "venue": "Pier’75",
+  "town": "Echternach",
+  "lat": 49.79926,
+  "lon": 6.41558,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-05-01",
+    "to": "2027-08-31",
+    "time": "Daily 11:00 to 18:00, last boat 30 minutes before closing"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Hire a pedal boat on the island by the bistro and explore the lake. Season starts on 1 May.",
+  "url": "https://www.visitluxembourg.com/place/pedal-boats-on-the-lake",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "boat",
+  "organiser": "Pier’75",
+  "address": "Lac d’Echternach, L-6479",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/02-pedalo-juni-2023.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/01-pedalo-juni-2023.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/echternach-see-pedalo-treetboote-001-c-ortmpsl.jpg"
+  ]
+ },
+ {
+  "id": "vg-minigolf-vianden",
+  "cat": "play",
+  "t": "Minigolf Vianden",
+  "kind": "place",
+  "venue": "Minigolf Vianden",
+  "town": "Vianden",
+  "lat": 49.93557,
+  "lon": 6.2056,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-07-01",
+    "to": "2027-10-01",
+    "time": "14:00 to 19:00, check the website for closing days"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "18-hole minigolf right by the river Our.",
+  "url": "https://www.visitluxembourg.com/place/minigolf-vianden",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "minigolf",
+  "organiser": "Minigolf Vianden",
+  "address": "42 rue Victor Hugo, L-9414",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages29711-resize-1680x1050x100.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages29712-resize-1680x1050x100.jpg"
+  ]
+ },
+ {
+  "id": "vg-minigolf-consdorf",
+  "cat": "play",
+  "t": "Minigolf Consdorf",
+  "kind": "place",
+  "venue": "Camping La Pinède",
+  "town": "Consdorf",
+  "lat": 49.780587,
+  "lon": 6.3317632,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-20",
+    "to": "2027-11-07",
+    "time": "Daily 9:00 to 19:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Minigolf at the La Pinède campsite in the Mullerthal region.",
+  "url": "https://www.visitluxembourg.com/place/minigolf-consdorf",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "minigolf",
+  "organiser": "Camping La Pinède",
+  "address": "33 rue Burgkapp, L-6211",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/348261717_266500479100954_6010368558576405521_n.jpg"
+  ]
+ },
+ {
+  "id": "vg-train1900",
+  "cat": "play",
+  "t": "Train 1900: historic steam train",
+  "kind": "place",
+  "venue": "Train 1900",
+  "town": "Pétange",
+  "lat": 49.535497,
+  "lon": 5.855339,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-05-01",
+    "to": "2027-09-24",
+    "time": "Sundays and holidays, departure times on the website",
+    "dow": [
+     0
+    ]
+   }
+  ],
+  "price": "€11 age 5 to 11, €13 adults, under 5 free (2026 prices)",
+  "priceBand": "€10 to €20",
+  "d": "Ride an old steam train between Pétange and Fond-de-Gras. In high summer it also runs on Thursdays.",
+  "url": "https://www.visitluxembourg.com/place/historical-steam-train-train-1900",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "train",
+  "organiser": "Train 1900",
+  "address": "2 Fond-de-Gras, L-4576",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages21930-resize-1680x1050x100.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages3748-resize-1680x1050x100.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages21933-resize-1680x1050x100.jpg"
+  ]
+ },
+ {
+  "id": "vg-minieresbunn",
+  "cat": "play",
+  "t": "Minièresbunn: mine train",
+  "kind": "place",
+  "venue": "Minièresbunn",
+  "town": "Niederkorn",
+  "lat": 49.535111,
+  "lon": 5.858708,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-05-01",
+    "to": "2027-10-01",
+    "time": "Sundays and holidays, departure times on the website",
+    "dow": [
+     0
+    ]
+   }
+  ],
+  "price": "€8 age 5 to 11, €10 adults, under 5 free (2026 prices)",
+  "priceBand": "€10 to €20",
+  "d": "Narrow-gauge train pulled by an 1897 steam engine, then underground through a 1.4 km mine tunnel to Lasauvage.",
+  "url": "https://www.visitluxembourg.com/place/minieresbunn-fond-de-gras",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "train",
+  "organiser": "Minièresbunn",
+  "address": "2 Fond-de-Gras, L-4576",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/fond-de-gras-minieresbunn-38-pulsa-pictures.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/mining-train-fond-de-gras-pulsa-pictures.jpg"
+  ]
+ },
+ {
+  "id": "vg-carriages-peppange",
+  "cat": "museum",
+  "t": "Carriage museum, Peppange",
+  "kind": "place",
+  "venue": "Carriage Museum Grande-Duchesse Charlotte",
+  "town": "Peppange",
+  "lat": 49.525231,
+  "lon": 6.1315745,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-07",
+    "to": "2027-10-31",
+    "time": "14:00 to 18:00",
+    "dow": [
+     0
+    ]
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "33 historic horse-drawn carriages on an old farm, including the Grand Duke’s gala coach. Open on Sundays.",
+  "url": "https://www.visitluxembourg.com/place/carriage-museum-peppange",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "museum",
+  "organiser": "Carriage Museum Grande-Duchesse Charlotte",
+  "address": "21 rue de Crauthem, L-3390",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/kutschenmuseum-peppange-mike-zenari.png"
+  ]
+ },
+ {
+  "id": "vd-boy-konen",
+  "cat": "sport",
+  "t": "Bike park Boy Konen",
+  "kind": "place",
+  "venue": "Bike park Boy Konen",
+  "town": "Luxembourg-Cessange",
+  "lat": 49.58036,
+  "lon": 6.09294,
+  "a": [
+   72,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Daily 10:00 to 21:00"
+   }
+  ],
+  "price": "Check website",
+  "d": "Mountain bike tracks from easy to hard, a pump track and a 200 m BMX track. From age 6, children up to 12 need an adult with them. Helmet required.",
+  "url": "https://www.vdl.lu/en/node/20936",
+  "lang": "",
+  "logo": "vdl.lu",
+  "sub": "bike",
+  "organiser": "City of Luxembourg",
+  "address": "3 rue des Sports",
+  "country": "LU",
+  "photos": [
+   "https://www.vdl.lu/sites/default/files/styles/max_width_1400/public/media/image/2018-09/SPO_bike_park_boy_konen_19.9.2018_1.JPG",
+   "https://www.vdl.lu/sites/default/files/styles/max_width_1400/public/media/image/2018-09/SPO_bike_park_boy_konen_19.9.2018_4.JPG",
+   "https://www.vdl.lu/sites/default/files/styles/max_width_1400/public/media/image/2018-09/SPO_bike_park_boy_konen_19.9.2018_3.JPG"
+  ],
+  "priceBand": "unknown"
+ },
+ {
+  "id": "vg-pump-belvaux",
+  "cat": "sport",
+  "t": "Pump track Belvaux",
+  "kind": "place",
+  "venue": "Pump Track Belvaux",
+  "town": "Belvaux",
+  "lat": 49.50881,
+  "lon": 5.92604,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Daily 7:00 to 22:00"
+   }
+  ],
+  "price": "Free",
+  "d": "Bike course with jumps, steps and some very steep banked turns. Bring a bike and helmet.",
+  "url": "https://www.visitluxembourg.com/place/pumptrack-sanem",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "bike",
+  "organiser": "Pump Track Belvaux",
+  "address": "2 rue de la Poste, L-4477",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/pY2vCW5PDFo/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9odHRwc2FwcHZpc2l0bHV4ZW1ib3VyZ2NvbWltYWdlczI5ODA2LXJlc2l6ZS0xNjgweDEwNTB4MTAwLmpwZw"
+  ],
+  "priceBand": "free"
+ },
+ {
+  "id": "vg-maerchewee",
+  "cat": "animals",
+  "t": "Mäerchewee fairy tale path",
+  "kind": "place",
+  "venue": "Vëlosschoul car park",
+  "town": "Differdange",
+  "lat": 49.517756,
+  "lon": 5.884769,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "d": "Walk of 1 km through the forest with six stations of wooden sculptures from fairy tales such as Hansel and Gretel and Rapunzel, with small challenges. Slippery when wet, wear sturdy shoes.",
+  "url": "https://www.visitluxembourg.com/tour/fairytale-path-maerchewee-differdange",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "walk",
+  "organiser": "City of Differdange",
+  "address": "rue Metzkimmert",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/YnIO2LMPzDg/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy82NTIxMzg4Ni8uanBn",
+   "https://www.visitluxembourg.com/images/7apfty6WkQE/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy82NTIxMzkwNy8uanBn",
+   "https://www.visitluxembourg.com/images/7heZa0C6cNg/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy82NTIxMzg4Ny8uanBn"
+  ],
+  "priceBand": "free"
+ },
+ {
+  "id": "vg-kaweechelcherspad",
+  "cat": "animals",
+  "t": "Kaweechelcherspad squirrel trail",
+  "kind": "place",
+  "venue": "Kaweechelcherspad",
+  "town": "Schifflange",
+  "lat": 49.500813,
+  "lon": 6.012529,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "d": "Nature trail of 1.4 km about the squirrel and where it lives.",
+  "url": "https://www.visitminett.lu/tour/nature-trail-kaweechelcherspad-schifflange",
+  "lang": "",
+  "logo": "visitminett.lu",
+  "sub": "walk",
+  "organiser": "Visit Minett",
+  "address": "rue du Parc, L-3814",
+  "country": "LU",
+  "photos": [
+   "https://www.visitminett.lu/images/VIOzrYUOYzs/rs:fill:2500:0/cb:/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy81ODMyODI3MS8uanBn"
+  ],
+  "priceBand": "free"
+ },
+ {
+  "id": "vg-mam-robi",
+  "cat": "animals",
+  "t": "Forest adventure trail Mam Robi duerch de Bësch",
+  "kind": "place",
+  "venue": "Hosingen Parc",
+  "town": "Hosingen",
+  "lat": 49.993209,
+  "lon": 6.100002,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "d": "Circular walk of about 3 km with nine stations by Robi the forest elf: climbing, balancing and spotting animals. Hunting season runs from mid-October to about February, check the hunt dates.",
+  "url": "https://www.visit-eislek.lu/tour/circular-walk-forest-adventure-mam-robi-duerch-de-besch-1",
+  "lang": "",
+  "logo": "visit-eislek.lu",
+  "sub": "walk",
+  "organiser": "Visit Éislek",
+  "address": "Am Parc",
+  "country": "LU",
+  "photos": [
+   "https://www.visit-eislek.lu/images/18OF5ThMtNU/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy85MjE2ODAxMS8uanBn",
+   "https://www.visit-eislek.lu/images/eTJEIYTtlFI/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy85MjE2ODIyNS8uanBn",
+   "https://www.visit-eislek.lu/images/EHwftt_rzVk/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy85MjE2ODIyNi8uanBn"
+  ],
+  "priceBand": "free"
+ },
+ {
+  "id": "vg-joffer-margot",
+  "cat": "animals",
+  "t": "Joffer Margot nature trail",
+  "kind": "place",
+  "venue": "Konsdrëfermillen car park",
+  "town": "Consdorf",
+  "lat": 49.778877,
+  "lon": 6.327862,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-26",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "d": "An owl leads you through the nature of the Mullerthal, with boards about animals and plants. Up to 6.9 km, shorter routes possible, flyer at the tourist office.",
+  "url": "https://www.mullerthal.lu/tour/nature-walk-joffer-margot-1",
+  "lang": "",
+  "logo": "mullerthal.lu",
+  "sub": "walk",
+  "organiser": "Mullerthal Region",
+  "address": "rue du Mullerthal, L-6211",
+  "country": "LU",
+  "photos": [
+   "https://www.mullerthal.lu/images/TpCqb_nivUg/rs:fill:2500:0/cb:/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy81ODMyOTA4NC8uanBn",
+   "https://www.mullerthal.lu/images/-488SwVeiUc/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbWcub2FzdGF0aWMuY29tL2ltZ3NyYy81ODMyOTA4NS8uanBn"
+  ],
+  "priceBand": "free"
+ },
+ {
+  "id": "yh-lultzhausen-boats",
+  "cat": "sport",
+  "t": "Kayak and paddleboard hire, Lultzhausen",
+  "kind": "place",
+  "venue": "Youth hostel Lultzhausen",
+  "town": "Lultzhausen",
+  "lat": 49.909218,
+  "lon": 5.889609,
+  "a": [
+   60,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-05-29",
+    "to": "2027-06-06",
+    "time": "10:00 to 17:00"
+   },
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-27",
+    "time": "10:00 to 17:00",
+    "dow": [
+     0,
+     6
+    ]
+   },
+   {
+    "from": "2027-07-01",
+    "to": "2027-09-12",
+    "time": "10:00 to 17:00"
+   }
+  ],
+  "price": "€22 kayak or SUP, €38 canoe for 3 hours",
+  "d": "Hire kayaks, canoes and stand-up paddleboards on the Upper Sûre lake. From age 5, under 18 only with an adult. Deposit of €100 per hire.",
+  "url": "https://youthhostels.lu/en/activities/water-sports/opening-hours-and-prices-watersports-lultzhausen",
+  "lang": "",
+  "logo": "youthhostels.lu",
+  "sub": "water sports",
+  "organiser": "Youth Hostels Luxembourg",
+  "address": "20 An der Driicht, L-9666",
+  "country": "LU",
+  "photos": [
+   "https://youthhostels.lu/wp-content/uploads/2025/08/20-Youth-hostel-Lultzhausen-water-sports-21-1024x683.jpg",
+   "https://youthhostels.lu/wp-content/uploads/2025/08/10-Youth-hostel-Lultzhausen-water-sports-15-1024x768.jpg"
+  ],
+  "priceBand": "€20 to €40"
+ },
+ {
+  "id": "coque-kids-gym",
+  "cat": "sport",
+  "t": "Kids Gym at d’Coque (3 to 7)",
+  "kind": "place",
+  "venue": "d’Coque",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6234081,
+  "lon": 6.1519474,
+  "a": [
+   36,
+   95
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-09",
+    "to": "2027-03-28",
+    "time": "Sat 10:30 (3 to 4) and 11:30 (5 to 7), Sun 9:15 and 10:15 (3 to 4), 11:15 (5 to 7)",
+    "dow": [
+     0,
+     6
+    ]
+   }
+  ],
+  "price": "€150 for 10 sessions",
+  "d": "Weekly movement class of 45 minutes in two age groups. Register for the whole course, exact course dates on the website.",
+  "url": "https://coque.lu/en/cours-fitness/kids-gym",
+  "lang": "",
+  "logo": "coque.lu",
+  "sub": "sports class",
+  "organiser": "d’Coque",
+  "address": "2 rue Léon Hengen, L-1745",
+  "country": "LU",
+  "photos": [
+   "https://medias.supermiro.com/images/good-spots/sq_ins_4033_1744380349@2x.jpg"
+  ],
+  "priceBand": "€40 and over"
+ },
+ {
+  "id": "ing-mini-minimarathon",
+  "cat": "sport",
+  "t": "Mini Minimarathon at the ING Night Marathon",
+  "kind": "event",
+  "venue": "Luxexpo The Box",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6361,
+  "lon": 6.1731,
+  "a": [
+   60,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-05-08",
+    "to": "2027-05-08",
+    "time": "19:40"
+   }
+  ],
+  "price": "€22",
+  "d": "A 1 km run for children born before 8 May 2022. Register by 24 March 2027, places are limited.",
+  "url": "https://www.ing-night-marathon.lu/en/disciplines/mini-minimarathon.html",
+  "lang": "",
+  "logo": "ing-night-marathon.lu",
+  "sub": "run",
+  "organiser": "ING Night Marathon",
+  "address": "10 circuit de la Foire Internationale, L-1347",
+  "country": "LU",
+  "photos": [],
+  "priceBand": "€20 to €40"
+ },
+ {
+  "id": "vg-pool-wiltz",
+  "cat": "swim",
+  "t": "Indoor pool Wiltz",
+  "kind": "place",
+  "venue": "Lycée du Nord",
+  "town": "Wiltz",
+  "lat": 49.963947,
+  "lon": 5.927301,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-04",
+    "to": "2027-03-20",
+    "time": "Mon, Wed and Fri 16:30 to 21:00, last entry 19:45, closed in school holidays",
+    "dow": [
+     1,
+     3,
+     5
+    ]
+   }
+  ],
+  "price": "€1 children, €2 students from 12 and adults",
+  "d": "Public indoor pool at the school. Swim caps are compulsory.",
+  "url": "https://www.wiltz.lu/de/lokales-leben/sport-freizeit/schwimmbader",
+  "lang": "",
+  "logo": "wiltz.lu",
+  "sub": "swimming pool",
+  "organiser": "Town of Wiltz",
+  "address": "rue Général Patton, L-9551",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/X_w4iKIUCWY/rs:fill:2500:0/cb:/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9JbmRvb3IlMjBwb29sJTIwV2lsdHouanBn"
+  ],
+  "priceBand": "under €10"
  }
 ]
