@@ -538,6 +538,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .sla::after{content:'';position:absolute;inset:-6px;border-radius:50%}  /* bigger touch area than the visible circle (about 46-48 px) */
 .sla:hover{opacity:1}.slp{left:6px}.sln{right:6px}
 .sld{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.slc0{position:absolute;right:0;bottom:0;z-index:1;max-width:80%;padding:1px 6px;border-radius:6px 0 0 0;background:rgba(0,0,0,.5);color:#fff;font:500 9.5px/1.5 system-ui,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sld i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.5)}
 .sld i.on{background:#fff;transform:scale(1.25)}
 @media(hover:hover){.sl .sla{opacity:0;transition:opacity .15s}.sl:hover .sla,.sla:focus-visible{opacity:.92}}
@@ -719,8 +720,8 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 window.LWK_V='__V__';
 // The saved language's listing translations load alongside the data, so cards appear translated at once.
 let lwkLg='en';try{lwkLg=JSON.parse(localStorage.getItem('lwk4')||'{}').lang||'en'}catch(e){}
-Promise.all(['listings','logos','photos'].concat(['fr','de','lb','zh','pt'].includes(lwkLg)?['i18n/'+lwkLg]:[]).map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
- .then(([d,l,p,tr])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};if(tr){window.LWK_I18N={};window.LWK_I18N[lwkLg]=tr};window.LWK_UPDATED='__UPD__';const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
+Promise.all(['listings','logos','photos','more-photos'].concat(['fr','de','lb','zh','pt'].includes(lwkLg)?['i18n/'+lwkLg]:[]).map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
+ .then(([d,l,p,mp,tr])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};window.LWK_MOREPH=mp||{};if(tr){window.LWK_I18N={};window.LWK_I18N[lwkLg]=tr};window.LWK_UPDATED='__UPD__';const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
 </script>
 <!-- Cookieless visitor counts (GoatCounter + Umami) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="4ceccd8c-327b-4453-84e9-713bbf9d0961"></script>
