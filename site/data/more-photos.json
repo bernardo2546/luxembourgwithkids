@@ -111,7 +111,7 @@
 "pl-mines": [
 "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/mnm-rumelange-a04-musee-national-des-mines.jpg",
 "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/mnm-rumelange-a07-musee-national-des-mines.jpg",
-"https://mnm.lu/wp-content/uploads/2018/03/mine-souteraine.jpg"
+"https://mnm.lu/wp-content/uploads/2018/03/collection.jpg"
 ],
 "pl-mnhm": [
 "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/partnerclient/poi/offpic04.jpg",
@@ -154,6 +154,9 @@
 "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Luxembourg%2C_Spillplaz_Bamb%C3%ABsch_%28107%29.jpg/960px-Luxembourg%2C_Spillplaz_Bamb%C3%ABsch_%28107%29.jpg",
 "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Luxembourg%2C_Spillplaz_Bamb%C3%ABsch_%28101%29.jpg/960px-Luxembourg%2C_Spillplaz_Bamb%C3%ABsch_%28101%29.jpg"
 ],
+"pl-jardinanglais": [
+"https://assets.app.luxembourg-city.com/data/thumbs/39b50770-efd1-11ed-a71f-f7ec09371acd.jpeg"
+],
 "pl-steinfortadv": [
 "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/steinfort-adventure-2017-visit-guttland_cigl.jpg"
 ],
@@ -181,6 +184,11 @@
 "https://kouki.lu/wp-content/uploads/2025/04/hello-kids-by-kouki-air-de-jeux-enfants-photo-espace-3-1.jpg",
 "https://kouki.lu/wp-content/uploads/2025/04/hello-kids-by-kouki-air-de-jeux-enfants-photo-espace-4-1.jpg"
 ],
+"pl-zalt": [
+"https://www.zaltimbanq.lu/web/image/1267-d43d5922/20220513_MG_7111.webp",
+"https://www.zaltimbanq.lu/web/image/8517-3406df71/250524%20Photo%20team-2.jpg",
+"https://www.zaltimbanq.lu/web/image/14182-90ff4f81/%C3%89v%C3%A9nement%20%27Workshop%20%C2%AB%20Les%20mercredis%20en%20%C3%A9quilibre.s%20%C2%BB%208%20ans%20%2B%27%20cover%20image.webp?&height=512&width=512"
+],
 "pl-citybiblio": [
 "https://www.vdl.lu/sites/default/files/styles/gallery/public/media/image/2024-06/%C2%A9%20Ville%20de%20Luxembourg%20-%20Tom%20Jungbluth-1040039.jpg?itok=QOVOWC63",
 "https://www.vdl.lu/sites/default/files/styles/gallery/public/media/image/2024-06/%C2%A9%20Ville%20de%20Luxembourg%20-%20Tom%20Jungbluth-1020356.jpg?itok=AdquUE5U",
@@ -194,6 +202,13 @@
 "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Luxembourg%2C_Biblioth%C3%A9que_nationale_Kirchberg_%28104%29.jpg/960px-Luxembourg%2C_Biblioth%C3%A9que_nationale_Kirchberg_%28104%29.jpg",
 "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Luxembourg%2C_Biblioth%C3%A9que_nationale_Kirchberg_%28103%29.jpg/960px-Luxembourg%2C_Biblioth%C3%A9que_nationale_Kirchberg_%28103%29.jpg",
 "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Luxembourg%2C_Biblioth%C3%A9que_nationale_Kirchberg_%28105%29.jpg/960px-Luxembourg%2C_Biblioth%C3%A9que_nationale_Kirchberg_%28105%29.jpg"
+],
+"pl-lib-dud": [
+"https://www.bibliodudelange.lu/resources/images/_base_7/1468795094847/32.jpg",
+"https://www.bibliodudelange.lu/resources/images/_base_7/1468795094847/30.jpg",
+"https://www.bibliodudelange.lu/resources/images/_base_7/1468795094847/29.jpg",
+"https://www.bibliodudelange.lu/resources/images/_base_7/1468795094847/28.jpg",
+"https://www.bibliodudelange.lu/resources/images/_base_7/1468795094847/20.jpg"
 ],
 "pl-lib-diff": [
 "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Aalt_Stadhaus_D%C3%A9ifferdeng-002.jpg/960px-Aalt_Stadhaus_D%C3%A9ifferdeng-002.jpg",
@@ -354,6 +369,13 @@
 "shop-belval": [
 "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Esch-sur-Alzette%2C_Belval_Plaza_1%2C_Editpress.jpg/960px-Esch-sur-Alzette%2C_Belval_Plaza_1%2C_Editpress.jpg",
 "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Belval_Plaza_in_Luxembourg.jpg/960px-Belval_Plaza_in_Luxembourg.jpg"
+],
+"shop-eschopping": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/An_der_Uelzechtstrooss_zu_Esch-001.jpg/960px-An_der_Uelzechtstrooss_zu_Esch-001.jpg",
+"https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/An_der_Uelzechtstrooss_zu_Esch.jpg/960px-An_der_Uelzechtstrooss_zu_Esch.jpg",
+"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/An_der_Uelzechtstrooss_zu_Esch-002.jpg/960px-An_der_Uelzechtstrooss_zu_Esch-002.jpg",
+"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Esch-sur-Alzette_Rue_de_l%27Alzette_2022-05.jpg/960px-Esch-sur-Alzette_Rue_de_l%27Alzette_2022-05.jpg",
+"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Esch._Uelzechtstrooss.jpg/960px-Esch._Uelzechtstrooss.jpg"
 ],
 "shop-gridx": [
 "https://storageaccountdigit93d1.blob.core.windows.net/grid-x/7ad8474f-5e91-42f8-820f-3475a2728581.png",
@@ -576,8 +598,7 @@
 ],
 "vg-pfaffenthal-lift": [
 "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages26138-resize-1680x1050x100.png",
-"https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages26139-resize-1680x1050x100.png",
-"https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/panorama-aufzug-pfaffenthal-neumannconsult_13.jpg"
+"https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/httpsappvisitluxembourgcomimages26139-resize-1680x1050x100.png"
 ],
 "vg-city-train": [
 "https://assets.app.luxembourg-city.com/data/thumbs/07c768c0-2e99-11f1-9e80-31e1e3344b38.jpg",
@@ -1169,6 +1190,56 @@
 "Christophe.Finot",
 "CC BY-SA 2.5",
 "https://commons.wikimedia.org/wiki/File:Vianden_Castle_-_Chapel.jpg"
+],
+"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/An_der_Uelzechtstrooss_zu_Esch-001.jpg/960px-An_der_Uelzechtstrooss_zu_Esch-001.jpg": [
+"Jwh",
+"CC BY-SA 3.0 LU",
+"https://commons.wikimedia.org/wiki/File:An_der_Uelzechtstrooss_zu_Esch-001.jpg"
+],
+"https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/An_der_Uelzechtstrooss_zu_Esch.jpg/960px-An_der_Uelzechtstrooss_zu_Esch.jpg": [
+"Jwh",
+"CC BY-SA 3.0 LU",
+"https://commons.wikimedia.org/wiki/File:An_der_Uelzechtstrooss_zu_Esch.jpg"
+],
+"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/An_der_Uelzechtstrooss_zu_Esch-002.jpg/960px-An_der_Uelzechtstrooss_zu_Esch-002.jpg": [
+"Jwh",
+"CC BY-SA 3.0 LU",
+"https://commons.wikimedia.org/wiki/File:An_der_Uelzechtstrooss_zu_Esch-002.jpg"
+],
+"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Esch-sur-Alzette_Rue_de_l%27Alzette_2022-05.jpg/960px-Esch-sur-Alzette_Rue_de_l%27Alzette_2022-05.jpg": [
+"Zinneke",
+"CC BY-SA 3.0",
+"https://commons.wikimedia.org/wiki/File:Esch-sur-Alzette_Rue_de_l%27Alzette_2022-05.jpg"
+],
+"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Esch._Uelzechtstrooss.jpg/960px-Esch._Uelzechtstrooss.jpg": [
+"Jwh",
+"CC BY-SA 3.0 LU",
+"https://commons.wikimedia.org/wiki/File:Esch._Uelzechtstrooss.jpg"
+],
+"https://www.bibliodudelange.lu/resources/images/_base_7/1468795094847/32.jpg": [
+"Marc Lazzarini",
+"",
+"https://www.bibliodudelange.lu/"
+],
+"https://www.bibliodudelange.lu/resources/images/_base_7/1468795094847/30.jpg": [
+"Marc Lazzarini",
+"",
+"https://www.bibliodudelange.lu/"
+],
+"https://www.bibliodudelange.lu/resources/images/_base_7/1468795094847/29.jpg": [
+"Marc Lazzarini",
+"",
+"https://www.bibliodudelange.lu/"
+],
+"https://www.bibliodudelange.lu/resources/images/_base_7/1468795094847/28.jpg": [
+"Marc Lazzarini",
+"",
+"https://www.bibliodudelange.lu/"
+],
+"https://www.bibliodudelange.lu/resources/images/_base_7/1468795094847/20.jpg": [
+"Marc Lazzarini",
+"",
+"https://www.bibliodudelange.lu/"
 ]
 }
 }

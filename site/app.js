@@ -533,7 +533,7 @@ function slider(ps,cls,alt){  // alt: what the photos show (the activity or plac
  (many?'<button type="button" class="sla slp" aria-label="'+esc(t('phP'))+'">‹</button><button type="button" class="sla sln" aria-label="'+esc(t('phN'))+'">›</button><div class="sld" aria-hidden="true">'+ps.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+slCr(ps[0])+'</div>';
 }
 // Photographer credit for the photo on show, linking to its page (author, licence).
-function slCr(u){const c=PHCR[u];return c?'<a class="slc0" target="_blank" rel="noopener" href="'+esc(c[2])+'">© '+esc(c[0])+' · '+esc(c[1])+'</a>':''}
+function slCr(u){const c=PHCR[u];return c?'<a class="slc0" target="_blank" rel="noopener" href="'+esc(c[2])+'">© '+esc(c[0])+(c[1]?' · '+esc(c[1]):'')+'</a>':''}
 const slDots=s=>{const tr=s.querySelector('.slt'),d=s.querySelector('.sld');if(!tr)return;const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(d)[...d.children].forEach((e,j)=>e.classList.toggle('on',j===i));
  const im=tr.children[i],h=im?slCr(im.getAttribute('src')):'',o=s.querySelector('.slc0');if(s._cr===h)return;s._cr=h;if(o)o.remove();if(h)s.insertAdjacentHTML('beforeend',h)};
 window.slErr=img=>{const s=img.closest('.sl');if(!s){img.remove();return}const tr=img.parentNode,i=[...tr.children].indexOf(img);img.remove();const d=s.querySelector('.sld');if(d&&d.children[i])d.children[i].remove();
