@@ -10397,15 +10397,15 @@
  {
   "id": "pl-iletait",
   "cat": "library",
-  "t": "Il était une fois (French children’s library)",
+  "t": "Il était une fois (multilingual children’s library)",
   "kind": "place",
   "venue": "Il était une fois",
   "town": "Luxembourg City",
-  "lat": 49.59182,
-  "lon": 6.1251,
+  "lat": 49.591934,
+  "lon": 6.125159,
   "a": [
    0,
-   144
+   132
   ],
   "io": "in",
   "s": [
@@ -10425,13 +10425,13 @@
   ],
   "price": "€40 membership",
   "priceBand": "€40 and over",
-  "d": "French-language children’s library with story times.",
-  "url": "http://www.iletaitunefois.lu/",
-  "lang": "FR",
+  "d": "Children’s library with books in 42 languages for ages 0 to 10, and free workshops in many languages.",
+  "url": "https://www.iletaitunefois.lu/",
+  "lang": "LU FR DE EN PT IT ES HR EL RO SK",
   "logo": "iletaitunefois.lu",
   "sub": "library",
   "organiser": "Il était une fois asbl",
-  "address": "Luxembourg",
+  "address": "6 rue Tony Bourg, L-1278",
   "country": "LU",
   "photos": []
  },
@@ -27315,5 +27315,1236 @@
    "https://www.visitluxembourg.com/images/X_w4iKIUCWY/rs:fill:2500:0/cb:/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9JbmRvb3IlMjBwb29sJTIwV2lsdHouanBn"
   ],
   "priceBand": "under €10"
+ },
+ {
+  "id": "as-iletait-fr",
+  "cat": "library",
+  "t": "Interactive reading workshop in French: Mamie Gruffalo",
+  "kind": "event",
+  "venue": "Il était une fois",
+  "town": "Luxembourg City",
+  "lat": 49.591934,
+  "lon": 6.125159,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-09",
+    "to": "2027-01-09",
+    "time": "15:00 to 16:00"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "A story read together in French at the children’s library, from age 3. An adult stays with the child. Book ahead.",
+  "url": "https://www.iletaitunefois.lu/db/3/1438349224570/1",
+  "lang": "FR",
+  "logo": "iletaitunefois.lu",
+  "sub": "workshop",
+  "organiser": "Il était une fois asbl",
+  "address": "6 rue Tony Bourg, L-1278",
+  "country": "LU",
+  "photos": [
+   "https://www.iletaitunefois.lu/resources/images/_base_3/1438349224570.jpg"
+  ]
+ },
+ {
+  "id": "as-iletait-ru",
+  "cat": "library",
+  "t": "Russian-language workshop for children",
+  "kind": "event",
+  "venue": "Il était une fois",
+  "town": "Luxembourg City",
+  "lat": 49.591934,
+  "lon": 6.125159,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-09",
+    "to": "2027-01-09",
+    "time": "16:30 to 17:30"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "A one-hour workshop in Russian at the children’s library, from age 3. Booking recommended.",
+  "url": "https://www.iletaitunefois.lu/db/3/1450960223367/1",
+  "lang": "RU",
+  "logo": "iletaitunefois.lu",
+  "sub": "workshop",
+  "organiser": "Il était une fois asbl",
+  "address": "6 rue Tony Bourg, L-1278",
+  "country": "LU",
+  "photos": [
+   "https://www.iletaitunefois.lu/resources/images/_base_3/1450960223367.png"
+  ]
+ },
+ {
+  "id": "as-iletait-it",
+  "cat": "library",
+  "t": "Italian-language workshop for children",
+  "kind": "event",
+  "venue": "Il était une fois",
+  "town": "Luxembourg City",
+  "lat": 49.591934,
+  "lon": 6.125159,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-16",
+    "to": "2027-01-16",
+    "time": "16:30 to 17:30"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "A one-hour workshop in Italian with Giusy at the children’s library, from age 3.",
+  "url": "https://www.iletaitunefois.lu/db/3/1474661091742/1",
+  "lang": "IT",
+  "logo": "iletaitunefois.lu",
+  "sub": "workshop",
+  "organiser": "Il était une fois asbl",
+  "address": "6 rue Tony Bourg, L-1278",
+  "country": "LU",
+  "photos": [
+   "https://www.iletaitunefois.lu/resources/images/_base_3/1474661091742.png"
+  ]
+ },
+ {
+  "id": "as-esplai",
+  "cat": "play",
+  "t": "Esplai: Catalan children’s club",
+  "kind": "event",
+  "venue": "Lycée Athénée de Luxembourg",
+  "town": "Luxembourg City",
+  "lat": 49.60445,
+  "lon": 6.111265,
+  "a": [
+   36,
+   96
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-09",
+    "to": "2027-01-09",
+    "time": "14:30 to 16:00"
+   },
+   {
+    "from": "2027-02-20",
+    "to": "2027-02-20",
+    "time": "14:30 to 16:00"
+   },
+   {
+    "from": "2027-03-20",
+    "to": "2027-03-20",
+    "time": "14:30 to 16:00"
+   },
+   {
+    "from": "2027-04-24",
+    "to": "2027-04-24",
+    "time": "14:30 to 16:00"
+   },
+   {
+    "from": "2027-05-22",
+    "to": "2027-05-22",
+    "time": "14:30 to 16:00"
+   },
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-12",
+    "time": "14:30 to 16:00"
+   }
+  ],
+  "price": "€60 a year, €40 for members",
+  "priceBand": "€40 and over",
+  "d": "Games and activities in Catalan for ages 3 to 8, about one Saturday a month.",
+  "url": "https://www.ccluxemburg.cat/2026/09/29/esplai-i-jocs-de-taula/",
+  "lang": "CA",
+  "logo": "ccluxemburg.cat",
+  "sub": "play",
+  "organiser": "Centre Català de Luxemburg",
+  "address": "24 boulevard Pierre Dupong, L-1430",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-esplai-games",
+  "cat": "play",
+  "t": "Board games afternoon in Catalan",
+  "kind": "event",
+  "venue": "Centre Català de Luxemburg",
+  "town": "Luxembourg City",
+  "lat": 49.602169,
+  "lon": 6.123733,
+  "a": [
+   108,
+   192
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-09",
+    "to": "2027-01-09",
+    "time": "16:30 to 18:30"
+   },
+   {
+    "from": "2027-02-20",
+    "to": "2027-02-20",
+    "time": "16:30 to 18:30"
+   },
+   {
+    "from": "2027-03-20",
+    "to": "2027-03-20",
+    "time": "16:30 to 18:30"
+   },
+   {
+    "from": "2027-04-24",
+    "to": "2027-04-24",
+    "time": "16:30 to 18:30"
+   },
+   {
+    "from": "2027-05-22",
+    "to": "2027-05-22",
+    "time": "16:30 to 18:30"
+   },
+   {
+    "from": "2027-06-12",
+    "to": "2027-06-12",
+    "time": "16:30 to 18:30"
+   }
+  ],
+  "price": "€40 a year, €20 for members",
+  "priceBand": "€40 and over",
+  "d": "Board games in Catalan for over 9s, on the same Saturdays as the children’s club.",
+  "url": "https://www.ccluxemburg.cat/2026/09/29/esplai-i-jocs-de-taula/",
+  "lang": "CA",
+  "logo": "ccluxemburg.cat",
+  "sub": "play",
+  "organiser": "Centre Català de Luxemburg",
+  "address": "88 rue de la Semois, L-2533",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-zalt-juggling",
+  "cat": "music",
+  "t": "Juggling Mondays (5 sessions)",
+  "kind": "event",
+  "venue": "Zaltimbanq’ Zirkus",
+  "town": "Luxembourg City",
+  "lat": 49.618889,
+  "lon": 6.122749,
+  "a": [
+   96,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-04",
+    "to": "2027-02-01",
+    "dow": [
+     1
+    ],
+    "time": "17:00 to 18:30"
+   }
+  ],
+  "price": "€120 for 5 sessions",
+  "priceBand": "€40 and over",
+  "d": "Five Monday juggling workshops at the circus school, from age 8.",
+  "url": "https://www.zaltimbanq.lu/en/event/workshop-les-lundis-de-la-jonglerie-8-yo-190/register",
+  "lang": "LU DE FR EN",
+  "logo": "zaltimbanq.lu",
+  "sub": "workshop",
+  "organiser": "Zaltimbanq’ Zirkus",
+  "address": "26 avenue Pasteur, L-2310",
+  "country": "LU",
+  "photos": [
+   "https://www.zaltimbanq.lu/web/image/13500-ae893834/%C3%89v%C3%A9nement%20%27Workshop%20%C2%AB%20Balles%20%C3%A0%20facettes%20%C2%BB%2012%20ans%20%26%20%2B%27%20cover%20image.webp"
+  ]
+ },
+ {
+  "id": "as-zalt-balance",
+  "cat": "music",
+  "t": "Wednesdays in balance: circus workshop (5 sessions)",
+  "kind": "event",
+  "venue": "Zaltimbanq’ Zirkus",
+  "town": "Luxembourg City",
+  "lat": 49.618889,
+  "lon": 6.122749,
+  "a": [
+   96,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-06",
+    "to": "2027-02-03",
+    "dow": [
+     3
+    ],
+    "time": "17:15 to 18:45"
+   }
+  ],
+  "price": "€120 for 5 sessions",
+  "priceBand": "€40 and over",
+  "d": "Five Wednesday workshops on balancing skills at the circus school, from age 8.",
+  "url": "https://www.zaltimbanq.lu/en/event/workshop-wednesdays-in-balance-8-yo-191/register",
+  "lang": "LU DE FR EN",
+  "logo": "zaltimbanq.lu",
+  "sub": "workshop",
+  "organiser": "Zaltimbanq’ Zirkus",
+  "address": "26 avenue Pasteur, L-2310",
+  "country": "LU",
+  "photos": [
+   "https://www.zaltimbanq.lu/web/image/14182-90ff4f81/%C3%89v%C3%A9nement%20%27Workshop%20%C2%AB%20Les%20mercredis%20en%20%C3%A9quilibre.s%20%C2%BB%208%20ans%20%2B%27%20cover%20image.webp"
+  ]
+ },
+ {
+  "id": "as-zalt-monsters",
+  "cat": "music",
+  "t": "Holiday camp: Monstrueusement Cirque",
+  "kind": "event",
+  "venue": "Zaltimbanq’ Zirkus",
+  "town": "Luxembourg City",
+  "lat": 49.618889,
+  "lon": 6.122749,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-30",
+    "to": "2027-04-02",
+    "time": "09:00 to 16:00"
+   }
+  ],
+  "price": "€336 for 4 days",
+  "priceBand": "€40 and over",
+  "d": "Four-day circus camp in the Easter holidays for ages 6 to 12.",
+  "url": "https://www.zaltimbanq.lu/en/event/holiday-camp-monstrueusement-cirque-6-12-yo-185/register",
+  "lang": "FR DE EN PT ES",
+  "logo": "zaltimbanq.lu",
+  "sub": "holiday camp",
+  "organiser": "Zaltimbanq’ Zirkus",
+  "address": "26 avenue Pasteur, L-2310",
+  "country": "LU",
+  "photos": [
+   "https://www.zaltimbanq.lu/web/image/13669-a7ece716/%C3%89v%C3%A9nement%20%27Stage%20%C2%AB%20Monstrueusement%20Cirque%20%C2%BB%206-12%20ans%27%20cover%20image.webp"
+  ]
+ },
+ {
+  "id": "as-zalt-nemo",
+  "cat": "music",
+  "t": "Holiday camp: 20,000 leagues under the sea",
+  "kind": "event",
+  "venue": "Zaltimbanq’ Zirkus",
+  "town": "Luxembourg City",
+  "lat": 49.618889,
+  "lon": 6.122749,
+  "a": [
+   72,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-05",
+    "to": "2027-04-09",
+    "time": "09:00 to 16:00"
+   }
+  ],
+  "price": "€420 for 5 days",
+  "priceBand": "€40 and over",
+  "d": "Five-day circus camp in the Easter holidays for ages 6 to 12.",
+  "url": "https://www.zaltimbanq.lu/en/event/holiday-camp-20-000-lieues-sous-les-mers-6-12-yo-186/register",
+  "lang": "FR EN ES",
+  "logo": "zaltimbanq.lu",
+  "sub": "holiday camp",
+  "organiser": "Zaltimbanq’ Zirkus",
+  "address": "26 avenue Pasteur, L-2310",
+  "country": "LU",
+  "photos": [
+   "https://www.zaltimbanq.lu/web/image/13671-3359a744/%C3%89v%C3%A9nement%20%27Stage%20%C2%AB%2020.000%20lieues%20sous%20les%20mers%20%C2%BB%206-12%20ans%27%20cover%20image.webp"
+  ]
+ },
+ {
+  "id": "as-ludotheque",
+  "cat": "play",
+  "t": "Pop-up toy and games library",
+  "kind": "event",
+  "venue": "Aalt Stadhaus",
+  "town": "Differdange",
+  "lat": 49.520927,
+  "lon": 5.887678,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "time": "10:00 to 12:00 and 13:30 to 15:30"
+   },
+   {
+    "from": "2027-02-14",
+    "to": "2027-02-14",
+    "time": "10:00 to 12:00 and 14:00 to 16:00"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Two-hour sessions to try out toys and board games, for all ages. Register ahead.",
+  "url": "https://www.stadhaus.lu/agenda/detail/ludotheque-ephemere-2027",
+  "lang": "",
+  "logo": "stadhaus.lu",
+  "sub": "play",
+  "organiser": "Ludoland",
+  "address": "38 avenue Charlotte, L-4530",
+  "country": "LU",
+  "photos": [
+   "https://www.stadhaus.lu/fileadmin/user_upload/Ludotheque_ephemere__c__Ludoland.jpg"
+  ]
+ },
+ {
+  "id": "as-festmigrations",
+  "cat": "fair",
+  "t": "Festival of Migrations, Cultures and Citizenship",
+  "kind": "event",
+  "venue": "Luxexpo The Box",
+  "town": "Luxembourg City",
+  "lat": 49.6361,
+  "lon": 6.1731,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-20",
+    "to": "2027-03-21",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Weekend festival where associations from many countries share their food, music and crafts.",
+  "url": "https://festivaldesmigrations.lu/",
+  "lang": "",
+  "logo": "festivaldesmigrations.lu",
+  "sub": "festival",
+  "organiser": "CLAE",
+  "address": "10 circuit de la Foire Internationale, L-1347",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-festnatur",
+  "cat": "fair",
+  "t": "Fest vun der Natur (nature festival)",
+  "kind": "event",
+  "venue": "Haus vun der Natur",
+  "town": "Kockelscheuer",
+  "lat": 49.562492,
+  "lon": 6.107937,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-06-13",
+    "to": "2027-06-13",
+    "time": "10:00 to 18:00"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Nature festival with a children’s area.",
+  "url": "https://www.naturemweltasbl.lu/de/event/fest-vun-der-natur-2027/",
+  "lang": "",
+  "logo": "naturemweltasbl.lu",
+  "sub": "festival",
+  "organiser": "natur&ëmwelt",
+  "address": "5 route de Luxembourg, L-1899",
+  "country": "LU",
+  "photos": [
+   "https://www.naturemweltasbl.lu/wp-content/uploads/2024/12/Fest-2024_1-1.jpg"
+  ]
+ },
+ {
+  "id": "as-lafnatur",
+  "cat": "sport",
+  "t": "E Laf fir d’Natur: children’s run and nature workshops",
+  "kind": "event",
+  "venue": "Haus vun der Natur",
+  "town": "Kockelscheuer",
+  "lat": 49.562492,
+  "lon": 6.107937,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-05-02",
+    "to": "2027-05-02",
+    "time": "Children’s run 10:00, nature workshops 10:00 to 12:00; confirm times on the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Charity run for nature with a children’s run and nature workshops for children.",
+  "url": "https://www.naturemweltasbl.lu/de/event/12169/",
+  "lang": "",
+  "logo": "naturemweltasbl.lu",
+  "sub": "run",
+  "organiser": "natur&ëmwelt",
+  "address": "5 route de Luxembourg, L-1899",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-moukentaxi",
+  "cat": "animals",
+  "t": "Moukentaxi: toad migration evening",
+  "kind": "event",
+  "venue": "Centre SNJ Marienthal",
+  "town": "Marienthal",
+  "lat": 49.710794,
+  "lon": 6.063385,
+  "a": [
+   0,
+   144
+  ],
+  "io": "both",
+  "s": [
+   {
+    "from": "2027-02-19",
+    "to": "2027-02-19",
+    "time": "17:00 to 18:30"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Short talks on frogs, newts and toads, then a walk outside to help them cross the road safely. Young and old are welcome, with a snack at the end. Register ahead.",
+  "url": "https://www.naturemweltasbl.lu/de/event/moukentaxi-2/",
+  "lang": "LU",
+  "logo": "naturemweltasbl.lu",
+  "sub": "nature",
+  "organiser": "natur&ëmwelt",
+  "address": "Rue de Keispelt, L-7411",
+  "country": "LU",
+  "photos": [
+   "https://www.naturemweltasbl.lu/wp-content/uploads/2024/08/Photo-Cover-du-Projet-3.png"
+  ]
+ },
+ {
+  "id": "as-cessange",
+  "cat": "party",
+  "t": "Children’s carnival ball Cessange",
+  "kind": "event",
+  "venue": "Centre culturel de Cessange",
+  "town": "Luxembourg City",
+  "lat": 49.589817,
+  "lon": 6.107273,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-31",
+    "to": "2027-01-31",
+    "time": "15:00 to 18:00"
+   }
+  ],
+  "price": "€3 children, €5 adults",
+  "priceBand": "under €10",
+  "d": "Children’s carnival ball by the local table tennis club.",
+  "url": "https://www.info-lux.com/luxembourg-cessange-carnaval-pour-enfants-%F0%9F%8E%AD%F0%9F%8E%89-kannerfuesbal-dt-zeisseng-%F0%9F%8E%89%F0%9F%8E%AD/luxembourg-cessange-lu/",
+  "lang": "",
+  "logo": "info-lux.com",
+  "sub": "carnival",
+  "organiser": "DT Zéisseng",
+  "address": "1 rue St Joseph, L-1838",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-nitia",
+  "cat": "party",
+  "t": "Nitia Carnaval Kids",
+  "kind": "event",
+  "venue": "Château de Bettembourg",
+  "town": "Bettembourg",
+  "lat": 49.517525,
+  "lon": 6.097012,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-31",
+    "to": "2027-01-31",
+    "time": "14:00 to 18:00"
+   }
+  ],
+  "price": "€5 children, adults free",
+  "priceBand": "under €10",
+  "d": "Children’s carnival party with games and a costume contest.",
+  "url": "https://bettembourg.lu/events/nitia-carnaval-kids/",
+  "lang": "",
+  "logo": "bettembourg.lu",
+  "sub": "carnival",
+  "organiser": "BBC Nitia",
+  "address": "13 rue du Château, L-3217",
+  "country": "LU",
+  "photos": [
+   "https://bettembourg.lu/wp-content/uploads/2026/11/agenda_carnaval.jpeg"
+  ]
+ },
+ {
+  "id": "as-boxhorn",
+  "cat": "party",
+  "t": "Children’s carnival ball Boxhorn",
+  "kind": "event",
+  "venue": "Salle des fêtes Boxhorn",
+  "town": "Boxhorn",
+  "lat": 50.08275,
+  "lon": 5.99232,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-06",
+    "to": "2027-02-06",
+    "time": "14:00 to 18:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Village carnival ball for children, in aid of the Télévie charity.",
+  "url": "https://wincrange.lu/events/kannerfasbal-zu-boxer/",
+  "lang": "",
+  "logo": "wincrange.lu",
+  "sub": "carnival",
+  "organiser": "Boxer Frauen",
+  "address": "11 Om Béicherich, L-9742",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-clemency",
+  "cat": "party",
+  "t": "Children’s carnival ball Clemency",
+  "kind": "event",
+  "venue": "Salle des fêtes",
+  "town": "Clemency",
+  "lat": 49.5973,
+  "lon": 5.8756,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-27",
+    "to": "2027-02-27",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Carnival ball for children by the local parents’ association.",
+  "url": "https://www.kaerjeng.lu/evenement/kanner-fuesbal-elterevereenegung-keinzig/",
+  "lang": "",
+  "logo": "kaerjeng.lu",
+  "sub": "carnival",
+  "organiser": "Elterevereenegung Kéinzig",
+  "address": "Clemency",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-colmarberg",
+  "cat": "party",
+  "t": "Children’s carnival ball Colmar-Berg",
+  "kind": "event",
+  "venue": "5 rue de la Poste",
+  "town": "Colmar-Berg",
+  "lat": 49.811607,
+  "lon": 6.096227,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-06",
+    "to": "2027-03-06",
+    "time": "14:00 to 18:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Children’s carnival ball by the local scouts.",
+  "url": "https://www.colmar-berg.lu/events/kannerfuesbal-4/",
+  "lang": "",
+  "logo": "colmar-berg.lu",
+  "sub": "carnival",
+  "organiser": "Scouts Hirsch",
+  "address": "5 rue de la Poste, L-7730",
+  "country": "LU",
+  "photos": [
+   "https://www.colmar-berg.lu/wp-content/uploads/2026/12/Kannerfuesbal-Scouten-2027.jpg"
+  ]
+ },
+ {
+  "id": "as-wasserbillig",
+  "cat": "party",
+  "t": "Night carnival parade Wasserbillig",
+  "kind": "event",
+  "venue": "Wasserbillig centre",
+  "town": "Wasserbillig",
+  "lat": 49.71409,
+  "lon": 6.50223,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-06",
+    "to": "2027-03-06",
+    "time": "18:11"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Evening carnival parade along a 1.8 km route, with 1.5 tonnes of sweets thrown to the crowd.",
+  "url": "https://www.bratzelgecken.lu/infos",
+  "lang": "",
+  "logo": "bratzelgecken.lu",
+  "sub": "carnival",
+  "organiser": "Bëllia Bratzelgecken",
+  "address": "Wasserbillig",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-remich-kids",
+  "cat": "party",
+  "t": "Children’s carnival ball Remich",
+  "kind": "event",
+  "venue": "Venue not confirmed, check the website",
+  "town": "Remich",
+  "lat": 49.5446,
+  "lon": 6.3683,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-06",
+    "to": "2027-03-06",
+    "time": "From 14:30"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Remich’s first children’s carnival ball, with a DJ and mascots, the day before the parade.",
+  "url": "https://cavalcade-remich.lu/de/wissenswertes/",
+  "lang": "",
+  "logo": "cavalcade-remich.lu",
+  "sub": "carnival",
+  "organiser": "Cavalcade Remich",
+  "address": "Remich",
+  "country": "LU",
+  "photos": [
+   "https://cavalcade-remich.lu/wp-content/uploads/2026/01/Cavalcade-Remich-20240310-Kannerfuesbal-070-1024x683.webp"
+  ]
+ },
+ {
+  "id": "as-remich-cavalcade",
+  "cat": "party",
+  "t": "Carnival parade Remich",
+  "kind": "event",
+  "venue": "Quai de la Moselle",
+  "town": "Remich",
+  "lat": 49.54332,
+  "lon": 6.3674,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-07",
+    "to": "2027-03-07",
+    "time": "14:30"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Carnival parade along the Moselle.",
+  "url": "https://cavalcade-remich.lu/de/wissenswertes/",
+  "lang": "",
+  "logo": "cavalcade-remich.lu",
+  "sub": "carnival",
+  "organiser": "Cavalcade Remich",
+  "address": "Quai de la Moselle",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-schifflange",
+  "cat": "party",
+  "t": "Carnival parade Schifflange",
+  "kind": "event",
+  "venue": "Avenue de la Libération",
+  "town": "Schifflange",
+  "lat": 49.50521,
+  "lon": 6.00719,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-14",
+    "to": "2027-02-14",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Carnival parade through Schifflange.",
+  "url": "https://www.visitluxembourg.com/fr/evenement/calvacade-schifflange",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "carnival",
+  "organiser": "Schifflange",
+  "address": "Avenue de la Libération",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-bettembourg-buerg",
+  "cat": "party",
+  "t": "Buergbrennen bonfire, Bettembourg",
+  "kind": "event",
+  "venue": "Home St. Luc",
+  "town": "Bettembourg",
+  "lat": 49.517307,
+  "lon": 6.114455,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "time": "18:45"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "The traditional end-of-winter bonfire with the local guides and scouts.",
+  "url": "https://bettembourg.lu/events/buergfeier/",
+  "lang": "",
+  "logo": "bettembourg.lu",
+  "sub": "tradition",
+  "organiser": "Guides and Scouts Bettembourg",
+  "address": "58 rue J.F. Kennedy, L-3249",
+  "country": "LU",
+  "photos": [
+   "https://bettembourg.lu/wp-content/uploads/2024/12/Agenda-37-BuergfeierFakelzuch.png"
+  ]
+ },
+ {
+  "id": "as-mondercange-buerg",
+  "cat": "party",
+  "t": "Buergbrennen bonfire, Mondercange",
+  "kind": "event",
+  "venue": "Chalet des Scouts",
+  "town": "Mondercange",
+  "lat": 49.534107,
+  "lon": 6.003707,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "time": "19:00 to 22:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "The traditional end-of-winter bonfire at the scouts’ chalet.",
+  "url": "https://www.mondercange.lu/agenda/buergbrennen-2027",
+  "lang": "",
+  "logo": "mondercange.lu",
+  "sub": "tradition",
+  "organiser": "Mondercange",
+  "address": "115 rue de Pontpierre, L-3940",
+  "country": "LU",
+  "photos": [
+   "https://www.mondercange.lu/sites/default/files/styles/lg_2x/public/paragraphs/image/Buergbrennen.png?itok=FhZ8NWWb"
+  ]
+ },
+ {
+  "id": "as-mondorf-buerg",
+  "cat": "party",
+  "t": "Buergbrennen bonfire, Mondorf-les-Bains",
+  "kind": "event",
+  "venue": "Scout Center Badboeschelchen",
+  "town": "Mondorf-les-Bains",
+  "lat": 49.49789,
+  "lon": 6.291544,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "time": "15:00 to 23:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "The traditional end-of-winter bonfire at the scout centre.",
+  "url": "https://www.mondorf-les-bains.lu/visitmondorf/evenement/buergbrennen-2/",
+  "lang": "",
+  "logo": "mondorf-les-bains.lu",
+  "sub": "tradition",
+  "organiser": "Munnerefer Mais",
+  "address": "1 route de Burmerange",
+  "country": "LU",
+  "photos": [
+   "https://www.mondorf-les-bains.lu/visitmondorf/wp-content/uploads/sites/2/2026/11/Buergbrennen_Mondorf_2024-11-2048x1536.jpeg"
+  ]
+ },
+ {
+  "id": "as-ellange-buerg",
+  "cat": "party",
+  "t": "Buergbrennen bonfire, Ellange",
+  "kind": "event",
+  "venue": "Centre Culturel Martialis",
+  "town": "Ellange",
+  "lat": 49.520489,
+  "lon": 6.297638,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-12",
+    "to": "2027-02-12",
+    "time": "19:00 to 22:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "The traditional end-of-winter bonfire in the village.",
+  "url": "https://www.mondorf-les-bains.lu/visitmondorf/evenement/buergbrennen/",
+  "lang": "",
+  "logo": "mondorf-les-bains.lu",
+  "sub": "tradition",
+  "organiser": "Amicale Ellange",
+  "address": "Ellange",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-schouweiler-buerg",
+  "cat": "party",
+  "t": "Buergbrennen bonfire, Schouweiler",
+  "kind": "event",
+  "venue": "Home Scout",
+  "town": "Schouweiler",
+  "lat": 49.585133,
+  "lon": 5.961145,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "time": "18:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "The traditional end-of-winter bonfire with the local firefighters.",
+  "url": "https://www.dippach.lu/agenda/buergbrennen-2/",
+  "lang": "",
+  "logo": "dippach.lu",
+  "sub": "tradition",
+  "organiser": "Pomjeeën Dippech",
+  "address": "19 rue des Ecoles, L-4994",
+  "country": "LU",
+  "photos": [
+   "https://www.dippach.lu/wp-content/uploads/2026/10/Slide1-1.png"
+  ]
+ },
+ {
+  "id": "as-hassel-buerg",
+  "cat": "party",
+  "t": "Buergbrennen bonfire, Hassel",
+  "kind": "event",
+  "venue": "Chalet Haasseler Bësch",
+  "town": "Hassel",
+  "lat": 49.55317,
+  "lon": 6.20399,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "time": "18:00 to 23:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "The traditional end-of-winter bonfire, with a heated tent.",
+  "url": "https://weiler-la-tour.lu/events/buergbrennen/",
+  "lang": "",
+  "logo": "weiler-la-tour.lu",
+  "sub": "tradition",
+  "organiser": "Weiler Bouwen",
+  "address": "Rue de la Forêt, L-5762",
+  "country": "LU",
+  "photos": [
+   "https://weiler-la-tour.lu/wp-content/uploads/2023/02/Buergbrennen.png"
+  ]
+ },
+ {
+  "id": "as-olm-buerg",
+  "cat": "party",
+  "t": "Buergbrennen bonfire, Olm",
+  "kind": "event",
+  "venue": "Olm",
+  "town": "Olm",
+  "lat": 49.657,
+  "lon": 5.9994,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "time": "Food from 18:00, bonfire about 19:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "A procession with music and a miniature castle, then the end-of-winter bonfire.",
+  "url": "https://www.kehlen.lu/fr/agenda/ficheevent/2027-02-13/buergbrennen-ollem-2027",
+  "lang": "",
+  "logo": "kehlen.lu",
+  "sub": "tradition",
+  "organiser": "Ollemer Frënn",
+  "address": "Olm",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-tuntange-buerg",
+  "cat": "party",
+  "t": "Buergbrennen bonfire, Tuntange",
+  "kind": "event",
+  "venue": "Heidemier water tower, between Tuntange and Hollenfels",
+  "town": "Tuntange",
+  "lat": 49.71687,
+  "lon": 6.01566,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-14",
+    "to": "2027-02-14",
+    "time": "18:00 to 23:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "The traditional end-of-winter bonfire with the local nature group.",
+  "url": "https://helperknapp.lu/events/buergbrennen-3/",
+  "lang": "",
+  "logo": "helperknapp.lu",
+  "sub": "tradition",
+  "organiser": "natur&ëmwelt Téinten",
+  "address": "Between Tuntange and Hollenfels",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-biwer-swim",
+  "cat": "swim",
+  "t": "Children’s swimming course Biwer (11 lessons)",
+  "kind": "event",
+  "venue": "Piscine Biwer",
+  "town": "Biwer",
+  "lat": 49.699688,
+  "lon": 6.380054,
+  "a": [
+   48,
+   132
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-07",
+    "to": "2027-03-25",
+    "dow": [
+     4
+    ],
+    "except": [
+     "2027-02-11"
+    ],
+    "time": "Ages 4 to 5 at 14:00 or 14:30, ages 6 to 7 at 15:00, ages 8 to 10 at 15:30"
+   }
+  ],
+  "price": "€155 for the course",
+  "priceBand": "€40 and over",
+  "d": "Half-hour swimming lessons on Thursdays from January to March, in small groups by age. Places are limited.",
+  "url": "https://www.eventbrite.de/e/schwammcouren-biwer-cours-de-natation-biwer-januar-2027-tickets-2006844822888",
+  "lang": "",
+  "logo": "biwer.lu",
+  "sub": "course",
+  "organiser": "ELVERE",
+  "address": "4 Schoulstrooss, L-6833",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-lukraine-art",
+  "cat": "parents",
+  "t": "Ukrainian art therapy group, ages 6 to 10",
+  "kind": "place",
+  "venue": "LUkraine centre",
+  "town": "Luxembourg City",
+  "lat": 49.621525,
+  "lon": 6.106072,
+  "a": [
+   72,
+   132
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-04",
+    "to": "2027-03-27",
+    "dow": [
+     3
+    ],
+    "time": "17:30, confirm the date before you go"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Creative sessions on Wednesdays run by the Ukrainian association LUkraine. Sign up through their Telegram group, linked on the page.",
+  "url": "https://lukraine.org/2026/07/28/programme-children-teenagers-art-music-therapy-youth-club/",
+  "lang": "UK",
+  "logo": "lukraine.org",
+  "sub": "creativity",
+  "organiser": "LUkraine asbl",
+  "address": "276 rue de Rollingergrund, L-2441",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "as-lukraine-youth",
+  "cat": "play",
+  "t": "Ukrainian youth club, ages 12 to 16",
+  "kind": "place",
+  "venue": "LUkraine centre",
+  "town": "Luxembourg City",
+  "lat": 49.621525,
+  "lon": 6.106072,
+  "a": [
+   144,
+   204
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-04",
+    "to": "2027-03-27",
+    "dow": [
+     6
+    ],
+    "time": "16:00, confirm the date before you go"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Games and talks on Saturdays with a psychologist, announced in Ukrainian. The association also runs free cooking, music and debate workshops from age 11 or 12, announced on its Telegram channel.",
+  "url": "https://t.me/s/lukraine_asbl",
+  "lang": "UK",
+  "logo": "lukraine.org",
+  "sub": "youth club",
+  "organiser": "LUkraine asbl",
+  "address": "276 rue de Rollingergrund, L-2441",
+  "country": "LU",
+  "photos": []
  }
 ]

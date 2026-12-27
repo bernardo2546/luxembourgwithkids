@@ -236,7 +236,7 @@ const rainy=d=>{const i=Math.round((d-TODAY)/864e5);const w=WX[i];return!!w&&w[3
 /* Activity language (x.lang: codes such as "LU FR", "No words", or empty when the organiser gives none). A picked language keeps
    what is held in it plus shows without words; listings with no language stay out unless the box (st.lu) is ticked. The chips
    come from the listings, so a new language appears by itself. Names are in the language itself, so parents spot their own. */
-const LAN={LU:'Lëtzebuergesch',FR:'Français',DE:'Deutsch',EN:'English',PT:'Português',IT:'Italiano',ES:'Español',AR:'العربية',NL:'Nederlands',RU:'Русский',UK:'Українська',PL:'Polski',ZH:'中文'};
+const LAN={LU:'Lëtzebuergesch',FR:'Français',DE:'Deutsch',EN:'English',PT:'Português',IT:'Italiano',ES:'Español',AR:'العربية',NL:'Nederlands',RU:'Русский',UK:'Українська',PL:'Polski',CA:'Català',EL:'Ελληνικά',HR:'Hrvatski',RO:'Română',SK:'Slovenčina',ZH:'中文'};
 const langsOf=x=>{const l=x.lang||'';return l==='No words'?['0']:l.split(' ').filter(c=>/^[A-Z]{2}$/.test(c))};
 const lanName=c=>c==='0'?t('laNo'):LAN[c]||c;
 const LANGS=(()=>{const n={};ITEMS.forEach(x=>langsOf(x).forEach(c=>n[c]=(n[c]||0)+1));const o=Object.keys(LAN),i=c=>c==='0'?999:o.includes(c)?o.indexOf(c):99;return Object.keys(n).sort((a,b)=>i(a)-i(b))})();
