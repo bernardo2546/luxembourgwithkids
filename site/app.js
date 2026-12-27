@@ -1229,20 +1229,27 @@ function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.sty
     move so iOS Safari never claims the gesture for itself; only on sideways scrollers (chips row, photo strips) we first wait a few px
     to see which way the finger goes, and leave sideways swipes to them.
     Full height, in the list: the list scrolls, and pulling down once it is at the top drags the sheet down (as in Maps). */
- let ty=null,tx=0,tdrag=false,tt0=0,tbase=0,tlast=0,tbar=false,thz=false,tgrab=false,tfar=false;
- r.addEventListener('touchstart',e=>{if(!MOB.matches||e.touches.length>1){ty=null;return}const g=e.target;
-  ty=e.touches[0].clientY;tx=e.touches[0].clientX;tdrag=false;tfar=false;tt0=Date.now();tbase=r.offsetHeight-sheetPx(sheetI);
-  tgrab=!!g.closest('.grab');tbar=sheetI<SFULL||!!g.closest('.grab,.sum');thz=!!g.closest('.fx,.slt')},{passive:true});
- r.addEventListener('touchmove',e=>{if(ty==null)return;if(e.touches.length>1){ty=null;return}const dy=e.touches[0].clientY-ty,dx=e.touches[0].clientX-tx;
+ let ty=null,tx=0,tdrag=false,tt0=0,tbase=0,tlast=0,tbar=false,thz=false,tgrab=false,tfar=false,tid=null;
+ const tstart=(p,g)=>{tid=p.identifier;ty=p.clientY;tx=p.clientX;tdrag=false;tfar=false;tt0=Date.now();tbase=r.offsetHeight-sheetPx(sheetI);
+  tgrab=!!g.closest('.grab');tbar=sheetI<SFULL||!!g.closest('.grab,.sum');thz=!!g.closest('.fx,.slt')};
+ r.addEventListener('touchstart',e=>{if(!MOB.matches||e.touches.length>1){ty=null;tid=e.touches[0].identifier;return}tstart(e.touches[0],e.target)},{passive:true});
+ r.addEventListener('touchmove',e=>{if(!MOB.matches)return;const p=e.touches[0];
+  // iOS sends no touchstart for a touch that lands while the list still glides or bounces: start from its first move instead
+  if(p.identifier!==tid&&e.touches.length===1)tstart(p,e.target);
+  if(ty==null)return;if(e.touches.length>1){ty=null;return}const dy=p.clientY-ty,dx=p.clientX-tx;
   if(Math.abs(dx)>10||Math.abs(dy)>10)tfar=true;
   if(!tdrag){
    if(tbar){
     if(thz){if(Math.max(Math.abs(dx),Math.abs(dy))<4)return;if(Math.abs(dx)>Math.abs(dy)){ty=null;return}}
     if(e.cancelable)e.preventDefault();if(Math.abs(dy)<4)return}
-   else{if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){ty=null;return}if(Math.abs(dy)<=6)return;
-    if(dy<0||r.scrollTop>0){ty=null;return}}
-   tdrag=true;ty=e.touches[0].clientY;tt0=Date.now();r.style.transition='none'}
-  if(e.cancelable)e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],tbase+e.touches[0].clientY-ty))+'px)'},{passive:false});
+   else{
+    // full list: scrolling up/away is native; a pull-down with the list at the top (scrollTop can be a fraction on iPhones)
+    // is ours from 4 px, before iOS starts its own bounce (whose animation swallowed the next few swipes; see also overscroll-behavior)
+    if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){ty=null;return}
+    if(dy<0||r.scrollTop>1){if(dy<0||Math.abs(dy)>6)ty=null;return}
+    if(dy<4)return}  // under 4 px iOS has not started its own pan yet, and a finger that wobbles down then up still scrolls the list
+   tdrag=true;ty=p.clientY;tt0=Date.now();r.style.transition='none'}
+  if(e.cancelable)e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],tbase+p.clientY-ty))+'px)'},{passive:false});
  const tend=e=>{if(ty==null){return}if(!tdrag){ty=null;if(e.type==='touchend'&&tgrab&&!tfar){tlast=Date.now();setSheet(sheetI===SFULL?0:sheetI+1)}return}
   const dy=e.changedTouches[0].clientY-ty;ty=null;tdrag=false;tlast=Date.now();snap(dy,tbase,tt0)};
  r.addEventListener('touchend',tend);r.addEventListener('touchcancel',tend);
