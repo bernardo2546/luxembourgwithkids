@@ -71,42 +71,42 @@ const ICON={sun:'<svg viewBox="0 0 30 30" aria-hidden="true"><g stroke="#ffaa1d"
 
 /* ---------- words ---------- */
 const T={
-en:{kidsAges:'Kids',kidAdd:'+ Another child',kidOne:'One child only',rep:'Report a problem',repM:'Hi! Something looks wrong on Luxembourg with kids:',repW:'What is wrong:',phA:'Photo',fxFree:'Free',fxIn:'Indoors',fxSoon:'Starts soon',fxNear:'Under 10 min',fxEv:'Events only',fxPl:'Places',fxClr:'Clear',fxL:'Narrow down',ofN:(n,m)=>n+' of '+m+' activities',locIos:'On iPhone: Settings › Privacy & Security › Location Services › Safari Websites › While Using the App.',locFail:'Could not find your location. Try again, or type your address.',locErr:'Location is off. Allow it in your browser settings.',wx3:'Next 3 days',phP:'Previous photo',phN:'Next photo',priceL:'Price',sortL:'Sort by',sTime:'Time',sRel:'Relevance',sDist:'Distance',hi:'High',lo:'Low',fewer:'Fewer filters',late:'Not much left today',seeTm:'See tomorrow →',vSave:'Save my view',vSaved:'Saved ✓',vLoad:'My saved view',vReset:'Reset to default',carS:'🚗 Car',busS:'🚌\u00a0Public transport',grp:'Group pins',grp1:'Grouped: tap to show every pin',grp0:'Every pin shown: tap to group nearby pins',imprint:'Legal notice',privacy:'Privacy',upd:'Updated as of',filters:'Filters',see:n=>'Show '+n+(n===1?' activity':' activities'),near:'Near me',menu:'Menu',abT:'Who am I',abH:'Hi, I’m Bernardo.',ab1:'I’m a dad in Luxembourg, on parental leave with my little one. Every morning I asked the same question: what can we do today that’s close by, right for a toddler, and doesn’t mean a long trip in the car?',ab2:'The answers were scattered across commune websites, parents’ forums and social media. So I built Luxembourg with kids: one simple map of what’s on near you, matched to your child’s age and how far you want to go.',ab3:'It’s a small side project made with love. Know a place or event that’s missing? I’d love to hear from you.',abW:'Follow Luxembourg with kids on WhatsApp',h1:'What shall we do today?',tag:'Little trips for little people, near you and right for today’s weather.',age:'Child’s age',trip:'Max trip',car:'Car',bus:'Public transport',when:'When',today:'Today',tomorrow:'Tomorrow',custom:'Pick dates',cdA:'From',cdB:'To',weekend:'This weekend',week:'Next 7 days',month:'Next 30 days',any:'Any time',io:'Inside or out',auto:'Either',in:'Indoor',out:'Outdoor',napT:'Skip nap time',mine:'My area',all:'All Luxembourg',loading:'Loading the map',home:'Home',
+en:{kidsAges:'Kids',kidAdd:'+ Another child',kidOne:'One child only',rep:'Report a problem',repM:'Hi! Something looks wrong on Luxembourg with kids:',repW:'What is wrong:',phA:'Photo',fxFree:'Free',fxIn:'Indoors',fxSoon:'Starts soon',fxNear:'Under 10 min',fxEv:'Events only',fxPl:'Places',fxClr:'Clear',fxL:'Narrow down',ofN:(n,m)=>n+' of '+m+' activities',locIos:'On iPhone: Settings › Privacy & Security › Location Services › Safari Websites › While Using the App.',locFail:'Could not find your location. Try again, or type your address.',locErr:'Location is off. Allow it in your browser settings.',wx3:'Next 3 days',phP:'Previous photo',phN:'Next photo',priceL:'Price',hi:'High',lo:'Low',fewer:'Fewer filters',late:'Not much left today',seeTm:'See tomorrow →',vSave:'Save my view',vSaved:'Saved ✓',vLoad:'My saved view',vReset:'Reset to default',carS:'🚗 Car',busS:'🚌\u00a0Public transport',grp:'Group pins',grp1:'Grouped: tap to show every pin',grp0:'Every pin shown: tap to group nearby pins',imprint:'Legal notice',privacy:'Privacy',upd:'Updated as of',filters:'Filters',see:n=>'Show '+n+(n===1?' activity':' activities'),near:'Near me',menu:'Menu',abT:'Who am I',abH:'Hi, I’m Bernardo.',ab1:'I’m a dad in Luxembourg, on parental leave with my little one. Every morning I asked the same question: what can we do today that’s close by, right for a toddler, and doesn’t mean a long trip in the car?',ab2:'The answers were scattered across commune websites, parents’ forums and social media. So I built Luxembourg with kids: one simple map of what’s on near you, matched to your child’s age and how far you want to go.',ab3:'It’s a small side project made with love. Know a place or event that’s missing? I’d love to hear from you.',abW:'Follow Luxembourg with kids on WhatsApp',h1:'What shall we do today?',tag:'Little trips for little people, near you and right for today’s weather.',age:'Child’s age',trip:'Max trip',car:'Car',bus:'Public transport',when:'When',today:'Today',tomorrow:'Tomorrow',custom:'Pick dates',cdA:'From',cdB:'To',weekend:'This weekend',week:'Next 7 days',month:'Next 30 days',any:'Any time',io:'Inside or out',auto:'Either',in:'Indoor',out:'Outdoor',napT:'Skip nap time',mine:'My area',all:'All Luxembourg',loading:'Loading the map',home:'Home',
  ideas:n=>n===1?'1 activity found':n+' activities found',forAge:a=>' for your '+a,mo:'month old',yr:'year old',mos:'months',yrs:'years',hidden:'Hidden',far:'too far',ages:'other ages',dates:'other dates',nap:'during nap',show:'show',hide:'hide',
  page:'Event page',site:'Website',min:'min',allAges:'No age limit given',to:'to',
  rain:'Rain likely, indoor ideas first',dry:'Dry today, good for outside',sample:'sample forecast',nothing:'Nothing fits yet. Try a longer trip or more dates.',
  dgT:'WhatsApp summaries: coming soon',dgP:'We’re working on a weekly WhatsApp summary: five picks for the weekend, matched to your child’s age and where you live.',email:'Email me',wa:'WhatsApp',soon:'Coming soon.',
  legend:{parents:'Playgroups & classes',play:'Play centres',out:'Outdoors & animals',culture:'Culture & events',active:'Swim & sport',shopping:'Shopping centres'},more:'More filters',tod:'Time of day',anyT:'Any time',drag:'Tip: drag the home pin, or type your address',addr:'Your address',notF:'Address not found',cats:'Categories',selAll:'Select all',selNone:'Unselect all',untilD:'until ',nDates:n=>n+' dates until ',allc:'All',ofc:(n,m)=>n+' of '+m,dgB:'WhatsApp summaries, coming soon',
  foot:'Listings come from public event agendas and official venue websites; always check the event page before you go. Car times are worked out on the road network (speed limits, no traffic); public transport times are rough estimates. Descriptions, hours and prices are translated; names of places, events and organisers stay as they are. Map data © OpenStreetMap contributors and Overture Maps Foundation.'},
-fr:{kidsAges:'Enfants',kidAdd:'+ Un autre enfant',kidOne:'Un seul enfant',rep:'Signaler un problème',repM:'Bonjour ! Quelque chose semble faux sur Luxembourg with kids :',repW:'Ce qui ne va pas :',phA:'Photo',fxFree:'Gratuit',fxIn:'À l’intérieur',fxSoon:'Commence bientôt',fxNear:'Moins de 10 min',fxEv:'Événements',fxPl:'Lieux',fxClr:'Effacer',fxL:'Affiner',ofN:(n,m)=>n+' sur '+m+' activités',locIos:'Sur iPhone : Réglages › Confidentialité et sécurité › Service de localisation › Sites web Safari › Lorsque l’app est active.',locFail:'Position introuvable. Réessayez ou tapez votre adresse.',locErr:'Localisation désactivée. Autorisez-la dans les réglages du navigateur.',wx3:'Les 3 prochains jours',phP:'Photo précédente',phN:'Photo suivante',priceL:'Prix',sortL:'Trier par',sTime:'Heure',sRel:'Pertinence',sDist:'Distance',hi:'Max.',lo:'Min.',fewer:'Moins de filtres',late:'Plus grand-chose aujourd’hui',seeTm:'Voir demain →',vSave:'Enregistrer ma vue',vSaved:'Enregistré ✓',vLoad:'Ma vue enregistrée',vReset:'Réinitialiser',carS:'🚗 Voiture',busS:'🚌 Transports',grp:'Regrouper',grp1:'Repères regroupés : touchez pour tout afficher',grp0:'Tous les repères affichés : touchez pour regrouper',imprint:'Mentions légales',privacy:'Confidentialité',upd:'Mis à jour le',filters:'Filtres',see:n=>'Voir '+n+(n===1?' activité':' activités'),near:'Autour de moi',menu:'Menu',abT:'Qui suis-je',abH:'Bonjour, je suis Bernardo.',ab1:'Je suis papa au Luxembourg, en congé parental avec mon petit. Chaque matin, je me posais la même question : que faire aujourd’hui, pas trop loin, adapté à un tout-petit et sans long trajet en voiture ?',ab2:'Les réponses étaient éparpillées entre sites des communes, forums de parents et réseaux sociaux. J’ai donc créé Luxembourg with kids : une carte simple de ce qui se passe près de chez vous, selon l’âge de votre enfant et la distance que vous voulez parcourir.',ab3:'C’est un petit projet fait avec amour. Il manque un lieu ou un événement ? Écrivez-moi.',abW:'Suivre Luxembourg with kids sur WhatsApp',h1:'On fait quoi aujourd’hui ?',tag:'De petites sorties pour les petits, près de chez vous et selon la météo du jour.',age:'Âge de l’enfant',trip:'Trajet max',car:'Voiture',bus:'Transports en commun',when:'Quand',today:'Aujourd’hui',tomorrow:'Demain',custom:'Choisir des dates',cdA:'Du',cdB:'Au',weekend:'Ce week-end',week:'7 prochains jours',month:'30 prochains jours',any:'Toutes dates',io:'Dedans ou dehors',auto:'Les deux',in:'Intérieur',out:'Extérieur',napT:'Éviter la sieste',mine:'Mon coin',all:'Tout le Luxembourg',loading:'Chargement de la carte',home:'Maison',
+fr:{kidsAges:'Enfants',kidAdd:'+ Un autre enfant',kidOne:'Un seul enfant',rep:'Signaler un problème',repM:'Bonjour ! Quelque chose semble faux sur Luxembourg with kids :',repW:'Ce qui ne va pas :',phA:'Photo',fxFree:'Gratuit',fxIn:'À l’intérieur',fxSoon:'Commence bientôt',fxNear:'Moins de 10 min',fxEv:'Événements',fxPl:'Lieux',fxClr:'Effacer',fxL:'Affiner',ofN:(n,m)=>n+' sur '+m+' activités',locIos:'Sur iPhone : Réglages › Confidentialité et sécurité › Service de localisation › Sites web Safari › Lorsque l’app est active.',locFail:'Position introuvable. Réessayez ou tapez votre adresse.',locErr:'Localisation désactivée. Autorisez-la dans les réglages du navigateur.',wx3:'Les 3 prochains jours',phP:'Photo précédente',phN:'Photo suivante',priceL:'Prix',hi:'Max.',lo:'Min.',fewer:'Moins de filtres',late:'Plus grand-chose aujourd’hui',seeTm:'Voir demain →',vSave:'Enregistrer ma vue',vSaved:'Enregistré ✓',vLoad:'Ma vue enregistrée',vReset:'Réinitialiser',carS:'🚗 Voiture',busS:'🚌 Transports',grp:'Regrouper',grp1:'Repères regroupés : touchez pour tout afficher',grp0:'Tous les repères affichés : touchez pour regrouper',imprint:'Mentions légales',privacy:'Confidentialité',upd:'Mis à jour le',filters:'Filtres',see:n=>'Voir '+n+(n===1?' activité':' activités'),near:'Autour de moi',menu:'Menu',abT:'Qui suis-je',abH:'Bonjour, je suis Bernardo.',ab1:'Je suis papa au Luxembourg, en congé parental avec mon petit. Chaque matin, je me posais la même question : que faire aujourd’hui, pas trop loin, adapté à un tout-petit et sans long trajet en voiture ?',ab2:'Les réponses étaient éparpillées entre sites des communes, forums de parents et réseaux sociaux. J’ai donc créé Luxembourg with kids : une carte simple de ce qui se passe près de chez vous, selon l’âge de votre enfant et la distance que vous voulez parcourir.',ab3:'C’est un petit projet fait avec amour. Il manque un lieu ou un événement ? Écrivez-moi.',abW:'Suivre Luxembourg with kids sur WhatsApp',h1:'On fait quoi aujourd’hui ?',tag:'De petites sorties pour les petits, près de chez vous et selon la météo du jour.',age:'Âge de l’enfant',trip:'Trajet max',car:'Voiture',bus:'Transports en commun',when:'Quand',today:'Aujourd’hui',tomorrow:'Demain',custom:'Choisir des dates',cdA:'Du',cdB:'Au',weekend:'Ce week-end',week:'7 prochains jours',month:'30 prochains jours',any:'Toutes dates',io:'Dedans ou dehors',auto:'Les deux',in:'Intérieur',out:'Extérieur',napT:'Éviter la sieste',mine:'Mon coin',all:'Tout le Luxembourg',loading:'Chargement de la carte',home:'Maison',
  ideas:n=>n+(n===1?' activité trouvée':' activités trouvées'),forAge:a=>' pour votre enfant de '+a,mo:'mois',yr:'ans',mos:'mois',yrs:'ans',hidden:'Masqués',far:'trop loin',ages:'autres âges',dates:'autres dates',nap:'pendant la sieste',show:'afficher',hide:'masquer',
  page:'Page de l’événement',site:'Site web',min:'min',allAges:'Pas de limite d’âge indiquée',to:'à',
  rain:'Pluie probable, idées au sec d’abord',dry:'Temps sec, idéal dehors',sample:'prévision exemple',nothing:'Rien pour l’instant. Essayez un trajet plus long ou plus de dates.',
  dgT:'Résumés WhatsApp : bientôt disponibles',dgP:'Nous préparons un résumé WhatsApp hebdomadaire : cinq idées pour le week-end, selon l’âge de votre enfant et votre commune.',email:'Par e-mail',wa:'WhatsApp',soon:'Bientôt disponible.',
  legend:{parents:'Groupes de jeu & cours',play:'Aires de jeux couvertes',out:'Nature & animaux',culture:'Culture & événements',active:'Piscine & sport',shopping:'Centres commerciaux'},more:'Plus de filtres',tod:'Heure',anyT:'Toute la journée',drag:'Astuce : déplacez l’épingle maison ou tapez votre adresse',addr:'Votre adresse',notF:'Adresse introuvable',cats:'Catégories',selAll:'Tout sélectionner',selNone:'Tout désélectionner',untilD:'jusqu’au ',nDates:n=>n+' dates jusqu’au ',allc:'Toutes',ofc:(n,m)=>n+' sur '+m,dgB:'Résumés WhatsApp, bientôt disponibles',
  foot:'Les fiches proviennent d’agendas publics et des sites officiels des lieux ; vérifiez toujours la page de l’événement avant de partir. Temps en voiture calculés sur le réseau routier (limitations de vitesse, sans trafic) ; temps en transports en commun approximatifs. Descriptions, horaires et prix sont traduits ; les noms des lieux, des événements et des organisateurs restent tels quels. Données © contributeurs OpenStreetMap et Overture Maps Foundation.'},
-de:{kidsAges:'Kinder',kidAdd:'+ Weiteres Kind',kidOne:'Nur ein Kind',rep:'Problem melden',repM:'Hallo! Bei Luxembourg with kids scheint etwas nicht zu stimmen:',repW:'Was ist falsch:',phA:'Foto',fxFree:'Kostenlos',fxIn:'Drinnen',fxSoon:'Beginnt bald',fxNear:'Unter 10 Min.',fxEv:'Nur Events',fxPl:'Orte',fxClr:'Löschen',fxL:'Eingrenzen',ofN:(n,m)=>n+' von '+m+' Aktivitäten',locIos:'Auf dem iPhone: Einstellungen › Datenschutz & Sicherheit › Ortungsdienste › Safari-Websites › Beim Verwenden der App.',locFail:'Standort nicht gefunden. Versuchen Sie es erneut oder geben Sie Ihre Adresse ein.',locErr:'Standort ist aus. Erlauben Sie ihn in den Browser-Einstellungen.',wx3:'Die nächsten 3 Tage',phP:'Vorheriges Foto',phN:'Nächstes Foto',priceL:'Preis',sortL:'Sortieren nach',sTime:'Uhrzeit',sRel:'Relevanz',sDist:'Entfernung',hi:'Höchstwert',lo:'Tiefstwert',fewer:'Weniger Filter',late:'Heute ist nicht mehr viel los',seeTm:'Morgen ansehen →',vSave:'Ansicht speichern',vSaved:'Gespeichert ✓',vLoad:'Meine Ansicht',vReset:'Zurücksetzen',carS:'🚗 Auto',busS:'🚌\u00a0Öffentlicher Verkehr',grp:'Gruppieren',grp1:'Gruppiert: tippen, um alle Pins zu zeigen',grp0:'Alle Pins sichtbar: tippen, um zu gruppieren',imprint:'Impressum',privacy:'Datenschutz',upd:'Aktualisiert am',filters:'Filter',see:n=>n+(n===1?' Aktivität':' Aktivitäten')+' zeigen',near:'In meiner Nähe',menu:'Menü',abT:'Wer bin ich',abH:'Hallo, ich bin Bernardo.',ab1:'Ich bin Papa in Luxemburg und gerade in Elternzeit mit meinem Kleinen. Jeden Morgen stellte ich mir dieselbe Frage: Was können wir heute machen, in der Nähe, passend für ein Kleinkind und ohne lange Autofahrt?',ab2:'Die Antworten waren über Gemeinde-Websites, Elternforen und soziale Medien verstreut. Also habe ich Luxembourg with kids gebaut: eine einfache Karte mit allem, was in deiner Nähe los ist, passend zum Alter deines Kindes und zur gewünschten Entfernung.',ab3:'Ein kleines Herzensprojekt. Fehlt ein Ort oder eine Veranstaltung? Ich freue mich über deine Nachricht.',abW:'Luxembourg with kids auf WhatsApp folgen',h1:'Was machen wir heute?',tag:'Kleine Ausflüge für Kleine, in deiner Nähe und passend zum Wetter.',age:'Alter des Kindes',trip:'Max. Fahrt',car:'Auto',bus:'Öffentlicher Verkehr',when:'Wann',today:'Heute',tomorrow:'Morgen',custom:'Daten wählen',cdA:'Von',cdB:'Bis',weekend:'Dieses Wochenende',week:'Nächste 7 Tage',month:'Nächste 30 Tage',any:'Jederzeit',io:'Drinnen oder draußen',auto:'Egal',in:'Drinnen',out:'Draußen',napT:'Mittagsschlaf aussparen',mine:'Meine Gegend',all:'Ganz Luxemburg',loading:'Karte wird geladen',home:'Zuhause',
+de:{kidsAges:'Kinder',kidAdd:'+ Weiteres Kind',kidOne:'Nur ein Kind',rep:'Problem melden',repM:'Hallo! Bei Luxembourg with kids scheint etwas nicht zu stimmen:',repW:'Was ist falsch:',phA:'Foto',fxFree:'Kostenlos',fxIn:'Drinnen',fxSoon:'Beginnt bald',fxNear:'Unter 10 Min.',fxEv:'Nur Events',fxPl:'Orte',fxClr:'Löschen',fxL:'Eingrenzen',ofN:(n,m)=>n+' von '+m+' Aktivitäten',locIos:'Auf dem iPhone: Einstellungen › Datenschutz & Sicherheit › Ortungsdienste › Safari-Websites › Beim Verwenden der App.',locFail:'Standort nicht gefunden. Versuchen Sie es erneut oder geben Sie Ihre Adresse ein.',locErr:'Standort ist aus. Erlauben Sie ihn in den Browser-Einstellungen.',wx3:'Die nächsten 3 Tage',phP:'Vorheriges Foto',phN:'Nächstes Foto',priceL:'Preis',hi:'Höchstwert',lo:'Tiefstwert',fewer:'Weniger Filter',late:'Heute ist nicht mehr viel los',seeTm:'Morgen ansehen →',vSave:'Ansicht speichern',vSaved:'Gespeichert ✓',vLoad:'Meine Ansicht',vReset:'Zurücksetzen',carS:'🚗 Auto',busS:'🚌\u00a0Öffentlicher Verkehr',grp:'Gruppieren',grp1:'Gruppiert: tippen, um alle Pins zu zeigen',grp0:'Alle Pins sichtbar: tippen, um zu gruppieren',imprint:'Impressum',privacy:'Datenschutz',upd:'Aktualisiert am',filters:'Filter',see:n=>n+(n===1?' Aktivität':' Aktivitäten')+' zeigen',near:'In meiner Nähe',menu:'Menü',abT:'Wer bin ich',abH:'Hallo, ich bin Bernardo.',ab1:'Ich bin Papa in Luxemburg und gerade in Elternzeit mit meinem Kleinen. Jeden Morgen stellte ich mir dieselbe Frage: Was können wir heute machen, in der Nähe, passend für ein Kleinkind und ohne lange Autofahrt?',ab2:'Die Antworten waren über Gemeinde-Websites, Elternforen und soziale Medien verstreut. Also habe ich Luxembourg with kids gebaut: eine einfache Karte mit allem, was in deiner Nähe los ist, passend zum Alter deines Kindes und zur gewünschten Entfernung.',ab3:'Ein kleines Herzensprojekt. Fehlt ein Ort oder eine Veranstaltung? Ich freue mich über deine Nachricht.',abW:'Luxembourg with kids auf WhatsApp folgen',h1:'Was machen wir heute?',tag:'Kleine Ausflüge für Kleine, in deiner Nähe und passend zum Wetter.',age:'Alter des Kindes',trip:'Max. Fahrt',car:'Auto',bus:'Öffentlicher Verkehr',when:'Wann',today:'Heute',tomorrow:'Morgen',custom:'Daten wählen',cdA:'Von',cdB:'Bis',weekend:'Dieses Wochenende',week:'Nächste 7 Tage',month:'Nächste 30 Tage',any:'Jederzeit',io:'Drinnen oder draußen',auto:'Egal',in:'Drinnen',out:'Draußen',napT:'Mittagsschlaf aussparen',mine:'Meine Gegend',all:'Ganz Luxemburg',loading:'Karte wird geladen',home:'Zuhause',
  ideas:n=>n+(n===1?' Aktivität gefunden':' Aktivitäten gefunden'),forAge:a=>' für dein Kind mit '+a,mo:'Monaten',yr:'Jahren',mos:'Monate',yrs:'Jahre',hidden:'Ausgeblendet',far:'zu weit',ages:'andere Alter',dates:'andere Tage',nap:'während Schlafenszeit',show:'zeigen',hide:'ausblenden',
  page:'Zur Veranstaltung',site:'Webseite',min:'Min.',allAges:'Keine Altersangabe',to:'bis',
  rain:'Regen wahrscheinlich, Drinnen-Ideen zuerst',dry:'Trocken, gut für draußen',sample:'Beispielvorhersage',nothing:'Noch nichts passend. Längere Fahrt oder mehr Tage probieren.',
  dgT:'WhatsApp-Zusammenfassungen: kommen bald',dgP:'Wir arbeiten an einer wöchentlichen WhatsApp-Zusammenfassung: fünf Tipps fürs Wochenende, passend zum Alter deines Kindes und deinem Wohnort.',email:'Per E-Mail',wa:'WhatsApp',soon:'Kommt bald.',
  legend:{parents:'Spielgruppen & Kurse',play:'Indoor-Spielplätze',out:'Natur & Tiere',culture:'Kultur & Events',active:'Schwimmen & Sport',shopping:'Einkaufszentren'},more:'Weitere Filter',tod:'Tageszeit',anyT:'Ganztägig',drag:'Tipp: Haus-Pin verschieben oder Adresse eingeben',addr:'Deine Adresse',notF:'Adresse nicht gefunden',cats:'Kategorien',selAll:'Alle auswählen',selNone:'Alle abwählen',untilD:'bis ',nDates:n=>n+' Termine bis ',allc:'Alle',ofc:(n,m)=>n+' von '+m,dgB:'WhatsApp-Zusammenfassungen, kommen bald',
  foot:'Die Einträge stammen aus öffentlichen Veranstaltungskalendern und offiziellen Websites der Orte; bitte vor dem Besuch immer die Veranstaltungsseite prüfen. Autozeiten werden über das Straßennetz berechnet (Tempolimits, ohne Verkehr); ÖPNV-Zeiten sind grobe Schätzungen. Beschreibungen, Öffnungszeiten und Preise sind übersetzt; Namen von Orten, Veranstaltungen und Veranstaltern bleiben im Original. Kartendaten © OpenStreetMap-Mitwirkende und Overture Maps Foundation.'},
-lb:{kidsAges:'Kanner',kidAdd:'+ Nach e Kand',kidOne:'Just ee Kand',rep:'Problem mellen',repM:'Moien! Bei Luxembourg with kids schéngt eppes net ze stëmmen:',repW:'Wat ass falsch:',phA:'Foto',fxFree:'Gratis',fxIn:'Dobannen',fxSoon:'Fänkt geschwënn un',fxNear:'Ënner 10 Min.',fxEv:'Nëmmen Evenementer',fxPl:'Plazen',fxClr:'Läschen',fxL:'Agrenzen',ofN:(n,m)=>n+' vun '+m+' Aktivitéiten',locIos:'Um iPhone: Astellungen › Dateschutz & Sécherheet › Standuertservicer › Safari-Websäiten › Beim Benotze vun der App.',locFail:'Standuert net fonnt. Probéiert nach eng Kéier oder gitt Är Adress an.',locErr:'Standuert ass aus. Erlaabt en an den Astellunge vum Browser.',wx3:'Déi nächst 3 Deeg',phP:'Viregt Foto',phN:'Nächst Foto',priceL:'Präis',sortL:'Sortéieren no',sTime:'Zäit',sRel:'Relevanz',sDist:'Distanz',hi:'Héichst',lo:'Déifst',fewer:'Manner Filteren',late:'Haut ass net méi vill lass',seeTm:'Muer kucken →',vSave:'Meng Usiicht späicheren',vSaved:'Gespäichert ✓',vLoad:'Meng Usiicht',vReset:'Zrécksetzen',carS:'🚗 Auto',busS:'🚌\u00a0Ëffentlechen Transport',grp:'Gruppéieren',grp1:'Gruppéiert: tippen, fir all Pin ze weisen',grp0:'All Pins siichtbar: tippen, fir ze gruppéieren',imprint:'Impressum',privacy:'Dateschutz',upd:'Aktualiséiert den',filters:'Filteren',see:n=>n+(n===1?' Aktivitéit':' Aktivitéiten')+' weisen',near:'Bei mir',menu:'Menü',abT:'Wien sinn ech',abH:'Moien, ech sinn de Bernardo.',ab1:'Ech sinn e Papp zu Lëtzebuerg, am Congé parental mat mengem Klengen. All Moie stoung ech virun der selwechter Fro: wat kënne mir haut maachen, net ze wäit, passend fir e Klengkand an ouni laang Autosfahrt?',ab2:'D’Äntwerte waren iwwer Gemengewebsäiten, Elterenforen a sozial Medien verstreet. Dofir hunn ech Luxembourg with kids gebaut: eng einfach Kaart mat allem wat bei dir lass ass, passend zum Alter vun dengem Kand an zur Distanz déi s du fuere wëlls.',ab3:'E klengt Häerzensprojet. Feelt eng Plaz oder en Event? Schreif mir gär.',abW:'Luxembourg with kids op WhatsApp verfollegen',h1:'Wat maache mir haut?',tag:'Kleng Ausflich fir kleng Leit, no bei dir a passend zum Wieder.',age:'Alter vum Kand',trip:'Max. Rees',car:'Auto',bus:'Ëffentlechen Transport',when:'Wéini',today:'Haut',tomorrow:'Muer',custom:'Datumer wielen',cdA:'Vum',cdB:'Bis',weekend:'Dëse Weekend',week:'Nächst 7 Deeg',month:'Nächst 30 Deeg',any:'Ëmmer',io:'Bannen oder dobaussen',auto:'Egal',in:'Bannen',out:'Dobaussen',napT:'Mëttesschlof ausloossen',mine:'Meng Géigend',all:'Ganz Lëtzebuerg',loading:'D’Kaart gëtt gelueden',home:'Doheem',
+lb:{kidsAges:'Kanner',kidAdd:'+ Nach e Kand',kidOne:'Just ee Kand',rep:'Problem mellen',repM:'Moien! Bei Luxembourg with kids schéngt eppes net ze stëmmen:',repW:'Wat ass falsch:',phA:'Foto',fxFree:'Gratis',fxIn:'Dobannen',fxSoon:'Fänkt geschwënn un',fxNear:'Ënner 10 Min.',fxEv:'Nëmmen Evenementer',fxPl:'Plazen',fxClr:'Läschen',fxL:'Agrenzen',ofN:(n,m)=>n+' vun '+m+' Aktivitéiten',locIos:'Um iPhone: Astellungen › Dateschutz & Sécherheet › Standuertservicer › Safari-Websäiten › Beim Benotze vun der App.',locFail:'Standuert net fonnt. Probéiert nach eng Kéier oder gitt Är Adress an.',locErr:'Standuert ass aus. Erlaabt en an den Astellunge vum Browser.',wx3:'Déi nächst 3 Deeg',phP:'Viregt Foto',phN:'Nächst Foto',priceL:'Präis',hi:'Héichst',lo:'Déifst',fewer:'Manner Filteren',late:'Haut ass net méi vill lass',seeTm:'Muer kucken →',vSave:'Meng Usiicht späicheren',vSaved:'Gespäichert ✓',vLoad:'Meng Usiicht',vReset:'Zrécksetzen',carS:'🚗 Auto',busS:'🚌\u00a0Ëffentlechen Transport',grp:'Gruppéieren',grp1:'Gruppéiert: tippen, fir all Pin ze weisen',grp0:'All Pins siichtbar: tippen, fir ze gruppéieren',imprint:'Impressum',privacy:'Dateschutz',upd:'Aktualiséiert den',filters:'Filteren',see:n=>n+(n===1?' Aktivitéit':' Aktivitéiten')+' weisen',near:'Bei mir',menu:'Menü',abT:'Wien sinn ech',abH:'Moien, ech sinn de Bernardo.',ab1:'Ech sinn e Papp zu Lëtzebuerg, am Congé parental mat mengem Klengen. All Moie stoung ech virun der selwechter Fro: wat kënne mir haut maachen, net ze wäit, passend fir e Klengkand an ouni laang Autosfahrt?',ab2:'D’Äntwerte waren iwwer Gemengewebsäiten, Elterenforen a sozial Medien verstreet. Dofir hunn ech Luxembourg with kids gebaut: eng einfach Kaart mat allem wat bei dir lass ass, passend zum Alter vun dengem Kand an zur Distanz déi s du fuere wëlls.',ab3:'E klengt Häerzensprojet. Feelt eng Plaz oder en Event? Schreif mir gär.',abW:'Luxembourg with kids op WhatsApp verfollegen',h1:'Wat maache mir haut?',tag:'Kleng Ausflich fir kleng Leit, no bei dir a passend zum Wieder.',age:'Alter vum Kand',trip:'Max. Rees',car:'Auto',bus:'Ëffentlechen Transport',when:'Wéini',today:'Haut',tomorrow:'Muer',custom:'Datumer wielen',cdA:'Vum',cdB:'Bis',weekend:'Dëse Weekend',week:'Nächst 7 Deeg',month:'Nächst 30 Deeg',any:'Ëmmer',io:'Bannen oder dobaussen',auto:'Egal',in:'Bannen',out:'Dobaussen',napT:'Mëttesschlof ausloossen',mine:'Meng Géigend',all:'Ganz Lëtzebuerg',loading:'D’Kaart gëtt gelueden',home:'Doheem',
  ideas:n=>n+(n===1?' Aktivitéit fonnt':' Aktivitéite fonnt'),forAge:a=>' fir däi Kand vu(n) '+a,mo:'Méint',yr:'Joer',mos:'Méint',yrs:'Joer',hidden:'Verstoppt',far:'ze wäit',ages:'aner Alter',dates:'aner Deeg',nap:'während dem Schlof',show:'weisen',hide:'verstoppen',
  page:'Op d’Evenement',site:'Websäit',min:'Min.',allAges:'Keng Altersgrenz uginn',to:'bis',
  rain:'Wahrscheinlech Reen, bannen Iddien als éischt',dry:'Dréche, gutt fir dobaussen',sample:'Beispillprevisioun',nothing:'Nach näischt. Prob eng méi laang Rees oder méi Deeg.',
  dgT:'WhatsApp-Resuméen: kommen geschwënn',dgP:'Mir schaffen un engem wöchentleche WhatsApp-Resumé: fënnef Tipps fir de Weekend, passend zum Alter vun dengem Kand an zu denger Gemeng.',email:'Per E-Mail',wa:'WhatsApp',soon:'Kënnt geschwënn.',
  legend:{parents:'Spillgruppen & Coursen',play:'Spillzentren',out:'Natur & Déieren',culture:'Kultur & Evenementer',active:'Schwammen & Sport',shopping:'Akafszentren'},more:'Méi Filteren',tod:'Zäit',anyT:'Ganzen Dag',drag:'Tipp: Haus-Pin réckelen oder Adress aginn',addr:'Deng Adress',notF:'Adress net fonnt',cats:'Kategorien',selAll:'All auswielen',selNone:'All ofwielen',untilD:'bis ',nDates:n=>n+' Datumer bis ',allc:'All',ofc:(n,m)=>n+' vu '+m,dgB:'WhatsApp-Resuméen, kommen geschwënn',
  foot:'D’Agäng kommen aus ëffentlechen Agendaen an offiziellen Websäite vun de Plazen; kuckt ëmmer op d’Säit vum Evenement, ier Dir lass gitt. Autoszäite ginn iwwer d’Stroossennetz gerechent (Vitesslimitten, ouni Verkéier); Zäite mam ëffentlechen Transport si just Schätzungen. Beschreiwungen, Zäiten a Präisser sinn iwwersat; d’Nimm vun de Plazen, Evenementer an Organisateure bleiwen am Original. Kaartendaten © OpenStreetMap a Overture Maps Foundation.'},
-pt:{kidsAges:'Crianças',kidAdd:'+ Outra criança',kidOne:'Só uma criança',rep:'Reportar um problema',repM:'Olá! Algo parece errado no Luxembourg with kids:',repW:'O que está errado:',phA:'Foto',fxFree:'Grátis',fxIn:'Interior',fxSoon:'Começa em breve',fxNear:'Menos de 10 min',fxEv:'Só eventos',fxPl:'Locais',fxClr:'Limpar',fxL:'Filtrar',ofN:(n,m)=>n+' de '+m+' atividades',locIos:'No iPhone: Definições › Privacidade e segurança › Serviços de localização › Sites do Safari › Durante a utilização da app.',locFail:'Não foi possível encontrar a sua localização. Tente de novo ou escreva a sua morada.',locErr:'Localização desligada. Permita-a nas definições do navegador.',wx3:'Próximos 3 dias',phP:'Foto anterior',phN:'Foto seguinte',priceL:'Preço',sortL:'Ordenar por',sTime:'Hora',sRel:'Relevância',sDist:'Distância',hi:'Máx.',lo:'Mín.',fewer:'Menos filtros',late:'Já não há muito hoje',seeTm:'Ver amanhã →',vSave:'Guardar a minha vista',vSaved:'Guardado ✓',vLoad:'A minha vista guardada',vReset:'Repor predefinições',carS:'🚗 Carro',busS:'🚌 Transportes',grp:'Agrupar',grp1:'Agrupados: toca para mostrar todos os marcadores',grp0:'Todos os marcadores visíveis: toca para agrupar os mais próximos',imprint:'Informação legal',privacy:'Privacidade',upd:'Atualizado a',filters:'Filtros',see:n=>'Ver '+n+(n===1?' atividade':' atividades'),near:'Perto de mim',menu:'Menu',abT:'Quem sou eu',abH:'Olá, sou o Bernardo.',ab1:'Sou pai no Luxemburgo, de licença parental com o meu pequenito. Todas as manhãs fazia a mesma pergunta: o que podemos fazer hoje, perto de casa, adequado a uma criança pequena e sem uma longa viagem de carro?',ab2:'As respostas estavam espalhadas por sites das comunas, fóruns de pais e redes sociais. Por isso criei o Luxembourg with kids: um mapa simples com o que se passa perto de ti, de acordo com a idade do teu filho e a distância que queres percorrer.',ab3:'É um pequeno projeto feito com carinho. Falta algum sítio ou evento? Escreve-me, vou gostar de saber.',abW:'Segue o Luxembourg with kids no WhatsApp',h1:'O que vamos fazer hoje?',tag:'Pequenos passeios para os mais pequenos, perto de ti e à medida do tempo de hoje.',age:'Idade da criança',trip:'Viagem máx.',car:'Carro',bus:'Transportes públicos',when:'Quando',today:'Hoje',tomorrow:'Amanhã',custom:'Escolher datas',cdA:'De',cdB:'Até',weekend:'Este fim de semana',week:'Próximos 7 dias',month:'Próximos 30 dias',any:'Qualquer data',io:'Dentro ou fora',auto:'Ambos',in:'Interior',out:'Exterior',napT:'Evitar a hora da sesta',mine:'A minha zona',all:'Todo o Luxemburgo',loading:'A carregar o mapa',home:'Casa',
+pt:{kidsAges:'Crianças',kidAdd:'+ Outra criança',kidOne:'Só uma criança',rep:'Reportar um problema',repM:'Olá! Algo parece errado no Luxembourg with kids:',repW:'O que está errado:',phA:'Foto',fxFree:'Grátis',fxIn:'Interior',fxSoon:'Começa em breve',fxNear:'Menos de 10 min',fxEv:'Só eventos',fxPl:'Locais',fxClr:'Limpar',fxL:'Filtrar',ofN:(n,m)=>n+' de '+m+' atividades',locIos:'No iPhone: Definições › Privacidade e segurança › Serviços de localização › Sites do Safari › Durante a utilização da app.',locFail:'Não foi possível encontrar a sua localização. Tente de novo ou escreva a sua morada.',locErr:'Localização desligada. Permita-a nas definições do navegador.',wx3:'Próximos 3 dias',phP:'Foto anterior',phN:'Foto seguinte',priceL:'Preço',hi:'Máx.',lo:'Mín.',fewer:'Menos filtros',late:'Já não há muito hoje',seeTm:'Ver amanhã →',vSave:'Guardar a minha vista',vSaved:'Guardado ✓',vLoad:'A minha vista guardada',vReset:'Repor predefinições',carS:'🚗 Carro',busS:'🚌 Transportes',grp:'Agrupar',grp1:'Agrupados: toca para mostrar todos os marcadores',grp0:'Todos os marcadores visíveis: toca para agrupar os mais próximos',imprint:'Informação legal',privacy:'Privacidade',upd:'Atualizado a',filters:'Filtros',see:n=>'Ver '+n+(n===1?' atividade':' atividades'),near:'Perto de mim',menu:'Menu',abT:'Quem sou eu',abH:'Olá, sou o Bernardo.',ab1:'Sou pai no Luxemburgo, de licença parental com o meu pequenito. Todas as manhãs fazia a mesma pergunta: o que podemos fazer hoje, perto de casa, adequado a uma criança pequena e sem uma longa viagem de carro?',ab2:'As respostas estavam espalhadas por sites das comunas, fóruns de pais e redes sociais. Por isso criei o Luxembourg with kids: um mapa simples com o que se passa perto de ti, de acordo com a idade do teu filho e a distância que queres percorrer.',ab3:'É um pequeno projeto feito com carinho. Falta algum sítio ou evento? Escreve-me, vou gostar de saber.',abW:'Segue o Luxembourg with kids no WhatsApp',h1:'O que vamos fazer hoje?',tag:'Pequenos passeios para os mais pequenos, perto de ti e à medida do tempo de hoje.',age:'Idade da criança',trip:'Viagem máx.',car:'Carro',bus:'Transportes públicos',when:'Quando',today:'Hoje',tomorrow:'Amanhã',custom:'Escolher datas',cdA:'De',cdB:'Até',weekend:'Este fim de semana',week:'Próximos 7 dias',month:'Próximos 30 dias',any:'Qualquer data',io:'Dentro ou fora',auto:'Ambos',in:'Interior',out:'Exterior',napT:'Evitar a hora da sesta',mine:'A minha zona',all:'Todo o Luxemburgo',loading:'A carregar o mapa',home:'Casa',
  ideas:n=>n+(n===1?' atividade encontrada':' atividades encontradas'),forAge:a=>' para o teu filho de '+a,mo:'meses',yr:'anos',mos:'meses',yrs:'anos',hidden:'Ocultos',far:'demasiado longe',ages:'outras idades',dates:'outras datas',nap:'durante a sesta',show:'mostrar',hide:'ocultar',
  page:'Página do evento',site:'Site',min:'min',allAges:'Sem limite de idade indicado',to:'a',
  rain:'Provável chuva, ideias em espaços cobertos primeiro',dry:'Tempo seco, bom para estar lá fora',sample:'previsão de exemplo',nothing:'Ainda nada encontrado. Experimenta uma viagem mais longa ou mais datas.',
  dgT:'Resumos no WhatsApp: brevemente',dgP:'Estamos a preparar um resumo semanal no WhatsApp: cinco sugestões para o fim de semana, de acordo com a idade do teu filho e o sítio onde vives.',email:'Por e-mail',wa:'WhatsApp',soon:'Brevemente.',
  legend:{parents:'Grupos de brincadeira e aulas',play:'Parques infantis cobertos',out:'Natureza e animais',culture:'Cultura e eventos',active:'Natação e desporto',shopping:'Centros comerciais'},more:'Mais filtros',tod:'Hora do dia',anyT:'Todo o dia',drag:'Dica: arrasta o marcador de casa ou escreve a tua morada',addr:'A tua morada',notF:'Morada não encontrada',cats:'Categorias',selAll:'Selecionar tudo',selNone:'Desmarcar tudo',untilD:'até ',nDates:n=>n+' datas até ',allc:'Todas',ofc:(n,m)=>n+' de '+m,dgB:'Resumos no WhatsApp, brevemente',
  foot:'As atividades vêm de agendas públicas e dos sites oficiais dos locais; confirma sempre a página do evento antes de ir. Os tempos de carro são calculados na rede viária (limites de velocidade, sem trânsito); os tempos de transportes públicos são estimativas aproximadas. Descrições, horários e preços estão traduzidos; os nomes dos locais, eventos e organizadores ficam no original. Dados do mapa © colaboradores do OpenStreetMap e Overture Maps Foundation.'},
-zh:{kidsAges:'孩子们',kidAdd:'+ 再加一个孩子',kidOne:'只有一个孩子',rep:'报告问题',repM:'你好！Luxembourg with kids 上有信息似乎不对：',repW:'问题是：',phA:'照片',fxFree:'免费',fxIn:'室内',fxSoon:'即将开始',fxNear:'10分钟内',fxEv:'仅活动',fxPl:'场所',fxClr:'清除',fxL:'缩小范围',ofN:(n,m)=>m+' 项中的 '+n+' 项',locIos:'iPhone：设置 › 隐私与安全性 › 定位服务 › Safari 浏览器网站 › 使用 App 期间。',locFail:'无法获取您的位置，请重试或输入地址。',locErr:'定位已关闭，请在浏览器设置中允许。',wx3:'未来 3 天',phP:'上一张照片',phN:'下一张照片',priceL:'价格',sortL:'排序',sTime:'时间',sRel:'相关度',sDist:'距离',hi:'最高',lo:'最低',fewer:'收起筛选',late:'今天剩下的活动不多了',seeTm:'看看明天 →',vSave:'保存我的视图',vSaved:'已保存 ✓',vLoad:'我的视图',vReset:'恢复默认',carS:'🚗 开车',busS:'🚌 公共交通',grp:'合并图钉',grp1:'已合并：点击显示所有图钉',grp0:'显示全部图钉：点击合并附近图钉',imprint:'法律声明',privacy:'隐私政策',upd:'更新于',filters:'筛选',see:n=>'查看 '+n+' 项活动',near:'我附近',menu:'菜单',abT:'我是谁',abH:'你好，我是 Bernardo。',ab1:'我是一位住在卢森堡的爸爸，正在休育儿假，陪伴我的小宝宝。每天早上我都会问同一个问题：今天去哪里玩？离家近、适合幼儿，而且不用长时间开车。',ab2:'这些信息分散在各个市镇网站、家长论坛和社交媒体上。于是我做了 Luxembourg with kids：一张简单的地图，按孩子的年龄和您愿意出行的距离，显示附近正在发生的活动。',ab3:'这是一个用心制作的小项目。如果您知道缺少的地点或活动，欢迎告诉我。',abW:'在 WhatsApp 上关注 Luxembourg with kids',h1:'今天我们去做什么？',tag:'',age:'孩子年龄',trip:'最长路程',car:'开车',bus:'公共交通',when:'时间',today:'今天',tomorrow:'明天',custom:'选择日期',cdA:'从',cdB:'到',weekend:'本周末',week:'未来 7 天',month:'未来 30 天',any:'任何时间',io:'室内或户外',auto:'都可以',in:'室内',out:'户外',napT:'避开午睡时间',mine:'我的周边',all:'整个卢森堡',loading:'正在加载地图',home:'家',
+zh:{kidsAges:'孩子们',kidAdd:'+ 再加一个孩子',kidOne:'只有一个孩子',rep:'报告问题',repM:'你好！Luxembourg with kids 上有信息似乎不对：',repW:'问题是：',phA:'照片',fxFree:'免费',fxIn:'室内',fxSoon:'即将开始',fxNear:'10分钟内',fxEv:'仅活动',fxPl:'场所',fxClr:'清除',fxL:'缩小范围',ofN:(n,m)=>m+' 项中的 '+n+' 项',locIos:'iPhone：设置 › 隐私与安全性 › 定位服务 › Safari 浏览器网站 › 使用 App 期间。',locFail:'无法获取您的位置，请重试或输入地址。',locErr:'定位已关闭，请在浏览器设置中允许。',wx3:'未来 3 天',phP:'上一张照片',phN:'下一张照片',priceL:'价格',hi:'最高',lo:'最低',fewer:'收起筛选',late:'今天剩下的活动不多了',seeTm:'看看明天 →',vSave:'保存我的视图',vSaved:'已保存 ✓',vLoad:'我的视图',vReset:'恢复默认',carS:'🚗 开车',busS:'🚌 公共交通',grp:'合并图钉',grp1:'已合并：点击显示所有图钉',grp0:'显示全部图钉：点击合并附近图钉',imprint:'法律声明',privacy:'隐私政策',upd:'更新于',filters:'筛选',see:n=>'查看 '+n+' 项活动',near:'我附近',menu:'菜单',abT:'我是谁',abH:'你好，我是 Bernardo。',ab1:'我是一位住在卢森堡的爸爸，正在休育儿假，陪伴我的小宝宝。每天早上我都会问同一个问题：今天去哪里玩？离家近、适合幼儿，而且不用长时间开车。',ab2:'这些信息分散在各个市镇网站、家长论坛和社交媒体上。于是我做了 Luxembourg with kids：一张简单的地图，按孩子的年龄和您愿意出行的距离，显示附近正在发生的活动。',ab3:'这是一个用心制作的小项目。如果您知道缺少的地点或活动，欢迎告诉我。',abW:'在 WhatsApp 上关注 Luxembourg with kids',h1:'今天我们去做什么？',tag:'',age:'孩子年龄',trip:'最长路程',car:'开车',bus:'公共交通',when:'时间',today:'今天',tomorrow:'明天',custom:'选择日期',cdA:'从',cdB:'到',weekend:'本周末',week:'未来 7 天',month:'未来 30 天',any:'任何时间',io:'室内或户外',auto:'都可以',in:'室内',out:'户外',napT:'避开午睡时间',mine:'我的周边',all:'整个卢森堡',loading:'正在加载地图',home:'家',
  ideas:n=>'找到 '+n+' 项活动',forAge:a=>'',mo:'个月',yr:'岁',mos:'个月',yrs:'岁',hidden:'已隐藏',far:'太远',ages:'其他年龄',dates:'其他日期',nap:'午睡时间内',show:'显示',hide:'隐藏',
  page:'活动页面',site:'官网',min:'分钟',allAges:'未注明年龄限制',to:'至',
  rain:'可能下雨，优先室内活动',dry:'今天无雨，适合户外',sample:'示例天气',nothing:'暂无合适活动。试试更长的路程或更多日期。',
@@ -114,9 +114,9 @@ zh:{kidsAges:'孩子们',kidAdd:'+ 再加一个孩子',kidOne:'只有一个孩�
  legend:{parents:'亲子游戏小组与课程',play:'室内游乐场',out:'户外与动物',culture:'文化与活动',active:'游泳与运动',shopping:'购物中心'},more:'更多筛选',tod:'时段',anyT:'全天',drag:'提示：拖动家的图标，或输入您的地址',addr:'您的地址',notF:'未找到地址',cats:'类别',selAll:'全选',selNone:'全不选',untilD:'至 ',nDates:n=>n+' 个日期，至 ',allc:'全部',ofc:(n,m)=>n+'/'+m,dgB:'WhatsApp 每周摘要，即将推出',srcLink:'来源与方法',
  foot:'活动信息来自公开活动日程和场所官方网站，出发前请务必查看活动页面。驾车时间按道路网络计算（依据限速，不含拥堵）；公共交通时间为粗略估算。简介、时间和价格均已翻译；场所、活动和主办方名称保留原文。地图数据 © OpenStreetMap 贡献者及 Overture Maps Foundation。'}};
 
-const st={from:0,home:null,age:12,age2:null,mode:'car',io:'auto',max:20,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[9,24],trAuto:true,sort:'dist',fx:[],la:[],lu:false};  // trAuto: on Today the time window starts now
+const st={from:0,home:null,age:12,age2:null,mode:'car',io:'auto',max:20,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[9,24],trAuto:true,fx:[],la:[],lu:false};  // trAuto: on Today the time window starts now
 const DEF=Object.assign(JSON.parse(JSON.stringify(st)),{pg:false});  // the default view, for "Reset to default"
-const VIEWK=['from','home','age','age2','mode','io','max','when','cd','nap','off','tr','trAuto','pg','sort','fx','la','lu'];  // what "Save my view" keeps (not language or pin grouping)
+const VIEWK=['from','home','age','age2','mode','io','max','when','cd','nap','off','tr','trAuto','pg','fx','la','lu'];  // what "Save my view" keeps (not language or pin grouping)
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
 st.off=(st.off||[]).filter(c=>SUBS.includes(c));  // st.off = hidden types
 if(!st.v){if(st.max===25)st.max=30;st.v=2}
@@ -124,7 +124,7 @@ if(st.v<3){st.nap.on=false;st.v=3}
 if(st.v<4){if(st.max===30)st.max=20;st.v=4}
 if(st.v<5){st.off=[];st.tr=[9,24];st.trAuto=true;st.v=5}  // 15 Dec night (user feedback): every category on, day window 9:00-21:00 (Today starts now)  // 15 Dec evening: default trip went from 30 to 20 min (a saved view keeps its own value)  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
 if(st.v<6){if(st.tr[1]===21)st.tr=[st.tr[0],24];st.v=6}
-if(st.v<7){st.sort='dist';st.v=7}  // 19 Dec (Bernardo): nearest first by default  // 18 Dec (Bernardo): time window ends at midnight by default
+if(st.v<7)st.v=7;  // 18 Dec (Bernardo): time window ends at midnight by default
 const t=k=>T[st.lang][k]??T.en[k];
 // label above the Car / Public transport toggle (under More filters)
 Object.entries({en:'Getting there',fr:'Se déplacer en',de:'Unterwegs mit',lb:'Ënnerwee mat',zh:'出行方式',pt:'Como ir'}).forEach(([l,v])=>{if(T[l])T[l].by=v});
@@ -495,7 +495,7 @@ function pgControl(){
  pgSet=v=>{if(!!st.pg!==v)b.onclick()};sync();  // shown as the Playgrounds chip under More filters (off by default), not as a map button
  const pp=new maplibregl.Popup({offset:10,maxWidth:'240px'});
  map.on('click','pg',e=>{const f=e.features[0],p=f.properties,c=f.geometry.coordinates;
-  pp.setLngLat(c).setHTML('<div class="pp"><h4>'+esc(p.n||pgt(2))+'</h4><div class="tn">'+esc(p.t||'')+'</div><p>'+esc(pgt(3))+'</p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+c[1]+'&mlon='+c[0]+'#map=19/'+c[1]+'/'+c[0]+'">OpenStreetMap</a></div>').addTo(map)});
+  pp.setLngLat(c).setHTML('<div class="pp"><h4>'+esc(p.n||pgt(2))+'</h4><div class="tn">'+esc(p.t||'')+'</div><p>'+esc(pgt(3))+'</p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+c[1]+'&mlon='+c[0]+'#map=19/'+c[1]+'/'+c[0]+'">OpenStreetMap</a><div class="pbs">'+lnk('pgm',gmUrl(c[1]+','+c[0]),PINI,pw('gm'))+'</div></div>').addTo(map)});
  map.on('mouseenter','pg',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','pg',()=>map.getCanvas().style.cursor='');
 }
 // desktop: keep the map's focus clear of the floating panel on the left
@@ -573,19 +573,7 @@ function gallery(g){
  return '<div class="pg">'+slider(ps,'slp0',x.venue)+fb+'</div>';
 }
 const EXT='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';  // external-link icon: opens the official page
-function popHtml(g){
- const x=g[0];
- return '<div class="pp">'+gallery(g)+'<h4>'+esc(x.venue)+'</h4><div class="tn">'+esc(x.town)+'</div>'+
- g.slice(0,5).map(i=>'<div class="itw" data-id="'+i.id+'"><button class="it" type="button" data-id="'+i.id+'"><b>'+esc(L(i.t))+'</b><span>'+dayTxt(i.occ.d)+', '+esc(L(i.occ.time))+' · '+esc(L(i.price))+'</span></button>'
-  +(i.url?'<a class="go ext" href="'+esc(i.url)+'" target="_blank" rel="noopener" title="'+esc(t(i.kind==='place'?'site':'page'))+'" aria-label="'+esc(t(i.kind==='place'?'site':'page'))+'">'+EXT+'</a>':'')+'</div>').join('')+
- (g.length>5?'<div class="tn">+'+(g.length-5)+'</div>':'')+
- '<div class="tr">'+t('car')+' '+x.tt.car+' '+t('min')+' · '+t('bus')+' '+x.tt.pt+' '+t('min')+'</div>'+repLink(x,'prep',1)+'</div>';
-}
-function openPop(k,below){const m=markers[k];if(!m)return;popup._key=k;
- // phones: card below the pin when the pin is in the top half (it fits above the list there), else above it
- const dn=MOB.matches&&(below||map.project(m.getLngLat()).y<map.getContainer().clientHeight*.45);popup.options.anchor=dn?'top':undefined;popup.setOffset(dn?[0,26]:[0,-50]);
- popup.setLngLat(m.getLngLat()).setHTML(popHtml(m._items)).addTo(map)}
-document.addEventListener('click',e=>{const b=e.target.closest('.pp .it');if(!b)return;if(MOB.matches)setSheet(SFULL);st.sel=b.dataset.id;renderList();const c=document.querySelector('.card[data-id="'+b.dataset.id+'"]');if(c)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+// The pin card itself (popHtml, openPop) sits below, after the card icons.
 
 /* ---------- list ---------- */
 const dayTxt=d=>key(d)===key(TODAY)?t('today'):key(d)===key(addD(TODAY,1))?t('tomorrow'):fmt(d,{weekday:'short',day:'numeric',month:'short'});
@@ -613,6 +601,128 @@ const CI={clock:CSV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),in
  out:CSV('<path d="M12 3l6 9h-4l5 7H5l5-7H6z M12 19v3"/>'),age:CSV('<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 11h8M9 22l3-7 3 7"/>'),
  car:CSV('<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19.5v-3M17 19.5v-3"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>'),
  bus:CSV('<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21v-3M16 21v-3"/>')};
+/* Pin card (27 Dec, Bernardo: "too messy"): one activity at a time, always in the same order: what it is, when (only the
+   chosen dates), price, trip time for the chosen transport, then Google Maps and the official page. Pins that hold
+   several activities show a short list first; tapping one opens its card in place. */
+const PW={
+ en:{hrs:'Opening hours',whn:'When',byCar:'By car',byPt:'By public transport',abt:'about ',shut:'Closed',allH:'All opening hours',last:'Last entry ',book:'Booking needed',hol:d=>d+' is a public holiday: hours may differ',moreD:n=>'+ '+n+' more dates',here:n=>n+' activities here',gm:'Google Maps',nt:'(opens in a new tab)'},
+ fr:{hrs:'Horaires',whn:'Quand',byCar:'En voiture',byPt:'En transports en commun',abt:'environ ',shut:'Fermé',allH:'Tous les horaires',last:'Dernière entrée ',book:'Réservation nécessaire',hol:d=>d+' : jour férié, horaires à vérifier',moreD:n=>'+ '+n+' autres dates',here:n=>n+' activités ici',gm:'Google Maps',nt:'(nouvel onglet)'},
+ de:{hrs:'Öffnungszeiten',whn:'Wann',byCar:'Mit dem Auto',byPt:'Mit Bus & Bahn',abt:'ca. ',shut:'Geschlossen',allH:'Alle Öffnungszeiten',last:'Letzter Einlass ',book:'Reservierung nötig',hol:d=>d+' ist Feiertag: Zeiten können abweichen',moreD:n=>'+ '+n+' weitere Termine',here:n=>n+' Aktivitäten hier',gm:'Google Maps',nt:'(neuer Tab)'},
+ lb:{hrs:'Ëffnungszäiten',whn:'Wéini',byCar:'Mam Auto',byPt:'Mam ëffentlechen Transport',abt:'ongeféier ',shut:'Zou',allH:'All Ëffnungszäiten',last:'Leschten Entrée ',book:'Reservatioun néideg',hol:d=>d+' ass Feierdag: Zäite kënnen anescht sinn',moreD:n=>'+ '+n+' weider Datumer',here:n=>n+' Aktivitéiten hei',gm:'Google Maps',nt:'(neien Tab)'},
+ pt:{hrs:'Horário',whn:'Quando',byCar:'De carro',byPt:'De transportes públicos',abt:'cerca de ',shut:'Fechado',allH:'Horário completo',last:'Última entrada ',book:'Reserva necessária',hol:d=>d+' é feriado: o horário pode mudar',moreD:n=>'+ '+n+' outras datas',here:n=>n+' atividades aqui',gm:'Google Maps',nt:'(novo separador)'},
+ zh:{hrs:'开放时间',whn:'时间',byCar:'开车',byPt:'公共交通',abt:'约',shut:'关闭',allH:'全部开放时间',last:'最后入场 ',book:'需要预约',hol:d=>d+'是公共假日：时间可能不同',moreD:n=>'另有 '+n+' 个日期',here:n=>'此处有 '+n+' 项活动',gm:'Google 地图',nt:'（新标签页）'}};
+const pw=k=>(PW[st.lang]||PW.en)[k];
+// Strict reader for hours texts ("Tue to Fri 10:00 to 19:00, Sat 10:00 to 18:00; closed 25 Dec"), so the card can show just
+// the chosen days. It must understand every word: anything it does not know returns null and the full text is shown instead.
+const hoursFor=(()=>{
+ const TM='\\d{1,2}:\\d{2}',D='(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)',DR=D+'(?: to '+D+')?',SEP='(?:, and |, | and )',M='(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*',
+  DS='(?:Daily|daily|[Ww]eekends|'+DR+')(?:'+SEP+'(?:'+DR+'|holidays))*',
+  DT1='\\d{1,2}(?:(?:–| and )\\d{1,2})? '+M+'(?: to \\d{1,2} '+M+')?',DT=DT1+'(?:'+SEP+DT1+')*',R=TM+' to '+TM,
+  at=s=>new RegExp('^(?:'+s+')'),rx={dt:at('('+DT+') (?:until ('+TM+')|('+R+'))'),shut:at('closed (?:('+DS+')(?: and ('+DT+'))?|('+DT+'))(?![\\w ])'),closes:at('closes ('+TM+') on ('+DT+')'),
+   days:at('('+DS+') (?:('+R+'(?: and '+R+')*)|(?:until|to) ('+TM+'))'),bare:at('('+R+')(?=$|[,;(])'),last:at('last (?:[a-z]+ )?entry ('+TM+')'),book:at('by reservation only|book ahead|book online')};
+ const pad=s=>s.padStart(5,'0'),rs=s=>s.split(' and ').map(r=>r.split(' to ').map(pad)),MN='JanFebMarAprMayJunJulAugSepOctNovDec';
+ const days=s=>{const o=new Set();let hol=false;s.split(/, and |, | and /).forEach(p=>{if(/^daily$/i.test(p))[0,1,2,3,4,5,6].forEach(d=>o.add(d));else if(/^weekends$/i.test(p)){o.add(6);o.add(0)}else if(p==='holidays')hol=true;
+  else{const [a,b]=p.split(' to ').map(z=>DN[z.toLowerCase()]);o.add(a);if(b!=null)for(let d=a;d!==b;){d=(d+1)%7;o.add(d)}}});return[o,hol]};
+ const dates=s=>{const o=[],md=(d,m)=>[MN.indexOf(m.slice(0,3))/3,+d];let m;const re=new RegExp('(\\d{1,2})(?:(–| and )(\\d{1,2}))? ('+M+')(?: to (\\d{1,2}) ('+M+'))?','g');
+  while(m=re.exec(s)){const a=md(m[1],m[4]),b=m[5]?md(m[5],m[6]):m[2]==='–'?md(m[3],m[4]):a;
+   for(let d=new Date(2026,a[0],a[1]),i=0;i<200;i++,d=addD(d,1)){o.push(d.getMonth()+'-'+d.getDate());if(d.getMonth()===b[0]&&d.getDate()===b[1])break}
+   if(m[2]===' and ')o.push(a[0]+'-'+ +m[3])}return o};
+ function read(text){
+  let s=text.replace(/\((?:holiday closures not listed|2026 hours|big pool, weekends only|closed Mon and Tue)\)/g,'').replace(/^(?:Gallery|Games:|Food hall|Shops(?= daily)|Until 21 March 2027:|Winter \(to 31 March\):)\s+/,'').replace(/\s+/g,' ').trim();
+  const h={win:{},hol:null,sp:{},last:'',book:false};let any=false,prev=null,m;
+  while(s){
+   if(m=rx.dt.exec(s))dates(m[1]).forEach(k=>h.sp[k]=m[2]?{to:pad(m[2])}:{w:rs(m[3])});
+   else if(m=rx.closes.exec(s))dates(m[2]).forEach(k=>h.sp[k]={to:pad(m[1])});
+   else if(m=rx.shut.exec(s)){if(m[1]){const [o,hd]=days(m[1]);o.forEach(d=>h.win[d]=[]);if(hd)h.hol=[]}if(m[2]||m[3])dates(m[2]||m[3]).forEach(k=>h.sp[k]={w:[]})}
+   else if(m=rx.days.exec(s)){const [o,hd]=days(m[1]);any=true;
+    if(m[2]){prev=rs(m[2]);o.forEach(d=>h.win[d]=prev);if(hd)h.hol=prev}
+    else{if(!prev)return null;o.forEach(d=>{const b=h.win[d]&&h.win[d].length?h.win[d]:prev;h.win[d]=b.slice(0,-1).concat([[b[b.length-1][0],pad(m[3])]])})}}
+   else if(!any&&(m=rx.bare.exec(s))){any=true;prev=rs(m[1]);for(let d=0;d<7;d++)h.win[d]=prev}
+   else if(m=rx.last.exec(s))h.last=pad(m[1]);
+   else if(m=rx.book.exec(s))h.book=true;
+   else if(m=/^(closed|open) on (?:public )?holidays/.exec(s))h.hol=m[1]==='closed'?[]:prev;
+   else return null;
+   s=s.slice(m[0].length).trim();if(s&&!/^[,;]/.test(s))return null;s=s.replace(/^[,;]\s*/,'');
+  }
+  return any?h:null}
+ const C=new Map();return text=>{if(!C.has(text))C.set(text,text?read(text):null);return C.get(text)}})();
+// Public holidays (month-day, months from 0), with the movable ones of 2027
+const HOLS=['0-1','4-1','4-9','5-23','7-15','10-1','11-25','11-26'],HOLM=['2027-03-29','2027-05-06','2027-05-17'];
+const isHol=d=>HOLS.includes(d.getMonth()+'-'+d.getDate())||HOLM.includes(key(d));
+function hoursOn(h,d){  // [[from,to],...] on that day; empty = closed
+ const sp=h.sp[d.getMonth()+'-'+d.getDate()],b=isHol(d)&&h.hol||h.win[d.getDay()]||[];
+ if(!sp)return b;if(sp.w)return sp.w;return b.filter(r=>r[0]<sp.to).map(r=>[r[0],r[1]>sp.to||r[1]<r[0]?sp.to:r[1]])}
+// The opening hours or event times inside the chosen dates: rows of [days, text], plus notes.
+function whenRows(x){
+ const [a,b]=win(),place=x.kind==='place',D=[],raw=[],full=[];let last='',book=false,hol=null;
+ const dash=s=>s.replace(/(\d{1,2}:\d{2})\s*(?:to|bis|à|a|至)\s*(\d{1,2}:\d{2})/g,'$1–$2');
+ for(let d=a,i=0;d<=b;d=addD(d,1),i++){const k=key(d),out=[];let shut=false;
+  for(const s of x.s){if(k<s.from||k>s.to)continue;
+   if(s.dow&&!s.dow.includes(d.getDay())||s.except&&s.except.includes(k)){shut=true;continue}
+   const h=hoursFor(s.time);
+   if(!place&&(!timeOk(s.time)||k===key(TODAY)&&endedToday(s.time)||!napOk(s.time)))continue;
+   if(!h||!place&&/^\d/.test(s.time)){if(place){if(!raw.includes(s.time))raw.push(s.time)}else out.push(dash(L(s.time)));continue}
+   const w=hoursOn(h,d);if(!w.length){shut=true;continue}
+   if(isHol(d)&&!h.hol&&!h.sp[d.getMonth()+'-'+d.getDate()])hol=hol||d;
+   if(h.last)last=h.last;if(h.book)book=true;if(place&&!/^(Daily )?\d{1,2}:\d{2} to \d{1,2}:\d{2}$/i.test(s.time)&&!full.includes(s.time))full.push(s.time);
+   out.push(w.map(r=>r.join('–')).join(', '))}
+  if(out.length)D.push([d,[...new Set(out)].join(', ')]);else if(shut&&place)D.push([d,''])}
+ const n=D.length,fd=d=>fmt(d,{day:'numeric',month:'short'}),wd=i=>fmt(new Date(2026,10,1+i),{weekday:'short'}),rows=[];let more=0;  // 1 Nov 2026 is a Sunday
+ const span=a=>a.forEach(g=>rows.push([g.n===1?dayTxt(g.a):fd(g.a)+' – '+fd(g.b),g.t]));
+ const runs=l=>{const o=[];l.forEach(([d,t])=>{const p=o[o.length-1];if(p&&p.t===t&&key(addD(p.b,1))===key(d)){p.b=d;p.n++}else o.push({a:d,b:d,t,n:1})});return o};
+ if(place&&D.some(r=>r[1])){
+  if((b-a)/864e5<7.5)span(runs(D));
+  else{  // long range: the normal week, then the days that differ from it
+   const wk={};D.forEach(([d,t])=>{const c=wk[d.getDay()]=wk[d.getDay()]||{};c[t]=(c[t]||0)+1});
+   const nm={};for(const g in wk)nm[g]=Object.keys(wk[g]).sort((p,q)=>wk[g][q]-wk[g][p])[0];
+   const o=[];[1,2,3,4,5,6,0].forEach(g=>{if(nm[g]==null)return;const p=o[o.length-1];if(p&&p.t===nm[g]&&p.b===(g+6)%7)p.b=g;else o.push({a:g,b:g,t:nm[g]})});
+   o.forEach(g=>rows.push([g.a===g.b?wd(g.a):wd(g.a)+' – '+wd(g.b),g.t]));
+   const od=runs(D.filter(([d,t])=>nm[d.getDay()]!==t));span(od.slice(0,3))}
+ }else if(!place){const o=runs(D);span(o.slice(0,3));more=o.slice(3).reduce((s,g)=>s+g.n,0)}
+ raw.forEach(s=>rows.push(['',L(s)]));
+ if(!rows.length&&x.occ)rows.push([place?'':dayTxt(x.occ.d),dash(L(x.occ.time))]);
+ const notes=[];if(last)notes.push(pw('last')+last);if(book)notes.push(pw('book'));if(hol&&n<=8)notes.push(pw('hol')(fmt(hol,{day:'numeric',month:'short'})));if(more)notes.push(pw('moreD')(more));
+ return{rows,notes,full}}
+// Google Maps: by name and street address when the listing has one (opens the venue's own page there), else the exact spot
+const gmUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const gmFor=x=>gmUrl(/\d/.test((x.address||'').replace(/\b(L|F|D|B)-?\d{4,5}\b|\b\d{4,5}\b/g,''))?[x.venue,x.address,x.town,{LU:'Luxembourg',FR:'France',DE:'Germany',BE:'Belgium'}[x.country]].filter((p,i,a)=>p&&a.indexOf(p)===i).join(', '):x.lat+','+x.lon);
+const PINI=CSV('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),EURI=CSV('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M7 11h6M7 13.5h6"/>');
+const lnk=(cls,u,ic,txt)=>'<a class="'+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="'+esc(txt+' '+pw('nt'))+'">'+ic+'<span>'+esc(txt)+'</span></a>';
+const tripTxt=x=>{const m=st.mode==='car'?x.tt.car:x.tt.pt;return(st.mode==='car'?'':pw('abt'))+m+' '+t('min')};
+function popOne(x,n){
+ const car=st.mode==='car',W=whenRows(x),row=(ic,l,v,c)=>'<div class="pr'+(c||'')+'">'+ic+'<div><small>'+esc(l)+'</small>'+v+'</div></div>',where=[x.venue,x.town].filter((p,i,a)=>p&&p!==L(x.t)&&p!==x.t&&a.indexOf(p)===i).join(', ');
+ return '<div class="pp" style="--c:'+COL[x.cat]+'">'+gallery([x])+(n>1?'<button type="button" class="pbk">‹ '+esc(pw('here')(n))+'</button>':'')+
+ '<div class="hcat">'+(SUBE[x.sc]||GE[x.cat]||'')+' '+esc(cn(x.sc)||cn(x.cat))+'</div><h4>'+esc(L(x.t))+'</h4>'+(where?'<div class="tn">'+esc(where)+'</div>':'')+
+ (x.d?'<p class="pd">'+esc(L(x.d))+'</p>':'')+
+ '<div class="prs">'+row(CI.clock,pw(x.kind==='place'?'hrs':'whn'),
+   W.rows.map(([d,v])=>'<div class="pwh'+(v?'':' shut')+'">'+(d?'<span>'+esc(d)+'</span>':'')+'<b>'+esc(v||pw('shut'))+'</b></div>').join('')+(W.notes.length?'<em>'+esc(W.notes.join(' · '))+'</em>':'')+
+   (W.full.length?'<details><summary>'+esc(pw('allH'))+'</summary>'+W.full.map(s=>esc(L(s))).join('<br>')+'</details>':''))+
+  row(EURI,t('priceL'),'<b>'+esc(L(x.price))+'</b>',' one')+row(CI[car?'car':'bus'],pw(car?'byCar':'byPt'),'<b>'+esc(tripTxt(x))+'</b>',' one')+'</div>'+
+ '<div class="pbs">'+lnk('pgm',gmFor(x),PINI,pw('gm'))+(x.url?lnk('pwb',x.url,EXT,t(x.kind==='place'?'site':'page')):'')+'</div>'+repLink(x,'prep',1)+'</div>'}
+function popHtml(g){
+ const one=g.length===1?g[0]:g.find(i=>i.id===popup._id);if(one)return popOne(one,g.length);
+ const x=g[0];
+ return '<div class="pp">'+gallery(g)+'<h4>'+esc(x.venue)+'</h4><div class="tn">'+esc(x.town)+' · '+CI[st.mode==='car'?'car':'bus']+' '+esc(tripTxt(x))+'</div>'+
+ '<div class="pn">'+esc(pw('here')(g.length))+'</div>'+
+ g.map(i=>{const r=whenRows(i).rows.find(r=>r[1])||['',''];return '<button class="it" type="button" data-id="'+esc(i.id)+'"><b>'+esc(L(i.t))+'</b><span class="iw">'+esc([r[0],r[1]].filter(Boolean).join(', '))+'</span><span class="iw">'+esc(L(i.price))+'</span><i aria-hidden="true">›</i></button>'}).join('')+
+ '<div class="pbs">'+lnk('pgm',gmFor(x),PINI,pw('gm'))+'</div></div>';
+}
+// keep the whole card in view: nudge the map when it would run past an edge (or under the desktop panel)
+function popFit(){if(!popup.isOpen())return;const e=popup.getElement(),c=e&&e.querySelector('.maplibregl-popup-content');if(!c)return;
+ const r=c.getBoundingClientRect(),m=map.getContainer().getBoundingClientRect(),p=10;let l=m.left+p,tp=m.top+p,b=m.bottom-p;
+ if(MOB.matches){const q=document.querySelector('.qk'),s=document.querySelector('.res');if(q)tp=Math.max(tp,q.getBoundingClientRect().bottom+6);if(s){const y=s.getBoundingClientRect().top;if(y>tp+200)b=Math.min(b,y-6)}}
+ else{const s=$('res').getBoundingClientRect();if(s.right<m.right-320)l=Math.max(l,s.right+p)}
+ const dx=r.left<l?r.left-l:r.right>m.right-p?r.right-m.right+p:0,dy=r.top<tp?r.top-tp:r.bottom>b?Math.min(r.bottom-b,r.top-tp):0;
+ if(Math.abs(dx)>1||Math.abs(dy)>1)map.panBy([dx,dy],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:250})}
+function popShow(id){const m=markers[popup._key];if(!m)return;popup._id=id;popup.setHTML(popHtml(m._items));
+ const c=popup.getElement().querySelector('.maplibregl-popup-content');if(c)c.scrollTop=0;popFit()}
+function openPop(k,below,id){const m=markers[k];if(!m)return;popup._key=k;popup._id=id||null;
+ // phones: card below the pin when the pin is in the top half (it fits above the list there), else above it
+ const dn=MOB.matches&&(below||map.project(m.getLngLat()).y<map.getContainer().clientHeight*.45);popup.options.anchor=dn?'top':undefined;popup.setOffset(dn?[0,26]:[0,-50]);
+ popup.setLngLat(m.getLngLat()).setHTML(popHtml(m._items)).addTo(map);if(!below)popFit()}
+document.addEventListener('click',e=>{if(e.target.closest('.pp .pbk')){popShow(null);return}
+ const b=e.target.closest('.pp .it');if(!b)return;st.sel=b.dataset.id;renderList();popShow(st.sel);
+ if(!MOB.matches){const c=document.querySelector('.card[data-id="'+b.dataset.id+'"]');if(c)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 // Cards without a photo (or whose photos all fail to load) show a drawing for their category instead (Bernardo, 18 Dec).
 // Each scene is drawn on a 120x120 square, set 20 down on a 120x160 canvas: 'lo' fills the strip below it (ground, floor)
 // and 'hi' optionally the strip above it, so the picture still fills the tall, narrow photo spot on phones.
@@ -707,7 +817,7 @@ function card(x){
  '<div class="hf"><span class="'+(x.near?'':'over')+'" title="'+t(car?'car':'bus')+'">'+CI[car?'car':'bus']+(car?x.tt.car:x.tt.pt)+' '+t('min')+'</span>'+
  '<span>'+t(x.io)+'</span><span>'+ageRange(x.a)+'</span><b class="b'+B+'" title="'+esc(t('priceL')+': '+L(x.price))+'">'+BR[st.lang][B]+'</b>'+
  (x.url?'<a class="hgo" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t(x.kind==='place'?'site':'page')+' <span aria-hidden="true">↗</span></a>':'')+'</div></div>'+
- '</article>';
+ timeLeft(x)+'</article>';
 }
 // Start of the next occurrence in minutes after midnight, for the Time sort: the first session that is still on
 // in the chosen hours; something already running (or a place already open) counts from now. Places with no
@@ -721,11 +831,46 @@ function startMin(x){
  if(!live.length)return 1439;  // e.g. a place whose hours today are already over
  return Math.max(live[0][0],x.kind==='place'?lo:0,n)}
 const byTrip=(p,q)=>p.mins-q.mins;
-const SORTS={
- time:(p,q)=>(p.occ?p.occ.d-q.occ.d:0)||startMin(p)-startMin(q)||(p.kind==='place')-(q.kind==='place')||byTrip(p,q),  // same start: events before places
- // Relevance: the original ranking: date first, outdoor things pushed back on rainy days, places after events, nearer first
- rel:(()=>{const sk=x=>(x.occ?x.occ.d.getTime():9e15)+(st.io==='auto'&&x.occ&&rainy(x.occ.d)&&x.io==='out'?432e5:0)+x.mins*6e4+(x.kind==='place'?432e5:0);return(p,q)=>sk(p)-sk(q)})(),
- dist:(p,q)=>byTrip(p,q)||(p.occ?p.occ.d-q.occ.d:0)||startMin(p)-startMin(q)};
+// List order (27 Dec, Bernardo): no sort option any more, always by relevance: date first, outdoor things pushed back on
+// rainy days, places after events, nearer first. The factors are to be refined later; they all live in this one function.
+const relevance=x=>(x.occ?x.occ.d.getTime():9e15)+(st.io==='auto'&&x.occ&&rainy(x.occ.d)&&x.io==='out'?432e5:0)+x.mins*6e4+(x.kind==='place'?432e5:0);
+const byRel=(p,q)=>relevance(p)-relevance(q);
+/* Two sections (27 Dec, Bernardo picked design A): activities that are only on for a short time come first, soonest to end
+   at the top; places and regular groups follow, by relevance. Short time = an event, unless it is a regular group
+   (3 or more dates over at least 3 weeks, or a parents'/swimming course running that long) or it runs for over 4 months. */
+const TL={
+ en:{h:'Only for a short time',p:'Always there',end:'Ending soonest first',pl:'Places and regular groups',all:n=>'Show all '+n,few:'Show fewer',today:'Today only',last:'Last day',left:n=>n===1?'1 day left':n+' days left',until:d=>'Until '+d,only:d=>'Only '+d,dates:n=>n+' dates left'},
+ fr:{h:'Pour peu de temps',p:'Toujours possible',end:'Bientôt terminé d’abord',pl:'Lieux et groupes réguliers',all:n=>'Tout afficher ('+n+')',few:'Afficher moins',today:'Aujourd’hui seulement',last:'Dernier jour',left:n=>n===1?'Encore 1 jour':'Encore '+n+' jours',until:d=>'Jusqu’au '+d,only:d=>'Le '+d+' seulement',dates:n=>'Encore '+n+' dates'},
+ de:{h:'Nur für kurze Zeit',p:'Immer da',end:'Was bald endet, zuerst',pl:'Orte und regelmäßige Gruppen',all:n=>'Alle '+n+' zeigen',few:'Weniger zeigen',today:'Nur heute',last:'Letzter Tag',left:n=>n===1?'Noch 1 Tag':'Noch '+n+' Tage',until:d=>'Bis '+d,only:d=>'Nur am '+d,dates:n=>'Noch '+n+' Termine'},
+ lb:{h:'Nëmme fir kuerz Zäit',p:'Ëmmer do',end:'Wat geschwënn ophält, als éischt',pl:'Plazen a reegelméisseg Gruppen',all:n=>'All '+n+' weisen',few:'Manner weisen',today:'Nëmmen haut',last:'Leschten Dag',left:n=>n===1?'Nach 1 Dag':'Nach '+n+' Deeg',until:d=>'Bis '+d,only:d=>'Nëmmen '+d,dates:n=>'Nach '+n+' Datumer'},
+ pt:{h:'Só por pouco tempo',p:'Sempre disponível',end:'O que acaba mais cedo primeiro',pl:'Locais e grupos regulares',all:n=>'Mostrar todas ('+n+')',few:'Mostrar menos',today:'Só hoje',last:'Último dia',left:n=>n===1?'Falta 1 dia':'Faltam '+n+' dias',until:d=>'Até '+d,only:d=>'Só a '+d,dates:n=>'Mais '+n+' datas'},
+ zh:{h:'限时活动',p:'随时可去',end:'即将结束的优先',pl:'场所与定期小组',all:n=>'显示全部 '+n+' 项',few:'收起',today:'仅限今天',last:'最后一天',left:n=>'还剩 '+n+' 天',until:d=>'至'+d,only:d=>'仅'+d,dates:n=>'还有 '+n+' 场'}};
+const tl=()=>TL[st.lang]||TL.en;
+const dayGap=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const lastDay=x=>x.s.reduce((m,s)=>s.to>m?s.to:m,'');
+function shortTime(x){
+ if(x.kind!=='event'||!x.s.length)return false;
+ const span=dayGap(x.s.reduce((m,s)=>s.from<m?s.from:m,'9'),lastDay(x));
+ return!(span>120||span>=21&&(x.s.length>=3||(x.cat==='parents'||x.cat==='water')&&x.s.some(s=>dayGap(s.from,s.to)>=21)))}
+// Label on the photo: how long there is left, counted from today whatever dates are chosen in the filters
+function timeLeft(x){
+ if(!shortTime(x))return'';
+ const T0=key(TODAY),W=tl(),S=x.s.filter(s=>s.to>=T0).sort((a,b)=>a.from<b.from?-1:1);if(!S.length)return'';
+ const end=lastDay(x),n=dayGap(T0,end),d=fmt(pd(end),{day:'numeric',month:'short'}),hot=n<=6;
+ const apart=S.some((s,i)=>i&&dayGap(S[i-1].to,s.from)>7);  // separate dates, not one run
+ const txt=n===0?(x.s.length===1&&x.s[0].from===end?W.today:W.last):apart&&S.every(s=>s.from===s.to)?W.dates(S.length)
+  :S.length===1&&S[0].from===end?W.only(d):hot&&S[0].from<=T0?W.left(n):W.until(d);
+ return'<span class="tleft'+(hot?' hot':'')+'">'+esc(txt)+'</span>'}
+const TOPN=3;let topAll=false;  // the short-time box shows 3 until "Show all" is tapped
+function sections(ok,extra){
+ const W=tl(),top=ok.filter(shortTime),rest=ok.filter(x=>!shortTime(x)).concat(extra);
+ if(!top.length)return rest.map(x=>card(x)).join('');
+ top.sort((p,q)=>{const a=lastDay(p),b=lastDay(q);return a<b?-1:a>b?1:byTrip(p,q)});
+ const fold=top.length>TOPN+1,open=topAll||!fold||top.slice(TOPN).some(x=>x.id===st.sel);  // a pin tapped on the map must find its card
+ const head=(c,e,h,sub,n)=>'<div class="sech '+c+'"><i aria-hidden="true">'+e+'</i><div><h3>'+esc(h)+'</h3>'+'<p>'+esc(sub)+'</p>'+'</div><b>'+n+'</b></div>';
+ return'<section class="short">'+head('','✨',W.h,W.end,top.length)+(open?top:top.slice(0,TOPN)).map(x=>card(x)).join('')+
+  (fold?'<button type="button" class="topall" aria-expanded="'+open+'">'+esc(open?W.few:W.all(top.length))+'</button>':'')+'</section>'+
+  (rest.length?head('alw','🏡',W.p,W.pl,rest.length)+rest.map(x=>card(x)).join(''):'')}
 let LAST=[];
 // A shared link (?id=) may widen the dates, trip length or categories to show its activity. Those wider settings are only
 // for viewing it: they are never saved, and closing it puts the visitor's own filters back (unless they changed them meanwhile).
@@ -735,15 +880,15 @@ function sharedEnd(){if(!SHARED)return;sharedKeep(st);SHARED=null;render()}
 function renderList(){
  const R=LAST,h=home();
  let ok=R.filter(x=>x.ok);
- ok.sort(SORTS[st.sort]||SORTS.dist);
+ ok.sort(byRel);
  const base=x=>x.occ&&x.ioOk;
  const far=R.filter(x=>base(x)&&!x.napHit&&x.ageOk&&!x.near).length,ag=R.filter(x=>base(x)&&!x.ageOk).length,np=R.filter(x=>base(x)&&x.napHit&&x.ageOk).length;
  {const all=R.filter(x=>x.ok0).length;$('count').textContent=fxOn().length?t('ofN')(ok.length,all):t('ideas')(ok.length)}renderFx(R);$('mShow').textContent=t('see')(ok.length);
  const bits=[];if(far)bits.push(far+' '+t('far'));if(np)bits.push(np+' '+t('nap'));if(ag)bits.push(ag+' '+t('ages'));
  const late=st.when==='0'&&(nowMin()>=18*60||nowMin()>=16*60&&ok.filter(x=>x.kind==='event'&&/\d:\d\d/.test(x.occ&&x.occ.time||'')).length<3);  // evening: most places close and few timed events are left
  $('hidden').innerHTML=(late?'<span class="late">🌙 '+esc(t('late'))+' · <button class="linkbtn" id="seeTm" type="button">'+esc(t('seeTm'))+'</button></span>':'');
- const list=st.all?ok.concat(R.filter(x=>!x.ok&&x.occ).sort((p,q)=>p.mins-q.mins)):ok;
- $('cards').innerHTML=list.length?list.map(card).join(''):'<div class="empty">'+t(st.la.length?'laNone':'nothing')+'</div>';
+ const extra=st.all?R.filter(x=>!x.ok&&x.occ).sort((p,q)=>p.mins-q.mins):[];
+ $('cards').innerHTML=ok.length||extra.length?sections(ok,extra):'<div class="empty">'+t(st.la.length?'laNone':'nothing')+'</div>';
 }
 function words(){
  document.documentElement.lang=st.lang==='zh'?'zh-CN':st.lang==='pt'?'pt-PT':st.lang;
@@ -769,7 +914,7 @@ function words(){
  {const J=JSON.stringify,ch=VIEWK.some(k=>k!=='tr'&&k!=='trAuto'&&J(st[k]??DEF[k]??null)!==J(DEF[k]??null))||(!st.trAuto&&J(st.tr)!==J(DEF.tr));$('vReset').hidden=!ch;$('vReset').textContent='↺ '+t('vReset')}
  const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');const t0=trStart();$('trA').value=t0;$('trB').value=st.tr[1];$('trV').textContent=t0<=0&&st.tr[1]>=24?t('anyT'):hm(t0)+'–'+hm(st.tr[1]);$('trFill').style.cssText='left:'+(t0/24*100)+'%;right:'+(100-st.tr[1]/24*100)+'%';
  $('hint').textContent=t('drag');{const mf=$('mFil');if(mf)mf.setAttribute('aria-label',t('filters'))}  // phones show only the icon
- {const so=$('sort');if(so){so.value=st.sort in SORTS?st.sort:'dist';[...so.options].forEach(o=>o.textContent=t({time:'sTime',rel:'sRel',dist:'sDist'}[o.value]));$('sortL').textContent=t('sortL')}}$('addr').placeholder=st.home&&st.home.gps?'📍 '+t('near'):st.home&&st.home.name||t('addr');{const al=$('aLoc');if(al)al.setAttribute('aria-label',t('near'))}
+ $('addr').placeholder=st.home&&st.home.gps?'📍 '+t('near'):st.home&&st.home.name||t('addr');{const al=$('aLoc');if(al)al.setAttribute('aria-label',t('near'))}
  if(window.LWK_QP)window.LWK_QP();  // phones: show the time slider under the chips on Today
  const hl=$('homeL');if(hl)hl.textContent=st.home?t('home'):ORIGINS[0][0];  // default start point is Luxembourg-Gare, labelled as such
 }
@@ -781,7 +926,7 @@ function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
  for(const g of['mode','io','lang'])for(const btn of $(g).children)btn.setAttribute('aria-pressed',btn.dataset.v===st[g]);if($('langSel'))$('langSel').value=st.lang;
  LAST=compute();renderCats();renderLangs();renderList();drawMap(LAST);
- try{localStorage.setItem('lwk4',JSON.stringify(sharedKeep({from:st.from,home:st.home,age:st.age,age2:st.age2,mode:st.mode,io:st.io,max:st.max,when:st.when,cd:st.cd,v:st.v,lang:st.lang,nap:st.nap,off:st.off,tr:st.tr,trAuto:st.trAuto,pg:st.pg,ng:st.ng,sort:st.sort,fx:st.fx,la:st.la,lu:st.lu})))}catch(e){}
+ try{localStorage.setItem('lwk4',JSON.stringify(sharedKeep({from:st.from,home:st.home,age:st.age,age2:st.age2,mode:st.mode,io:st.io,max:st.max,when:st.when,cd:st.cd,v:st.v,lang:st.lang,nap:st.nap,off:st.off,tr:st.tr,trAuto:st.trAuto,pg:st.pg,ng:st.ng,fx:st.fx,la:st.la,lu:st.lu})))}catch(e){}
 }
 function selCard(id){
  st.sel=st.sel===id?null:id;renderList();drawMap(LAST);
@@ -791,7 +936,7 @@ function selCard(id){
  // below the pin in the free map area instead of behind the list
  let off=[0,0];if(MOB.matches){const q=document.querySelector('.qk'),top=(q&&q.getBoundingClientRect().bottom||140)+44;off=[0,Math.round(top-map.getContainer().clientHeight/2)]}
  map.flyTo({center:[x.lon,x.lat],zoom:Math.max(map.getZoom(),13),offset:off,essential:true});
- const k=x.lat.toFixed(4)+','+x.lon.toFixed(4);if(markers[k])openPop(k,true);
+ const k=x.lat.toFixed(4)+','+x.lon.toFixed(4);if(markers[k]){openPop(k,true,id);if(!MOB.matches)map.once('moveend',popFit)}
  if(MOB.matches)setSheet(0);else $('map').scrollIntoView({block:'nearest'});
 }
 
@@ -825,7 +970,8 @@ for(const k of['age','max']){const v=$(k+'V'),e=$(k+'E'),n=$(k+'N');
  n.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();edDone(k,true)}if(ev.key==='Escape')edDone(k,false)});
  e.addEventListener('focusout',()=>setTimeout(()=>{if(!e.contains(document.activeElement))edDone(k,true)},0))}
 $('ageU').addEventListener('change',()=>{const n=$('ageN');n.max=$('ageU').value==='y'?12:144;n.focus()});
-$('sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
+$('cards').addEventListener('click',e=>{if(!e.target.closest('.topall'))return;const open=e.target.getAttribute('aria-expanded')==='true';topAll=!open;if(open)st.sel=null;renderList();
+ const b=document.querySelector('.topall');if(b){b.focus({preventScroll:true});if(open)b.scrollIntoView({block:'center'})}});
 $('napOn').addEventListener('change',e=>{st.nap.on=e.target.checked;render()});
 for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='napA'?'a':'b']=e.target.value;render()});
 /* Visitor stats (GoatCounter + Umami, cookieless): count language picks and clicks on a listing's Event page / Website link */
@@ -851,9 +997,18 @@ for(const id of['trA','trB'])$(id).addEventListener('input',e=>{let v=+e.target.
 /* address search: Photon, limited to LU + border bbox, Luxembourg results first, pick from suggestions */
 let geoT=0,geoRes=[],geoSeq=0;
 const geoLabel=p=>[[p.street||p.name,p.housenumber].filter(Boolean).join(' '),[p.postcode,p.city||p.district||p.county].filter(Boolean).join(' '),p.countrycode&&p.countrycode!=='LU'?p.countrycode:''].filter(Boolean).join(', ');
+/* Photon guesses the postcode when OpenStreetMap has none for a house or street, and in Luxembourg the guess is often a neighbouring street's.
+   lib/postcodes.json (official address register, CC0, via Overture Maps) maps street name -> [postcode, lon*1e4, lat*1e4, ...]; the nearest point within 1 km wins.
+   Loaded on first use; without it Photon's postcodes stay as they are. */
+let geoPc=null;
+const geoNorm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(Boolean).join(' ');
+const geoPcLoad=()=>geoPc||(geoPc=fetch('lib/postcodes.json?v='+VER).then(r=>r.ok?r.json():Promise.reject(r.status)).catch(()=>{geoPc=null;return {}}));
+function geoFix(x,T){const p=x.p,k=geoNorm(p.street||p.name),a=p.countrycode==='LU'&&Object.hasOwn(T,k)?T[k]:[];let best=1,pc=0;
+ for(let i=0;i<a.length;i+=3){const d=Math.hypot((a[i+1]/1e4-x.lon)*72.2,(a[i+2]/1e4-x.lat)*111.2);if(d<best){best=d;pc=a[i]}}
+ if(pc)p.postcode=String(pc);return x}
 function geoSearch(q){const my=++geoSeq;
- return fetch('https://photon.komoot.io/api/?limit=10&lat=49.61&lon=6.13&location_bias_scale=0.6&bbox=5.6,49.3,6.7,50.25&q='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{if(my!==geoSeq)return geoRes;
-  const seen=new Set();geoRes=(j.features||[]).map(f=>({lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],p:f.properties||{}})).filter(x=>{const k=geoLabel(x.p);if(!k||seen.has(k))return false;seen.add(k);return true})
+ return Promise.all([fetch('https://photon.komoot.io/api/?limit=20&lat=49.61&lon=6.13&location_bias_scale=0.6&bbox=5.6,49.3,6.7,50.25&q='+encodeURIComponent(q)).then(r=>r.json()),geoPcLoad()]).then(([j,T])=>{if(my!==geoSeq)return geoRes;
+  const seen=new Set();geoRes=(j.features||[]).map(f=>({lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],p:f.properties||{}})).map(x=>geoFix(x,T)).filter(x=>{const k=geoLabel(x.p);if(!k||seen.has(k))return false;seen.add(k);return true})
    .map((x,i)=>(x.i=i,x));geoRes=geoRank(q,geoRes).slice(0,5);return geoRes})}
 const geoRank=(q,r)=>r.map(x=>(x.s=(x.p.countrycode==='LU'?0:1000)-geoMatch(q,x.p)*10+x.i,x)).sort((x,y)=>x.s-y.s);
 /* how well a result matches what was typed: house number, postcode, street words, exact name. Keeps Photon's own order as the tie-break (not distance from the city centre, which pushed exact addresses down) */
@@ -865,6 +1020,7 @@ function geoMatch(q,p){const n=s=>(s||'').toLowerCase().normalize('NFD').replace
  if(n(p.name)===n(q))m+=2;return m}
 function geoShow(){const L=$('addrL');L.innerHTML=geoRes.map((r,i)=>'<li role="option" data-i="'+i+'">'+esc(geoLabel(r.p))+'</li>').join('');L.hidden=!geoRes.length}
 function geoPick(r){$('addrL').hidden=true;$('addr').value='';$('addr').placeholder=geoLabel(r.p);st.home={name:geoLabel(r.p),lat:r.lat,lon:r.lon};locOn(false);render();if(map)map.easeTo({center:[r.lon,r.lat],zoom:Math.max(map.getZoom(),10)})}
+$('addr').addEventListener('focus',geoPcLoad);
 $('addr').addEventListener('input',()=>{clearTimeout(geoT);$('addr').classList.remove('bad');const q=$('addr').value.trim();if(q.length<3){$('addrL').hidden=true;return}if(geoRes.length&&!$('addrL').hidden){geoRes=geoRank(q,geoRes);geoShow()}geoT=setTimeout(()=>geoSearch(q).then(geoShow).catch(()=>{}),300)});
 $('addrL').addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();geoPick(geoRes[+li.dataset.i])}});
 $('addr').addEventListener('blur',()=>setTimeout(()=>{$('addrL').hidden=true},150));
