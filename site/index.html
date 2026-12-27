@@ -210,6 +210,10 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 .catbtn{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
 .cats{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
 .cats[hidden]{display:none}
+.langf{display:flex;flex-direction:column;align-items:stretch;gap:6px;order:7}.langf .cats{flex:none}
+.langf .cats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lany{display:flex;align-items:center;gap:8px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer}.lany[hidden]{display:none}
+.lany input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--ink)}
 .cats button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-weight:800;font-size:13px;cursor:pointer;color:var(--mute)}
 .cats button i{width:12px;height:12px;border-radius:50%;border:3px solid var(--c)}
 .cats button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:transparent}.cats button[aria-pressed=true] i{background:var(--c)}
@@ -486,8 +490,13 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .fxc small{font-weight:800;font-size:12px;color:var(--mute)}
 .fxc.on{background:var(--ink);border-color:var(--ink);color:#fff}.fxc.on small{color:#cfe3d3}
 .fxc:disabled{opacity:.45;cursor:default}
-.fxc.fxx{background:transparent;border-style:dashed;color:var(--mute)}
 .fxc .car{font-size:11px;margin-left:-1px}
+.fx[data-fit="1"]>.fxc>span:first-child,.fx[data-fit="2"]>.fxc>span:first-child,.fx[data-fit="3"]>.fxc>span:first-child{display:none}
+.fx[data-fit="2"] small,.fx[data-fit="3"] small{display:none}
+.fx[data-fit="2"] .fxc{padding:0 10px}
+.fx[data-fit="2"] .fxc,.fx[data-fit="3"] .fxc{flex:1 0 auto;justify-content:center}
+.fx[data-fit="3"]{gap:4px}.fx[data-fit="3"] .fxc{padding:0 7px;font-size:12.5px;gap:3px}
+.catpop hr{width:auto;margin:4px 10px;border:0;border-top:1px solid var(--line)}#lanPop{max-width:min(320px,calc(100vw - 16px))}#lanPop button{flex:none}
 .catpop{position:fixed;z-index:60;background:var(--card,#fff);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:240px;max-width:calc(100vw - 16px);overflow-y:auto;overscroll-behavior:contain}
 .catpop[hidden]{display:none}
 .catpop button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
@@ -497,7 +506,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .catpop .cpr.on i,.catpop .cpr.mixed i{background:var(--ink);border-color:var(--ink)}
 .catpop .cpr.off{color:var(--mute)}
 .catpop .cpr small{margin-left:auto;padding-left:10px;font-size:12px;font-weight:800;color:var(--mute)}
-@media(min-width:901px){.fx{flex-wrap:wrap;margin:4px 0 0;padding:0 0 4px}}
+@media(min-width:901px){.fx{margin:4px 0 0;padding:0 0 4px}}
 @media(hover:hover){.fxc:not(:disabled):not(.on):hover{border-color:var(--ink)}}
 .lwpanel .catbtn:hover{color:var(--ink)}
 }
@@ -674,6 +683,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .lwpanel .ctl>.f-age,.lwpanel .ctl>.f-trip,.lwpanel .ctl>.f-tod,.lwpanel .ctl>.f-mode,.lwpanel .ctl>.f-when,.lwpanel .catbtn{display:none}
  .lwpanel .ctl.cu>.f-when{display:flex}.lwpanel .ctl.cu>.f-when #when{display:none}
  .lwpanel .ctl>.f{flex:none}
+ .lwpanel .more>.langf{order:-1;flex:none}.lwpanel .langf .lany{min-height:28px}
  .lwpanel .more,.lwpanel .more[hidden]{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:0;order:3}
  .lwpanel .vrow{border:0;padding:0;order:4}.lwpanel .vrow:has(#vReset[hidden]){display:none}
  .lwpanel .sum{top:54px}
@@ -767,6 +777,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
   <div class="f s f-mode"><span class="t" data-t="by"></span><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div>
   <div class="vrow"><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="more"></button><span class="vsp"></span><button type="button" class="vb" id="vReset" hidden></button></div>
   <div class="more" id="more" hidden>
+  <div class="f langf"><span class="t" id="laL"></span><div class="cats" id="las" role="group" aria-labelledby="laL"></div><label class="lany" id="laAnyW" hidden><input type="checkbox" id="laAny"><span id="laAnyL"></span></label></div>
   <div class="catrow"><span class="t" id="catsL"></span><div class="cats" id="cats"></div></div>
   <div class="f s napf"><span class="t" data-t="napT"></span><div class="nap"><input type="checkbox" id="napOn" aria-label="Skip nap time"><select id="napA" aria-label="Nap starts"></select><span>–</span><select id="napB" aria-label="Nap ends"></select></div></div>
   </div>
