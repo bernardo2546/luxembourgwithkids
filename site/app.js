@@ -238,7 +238,8 @@ const rainy=d=>{const i=Math.round((d-TODAY)/864e5);const w=WX[i];return!!w&&w[3
    come from the listings, so a new language appears by itself. Names are in the language itself, so parents spot their own. */
 const LAN={LU:'Lëtzebuergesch',FR:'Français',DE:'Deutsch',EN:'English',PT:'Português',IT:'Italiano',ES:'Español',AR:'العربية',NL:'Nederlands',RU:'Русский',UK:'Українська',PL:'Polski',CA:'Català',EL:'Ελληνικά',HR:'Hrvatski',RO:'Română',SK:'Slovenčina',ZH:'中文'};
 const langsOf=x=>{const l=x.lang||'';return l==='No words'?['0']:l.split(' ').filter(c=>/^[A-Z]{2}$/.test(c))};
-const lanName=c=>c==='0'?t('laNo'):LAN[c]||c;
+// a language not in LAN gets its own name from the browser ("Hrvatski"), or its code if the browser has none
+const lanName=c=>{if(c==='0')return t('laNo');if(!LAN[c]){let n=c;try{const l=c.toLowerCase();n=new Intl.DisplayNames([l],{type:'language'}).of(l)||c;n=n===l?c:n[0].toLocaleUpperCase(l)+n.slice(1)}catch(e){}LAN[c]=n}return LAN[c]};
 const LANGS=(()=>{const n={};ITEMS.forEach(x=>langsOf(x).forEach(c=>n[c]=(n[c]||0)+1));const o=Object.keys(LAN),i=c=>c==='0'?999:o.includes(c)?o.indexOf(c):99;return Object.keys(n).sort((a,b)=>i(a)-i(b))})();
 st.la=(Array.isArray(st.la)?st.la:[]).filter(c=>LANGS.includes(c));
 const langOk=x=>{if(!st.la.length)return true;const l=langsOf(x);return l.length?l.includes('0')||l.some(c=>st.la.includes(c)):!!st.lu};
@@ -276,7 +277,7 @@ function renderFx(R){
  el.innerHTML=catChip()+FX.filter(f=>!f[4]||f[4]()).map(f=>{const a=st.fx.includes(f[0]);
    const n=a?0:base.filter(x=>on.filter(o=>!(f[0]==='ev'&&o[0]==='pl'||f[0]==='pl'&&o[0]==='ev')).every(o=>o[3](x))&&f[3](x)).length;
    return '<button type="button" class="fxc'+(a?' on':'')+'" data-fx="'+f[0]+'" aria-pressed="'+a+'"'+(!a&&!n?' disabled':'')+'><span aria-hidden="true">'+f[1]+'</span> '+esc(t(f[2]))+' <small>'+(a?'✓':n)+'</small></button>'}).join('')+
-  lanChip();
+  lanChip()+svChip();
  el.setAttribute('aria-label',t('fxL'));
  fxFit();
  if($('catPop')&&!$('catPop').hidden)renderCatPop();if($('lanPop')&&!$('lanPop').hidden)renderLanPop(R);
@@ -296,7 +297,8 @@ function renderCatPop(){let p=$('catPop');if(!p){p=document.createElement('div')
  p.innerHTML='<button type="button" class="cpa" data-all="'+(all?'0':'1')+'">'+esc(t(all?'selNone':'selAll'))+'</button>'
   +CATS.map(g=>{const s=gState(g);return '<button type="button" class="cpr '+s+'" data-g="'+g+'" role="checkbox" aria-checked="'+(s==='on'?'true':s==='mixed'?'mixed':'false')+'"><i aria-hidden="true">'+(s==='on'?'✓':s==='mixed'?'–':'')+'</i><span aria-hidden="true">'+(GE[g]||'')+'</span> '+esc(cn(g))+' <small>'+(GCNT[g]||0)+'</small></button>'}).join('');
  popPlace('cat')}
-/* Language ▾ chip: the activity-language filter (same st.la / st.lu as under More filters). A number says how many activities that language alone would show. */
+/* Language ▾ chip: the activity-language filter (same st.la / st.lu as under More filters). A number says how many activities that language alone would show.
+   27 Dec (Bernardo): languages with no activity under the current filters are left out; a picked one stays so it can be unticked. */
 function lanChip(){const o=$('lanPop')&&!$('lanPop').hidden,n=st.la.length,codes=n&&n<3&&!st.la.includes('0');
  return '<button type="button" class="fxc fxcat'+(n?' on':'')+'" id="lanB" aria-haspopup="true" aria-expanded="'+!!o+'" aria-controls="lanPop" aria-label="'+esc(t('laT')+(n?': '+st.la.map(lanName).join(', '):''))+'"><span aria-hidden="true">💬</span> '+esc(codes?st.la.join(', '):t('laCh'))+(n&&!codes?' <small>'+n+'</small>':'')+' <span class="car" aria-hidden="true">▾</span></button>'}
 function renderLanPop(R){R=R||LAST;let p=$('lanPop');if(!p){p=document.createElement('div');p.className='catpop';p.id='lanPop';p.hidden=true;p.setAttribute('role','group');document.body.appendChild(p);
@@ -304,11 +306,11 @@ function renderLanPop(R){R=R||LAST;let p=$('lanPop');if(!p){p=document.createEle
  const base=R.filter(x=>x.okL&&fxPass(x)).map(langsOf);
  const row=(d,on,txt,n)=>'<button type="button" class="cpr '+(on?'on':'off')+'" '+d+' role="checkbox" aria-checked="'+on+'"><i aria-hidden="true">'+(on?'✓':'')+'</i>'+esc(txt)+(n==null?'':' <small>'+n+'</small>')+'</button>';
  p.setAttribute('aria-label',t('laT'));
- p.innerHTML=row('data-la=""',!st.la.length,t('allc'))+LANGS.map(c=>row('data-la="'+c+'"',st.la.includes(c),lanName(c),base.filter(l=>l.includes(c)||l.includes('0')).length)).join('')
+ p.innerHTML=row('data-la=""',!st.la.length,t('allc'))+LANGS.filter(c=>st.la.includes(c)||base.some(l=>l.includes(c))).map(c=>row('data-la="'+c+'"',st.la.includes(c),lanName(c),base.filter(l=>l.includes(c)||l.includes('0')).length)).join('')
   +(st.la.length?'<hr>'+row('data-any="1"',!!st.lu,t('laAny')):'');
  popPlace('lan')}
 /* keep the chips on one row: drop the emoji, then the counts, then tighten, only as far as this width needs */
-function fxFit(){const el=$('fx');for(let i=0;i<4;i++){el.dataset.fit=i;if(el.scrollWidth<=el.clientWidth)break}}
+function fxFit(){const el=$('fx');for(let i=0;i<6;i++){el.dataset.fit=i;if(el.scrollWidth<=el.clientWidth)break}}
 const POPS={cat:()=>renderCatPop(),lan:()=>renderLanPop()};
 function popPlace(k){const b=$(k+'B'),p=$(k+'Pop');if(!b||!p||p.hidden)return;const r=b.getBoundingClientRect();
  const below=innerHeight-r.bottom-12,above=r.top-12,up=below<240&&above>below;
@@ -621,12 +623,12 @@ const CI={clock:CSV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),in
    chosen dates), price, trip time for the chosen transport, then Google Maps and the official page. Pins that hold
    several activities show a short list first; tapping one opens its card in place. */
 const PW={
- en:{calA:'Add to calendar',calDay:'Which day?',calTime:'What time?',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'All day',calFrom:'from ',hrs:'Opening hours',whn:'When',byCar:'By car',byPt:'By public transport',abt:'about ',shut:'Closed',allH:'All opening hours',last:'Last entry ',book:'Booking needed',hol:d=>d+' is a public holiday: hours may differ',moreD:n=>'+ '+n+' more dates',here:n=>n+' activities here',gm:'Google Maps',nt:'(opens in a new tab)'},
- fr:{calA:'Ajouter au calendrier',calDay:'Quel jour ?',calTime:'À quelle heure ?',calG:'Google Agenda',calI:'iPhone / Outlook',calAll:'Toute la journée',calFrom:'dès ',hrs:'Horaires',whn:'Quand',byCar:'En voiture',byPt:'En transports en commun',abt:'environ ',shut:'Fermé',allH:'Tous les horaires',last:'Dernière entrée ',book:'Réservation nécessaire',hol:d=>d+' : jour férié, horaires à vérifier',moreD:n=>'+ '+n+' autres dates',here:n=>n+' activités ici',gm:'Google Maps',nt:'(nouvel onglet)'},
- de:{calA:'Zum Kalender hinzufügen',calDay:'Welcher Tag?',calTime:'Um wie viel Uhr?',calG:'Google Kalender',calI:'iPhone / Outlook',calAll:'Ganztägig',calFrom:'ab ',hrs:'Öffnungszeiten',whn:'Wann',byCar:'Mit dem Auto',byPt:'Mit Bus & Bahn',abt:'ca. ',shut:'Geschlossen',allH:'Alle Öffnungszeiten',last:'Letzter Einlass ',book:'Reservierung nötig',hol:d=>d+' ist Feiertag: Zeiten können abweichen',moreD:n=>'+ '+n+' weitere Termine',here:n=>n+' Aktivitäten hier',gm:'Google Maps',nt:'(neuer Tab)'},
- lb:{calA:'An de Kalenner setzen',calDay:'Wéieen Dag?',calTime:'Ëm wéi vill Auer?',calG:'Google Kalenner',calI:'iPhone / Outlook',calAll:'De ganzen Dag',calFrom:'vun ',hrs:'Ëffnungszäiten',whn:'Wéini',byCar:'Mam Auto',byPt:'Mam ëffentlechen Transport',abt:'ongeféier ',shut:'Zou',allH:'All Ëffnungszäiten',last:'Leschten Entrée ',book:'Reservatioun néideg',hol:d=>d+' ass Feierdag: Zäite kënnen anescht sinn',moreD:n=>'+ '+n+' weider Datumer',here:n=>n+' Aktivitéiten hei',gm:'Google Maps',nt:'(neien Tab)'},
- pt:{calA:'Adicionar ao calendário',calDay:'Que dia?',calTime:'A que horas?',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Todo o dia',calFrom:'a partir das ',hrs:'Horário',whn:'Quando',byCar:'De carro',byPt:'De transportes públicos',abt:'cerca de ',shut:'Fechado',allH:'Horário completo',last:'Última entrada ',book:'Reserva necessária',hol:d=>d+' é feriado: o horário pode mudar',moreD:n=>'+ '+n+' outras datas',here:n=>n+' atividades aqui',gm:'Google Maps',nt:'(novo separador)'},
- zh:{calA:'添加到日历',calDay:'哪一天？',calTime:'几点？',calG:'Google 日历',calI:'iPhone / Outlook',calAll:'全天',calFrom:'从 ',hrs:'开放时间',whn:'时间',byCar:'开车',byPt:'公共交通',abt:'约',shut:'关闭',allH:'全部开放时间',last:'最后入场 ',book:'需要预约',hol:d=>d+'是公共假日：时间可能不同',moreD:n=>'另有 '+n+' 个日期',here:n=>'此处有 '+n+' 项活动',gm:'Google 地图',nt:'（新标签页）'}};
+ en:{calA:'Add to calendar',calS:'Calendar',calDay:'Which day?',calTime:'What time?',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'All day',calFrom:'from ',hrs:'Opening hours',whn:'When',byCar:'By car',byPt:'By public transport',abt:'about ',shut:'Closed',allH:'All opening hours',last:'Last entry ',book:'Booking needed',hol:d=>d+' is a public holiday: hours may differ',moreD:n=>'+ '+n+' more dates',here:n=>n+' activities here',gm:'Google Maps',nt:'(opens in a new tab)'},
+ fr:{calA:'Ajouter au calendrier',calS:'Agenda',calDay:'Quel jour ?',calTime:'À quelle heure ?',calG:'Google Agenda',calI:'iPhone / Outlook',calAll:'Toute la journée',calFrom:'dès ',hrs:'Horaires',whn:'Quand',byCar:'En voiture',byPt:'En transports en commun',abt:'environ ',shut:'Fermé',allH:'Tous les horaires',last:'Dernière entrée ',book:'Réservation nécessaire',hol:d=>d+' : jour férié, horaires à vérifier',moreD:n=>'+ '+n+' autres dates',here:n=>n+' activités ici',gm:'Google Maps',nt:'(nouvel onglet)'},
+ de:{calA:'Zum Kalender hinzufügen',calS:'Kalender',calDay:'Welcher Tag?',calTime:'Um wie viel Uhr?',calG:'Google Kalender',calI:'iPhone / Outlook',calAll:'Ganztägig',calFrom:'ab ',hrs:'Öffnungszeiten',whn:'Wann',byCar:'Mit dem Auto',byPt:'Mit Bus & Bahn',abt:'ca. ',shut:'Geschlossen',allH:'Alle Öffnungszeiten',last:'Letzter Einlass ',book:'Reservierung nötig',hol:d=>d+' ist Feiertag: Zeiten können abweichen',moreD:n=>'+ '+n+' weitere Termine',here:n=>n+' Aktivitäten hier',gm:'Google Maps',nt:'(neuer Tab)'},
+ lb:{calA:'An de Kalenner setzen',calS:'Kalenner',calDay:'Wéieen Dag?',calTime:'Ëm wéi vill Auer?',calG:'Google Kalenner',calI:'iPhone / Outlook',calAll:'De ganzen Dag',calFrom:'vun ',hrs:'Ëffnungszäiten',whn:'Wéini',byCar:'Mam Auto',byPt:'Mam ëffentlechen Transport',abt:'ongeféier ',shut:'Zou',allH:'All Ëffnungszäiten',last:'Leschten Entrée ',book:'Reservatioun néideg',hol:d=>d+' ass Feierdag: Zäite kënnen anescht sinn',moreD:n=>'+ '+n+' weider Datumer',here:n=>n+' Aktivitéiten hei',gm:'Google Maps',nt:'(neien Tab)'},
+ pt:{calA:'Adicionar ao calendário',calS:'Calendário',calDay:'Que dia?',calTime:'A que horas?',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Todo o dia',calFrom:'a partir das ',hrs:'Horário',whn:'Quando',byCar:'De carro',byPt:'De transportes públicos',abt:'cerca de ',shut:'Fechado',allH:'Horário completo',last:'Última entrada ',book:'Reserva necessária',hol:d=>d+' é feriado: o horário pode mudar',moreD:n=>'+ '+n+' outras datas',here:n=>n+' atividades aqui',gm:'Google Maps',nt:'(novo separador)'},
+ zh:{calA:'添加到日历',calS:'日历',calDay:'哪一天？',calTime:'几点？',calG:'Google 日历',calI:'iPhone / Outlook',calAll:'全天',calFrom:'从 ',hrs:'开放时间',whn:'时间',byCar:'开车',byPt:'公共交通',abt:'约',shut:'关闭',allH:'全部开放时间',last:'最后入场 ',book:'需要预约',hol:d=>d+'是公共假日：时间可能不同',moreD:n=>'另有 '+n+' 个日期',here:n=>'此处有 '+n+' 项活动',gm:'Google 地图',nt:'（新标签页）'}};
 const pw=k=>(PW[st.lang]||PW.en)[k];
 // Strict reader for hours texts ("Tue to Fri 10:00 to 19:00, Sat 10:00 to 18:00; closed 25 Dec"), so the card can show just
 // the chosen days. It must understand every word: anything it does not know returns null and the full text is shown instead.
@@ -703,7 +705,9 @@ function whenRows(x){
 const gmUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const gmFor=x=>gmUrl(/\d/.test((x.address||'').replace(/\b(L|F|D|B)-?\d{4,5}\b|\b\d{4,5}\b/g,''))?[x.venue,x.address,x.town,{LU:'Luxembourg',FR:'France',DE:'Germany',BE:'Belgium'}[x.country]].filter((p,i,a)=>p&&a.indexOf(p)===i).join(', '):x.lat+','+x.lon);
 const PINI=CSV('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),EURI=CSV('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M7 11h6M7 13.5h6"/>');
-const lnk=(cls,u,ic,txt)=>'<a class="'+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="'+esc(txt+' '+pw('nt'))+'">'+ic+'<span>'+esc(txt)+'</span></a>';
+// icon row at the foot of the pin card (27 Dec, Bernardo picked design A): one symbol and one short word per action
+const CALI=CSV('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.7v5M9.5 15.2h5"/>'),GLOBI=CSV('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.7 4 5.7 4 9s-1.3 6.3-4 9c-2.7-2.7-4-5.7-4-9s1.3-6.3 4-9z"/>');
+const lnk=(cls,u,ic,txt,full)=>'<a class="'+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="'+esc((full||txt)+' '+pw('nt'))+'">'+ic+'<span>'+esc(txt)+'</span></a>';
 const tripTxt=x=>{const m=st.mode==='car'?x.tt.car:x.tt.pt;return(st.mode==='car'?'':pw('abt'))+m+' '+t('min')};
 /* Add to calendar (27 Dec, Bernardo; design C6 + C2): the pin card shows the next dates. An event's time comes
    from the listing, so one tap on Google or iPhone adds it; a place asks for a time inside its opening hours.
@@ -749,8 +753,8 @@ function popOne(x,n){
    W.rows.map(([d,v])=>'<div class="pwh'+(v?'':' shut')+'">'+(d?'<span>'+esc(d)+'</span>':'')+'<b>'+esc(v||pw('shut'))+'</b></div>').join('')+(W.notes.length?'<em>'+esc(W.notes.join(' · '))+'</em>':'')+
    (W.full.length?'<details><summary>'+esc(pw('allH'))+'</summary>'+W.full.map(s=>esc(L(s))).join('<br>')+'</details>':''))+
   row(EURI,t('priceL'),'<b>'+esc(L(x.price))+'</b>',' one')+row(CI[car?'car':'bus'],pw(car?'byCar':'byPt'),'<b>'+esc(tripTxt(x))+'</b>',' one')+'</div>'+
- '<div class="pact">'+saveBtn(x.id,1)+(calDays(x).length?'<button type="button" class="pcal0'+(CAL&&CAL.id===x.id?' on':'')+'" aria-expanded="'+!!(CAL&&CAL.id===x.id)+'">📅 '+esc(pw('calA'))+'</button>':'')+'</div>'+calPanel(x)+
- '<div class="pbs">'+lnk('pgm',gmFor(x),PINI,pw('gm'))+(x.url?lnk('pwb',x.url,EXT,t(x.kind==='place'?'site':'page')):'')+'</div>'+repLink(x,'prep',1)+'</div>'}
+ calPanel(x)+'<div class="pir">'+saveBtn(x.id,1)+(calDays(x).length?'<button type="button" class="pcal0'+(CAL&&CAL.id===x.id?' on':'')+'" aria-expanded="'+!!(CAL&&CAL.id===x.id)+'" title="'+esc(pw('calA'))+'" aria-label="'+esc(pw('calA'))+'">'+CALI+'<span>'+esc(pw('calS'))+'</span></button>':'')+
+  lnk('pgm',gmFor(x),PINI,st.lang==='zh'?'地图':'Maps',pw('gm'))+(x.url?lnk('pwb',x.url,GLOBI,t('site'),t(x.kind==='place'?'site':'page')):'')+'</div>'+repLink(x,'prep',1)+'</div>'}
 function popHtml(g){
  const one=g.length===1?g[0]:g.find(i=>i.id===popup._id);if(one)return popOne(one,g.length);
  const x=g[0];
@@ -767,7 +771,7 @@ function popFit(){if(!popup.isOpen())return;const e=popup.getElement(),c=e&&e.qu
  const dx=r.left<l?r.left-l:r.right>m.right-p?r.right-m.right+p:0,dy=r.top<tp?r.top-tp:r.bottom>b?Math.min(r.bottom-b,r.top-tp):0;
  if(Math.abs(dx)>1||Math.abs(dy)>1)map.panBy([dx,dy],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:250})}
 function popShow(id){const m=markers[popup._key];if(!m)return;popup._id=id;popup.setHTML(popHtml(m._items));
- const c=popup.getElement().querySelector('.maplibregl-popup-content');if(c)c.scrollTop=0;popFit()}
+ const c=popup.getElement().querySelector('.maplibregl-popup-content');const q=c&&c.querySelector('.pcal');if(c)c.scrollTop=q?c.scrollHeight:0;popFit()}
 function openPop(k,below,id){const m=markers[k];if(!m)return;popup._key=k;popup._id=id||null;
  // phones: card below the pin when the pin is in the top half (it fits above the list there), else above it
  const dn=MOB.matches&&(below||map.project(m.getLngLat()).y<map.getContainer().clientHeight*.45);popup.options.anchor=dn?'top':undefined;popup.setOffset(dn?[0,26]:[0,-50]);
@@ -870,12 +874,14 @@ let SAVED=[],SVL=[];try{SAVED=JSON.parse(localStorage.getItem('lwkSaved')||'[]')
 const BMK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z"/></svg>';
 function saveBtn(id,big){const on=SAVED.includes(id),lb=t(on?'svSaved':'svSave');
  return '<button type="button" class="'+(big?'svc psv':'svk')+(on?' on':'')+'" data-sv="'+esc(id)+'" aria-pressed="'+on+'" title="'+esc(lb)+'"'+(big?'':' aria-label="'+esc(lb)+'"')+'>'+BMK+(big?'<span>'+esc(lb)+'</span>':'')+'</button>'}
-function svSync(){const b=$('svBtn');if(!b)return;b.classList.toggle('on',!!st.sv);b.title=t(st.sv?'svBack':'svList');b.setAttribute('aria-pressed',!!st.sv);
- b.innerHTML=st.sv?'← '+esc(t('svBack')):BMK+'<span>'+esc(t('svList'))+'</span> <b>'+SAVED.length+'</b>';$('res').classList.toggle('svmode',!!st.sv)}
+// 27 Dec (Bernardo, spot 2): the way in is a small bookmark chip at the end of the quick chips (only once something is
+// saved); in the Saved view the chips hide and a "← All activities" button in the list header leads back.
+const svChip=()=>SAVED.length?'<button type="button" class="fxc fxsv" id="svBtn" title="'+esc(t('svList'))+'" aria-label="'+esc(t('svList')+': '+SAVED.length)+'">'+BMK+'<small>'+SAVED.length+'</small></button>':'';
+function svSync(){const b=$('svBack');if(!b)return;b.hidden=!st.sv;b.textContent='← '+t('svBack');$('res').classList.toggle('svmode',!!st.sv)}
 function toggleSave(id){const i=SAVED.indexOf(id);if(i<0){SAVED.unshift(id);gc('save/'+id,'Save: '+id)}else SAVED.splice(i,1);
  try{localStorage.setItem('lwkSaved',JSON.stringify(SAVED))}catch(e){}
  if(st.sv){renderList();drawMap(LAST);if(popup&&popup.isOpen()&&popup._key&&markers[popup._key])popShow(popup._id);return}
- document.querySelectorAll('#cards .svk[data-sv="'+CSS.escape(id)+'"]').forEach(b=>b.outerHTML=saveBtn(id));svSync();if(popup&&popup.isOpen())popShow(popup._id)}
+ document.querySelectorAll('#cards .svk[data-sv="'+CSS.escape(id)+'"]').forEach(b=>b.outerHTML=saveBtn(id));renderFx(LAST);if(popup&&popup.isOpen())popShow(popup._id)}
 // Saved items whatever the filters say (dates, trip, age, categories): next date within a year, ended events last.
 function savedList(){const o=st.off;st.off=[];const A=compute();st.off=o;const by={};for(const x of A)by[x.id]=x;
  const l=SAVED.map(id=>by[id]).filter(Boolean).map(x=>{if(!x.occ){const it=ITEMS.find(i=>i.id===x.id);x.occ=it&&nextOcc(it,TODAY,addD(TODAY,366),false)}x.ended=!x.occ;x.ok=true;return x});
@@ -1020,7 +1026,7 @@ function selCard(id){
 
 {const o=[];for(let m=9*60;m<=17*60;m+=30)o.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));for(const id of['napA','napB'])$(id).innerHTML=o.map(v=>'<option>'+v+'</option>').join('')}
 if($('from'))$('from').innerHTML=ORIGINS.map((o,i)=>'<option value="'+i+'">'+o[0]+'</option>').join('')+'<option value="" hidden>Pin</option>';
-$('fx').addEventListener('click',e=>{const b=e.target.closest('.fxc');if(!b||b.disabled)return;const k=b.dataset.fx;
+$('fx').addEventListener('click',e=>{const b=e.target.closest('.fxc');if(!b||b.disabled||b.id==='svBtn')return;const k=b.dataset.fx;
  if(!k)st.fx=[];else if(st.fx.includes(k))st.fx=st.fx.filter(v=>v!==k);else st.fx=st.fx.filter(v=>!(k==='ev'&&v==='pl'||k==='pl'&&v==='ev')).concat(k);
  render()});
 $('fx').addEventListener('click',e=>{for(const k in POPS)if(e.target.closest('#'+k+'B')){e.stopImmediatePropagation();for(const j in POPS)popSet(j,j===k&&!popOpen(k))}},true);
@@ -1131,7 +1137,7 @@ $('las').addEventListener('click',e=>{const b=e.target.closest('button');if(b)la
 $('laAny').addEventListener('change',e=>{st.lu=e.target.checked;render()});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}if(e.target.id==='seeTm'){st.when='tm';render()}});
 setInterval(()=>{if(autoNow())render()},5*60*1000);  // keep "now" fresh while the page stays open
-$('svBtn').addEventListener('click',()=>{st.sv=!st.sv;st.sel=null;if(popup)popup.remove();if(st.sv)gc('saved-view','Saved activities');renderList();drawMap(LAST);$('res').scrollTop=0});
+document.addEventListener('click',e=>{if(!e.target.closest('#svBtn,#svBack'))return;st.sv=!st.sv;st.sel=null;if(popup)popup.remove();if(st.sv)gc('saved-view','Saved activities');renderList();drawMap(LAST);$('res').scrollTop=0});
 $('cards').addEventListener('click',e=>{const sv=e.target.closest('.svk');if(sv){e.stopPropagation();toggleSave(sv.dataset.sv);return}if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('.svk')){const c=e.target.closest('.card');if(c)selCard(c.dataset.id)}});
 if($('dg'))$('dg').addEventListener('submit',e=>{e.preventDefault();$('dgNote').style.fontWeight='800'});
