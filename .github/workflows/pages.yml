@@ -31,7 +31,6 @@ jobs:
         run: |
           sed -i "s/__V__/${GITHUB_SHA::7}/g" site/index.html
           UPD=$(git log -1 --format=%ct -- site/data)
-          sed -i "s/__UPD__/${UPD}/g" site/index.html
           echo "LWK_UPD=${UPD}" >> "$GITHUB_ENV"
       - name: Save the live sitemap (to tell search engines only about new pages after deploy)
         continue-on-error: true
