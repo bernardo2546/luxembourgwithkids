@@ -828,6 +828,7 @@ document.addEventListener('click',e=>{const pp=e.target.closest('.pp');if(pp){co
   const c=e.target.closest('[data-cd],[data-cm]');if(c&&CAL){if(c.dataset.cd)CAL.d=c.dataset.cd;else CAL.m=+c.dataset.cm;popShow(popup._id);return}
   const l=e.target.closest('[data-cal]');if(l&&x)gc('calendar-'+l.dataset.cal+'/'+x.id,'Add to calendar: '+L(x.t))}});
 document.addEventListener('click',e=>{if(e.target.closest('.pp .pbk')){popShow(null);return}
+ {const d=e.target.closest('.pp .pd');if(d){d.classList.toggle('x');return}}  // short screens cut the description: a tap shows it all
  const b=e.target.closest('.pp .it');if(!b)return;st.sel=b.dataset.id;renderList();popShow(st.sel);
  if(!MOB.matches){const c=document.querySelector('.card[data-id="'+b.dataset.id+'"]');if(c)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 // Cards without a photo (or whose photos all fail to load) show a drawing for their category instead (Bernardo, 18 Dec).
