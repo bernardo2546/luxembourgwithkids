@@ -725,11 +725,10 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .svc:hover{background:#25874d}.svc.on{background:#fff;color:#1f7a45;box-shadow:0 0 0 2px #2e9e5b,0 1px 5px rgba(0,0,0,.2)}
 .svb{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;border:1.5px solid #2e9e5b;background:#fff;color:#1f7a45;font:900 13px Nunito,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .svb b{background:#2e9e5b;color:#fff;border-radius:999px;padding:1px 7px;font-size:12px}
-.svb.on{background:#2e9e5b;color:#fff}
 .svmode .sort,.svmode #fx,.svmode #hidden{display:none!important}
 .card.ended{opacity:.6}
 .svnote{text-align:center;color:var(--mute);font-size:12.5px;font-weight:700;margin:8px 0 20px}
-@media(max-width:640px){.svb span{display:none}.svb{height:30px;padding:0 10px}.svc{height:26px;padding:0 8px;font-size:12px;left:4px;top:4px}}
+
 /* 27 Dec (Bernardo): no locate buttons on desktop, where the browser location did not work; phones keep both */
 @media(min-width:761px){.mloc,.mtools .aloc{display:none}.mtools .addr input{padding-right:14px}}
 
@@ -770,6 +769,16 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .card.hc:has(.hrep) .hrep{right:42px}
 .svb svg{width:15px;height:15px;fill:#2e9e5b;stroke:#2e9e5b;stroke-width:2;stroke-linejoin:round}.svb.on svg{fill:#fff;stroke:#fff}
 .psv svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}.psv.on svg{fill:currentColor}
+
+.svb[hidden]{display:none}
+/* Saved chip at the end of the quick chips (27 Dec): bookmark + count, stays whole at every fit level */
+.fxc.fxsv{border-color:#2e9e5b;color:#1f7a45;gap:3px;padding:0 9px;flex:0 0 auto}
+.fxc.fxsv svg{width:15px;height:15px;fill:#2e9e5b;stroke:#2e9e5b;stroke-width:2;stroke-linejoin:round;flex:none}
+.fx .fxc.fxsv small{display:inline;color:#1f7a45;font-weight:900}
+.fx[data-fit="4"]{gap:3px}.fx[data-fit="4"] .fxc,.fx[data-fit="5"] .fxc{flex:1 0 auto;justify-content:center;padding:0 5px;font-size:12px;gap:2px}
+.fx[data-fit="4"]>.fxc>span:first-child,.fx[data-fit="5"]>.fxc>span:first-child,.fx[data-fit="4"] small,.fx[data-fit="5"] small{display:none}
+.fx[data-fit="5"]{gap:2px}.fx[data-fit="5"] .car{display:none}.fx[data-fit="5"] .fxc{font-size:11.5px;padding:0 4px}
+.fx[data-fit="4"] .fxc.fxsv,.fx[data-fit="5"] .fxc.fxsv{flex:0 0 auto;padding:0 6px}
 </style>
 </head>
 <body>
@@ -818,7 +827,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 
   <section class="res" id="res" aria-label="Results">
    <div class="grab" id="grab" aria-hidden="true"></div>
-   <div class="sum"><h2 id="count" aria-live="polite"></h2><button type="button" class="svb" id="svBtn" aria-pressed="false"></button><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
+   <div class="sum"><h2 id="count" aria-live="polite"></h2><button type="button" class="svb" id="svBack" hidden></button><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
    <div class="cards" id="cards"></div>
   </section>
  </main>
