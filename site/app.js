@@ -1179,6 +1179,7 @@ MOB.addEventListener('change',()=>{qpOpen=null;fopen(false);layout();if(map)clus
  const lg=q.get('lang');if(lg&&T[lg])st.lang=lg;
  const id=q.get('id'),x=id&&ITEMS.find(i=>String(i.id)===id);
  const own=x?JSON.parse(JSON.stringify({off:st.off||[],when:st.when,max:st.max,all:!!st.all,fx:st.fx||[],la:st.la})):null;
+ if(x&&shortTime(x))topAll=true;  // its card may sit behind "Show all": unfold the list at once, not only when the map has loaded
  if(x){st.off=(st.off||[]).filter(c=>c!==x.cat&&c!==x.sc);st.fx=[];st.la=[];render();let r=LAST.find(i=>i.id===x.id);
   if(!r||!r.occ){st.when='120';render();r=LAST.find(i=>i.id===x.id)}
   if(r&&!r.near&&r.tt){st.max=Math.min(75,Math.max(st.max,Math.ceil((st.mode==='car'?r.tt.car:r.tt.pt)/5)*5));render();r=LAST.find(i=>i.id===x.id)}
