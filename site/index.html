@@ -309,6 +309,11 @@ footer .browse{margin-bottom:8px;line-height:1.9}
  #dgPop{inset:64px 12px auto 12px;width:auto}
  .maplibregl-ctrl-top-right{top:52px}
 }
+#when{display:none}
+.whenb{display:flex;flex-wrap:wrap;gap:6px}.whenb button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);min-height:38px;padding:0 13px;font-family:inherit;font-weight:800;font-size:13.5px;line-height:1;white-space:nowrap;cursor:pointer}
+.qk span .qcal{vertical-align:-3px;margin:0 3px 0 0}
+.whenb button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(hover:hover){.whenb button[aria-pressed=false]:hover{background:light-dark(#d6ebd1,#3a3027)}}
 .cdates{display:flex;gap:6px;align-items:center;margin-top:6px}.cdates[hidden]{display:none}
 .cdates input{min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 6px;font-weight:700;font-size:14px;color:inherit}
 /* weather: today featured on the left, next 3 days as small columns, thin dividers */
@@ -339,7 +344,7 @@ footer .browse{margin-bottom:8px;line-height:1.9}
  .ctl>.f:has(>.trip){flex:1.6 1 230px}
  .ctl>.f>label,.ctl>.f>.t{display:flex;align-items:center;gap:4px;height:18px;line-height:1;white-space:nowrap}
  .ctl>.f>[data-t=io]{display:none}
- #age,.trip,#when,#io,#catBtn{height:40px;box-sizing:border-box}
+ #age,.trip,#io,#catBtn{height:40px;box-sizing:border-box}
  #age{margin:0}
  #io,.trip .seg{align-items:stretch}
  .tr{margin-block:5px}
@@ -397,9 +402,8 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .maplibregl-ctrl-top-right{top:calc(190px + env(safe-area-inset-top))!important}
  .qk{display:flex;position:fixed;top:calc(78px + env(safe-area-inset-top));left:0;right:0;z-index:15;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 10px}
  .qk::-webkit-scrollbar{display:none}
- .qk button,.qk label{position:relative;flex:none;display:inline-flex;align-items:center;gap:4px;border:0;background:var(--card);color:var(--ink);border-radius:999px;min-height:42px;padding:0 14px;font-weight:800;font-size:14px;box-shadow:0 2px 10px rgba(30,70,40,.16);white-space:nowrap;cursor:pointer}
+ .qk button{position:relative;flex:none;display:inline-flex;align-items:center;gap:4px;border:0;background:var(--card);color:var(--ink);border-radius:999px;min-height:42px;padding:0 14px;font-weight:800;font-size:14px;box-shadow:0 2px 10px rgba(30,70,40,.16);white-space:nowrap;cursor:pointer}
  .qk i{font-style:normal;color:var(--mute);font-size:11px}
- .qk select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
  body.fopen .qk,.top.open~.qk{display:none}
  .res{border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(30,70,40,.2)}
  .res .sum h2{font-size:22px}
@@ -424,8 +428,6 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .lwpanel .ctl>.f{gap:2px}
  .lwpanel .f-when{grid-area:1/1}.lwpanel .f-io{grid-area:1/2}.lwpanel .f-age{grid-area:2/1}.lwpanel .f-tod{grid-area:2/2}.lwpanel .f-trip{grid-column:1/-1;grid-row:3}
  .lwpanel .catrow,.lwpanel .vrow,.lwpanel .more{grid-column:1/-1}
- .lwpanel .f-when>label{display:none}
- .lwpanel #when{width:100%;height:34px;min-height:34px;font-size:14px;border-radius:999px;padding:0 12px}
  .lwpanel #io{height:34px;width:100%}.lwpanel #io button{flex:1;min-height:28px;font-size:13px;padding:0 6px}
  .lwpanel .ctl>.f>label,.lwpanel .ctl>.f>.t{height:16px;font-size:12px}
  .lwpanel #age,.lwpanel #max{height:22px}
@@ -583,7 +585,6 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 @media(min-width:761px){
  .lwpanel .ctl{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr)}
  .lwpanel .f-when{grid-area:auto}.lwpanel .f-age{grid-area:auto}.lwpanel .f-trip{grid-column:auto;grid-row:auto}
- .lwpanel .f-when>label{display:flex}
  .lwpanel .ctl{align-items:start}.lwpanel .f-when{order:-1}.lwpanel .ctl>.f-age>input,.lwpanel .ctl>.f-trip .trip{margin-top:6px}
  /* 18 Dec: time of day, inside/out and car/bus are always shown (row 2); More filters holds categories and nap */
  .lwpanel .f-tod{order:1;grid-area:auto}.lwpanel .f-io{order:2;grid-area:auto}.lwpanel .f-mode{order:3}.lwpanel .vrow{order:4}.lwpanel .more{order:5}
@@ -662,33 +663,30 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .lwpanel .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .lwpanel .fbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:6px;padding:8px 14px;background:light-dark(#fff,#221c17)}
  .lwpanel .qk{position:static;display:flex;flex:1;min-width:0;gap:6px;padding:0;overflow:visible}
- .lwpanel .qk button,.lwpanel .qk label{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:1 1 auto;min-width:0;height:38px;padding:0 10px;border:0;border-radius:999px;font-family:inherit;font-weight:800;font-size:14px;line-height:1.3;color:var(--ink);background:var(--soft);white-space:nowrap;cursor:pointer}
+ .lwpanel .qk button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:1 1 auto;min-width:0;height:38px;padding:0 10px;border:0;border-radius:999px;font-family:inherit;font-weight:800;font-size:14px;line-height:1.3;color:var(--ink);background:var(--soft);white-space:nowrap;cursor:pointer}
  .lwpanel .qk button{flex-shrink:0}.lwpanel .qk button i{display:none}  /* only a long date name may shorten */
  .lwpanel .qk i{flex:none;font-style:normal;font-size:11px;color:var(--mute)}
- .lwpanel .qk select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
  .lwpanel .qk span svg{vertical-align:-3px}
  .lwpanel .qk span{overflow:hidden;text-overflow:ellipsis}
- .lwpanel .qk button:hover,.lwpanel .qk label:hover{background:light-dark(#d6ebd1,#3a3027)}
+ .lwpanel .qk button:hover{background:light-dark(#d6ebd1,#3a3027)}
  .lwpanel .qk button.on{background:var(--ink);color:var(--bg)}.lwpanel .qk button.on i{color:inherit}
- .lwpanel .qk label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
  .lwpanel .mfil{position:relative;display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--bg);cursor:pointer}
  .lwpanel .mfil svg{width:18px;height:18px}.lwpanel .mfil span{display:none}
  .lwpanel .mfil.dot::after{content:"";position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--coral);border:2px solid var(--card)}
  .lwpanel .qp{display:flex;flex-direction:column;gap:12px;position:absolute;top:calc(100% - 2px);left:14px;right:14px;z-index:7;background:var(--card);border-radius:18px;padding:14px 18px 16px;box-shadow:0 10px 30px rgba(30,70,40,.28)}
  .lwpanel .qp[hidden]{display:none}
  .lwpanel .qp .f{margin:0;flex:none}.lwpanel .qp #mode button[data-v=car]{flex:1}
- .lwpanel .qp .f-when>label,.lwpanel .qp #when,.lwpanel .qp .f-mode>.t{display:none}
+ .lwpanel .qp .f-mode>.t{display:none}
  .lwpanel .ctl{display:none}
  body.fopen .lwpanel .ctl{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:0 14px 8px;padding:12px 14px}
  .lwpanel .ctl>.f-age,.lwpanel .ctl>.f-trip,.lwpanel .ctl>.f-tod,.lwpanel .ctl>.f-mode,.lwpanel .ctl>.f-when,.lwpanel .catbtn{display:none}
- .lwpanel .ctl.cu>.f-when{display:flex}.lwpanel .ctl.cu>.f-when #when{display:none}
  .lwpanel .ctl>.f{flex:none}
  .lwpanel .more>.langf{order:-1;flex:none}.lwpanel .langf .lany{min-height:28px}
  .lwpanel .more,.lwpanel .more[hidden]{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:0;order:3}
  .lwpanel .vrow{border:0;padding:0;order:4}.lwpanel .vrow:has(#vReset[hidden]){display:none}
  .lwpanel .sum{top:54px}
 }
-@media(min-width:761px) and (max-width:900px){.lwpanel .qk{gap:4px}.lwpanel .qk button,.lwpanel .qk label{padding:0 6px;font-size:13px}.lwpanel .qk i{display:none}}
+@media(min-width:761px) and (max-width:900px){.lwpanel .qk{gap:4px}.lwpanel .qk button{padding:0 6px;font-size:13px}.lwpanel .qk i{display:none}}
 /* 19 Dec: address field has its own blue locate arrow; phones get quick sliders (age, trip, time of day on Today) under the chips */
 .mtools .aloc{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:none;box-shadow:none;display:grid;place-items:center}
 .addr input{padding-right:42px}
@@ -711,14 +709,14 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .top .addr .aloc{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;display:grid;place-items:center}
  .top .addr .aloc.on{background:#e3eefd}.top .addr input{padding-right:40px}
  .top .wt b i,.top .wcar{display:none}.top .wt{padding:4px 2px 4px 0;gap:4px}
- .qk{top:calc(76px + env(safe-area-inset-top))}.qk{gap:6px}.qk button,.qk label{min-height:36px;padding:0 10px;font-size:13.5px}.qk button[hidden]{display:none}.qk button i{display:none}
- .qk{overflow:hidden}.qk button,.qk label{flex:1 1 auto;min-width:0;justify-content:center;padding:0 8px}.qk button>span,.qk label>span{overflow:hidden;text-overflow:ellipsis}
+ .qk{top:calc(76px + env(safe-area-inset-top))}.qk{gap:6px}.qk button{min-height:36px;padding:0 10px;font-size:13.5px}.qk button[hidden]{display:none}.qk button i{display:none}
+ .qk{overflow:hidden}.qk button{flex:1 1 auto;min-width:0;justify-content:center;padding:0 8px}.qk button>span{overflow:hidden;text-overflow:ellipsis}
  body .toast{top:calc(122px + env(safe-area-inset-top))}
  .qp{top:calc(120px + env(safe-area-inset-top))}
  .maplibregl-ctrl-top-right{top:calc(122px + var(--qph,0px) + env(safe-area-inset-top))!important}
  .mhead{gap:8px}.mhead b{flex:1}.mhead .abtn{box-shadow:none;background:var(--soft);min-height:40px;font-size:13px;padding:0 12px 0 8px;width:auto;border-radius:999px}.mhead .lsel{box-shadow:none;background:var(--soft);height:40px}
 }
-@media(max-width:380px){.qk{gap:4px;padding:0 8px}.qk button,.qk label{padding:0 6px;font-size:12.5px;gap:2px}}
+@media(max-width:380px){.qk{gap:4px;padding:0 8px}.qk button{padding:0 6px;font-size:12.5px;gap:2px}}
 .toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:90px;width:min(440px,calc(100vw - 20px));background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}.toast[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.aloc.busy svg{animation:none}}
 /* 27 Dec (Bernardo): no locate buttons on desktop, where the browser location did not work; phones keep both */
@@ -744,7 +742,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
   <div class="mhead"><b data-t="filters"></b><button type="button" id="mFilX" aria-label="Close">×</button></div>
   <div class="f f-age"><label for="age"><span id="ageL"></span> <b id="ageV" class="ev" role="button" tabindex="0"></b><span class="ed" id="ageE" hidden><input type="number" id="ageN" min="0" max="144" inputmode="numeric" aria-label="Exact age"><select id="ageU" aria-label="Unit"><option value="m"></option><option value="y"></option></select></span></label><input type="range" id="age" min="0" max="144" step="1" value="12"><div class="tr" id="ageR" hidden><div class="rail"><b id="agFill"></b></div><input type="range" id="agA" min="0" max="144" step="1" value="12" aria-label="Youngest"><input type="range" id="agB" min="0" max="144" step="1" value="48" aria-label="Oldest"></div><button type="button" class="kids" id="kids"></button></div>
   <div class="f f-trip"><label for="max"><span data-t="trip"></span> <b id="maxV" class="ev" role="button" tabindex="0"></b><span class="ed" id="maxE" hidden><input type="number" id="maxN" min="10" max="75" inputmode="numeric" aria-label="Exact minutes"> <span id="maxU"></span></span></label><div class="trip"><input type="range" id="max" min="10" max="75" step="5" value="20"></div></div>
-  <div class="f s f-when"><label for="when" data-t="when"></label><select id="when"><option value="0" data-t="today"></option><option value="tm" data-t="tomorrow"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option><option value="cu" data-t="custom"></option></select><span class="cdates" id="cdates" hidden><input type="date" id="cdA"><span aria-hidden="true">–</span><input type="date" id="cdB"></span></div>
+  <div class="f s f-when"><span class="t" data-t="when"></span><div class="whenb" id="whenB"></div><select id="when" hidden><option value="0" data-t="today"></option><option value="tm" data-t="tomorrow"></option><option value="we" data-t="weekend"></option><option value="7" data-t="week"></option><option value="30" data-t="month"></option><option value="120" data-t="any"></option><option value="cu" data-t="custom"></option></select><span class="cdates" id="cdates" hidden><input type="date" id="cdA"><span aria-hidden="true">–</span><input type="date" id="cdB"></span></div>
   <div class="f f-tod"><span class="t"><span data-t="tod"></span> <b id="trV"></b></span><div class="tr"><div class="rail"><b id="trFill"></b></div><input type="range" id="trA" min="0" max="24" step="0.5" value="0" aria-label="From"><input type="range" id="trB" min="0" max="24" step="0.5" value="24" aria-label="Until"></div></div>
   <div class="f s f-io"><span class="t" data-t="io"></span><div class="seg" id="io"><button type="button" data-v="auto" data-t="auto"></button><button type="button" data-v="in" data-t="in"></button><button type="button" data-v="out" data-t="out"></button></div></div>
   <div class="f s f-mode"><span class="t" data-t="by"></span><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div>
