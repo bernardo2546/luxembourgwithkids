@@ -276,7 +276,7 @@ function renderFx(R){
  el.innerHTML=catChip()+FX.filter(f=>!f[4]||f[4]()).map(f=>{const a=st.fx.includes(f[0]);
    const n=a?0:base.filter(x=>on.filter(o=>!(f[0]==='ev'&&o[0]==='pl'||f[0]==='pl'&&o[0]==='ev')).every(o=>o[3](x))&&f[3](x)).length;
    return '<button type="button" class="fxc'+(a?' on':'')+'" data-fx="'+f[0]+'" aria-pressed="'+a+'"'+(!a&&!n?' disabled':'')+'><span aria-hidden="true">'+f[1]+'</span> '+esc(t(f[2]))+' <small>'+(a?'✓':n)+'</small></button>'}).join('')+
-  lanChip();
+  lanChip()+svChip();
  el.setAttribute('aria-label',t('fxL'));
  fxFit();
  if($('catPop')&&!$('catPop').hidden)renderCatPop();if($('lanPop')&&!$('lanPop').hidden)renderLanPop(R);
@@ -308,7 +308,7 @@ function renderLanPop(R){R=R||LAST;let p=$('lanPop');if(!p){p=document.createEle
   +(st.la.length?'<hr>'+row('data-any="1"',!!st.lu,t('laAny')):'');
  popPlace('lan')}
 /* keep the chips on one row: drop the emoji, then the counts, then tighten, only as far as this width needs */
-function fxFit(){const el=$('fx');for(let i=0;i<4;i++){el.dataset.fit=i;if(el.scrollWidth<=el.clientWidth)break}}
+function fxFit(){const el=$('fx');for(let i=0;i<6;i++){el.dataset.fit=i;if(el.scrollWidth<=el.clientWidth)break}}
 const POPS={cat:()=>renderCatPop(),lan:()=>renderLanPop()};
 function popPlace(k){const b=$(k+'B'),p=$(k+'Pop');if(!b||!p||p.hidden)return;const r=b.getBoundingClientRect();
  const below=innerHeight-r.bottom-12,above=r.top-12,up=below<240&&above>below;
@@ -870,12 +870,14 @@ let SAVED=[],SVL=[];try{SAVED=JSON.parse(localStorage.getItem('lwkSaved')||'[]')
 const BMK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z"/></svg>';
 function saveBtn(id,big){const on=SAVED.includes(id),lb=t(on?'svSaved':'svSave');
  return '<button type="button" class="'+(big?'svc psv':'svk')+(on?' on':'')+'" data-sv="'+esc(id)+'" aria-pressed="'+on+'" title="'+esc(lb)+'"'+(big?'':' aria-label="'+esc(lb)+'"')+'>'+BMK+(big?'<span>'+esc(lb)+'</span>':'')+'</button>'}
-function svSync(){const b=$('svBtn');if(!b)return;b.classList.toggle('on',!!st.sv);b.title=t(st.sv?'svBack':'svList');b.setAttribute('aria-pressed',!!st.sv);
- b.innerHTML=st.sv?'← '+esc(t('svBack')):BMK+'<span>'+esc(t('svList'))+'</span> <b>'+SAVED.length+'</b>';$('res').classList.toggle('svmode',!!st.sv)}
+// 27 Dec (Bernardo, spot 2): the way in is a small bookmark chip at the end of the quick chips (only once something is
+// saved); in the Saved view the chips hide and a "← All activities" button in the list header leads back.
+const svChip=()=>SAVED.length?'<button type="button" class="fxc fxsv" id="svBtn" title="'+esc(t('svList'))+'" aria-label="'+esc(t('svList')+': '+SAVED.length)+'">'+BMK+'<small>'+SAVED.length+'</small></button>':'';
+function svSync(){const b=$('svBack');if(!b)return;b.hidden=!st.sv;b.textContent='← '+t('svBack');$('res').classList.toggle('svmode',!!st.sv)}
 function toggleSave(id){const i=SAVED.indexOf(id);if(i<0){SAVED.unshift(id);gc('save/'+id,'Save: '+id)}else SAVED.splice(i,1);
  try{localStorage.setItem('lwkSaved',JSON.stringify(SAVED))}catch(e){}
  if(st.sv){renderList();drawMap(LAST);if(popup&&popup.isOpen()&&popup._key&&markers[popup._key])popShow(popup._id);return}
- document.querySelectorAll('#cards .svk[data-sv="'+CSS.escape(id)+'"]').forEach(b=>b.outerHTML=saveBtn(id));svSync();if(popup&&popup.isOpen())popShow(popup._id)}
+ document.querySelectorAll('#cards .svk[data-sv="'+CSS.escape(id)+'"]').forEach(b=>b.outerHTML=saveBtn(id));renderFx(LAST);if(popup&&popup.isOpen())popShow(popup._id)}
 // Saved items whatever the filters say (dates, trip, age, categories): next date within a year, ended events last.
 function savedList(){const o=st.off;st.off=[];const A=compute();st.off=o;const by={};for(const x of A)by[x.id]=x;
  const l=SAVED.map(id=>by[id]).filter(Boolean).map(x=>{if(!x.occ){const it=ITEMS.find(i=>i.id===x.id);x.occ=it&&nextOcc(it,TODAY,addD(TODAY,366),false)}x.ended=!x.occ;x.ok=true;return x});
@@ -1022,7 +1024,7 @@ function selCard(id){
 
 {const o=[];for(let m=9*60;m<=17*60;m+=30)o.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));for(const id of['napA','napB'])$(id).innerHTML=o.map(v=>'<option>'+v+'</option>').join('')}
 if($('from'))$('from').innerHTML=ORIGINS.map((o,i)=>'<option value="'+i+'">'+o[0]+'</option>').join('')+'<option value="" hidden>Pin</option>';
-$('fx').addEventListener('click',e=>{const b=e.target.closest('.fxc');if(!b||b.disabled)return;const k=b.dataset.fx;
+$('fx').addEventListener('click',e=>{const b=e.target.closest('.fxc');if(!b||b.disabled||b.id==='svBtn')return;const k=b.dataset.fx;
  if(!k)st.fx=[];else if(st.fx.includes(k))st.fx=st.fx.filter(v=>v!==k);else st.fx=st.fx.filter(v=>!(k==='ev'&&v==='pl'||k==='pl'&&v==='ev')).concat(k);
  render()});
 $('fx').addEventListener('click',e=>{for(const k in POPS)if(e.target.closest('#'+k+'B')){e.stopImmediatePropagation();for(const j in POPS)popSet(j,j===k&&!popOpen(k))}},true);
@@ -1133,7 +1135,7 @@ $('las').addEventListener('click',e=>{const b=e.target.closest('button');if(b)la
 $('laAny').addEventListener('change',e=>{st.lu=e.target.checked;render()});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}if(e.target.id==='seeTm'){st.when='tm';render()}});
 setInterval(()=>{if(autoNow())render()},5*60*1000);  // keep "now" fresh while the page stays open
-$('svBtn').addEventListener('click',()=>{st.sv=!st.sv;st.sel=null;if(popup)popup.remove();if(st.sv)gc('saved-view','Saved activities');renderList();drawMap(LAST);$('res').scrollTop=0});
+document.addEventListener('click',e=>{if(!e.target.closest('#svBtn,#svBack'))return;st.sv=!st.sv;st.sel=null;if(popup)popup.remove();if(st.sv)gc('saved-view','Saved activities');renderList();drawMap(LAST);$('res').scrollTop=0});
 $('cards').addEventListener('click',e=>{const sv=e.target.closest('.svk');if(sv){e.stopPropagation();toggleSave(sv.dataset.sv);return}if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('.svk')){const c=e.target.closest('.card');if(c)selCard(c.dataset.id)}});
 if($('dg'))$('dg').addEventListener('submit',e=>{e.preventDefault();$('dgNote').style.fontWeight='800'});
