@@ -124,6 +124,7 @@ if(st.v<3){st.nap.on=false;st.v=3}
 if(st.v<4){if(st.max===30)st.max=20;st.v=4}
 if(st.v<5){st.off=[];st.tr=[9,24];st.trAuto=true;st.v=5}  // 15 Dec night (user feedback): every category on, day window 9:00-21:00 (Today starts now)  // 15 Dec evening: default trip went from 30 to 20 min (a saved view keeps its own value)  // 15 Dec: Skip nap time is off by default  // 14 Dec: default trip went from 25 to 30 min
 if(st.v<6){if(st.tr[1]===21)st.tr=[st.tr[0],24];st.v=6}
+if((st.fx||[]).includes('in')){st.io='in';st.fx=st.fx.filter(k=>k!=='in')}  // 27 Dec: the Indoors chip and Inside or out are one setting, st.io
 if(st.v<7)st.v=7;  // 18 Dec (Bernardo): time window ends at midnight by default
 const t=k=>T[st.lang][k]??T.en[k];
 // label above the Car / Public transport toggle (under More filters)
@@ -258,8 +259,8 @@ function compute(){
   let mins=tt[st.mode];
   if(crReady()){let m=crAt(it.lat,it.lon);if(m!=null&&m>=900)m=null;tt.car=m==null?'90+':Math.round(m);if(st.mode==='car')mins=m==null?999:m}  // real driving time from the road network
   const ageOk=st.age2!=null?it.a[0]<=st.age2&&it.a[1]>=st.age:st.age>=it.a[0]&&st.age<=it.a[1],near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io,laOk=langOk(it);
-  const ok=!!occ&&ageOk&&near&&ioOk&&laOk,okL=!!occ&&ageOk&&near&&ioOk;if(ok)CNT[it.sc]=(CNT[it.sc]||0)+1;
-  return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok,okL};
+  const okI=!!occ&&ageOk&&near&&laOk,ok=okI&&ioOk,okL=!!occ&&ageOk&&near&&ioOk;if(ok)CNT[it.sc]=(CNT[it.sc]||0)+1;
+  return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok,okI,okL};
  }).map(x=>{if(x.ok&&fxPass(x))GCNT[x.cat]=(GCNT[x.cat]||0)+1;return x}).filter(it=>!st.off.includes(it.sc)).map(x=>{x.ok0=x.ok;x.ok=x.ok&&fxPass(x);return x});
 }
 /* Quick chips above the list (19 Dec, Bernardo picked design B): parents cast a wide net with the filters, then narrow
@@ -269,13 +270,15 @@ const FX=[
  ['free','💶','fxFree',x=>bracket(x.price)===0],
  ['in','🏠','fxIn',x=>x.io==='in']];  // 27 Dec (Bernardo): Starts soon and Under 10 min removed, Language ▾ added, everything on one row
 // 20 Dec (Bernardo): Events and Places chips removed ("they don't really make sense"); a Categories ▾ dropdown sits in the row instead
-const fxOn=()=>{if(!Array.isArray(st.fx))st.fx=[];st.fx=st.fx.filter(k=>FX.some(f=>f[0]===k));return FX.filter(f=>st.fx.includes(f[0])&&(!f[4]||f[4]()))};
+// The Indoors chip has no state of its own: it shows and sets st.io, the same as Inside or out under More filters.
+const fxHas=k=>k==='in'?st.io==='in':st.fx.includes(k);
+const fxOn=()=>{if(!Array.isArray(st.fx))st.fx=[];st.fx=st.fx.filter(k=>k!=='in'&&FX.some(f=>f[0]===k));return FX.filter(f=>fxHas(f[0])&&(!f[4]||f[4]()))};
 const fxPass=x=>fxOn().every(f=>f[3](x));
 function renderFx(R){
  const el=$('fx');if(!el)return;
- const on=fxOn(),base=R.filter(x=>x.ok0);
- el.innerHTML=catChip()+FX.filter(f=>!f[4]||f[4]()).map(f=>{const a=st.fx.includes(f[0]);
-   const n=a?0:base.filter(x=>on.filter(o=>!(f[0]==='ev'&&o[0]==='pl'||f[0]==='pl'&&o[0]==='ev')).every(o=>o[3](x))&&f[3](x)).length;
+ const on=fxOn(),base=R.filter(x=>x.ok0),baseI=R.filter(x=>x.okI);  // Indoors replaces an Outdoors pick, so its count ignores st.io
+ el.innerHTML=catChip()+FX.filter(f=>!f[4]||f[4]()).map(f=>{const a=fxHas(f[0]);
+   const n=a?0:(f[0]==='in'?baseI:base).filter(x=>on.filter(o=>!(f[0]==='ev'&&o[0]==='pl'||f[0]==='pl'&&o[0]==='ev')).every(o=>o[3](x))&&f[3](x)).length;
    return '<button type="button" class="fxc'+(a?' on':'')+'" data-fx="'+f[0]+'" aria-pressed="'+a+'"'+(!a&&!n?' disabled':'')+'><span aria-hidden="true">'+f[1]+'</span> '+esc(t(f[2]))+' <small>'+(a?'✓':n)+'</small></button>'}).join('')+
   lanChip()+svChip();
  el.setAttribute('aria-label',t('fxL'));
@@ -968,7 +971,7 @@ function renderList(){
  ok.sort(byRel);
  const base=x=>x.occ&&x.ioOk;
  const far=R.filter(x=>base(x)&&!x.napHit&&x.ageOk&&!x.near).length,ag=R.filter(x=>base(x)&&!x.ageOk).length,np=R.filter(x=>base(x)&&x.napHit&&x.ageOk).length;
- {const all=R.filter(x=>x.ok0).length;$('count').textContent=fxOn().length?t('ofN')(ok.length,all):t('ideas')(ok.length)}renderFx(R);$('mShow').textContent=t('see')(ok.length);
+ {const all=R.filter(x=>st.io==='in'?x.okI:x.ok0).length;$('count').textContent=fxOn().length?t('ofN')(ok.length,all):t('ideas')(ok.length)}renderFx(R);$('mShow').textContent=t('see')(ok.length);
  const bits=[];if(far)bits.push(far+' '+t('far'));if(np)bits.push(np+' '+t('nap'));if(ag)bits.push(ag+' '+t('ages'));
  const late=st.when==='0'&&(nowMin()>=18*60||nowMin()>=16*60&&ok.filter(x=>x.kind==='event'&&/\d:\d\d/.test(x.occ&&x.occ.time||'')).length<3);  // evening: most places close and few timed events are left
  $('hidden').innerHTML=(late?'<span class="late">🌙 '+esc(t('late'))+' · <button class="linkbtn" id="seeTm" type="button">'+esc(t('seeTm'))+'</button></span>':'');
@@ -1027,7 +1030,7 @@ function selCard(id){
 {const o=[];for(let m=9*60;m<=17*60;m+=30)o.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));for(const id of['napA','napB'])$(id).innerHTML=o.map(v=>'<option>'+v+'</option>').join('')}
 if($('from'))$('from').innerHTML=ORIGINS.map((o,i)=>'<option value="'+i+'">'+o[0]+'</option>').join('')+'<option value="" hidden>Pin</option>';
 $('fx').addEventListener('click',e=>{const b=e.target.closest('.fxc');if(!b||b.disabled||b.id==='svBtn')return;const k=b.dataset.fx;
- if(!k)st.fx=[];else if(st.fx.includes(k))st.fx=st.fx.filter(v=>v!==k);else st.fx=st.fx.filter(v=>!(k==='ev'&&v==='pl'||k==='pl'&&v==='ev')).concat(k);
+ if(!k)st.fx=[];else if(k==='in')st.io=st.io==='in'?'auto':'in';else if(st.fx.includes(k))st.fx=st.fx.filter(v=>v!==k);else st.fx=st.fx.filter(v=>!(k==='ev'&&v==='pl'||k==='pl'&&v==='ev')).concat(k);
  render()});
 $('fx').addEventListener('click',e=>{for(const k in POPS)if(e.target.closest('#'+k+'B')){e.stopImmediatePropagation();for(const j in POPS)popSet(j,j===k&&!popOpen(k))}},true);
 const refit=()=>{if(map)map.fitBounds(boundsFor(),{padding:fpad(40)})};
@@ -1255,13 +1258,13 @@ MOB.addEventListener('change',()=>{qpOpen=null;fopen(false);layout();if(map)clus
 (function(){const q=new URLSearchParams(location.search);if(!q.has('id')&&!q.has('lang'))return;
  const lg=q.get('lang');if(lg&&T[lg])st.lang=lg;
  const id=q.get('id'),x=id&&ITEMS.find(i=>String(i.id)===id);
- const own=x?JSON.parse(JSON.stringify({off:st.off||[],when:st.when,max:st.max,all:!!st.all,fx:st.fx||[],la:st.la})):null;
+ const own=x?JSON.parse(JSON.stringify({off:st.off||[],when:st.when,max:st.max,all:!!st.all,io:st.io,fx:st.fx||[],la:st.la})):null;
  if(x&&shortTime(x))topAll=true;  // its card may sit behind "Show all": unfold the list at once, not only when the map has loaded
- if(x){st.off=(st.off||[]).filter(c=>c!==x.cat&&c!==x.sc);st.fx=[];st.la=[];render();let r=LAST.find(i=>i.id===x.id);
+ if(x){st.off=(st.off||[]).filter(c=>c!==x.cat&&c!==x.sc);st.fx=[];st.la=[];if(st.io!==x.io)st.io='auto';render();let r=LAST.find(i=>i.id===x.id);
   if(!r||!r.occ){st.when='120';render();r=LAST.find(i=>i.id===x.id)}
   if(r&&!r.near&&r.tt){st.max=Math.min(75,Math.max(st.max,Math.ceil((st.mode==='car'?r.tt.car:r.tt.pt)/5)*5));render();r=LAST.find(i=>i.id===x.id)}
   if(r&&!r.ok)st.all=true;
-  const wide=JSON.parse(JSON.stringify({off:st.off,when:st.when,max:st.max,all:!!st.all,fx:st.fx,la:st.la}));
+  const wide=JSON.parse(JSON.stringify({off:st.off,when:st.when,max:st.max,all:!!st.all,io:st.io,fx:st.fx,la:st.la}));
   if(JSON.stringify(wide)!==JSON.stringify(own))SHARED={own,wide}}
  render();
  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
