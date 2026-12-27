@@ -2,7 +2,8 @@
 """Build crawlable browse pages from site/data/listings.json.
 
 The map app needs JavaScript, so search engines and AI assistants see little of it. This script writes
-plain HTML pages in English, French, German, Luxembourgish and Portuguese (as spoken in Portugal):
+plain HTML pages in English, French, German, Luxembourgish, Portuguese (as spoken in Portugal), Spanish, Italian
+and Russian:
 
   <lang>/                      hub: things to do with kids in Luxembourg
   <lang>/<category>/           one page per kind of activity
@@ -35,10 +36,10 @@ try:
     UPD = dt.datetime.fromtimestamp(int(os.environ.get('LWK_UPD', '')), TZ).date()
 except ValueError:
     UPD = TODAY
-LANGS = ['en', 'fr', 'de', 'lb', 'pt']
+LANGS = ['en', 'fr', 'de', 'lb', 'pt', 'es', 'it', 'ru']
 # hreflang 'pt' (not pt-PT) so Portuguese speakers anywhere, e.g. in Luxembourg, are matched; the text is pt-PT
-HREFLANG = {'en': 'en', 'fr': 'fr', 'de': 'de', 'lb': 'lb', 'pt': 'pt'}
-HTML_LANG = {'en': 'en', 'fr': 'fr', 'de': 'de', 'lb': 'lb', 'pt': 'pt-PT'}
+HREFLANG = {'en': 'en', 'fr': 'fr', 'de': 'de', 'lb': 'lb', 'pt': 'pt', 'es': 'es', 'it': 'it', 'ru': 'ru'}
+HTML_LANG = {'en': 'en', 'fr': 'fr', 'de': 'de', 'lb': 'lb', 'pt': 'pt-PT', 'es': 'es', 'it': 'it', 'ru': 'ru'}
 GEN_DIRS = LANGS + [os.path.join('img', 't')]
 
 ITEMS = json.load(open(os.path.join(SITE, 'data', 'listings.json'), encoding='utf-8'))
@@ -54,97 +55,163 @@ CAT = {  # data category -> colour, slug and name per language
                          'fr': ('groupes-de-jeu-cours-bebe', 'Groupes de jeu, cours bébé et rencontres de parents'),
                          'de': ('spielgruppen-babykurse', 'Spielgruppen, Babykurse und Elterntreffs'),
                          'lb': ('spillgruppen-bebeecoursen', 'Spillgruppen, Bëbeecoursen an Elterentreffen'),
-                         'pt': ('grupos-de-brincadeira-aulas-bebe', 'Grupos de brincadeira, aulas para bebés e encontros de pais')}),
+                         'pt': ('grupos-de-brincadeira-aulas-bebe', 'Grupos de brincadeira, aulas para bebés e encontros de pais'),
+                         'es': ('grupos-de-juego-clases-bebe', 'Grupos de juego, clases para bebés y encuentros de padres'),
+                         'it': ('gruppi-di-gioco-corsi-bebe', 'Gruppi di gioco, corsi per bebè e incontri per genitori'),
+                         'ru': ('igrovye-gruppy-zanyatiya', 'Игровые группы, занятия для малышей и встречи родителей')}),
  'play': ('#f08a24', {'en': ('indoor-play', 'Indoor play centres and trampoline parks'),
                       'fr': ('aires-de-jeux-couvertes', 'Aires de jeux couvertes et trampolines'),
                       'de': ('indoor-spielplaetze', 'Indoor-Spielplätze und Trampolinparks'),
                       'lb': ('indoor-spillplazen', 'Indoor-Spillplazen an Trampolinsparken'),
-                      'pt': ('parques-infantis-cobertos', 'Parques infantis cobertos e parques de trampolins')}),
+                      'pt': ('parques-infantis-cobertos', 'Parques infantis cobertos e parques de trampolins'),
+                      'es': ('parques-infantiles-cubiertos', 'Parques infantiles cubiertos y camas elásticas'),
+                      'it': ('parchi-gioco-al-coperto', 'Parchi gioco al coperto e trampolini'),
+                      'ru': ('krytye-igrovye-ploshchadki', 'Крытые игровые площадки и батутные парки')}),
  'animals': ('#2f8a50', {'en': ('parks-playgrounds-farms', 'Parks, playgrounds, farms and nature'),
                          'fr': ('parcs-aires-de-jeux-fermes', 'Parcs, aires de jeux, fermes et nature'),
                          'de': ('parks-spielplaetze-bauernhoefe', 'Parks, Spielplätze, Bauernhöfe und Natur'),
                          'lb': ('parken-spillplazen-bauerenhaff', 'Parken, Spillplazen, Bauerenhäff an Natur'),
-                         'pt': ('parques-jardins-quintas', 'Parques, parques infantis, quintas e natureza')}),
+                         'pt': ('parques-jardins-quintas', 'Parques, parques infantis, quintas e natureza'),
+                         'es': ('parques-granjas-naturaleza', 'Parques, zonas de juego, granjas y naturaleza'),
+                         'it': ('parchi-fattorie-natura', 'Parchi, aree gioco, fattorie e natura'),
+                         'ru': ('parki-ploshchadki-fermy', 'Парки, детские площадки, фермы и природа')}),
  'museum': ('#7b61e0', {'en': ('museums', 'Museums and workshops for kids'),
                         'fr': ('musees', 'Musées et ateliers pour enfants'),
                         'de': ('museen', 'Museen und Workshops für Kinder'),
                         'lb': ('museeen', 'Muséeën an Atelieren fir Kanner'),
-                        'pt': ('museus', 'Museus e oficinas para crianças')}),
+                        'pt': ('museus', 'Museus e oficinas para crianças'),
+                        'es': ('museos', 'Museos y talleres para niños'),
+                        'it': ('musei', 'Musei e laboratori per bambini'),
+                        'ru': ('muzei', 'Музеи и мастер-классы для детей')}),
  'music': ('#7b61e0', {'en': ('shows-concerts', 'Shows, concerts and cinema for kids'),
                        'fr': ('spectacles-concerts', 'Spectacles, concerts et cinéma pour enfants'),
                        'de': ('theater-konzerte', 'Theater, Konzerte und Kino für Kinder'),
                        'lb': ('spektakelen-concerten', 'Spektakelen, Concerten a Kino fir Kanner'),
-                       'pt': ('espetaculos-concertos', 'Espetáculos, concertos e cinema para crianças')}),
+                       'pt': ('espetaculos-concertos', 'Espetáculos, concertos e cinema para crianças'),
+                       'es': ('espectaculos-conciertos', 'Espectáculos, conciertos y cine para niños'),
+                       'it': ('spettacoli-concerti', 'Spettacoli, concerti e cinema per bambini'),
+                       'ru': ('spektakli-kontserty', 'Спектакли, концерты и кино для детей')}),
  'library': ('#7b61e0', {'en': ('libraries-story-time', 'Libraries and story time'),
                          'fr': ('bibliotheques', 'Bibliothèques et heures du conte'),
                          'de': ('bibliotheken', 'Bibliotheken und Vorlesestunden'),
                          'lb': ('bibliothéiken', 'Bibliothéiken a Geschichtestonnen'),
-                         'pt': ('bibliotecas', 'Bibliotecas e hora do conto')}),
+                         'pt': ('bibliotecas', 'Bibliotecas e hora do conto'),
+                         'es': ('bibliotecas', 'Bibliotecas y cuentacuentos'),
+                         'it': ('biblioteche', 'Biblioteche e letture animate'),
+                         'ru': ('biblioteki', 'Библиотеки и чтение сказок')}),
  'xmas': ('#7b61e0', {'en': ('christmas-markets', 'Christmas markets and winter fun'),
                       'fr': ('marches-de-noel', 'Marchés de Noël et animations d’hiver'),
                       'de': ('weihnachtsmaerkte', 'Weihnachtsmärkte und Winterspaß'),
                       'lb': ('chreschtmaert', 'Chrëschtmäert a Wanterspaass'),
-                      'pt': ('mercados-de-natal', 'Mercados de Natal e diversão de inverno')}),
+                      'pt': ('mercados-de-natal', 'Mercados de Natal e diversão de inverno'),
+                      'es': ('mercados-de-navidad', 'Mercados de Navidad y diversión de invierno'),
+                      'it': ('mercatini-di-natale', 'Mercatini di Natale e divertimento invernale'),
+                      'ru': ('rozhdestvenskie-yarmarki', 'Рождественские ярмарки и зимние развлечения')}),
  'party': ('#7b61e0', {'en': ('carnival-festivals', 'Carnival and family festivals'),
                        'fr': ('carnaval-fetes', 'Carnaval et fêtes familiales'),
                        'de': ('karneval-feste', 'Karneval und Familienfeste'),
                        'lb': ('fuesent-fester', 'Fuesent a Familljefester'),
-                       'pt': ('carnaval-festas', 'Carnaval e festas em família')}),
+                       'pt': ('carnaval-festas', 'Carnaval e festas em família'),
+                       'es': ('carnaval-fiestas', 'Carnaval y fiestas en familia'),
+                       'it': ('carnevale-feste', 'Carnevale e feste per famiglie'),
+                       'ru': ('karnaval-prazdniki', 'Карнавал и семейные праздники')}),
  'fair': ('#7b61e0', {'en': ('fairs-flea-markets', 'Fairs and flea markets'),
                       'fr': ('foires-brocantes', 'Foires et brocantes'),
                       'de': ('messen-floh-maerkte', 'Messen und Flohmärkte'),
                       'lb': ('foiren-flomaert', 'Foiren a Flomaarten'),
-                      'pt': ('feiras-feiras-da-ladra', 'Feiras e feiras da ladra')}),
+                      'pt': ('feiras-feiras-da-ladra', 'Feiras e feiras da ladra'),
+                      'es': ('ferias-mercadillos', 'Ferias y mercadillos'),
+                      'it': ('fiere-mercatini', 'Fiere e mercatini delle pulci'),
+                      'ru': ('yarmarki-bloshinye-rynki', 'Ярмарки и блошиные рынки')}),
  'swim': ('#0a96d6', {'en': ('swimming-pools', 'Swimming pools and baby swimming'),
                       'fr': ('piscines', 'Piscines et bébés nageurs'),
                       'de': ('schwimmbaeder', 'Schwimmbäder und Babyschwimmen'),
                       'lb': ('schwemmen', 'Schwämme a Bëbeeschwammen'),
-                      'pt': ('piscinas', 'Piscinas e natação para bebés')}),
+                      'pt': ('piscinas', 'Piscinas e natação para bebés'),
+                      'es': ('piscinas', 'Piscinas y natación para bebés'),
+                      'it': ('piscine', 'Piscine e nuoto per bebè'),
+                      'ru': ('basseyny', 'Бассейны и плавание для малышей')}),
  'sport': ('#0a96d6', {'en': ('climbing-sport', 'Climbing, ice rinks and sport'),
                        'fr': ('escalade-sport', 'Escalade, patinoires et sport'),
                        'de': ('klettern-sport', 'Klettern, Eislaufen und Sport'),
                        'lb': ('kloteren-sport', 'Kloteren, Äispisten a Sport'),
-                       'pt': ('escalada-desporto', 'Escalada, pistas de gelo e desporto')}),
+                       'pt': ('escalada-desporto', 'Escalada, pistas de gelo e desporto'),
+                       'es': ('escalada-deporte', 'Escalada, pistas de hielo y deporte'),
+                       'it': ('arrampicata-sport', 'Arrampicata, piste di pattinaggio e sport'),
+                       'ru': ('skalolazanie-sport', 'Скалолазание, катки и спорт')}),
  'shopping': ('#5c6b7a', {'en': ('shopping-centres', 'Shopping centres'),
                           'fr': ('centres-commerciaux', 'Centres commerciaux'),
                           'de': ('einkaufszentren', 'Einkaufszentren'),
                           'lb': ('akafszentren', 'Akafszentren'),
-                          'pt': ('centros-comerciais', 'Centros comerciais')}),
+                          'pt': ('centros-comerciais', 'Centros comerciais'),
+                          'es': ('centros-comerciales', 'Centros comerciales'),
+                          'it': ('centri-commerciali', 'Centri commerciali'),
+                          'ru': ('torgovye-tsentry', 'Торговые центры')}),
 }
 CAT_ORDER = ['parents', 'play', 'swim', 'animals', 'museum', 'music', 'library', 'sport', 'xmas', 'party', 'fair', 'shopping']
 LISTS = {  # id -> slug and name per language
  'weekend': {'en': ('this-weekend', 'Things to do with kids this weekend'), 'fr': ('ce-week-end', 'Que faire avec les enfants ce week-end'),
-             'de': ('dieses-wochenende', 'Was mit Kindern am Wochenende machen'), 'lb': ('dese-weekend', 'Wat mat Kanner dëse Weekend maachen'), 'pt': ('este-fim-de-semana', 'O que fazer com crianças este fim de semana')},
+             'de': ('dieses-wochenende', 'Was mit Kindern am Wochenende machen'), 'lb': ('dese-weekend', 'Wat mat Kanner dëse Weekend maachen'), 'pt': ('este-fim-de-semana', 'O que fazer com crianças este fim de semana'),
+             'es': ('este-fin-de-semana', 'Qué hacer con niños este fin de semana'),
+             'it': ('questo-weekend', 'Cosa fare con i bambini questo weekend'),
+             'ru': ('eti-vyhodnye', 'Куда пойти с детьми в эти выходные')},
  'rainy': {'en': ('rainy-day-indoor', 'Rainy day: indoor things to do with kids'), 'fr': ('jour-de-pluie', 'Jour de pluie : activités en intérieur avec les enfants'),
-           'de': ('regentag-drinnen', 'Regentag: drinnen mit Kindern'), 'lb': ('reendag-bannen', 'Reendag: bannen mat Kanner'), 'pt': ('dia-de-chuva', 'Dia de chuva: atividades em espaços cobertos com crianças')},
+           'de': ('regentag-drinnen', 'Regentag: drinnen mit Kindern'), 'lb': ('reendag-bannen', 'Reendag: bannen mat Kanner'), 'pt': ('dia-de-chuva', 'Dia de chuva: atividades em espaços cobertos com crianças'),
+           'es': ('dia-de-lluvia', 'Día de lluvia: planes a cubierto con niños'),
+           'it': ('giorno-di-pioggia', 'Giorno di pioggia: attività al coperto con i bambini'),
+           'ru': ('dozhdlivyy-den', 'Дождливый день: чем заняться с детьми в помещении')},
  'free': {'en': ('free', 'Free things to do with kids'), 'fr': ('gratuit', 'Sorties gratuites avec les enfants'),
-          'de': ('kostenlos', 'Kostenlos mit Kindern unterwegs'), 'lb': ('gratis', 'Gratis mat Kanner ënnerwee'), 'pt': ('gratis', 'Atividades gratuitas com crianças')},
+          'de': ('kostenlos', 'Kostenlos mit Kindern unterwegs'), 'lb': ('gratis', 'Gratis mat Kanner ënnerwee'), 'pt': ('gratis', 'Atividades gratuitas com crianças'),
+          'es': ('gratis', 'Planes gratis con niños'),
+          'it': ('gratis', 'Attività gratuite con i bambini'),
+          'ru': ('besplatno', 'Бесплатно с детьми')},
  'babies': {'en': ('babies-toddlers', 'Activities for babies and toddlers'), 'fr': ('bebes-tout-petits', 'Activités pour bébés et tout-petits'),
-            'de': ('babys-kleinkinder', 'Aktivitäten für Babys und Kleinkinder'), 'lb': ('bebeeen-kleng-kanner', 'Aktivitéite fir Bëbeeën a kleng Kanner'), 'pt': ('bebes-criancas-pequenas', 'Atividades para bebés e crianças pequenas')},
+            'de': ('babys-kleinkinder', 'Aktivitäten für Babys und Kleinkinder'), 'lb': ('bebeeen-kleng-kanner', 'Aktivitéite fir Bëbeeën a kleng Kanner'), 'pt': ('bebes-criancas-pequenas', 'Atividades para bebés e crianças pequenas'),
+            'es': ('bebes-ninos-pequenos', 'Actividades para bebés y niños pequeños'),
+            'it': ('bebe-bimbi-piccoli', 'Attività per bebè e bimbi piccoli'),
+            'ru': ('dlya-malyshey', 'Занятия для младенцев и малышей')},
  'older': {'en': ('older-kids', 'Things to do with older kids (6 to 12)'), 'fr': ('grands-enfants', 'Sorties pour les plus grands (6 à 12 ans)'),
-           'de': ('aeltere-kinder', 'Ausflüge mit älteren Kindern (6 bis 12)'), 'lb': ('mei-grouss-kanner', 'Fir méi grouss Kanner (6 bis 12 Joer)'), 'pt': ('criancas-mais-velhas', 'Atividades para crianças mais velhas (6 a 12 anos)')},
+           'de': ('aeltere-kinder', 'Ausflüge mit älteren Kindern (6 bis 12)'), 'lb': ('mei-grouss-kanner', 'Fir méi grouss Kanner (6 bis 12 Joer)'), 'pt': ('criancas-mais-velhas', 'Atividades para crianças mais velhas (6 a 12 anos)'),
+           'es': ('ninos-mayores', 'Planes con niños mayores (6 a 12 años)'),
+           'it': ('bambini-piu-grandi', 'Attività per bambini più grandi (6-12 anni)'),
+           'ru': ('deti-postarshe', 'Для детей постарше (6–12 лет)')},
  'outdoors': {'en': ('outdoors', 'Outdoor ideas with kids'), 'fr': ('plein-air', 'Idées en plein air avec les enfants'),
-              'de': ('draussen', 'Draußen mit Kindern'), 'lb': ('dobaussen', 'Dobaussen mat Kanner'), 'pt': ('ao-ar-livre', 'Ideias ao ar livre com crianças')},
+              'de': ('draussen', 'Draußen mit Kindern'), 'lb': ('dobaussen', 'Dobaussen mat Kanner'), 'pt': ('ao-ar-livre', 'Ideias ao ar livre com crianças'),
+              'es': ('al-aire-libre', 'Ideas al aire libre con niños'),
+              'it': ('all-aperto', 'Idee all’aperto con i bambini'),
+              'ru': ('na-svezhem-vozduhe', 'Идеи на свежем воздухе с детьми')},
 }
 LIST_ORDER = ['weekend', 'rainy', 'free', 'babies', 'older', 'outdoors']
 OLDER_SUBS = {'bowling', 'laser game', 'minigolf', 'escape room', 'skatepark', 'karting', 'arcade games', 'climbing', 'trampoline park', 'ice rink', 'immersive games'}
-LUXCITY = {'en': 'Luxembourg City', 'fr': 'Luxembourg-Ville', 'de': 'Luxemburg-Stadt', 'lb': 'Stad Lëtzebuerg', 'pt': 'Cidade do Luxemburgo'}
-COUNTRY = {'DE': {'en': 'Germany', 'fr': 'Allemagne', 'de': 'Deutschland', 'lb': 'Däitschland', 'pt': 'Alemanha'},
-           'BE': {'en': 'Belgium', 'fr': 'Belgique', 'de': 'Belgien', 'lb': 'Belsch', 'pt': 'Bélgica'},
-           'FR': {'en': 'France', 'fr': 'France', 'de': 'Frankreich', 'lb': 'Frankräich', 'pt': 'França'}}
+LUXCITY = {'en': 'Luxembourg City', 'fr': 'Luxembourg-Ville', 'de': 'Luxemburg-Stadt', 'lb': 'Stad Lëtzebuerg', 'pt': 'Cidade do Luxemburgo', 'es': 'Ciudad de Luxemburgo', 'it': 'Lussemburgo città', 'ru': 'Город Люксембург'}
+COUNTRY = {'DE': {'en': 'Germany', 'fr': 'Allemagne', 'de': 'Deutschland', 'lb': 'Däitschland', 'pt': 'Alemanha', 'es': 'Alemania', 'it': 'Germania', 'ru': 'Германия'},
+           'BE': {'en': 'Belgium', 'fr': 'Belgique', 'de': 'Belgien', 'lb': 'Belsch', 'pt': 'Bélgica', 'es': 'Bélgica', 'it': 'Belgio', 'ru': 'Бельгия'},
+           'FR': {'en': 'France', 'fr': 'France', 'de': 'Frankreich', 'lb': 'Frankräich', 'pt': 'França', 'es': 'Francia', 'it': 'Francia', 'ru': 'Франция'}}
 WD = {'en': 'Mon Tue Wed Thu Fri Sat Sun', 'fr': 'lun. mar. mer. jeu. ven. sam. dim.', 'de': 'Mo. Di. Mi. Do. Fr. Sa. So.', 'lb': 'Méi. Dën. Mët. Don. Fre. Sam. Son.',
-      'pt': 'seg. ter. qua. qui. sex. sáb. dom.'}
+      'pt': 'seg. ter. qua. qui. sex. sáb. dom.',
+      'es': 'lun. mar. mié. jue. vie. sáb. dom.',
+      'it': 'lun. mar. mer. gio. ven. sab. dom.',
+      'ru': 'пн вт ср чт пт сб вс'}
 WDL = {'en': 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday', 'fr': 'lundi mardi mercredi jeudi vendredi samedi dimanche',
        'de': 'Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag', 'lb': 'Méindeg Dënschdeg Mëttwoch Donneschdeg Freideg Samschdeg Sonndeg',
-       'pt': 'segunda-feira terça-feira quarta-feira quinta-feira sexta-feira sábado domingo'}
+       'pt': 'segunda-feira terça-feira quarta-feira quinta-feira sexta-feira sábado domingo',
+       'es': 'lunes martes miércoles jueves viernes sábado domingo',
+       'it': 'lunedì martedì mercoledì giovedì venerdì sabato domenica',
+       'ru': 'понедельник вторник среда четверг пятница суббота воскресенье'}
 MO = {'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec', 'fr': 'janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.',
       'de': 'Jan. Feb. März Apr. Mai Juni Juli Aug. Sep. Okt. Nov. Dez.', 'lb': 'Jan. Feb. Mäe. Abr. Mee Juni Juli Aug. Sep. Okt. Nov. Dez.',
-      'pt': 'jan. fev. mar. abr. mai. jun. jul. ago. set. out. nov. dez.'}
+      'pt': 'jan. fev. mar. abr. mai. jun. jul. ago. set. out. nov. dez.',
+      'es': 'ene. feb. mar. abr. may. jun. jul. ago. sept. oct. nov. dic.',
+      'it': 'gen. feb. mar. apr. mag. giu. lug. ago. set. ott. nov. dic.',
+      'ru': 'янв. февр. марта апр. мая июня июля авг. сент. окт. нояб. дек.'}
 MOL = {'en': 'January February March April May June July August September October November December',
        'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre',
        'de': 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember',
        'lb': 'Januar Februar Mäerz Abrëll Mee Juni Juli August September Oktober November Dezember',
-       'pt': 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'}
+       'pt': 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro',
+       'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre',
+       'it': 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre',
+       'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'}
 
 S = {
  'en': dict(q6='What can older kids (6 to 12) do in Luxembourg?', a6='{n} places and events suit children aged 6 and over, for example {ex}. Bowling, minigolf, laser game, escape rooms, climbing walls and ice rinks are all on the list.', withKids='with kids in Luxembourg', olderL='Bowling, laser game, minigolf, escape rooms, climbing and skateparks, plus workshops, shows and events for children aged 6 and over in the next 30 days.', brand='Luxembourg with kids', home='Things to do with kids', hubT='Things to do with kids in Luxembourg',
@@ -262,6 +329,76 @@ S = {
    q3='O que é gratuito para crianças no Luxemburgo?', a3='Há {n} locais e eventos gratuitos anunciados nos próximos 30 dias, por exemplo {ex}. Alguns exigem inscrição.',
    q4='O que posso fazer com um bebé ou uma criança pequena no Luxemburgo?', a4='Há {n} grupos de brincadeira, aulas para bebés e encontros de pais anunciados nos próximos 30 dias, por exemplo {ex}. A maioria dos parques, piscinas e museus também recebe bebés.',
    q5='Estas informações estão atualizadas?', a5='As páginas são refeitas todos os dias e os eventos passados desaparecem automaticamente. As atividades foram atualizadas pela última vez a {d}. Confirma sempre a página oficial antes de ir.'),
+ 'es': dict(q6='¿Qué pueden hacer los niños mayores (6 a 12 años) en Luxemburgo?', a6='{n} lugares y eventos son adecuados para niños a partir de 6 años, por ejemplo {ex}. En la lista hay bolos, minigolf, laser game, escape rooms, rocódromos y pistas de hielo.', withKids='con niños en Luxemburgo', olderL='Bolos, laser game, minigolf, escape rooms, escalada y skateparks, además de talleres, espectáculos y eventos para niños a partir de 6 años en los próximos 30 días.', brand='Luxembourg with kids', home='Planes con niños', hubT='Qué hacer con niños en Luxemburgo',
+   hubD='Salidas en familia en Luxemburgo para bebés, niños pequeños y mayores: {p} lugares y {e} eventos en los próximos 30 días, desde grupos de juego y piscinas hasta museos, granjas y mercados de Navidad. Actualizado el {d}.',
+   hubL='{p} lugares para visitar y {e} eventos familiares en los próximos 30 días, desde grupos de juego y natación para bebés hasta museos, granjas y mercados de Navidad. Cada actividad enlaza a su página oficial.',
+   openMap='Abrir el mapa', onMap='Ver en el mapa con el tiempo de trayecto desde casa', upd='Actualizado el {d}', updL='Actividades actualizadas el {d}',
+   wk='Este fin de semana', byType='Por tipo de actividad', ideas='Ideas para cada día', byTown='Por localidad', faq='Preguntas de los padres',
+   evs='Próximos eventos', pls='Lugares para visitar', allOnMap='Ver todo en el mapa, filtrado por la edad de tu hijo y la distancia que quieras recorrer.',
+   when='Cuándo', where='Dónde', price='Precio', age='Edad', type='Tipo', hours='Horario', dates='Fechas', more='y {n} fechas más', org='Organizador',
+   ein='Interior', eout='Exterior', page='Página oficial del evento', site='Web oficial', check='Consulta siempre la página oficial antes de ir: los horarios y los precios pueden cambiar.',
+   allAges='Todas las edades', mos='meses', yrs='años', to='a', plus='o más', every='cada', moreIn='Más: {x}', moreTown='Más en {x}', places='lugares', events='eventos',
+   catT='{x} en Luxemburgo', catD='{x} para familias en Luxemburgo: {n} lugares y eventos con fechas, precios y edades. Actualizado el {d}.',
+   townT='Qué hacer con niños en {x}', townD='Actividades en familia en {x}: {n} lugares y eventos con fechas, precios y edades. Actualizado el {d}.',
+   listD='{x} en Luxemburgo: {n} ideas con fechas, precios y edades. Actualizado el {d}.', actD='{t} en {town}: {when}. {price}. Edad: {age}.',
+   wkL='Sábado y domingo, {r}. Primero los eventos, después los lugares abiertos el fin de semana.', wkLsun='Hoy, {r}. Primero los eventos, después los lugares abiertos hoy.',
+   alsoOpen='También abiertos', noEv='Todavía no hay eventos anunciados para estas fechas.', rainyL='Lugares y eventos a cubierto en las próximas dos semanas.',
+   freeL='Lugares y eventos gratuitos en los próximos 30 días. Algunos requieren inscripción: consulta la página oficial.', babiesL='Eventos y lugares pensados para menores de 6 años, muchos desde el nacimiento, en los próximos 30 días.',
+   outL='Parques, zonas de juego, granjas y eventos al aire libre en los próximos 30 días.', foot='Las actividades proceden de agendas públicas y de las webs oficiales de los lugares; consulta siempre la página oficial antes de ir.',
+   legal='Aviso legal', privacy='Privacidad', langName='Español',
+   q1='¿Qué hacer con niños en Luxemburgo este fin de semana?', a1='{r}: hay {n} eventos familiares anunciados, por ejemplo {ex}. Los parques infantiles cubiertos, las piscinas y los museos también están abiertos.',
+   a1none='Todavía no hay eventos familiares anunciados para {r}. Los parques infantiles cubiertos, las piscinas y los museos están abiertos: mira las listas de abajo.',
+   q2='¿Dónde pueden jugar los niños a cubierto un día de lluvia en Luxemburgo?', a2='Parques infantiles cubiertos y de camas elásticas como {ex}, además de {sw} piscinas y {mu} museos. Mira la lista para días de lluvia.',
+   q3='¿Qué es gratis para los niños en Luxemburgo?', a3='Hay {n} lugares y eventos gratuitos en los próximos 30 días, por ejemplo {ex}. Algunos requieren inscripción.',
+   q4='¿Qué puedo hacer con un bebé o un niño pequeño en Luxemburgo?', a4='Hay {n} grupos de juego, clases para bebés y encuentros de padres en los próximos 30 días, por ejemplo {ex}. La mayoría de parques, piscinas y museos también reciben a bebés.',
+   q5='¿Está actualizada esta información?', a5='Las páginas se rehacen cada día y los eventos pasados desaparecen automáticamente. Las actividades se actualizaron por última vez el {d}. Consulta siempre la página oficial antes de ir.'),
+ 'it': dict(q6='Cosa possono fare i bambini più grandi (6-12 anni) in Lussemburgo?', a6='{n} luoghi ed eventi sono adatti ai bambini dai 6 anni in su, per esempio {ex}. Nella lista ci sono bowling, minigolf, laser game, escape room, pareti di arrampicata e piste di pattinaggio.', withKids='con bambini in Lussemburgo', olderL='Bowling, laser game, minigolf, escape room, arrampicata e skatepark, più laboratori, spettacoli ed eventi per bambini dai 6 anni in su nei prossimi 30 giorni.', brand='Luxembourg with kids', home='Attività con i bambini', hubT='Cosa fare con i bambini in Lussemburgo',
+   hubD='Gite in famiglia in Lussemburgo per bebè, bimbi piccoli e bambini: {p} luoghi e {e} eventi nei prossimi 30 giorni, da gruppi di gioco e piscine a musei, fattorie e mercatini di Natale. Aggiornato il {d}.',
+   hubL='{p} luoghi da visitare e {e} eventi per famiglie nei prossimi 30 giorni, da gruppi di gioco e nuoto per bebè a musei, fattorie e mercatini di Natale. Ogni attività rimanda alla sua pagina ufficiale.',
+   openMap='Apri la mappa', onMap='Vedi sulla mappa con il tempo di viaggio da casa', upd='Aggiornato il {d}', updL='Attività aggiornate il {d}',
+   wk='Questo weekend', byType='Per tipo di attività', ideas='Idee per ogni giorno', byTown='Per località', faq='Domande dei genitori',
+   evs='Prossimi eventi', pls='Luoghi da visitare', allOnMap='Vedi tutto sulla mappa, filtrato per età di tuo figlio e distanza che vuoi percorrere.',
+   when='Quando', where='Dove', price='Prezzo', age='Età', type='Tipo', hours='Orari', dates='Date', more='e altre {n} date', org='Organizzatore',
+   ein='Al coperto', eout='All’aperto', page='Pagina ufficiale dell’evento', site='Sito ufficiale', check='Controlla sempre la pagina ufficiale prima di partire: orari e prezzi possono cambiare.',
+   allAges='Tutte le età', mos='mesi', yrs='anni', to='a', plus='e oltre', every='ogni', moreIn='Altro: {x}', moreTown='Altro a {x}', places='luoghi', events='eventi',
+   catT='{x} in Lussemburgo', catD='{x} per famiglie in Lussemburgo: {n} luoghi ed eventi con date, prezzi ed età. Aggiornato il {d}.',
+   townT='Cosa fare con i bambini a {x}', townD='Attività per famiglie a {x}: {n} luoghi ed eventi con date, prezzi ed età. Aggiornato il {d}.',
+   listD='{x} in Lussemburgo: {n} idee con date, prezzi ed età. Aggiornato il {d}.', actD='{t} a {town}: {when}. {price}. Età: {age}.',
+   wkL='Sabato e domenica, {r}. Prima gli eventi, poi i luoghi aperti nel weekend.', wkLsun='Oggi, {r}. Prima gli eventi, poi i luoghi aperti oggi.',
+   alsoOpen='Aperti anche', noEv='Non ci sono ancora eventi annunciati per queste date.', rainyL='Luoghi ed eventi al coperto nelle prossime due settimane.',
+   freeL='Luoghi ed eventi gratuiti nei prossimi 30 giorni. Alcuni richiedono l’iscrizione: controlla la pagina ufficiale.', babiesL='Eventi e luoghi pensati per i bambini sotto i 6 anni, molti fin dalla nascita, nei prossimi 30 giorni.',
+   outL='Parchi, aree gioco, fattorie ed eventi all’aperto nei prossimi 30 giorni.', foot='Le attività provengono da agende pubbliche e dai siti ufficiali dei luoghi; controlla sempre la pagina ufficiale prima di partire.',
+   legal='Note legali', privacy='Privacy', langName='Italiano',
+   q1='Cosa fare con i bambini in Lussemburgo questo weekend?', a1='{r}: sono in programma {n} eventi per famiglie, per esempio {ex}. Anche parchi gioco al coperto, piscine e musei sono aperti.',
+   a1none='Non ci sono ancora eventi per famiglie annunciati per {r}. Parchi gioco al coperto, piscine e musei sono aperti: vedi le liste qui sotto.',
+   q2='Dove possono giocare i bambini al coperto in un giorno di pioggia in Lussemburgo?', a2='Parchi gioco al coperto e parchi di trampolini come {ex}, più {sw} piscine e {mu} musei. Vedi la lista per i giorni di pioggia.',
+   q3='Cosa è gratis per i bambini in Lussemburgo?', a3='Ci sono {n} luoghi ed eventi gratuiti nei prossimi 30 giorni, per esempio {ex}. Alcuni richiedono l’iscrizione.',
+   q4='Cosa posso fare con un bebè o un bimbo piccolo in Lussemburgo?', a4='Ci sono {n} gruppi di gioco, corsi per bebè e incontri per genitori nei prossimi 30 giorni, per esempio {ex}. La maggior parte di parchi, piscine e musei accoglie anche i bebè.',
+   q5='Quanto sono aggiornate queste informazioni?', a5='Le pagine vengono ricreate ogni giorno e gli eventi passati spariscono da soli. Le attività sono state aggiornate l’ultima volta il {d}. Controlla sempre la pagina ufficiale prima di partire.'),
+ # Russian: town names keep their Latin spelling, so they follow a colon instead of taking a case ending; counts follow a colon too
+ 'ru': dict(q6='Чем заняться в Люксембурге с детьми постарше (6–12 лет)?', a6='Мест и событий для детей от 6 лет: {n}, например {ex}. В списке есть боулинг, мини-гольф, лазертаг, квесты, скалодромы и катки.', withKids='с детьми в Люксембурге', olderL='Боулинг, лазертаг, мини-гольф, квесты, скалолазание и скейтпарки, а также мастер-классы, спектакли и события для детей от 6 лет в ближайшие 30 дней.', brand='Luxembourg with kids', home='Куда пойти с детьми', hubT='Куда пойти с детьми в Люксембурге',
+   hubD='Семейный досуг в Люксембурге для малышей и детей постарше. Мест: {p}, событий в ближайшие 30 дней: {e}. Игровые группы, бассейны, музеи, фермы и рождественские ярмарки. Обновлено {d}.',
+   hubL='Мест, куда можно пойти: {p}. Семейных событий в ближайшие 30 дней: {e}. Игровые группы и плавание для малышей, музеи, фермы и рождественские ярмарки. В каждой карточке есть ссылка на официальную страницу.',
+   openMap='Открыть карту', onMap='Показать на карте со временем в пути от дома', upd='Обновлено {d}', updL='Данные обновлены {d}',
+   wk='Эти выходные', byType='По виду занятий', ideas='Идеи на каждый день', byTown='По городам', faq='Вопросы родителей',
+   evs='Ближайшие события', pls='Куда пойти', allOnMap='Посмотреть всё на карте с учётом возраста ребёнка и расстояния, которое вы готовы проехать.',
+   when='Когда', where='Где', price='Цена', age='Возраст', type='Тип', hours='Часы работы', dates='Даты', more='и ещё дат: {n}', org='Организатор',
+   ein='В помещении', eout='На улице', page='Официальная страница события', site='Официальный сайт', check='Перед поездкой всегда проверяйте официальную страницу: время и цены могут измениться.',
+   allAges='Любой возраст', mos='мес.', yrs='лет', to='–', plus='и старше', every='каждый', moreIn='Ещё: {x}', moreTown='Ещё рядом: {x}', places='места', events='события',
+   catT='{x} в Люксембурге', catD='{x} для семей в Люксембурге. Мест и событий: {n}, с датами, ценами и возрастом. Обновлено {d}.',
+   townT='Куда пойти с детьми: {x}', townD='Семейный досуг: {x}. Мест и событий: {n}, с датами, ценами и возрастом. Обновлено {d}.',
+   listD='{x} в Люксембурге. Идей: {n}, с датами, ценами и возрастом. Обновлено {d}.', actD='{t}, {town}: {when}. {price}. Возраст: {age}.',
+   wkL='Суббота и воскресенье, {r}. Сначала события, затем места, открытые в выходные.', wkLsun='Сегодня, {r}. Сначала события, затем места, открытые сегодня.',
+   alsoOpen='Также открыто', noEv='На эти даты событий пока нет.', rainyL='Места и события в помещении на ближайшие две недели.',
+   freeL='Бесплатные места и события в ближайшие 30 дней. Иногда нужна запись: проверяйте официальную страницу.', babiesL='События и места для детей до 6 лет, многие с самого рождения, в ближайшие 30 дней.',
+   outL='Парки, детские площадки, фермы и события на свежем воздухе в ближайшие 30 дней.', foot='События и места взяты из открытых афиш и с официальных сайтов; перед поездкой всегда проверяйте официальную страницу.',
+   legal='Правовая информация', privacy='Конфиденциальность', langName='Русский',
+   q1='Куда пойти с детьми в Люксембурге в эти выходные?', a1='{r}. Семейных событий в афише: {n}, например {ex}. Крытые игровые площадки, бассейны и музеи тоже открыты.',
+   a1none='На {r} семейных событий пока нет. Крытые игровые площадки, бассейны и музеи открыты: смотрите списки ниже.',
+   q2='Где детям поиграть в помещении в дождливый день в Люксембурге?', a2='Крытые игровые площадки и батутные парки, например {ex}. Кроме того, бассейнов: {sw}, музеев: {mu}. Смотрите список для дождливого дня.',
+   q3='Что бесплатно для детей в Люксембурге?', a3='Бесплатных мест и событий в ближайшие 30 дней: {n}, например {ex}. Иногда нужна запись.',
+   q4='Чем заняться в Люксембурге с младенцем или малышом?', a4='Игровых групп, занятий для малышей и встреч родителей в ближайшие 30 дней: {n}, например {ex}. В большинстве парков, бассейнов и музеев рады и малышам.',
+   q5='Насколько актуальны эти данные?', a5='Страницы обновляются каждый день, прошедшие события исчезают автоматически. Последнее обновление данных: {d}. Перед поездкой всегда проверяйте официальную страницу.'),
 }
 
 # ---------------------------------------------------------------- helpers
@@ -284,7 +421,9 @@ def fdate(d, lang, long=False, wd=True):
     m = (MOL if long else MO)[lang].split()[d.month - 1]
     if lang == 'en':
         return (w + ' ' if wd else '') + f'{d.day} {m}' + (f' {d.year}' if long else '')
-    if lang == 'pt':  # sábado, 20 de dezembro de 2026 / sáb. 20 dez.
+    if lang == 'ru':  # суббота, 20 декабря 2026 года / сб, 20 дек.
+        return (w + ', ' if wd else '') + f'{d.day} {m}' + (f' {d.year} года' if long else '')
+    if lang in ('pt', 'es'):  # sábado, 20 de dezembro de 2026 / sáb. 20 dez.
         if long:
             return (w + ', ' if wd else '') + f'{d.day} de {m} de {d.year}'
         return (w + ' ' if wd else '') + f'{d.day} {m}'
@@ -330,12 +469,17 @@ def town_name(t, lang):
     return LUXCITY[lang] if t == '__luxcity' else t
 def is_free(p):
     return bool(re.match(r'free', p or '', re.I))
+def yrs_txt(n, lang):
+    if lang != 'ru':
+        return f"{n} {S[lang]['yrs']}"
+    few = n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14)  # 1 год, 2 года, 5 лет
+    return f"{n} {'год' if n % 10 == 1 and n % 100 != 11 else 'года' if few else 'лет'}"
 def age_txt(a, lang):
     s = S[lang]
     lo, hi = a
     if lo == 0 and hi >= 144:
         return s['allAges']
-    f = lambda m: f"{m} {s['mos']}" if m < 24 else f"{m // 12} {s['yrs']}"
+    f = lambda m: f"{m} {s['mos']}" if m < 24 else yrs_txt(m // 12, lang)
     if hi >= 144:
         return f"{f(lo)} {s['plus']}"
     return f"{f(lo) if lo >= 24 or hi < 24 else str(lo) + ' ' + s['mos']} {s['to']} {f(hi)}"
@@ -455,7 +599,7 @@ def clip(t, n=158):
         return t
     t = t[:n - 1]
     return (t[:t.rfind(' ')] if ' ' in t[n // 2:] else t).rstrip(' ,;:.–-') + '…'
-OG_LOCALE = {'en': 'en_GB', 'fr': 'fr_LU', 'de': 'de_LU', 'lb': 'lb_LU', 'pt': 'pt_PT'}
+OG_LOCALE = {'en': 'en_GB', 'fr': 'fr_LU', 'de': 'de_LU', 'lb': 'lb_LU', 'pt': 'pt_PT', 'es': 'es_ES', 'it': 'it_IT', 'ru': 'ru_RU'}
 def page(lang, path, title, desc, body, alts, ld=None, crumbs=None, image=None, doc_title=None):
     """alts: {lang: path} of this page in each language (for hreflang and the language switcher)."""
     s = S[lang]
@@ -476,6 +620,7 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None, image=None, 
     nav4 = ''.join(f'<a href="{rel(path, p_guide(lang, k))}">{esc(GUIDES[k]["t"][lang][1])}</a>' for k in GLIVE)
     nav3 = ''.join(f'<a href="{rel(path, p_town(lang, t))}">{esc(town_name(t, lang))}</a>' for t in TOWN_PAGES[:24])
     v = f'?v={V}' if V else ''
+    ru_font = f'<link rel="stylesheet" href="{rel(path, "fonts/nunito/nunito-ru.css")}">' if lang == 'ru' else ''  # Cyrillic letters
     return f'''<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
 <head>
@@ -492,7 +637,7 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None, image=None, 
 <meta name="color-scheme" content="only light">
 <link rel="icon" type="image/png" sizes="192x192" href="{rel(path, 'icons/icon-192.png')}">
 <link rel="apple-touch-icon" href="{rel(path, 'icons/apple-touch-icon.png')}">
-<link rel="stylesheet" href="{rel(path, 'fonts/nunito/nunito.css')}">
+<link rel="stylesheet" href="{rel(path, 'fonts/nunito/nunito.css')}">{ru_font}
 <link rel="stylesheet" href="{rel(path, 'browse.css')}{v}">
 {lds}
 </head>
@@ -573,7 +718,7 @@ def _ab(lang, key):
     m = re.search(key + r":'((?:[^'\\]|\\.)*)'", line)
     return m.group(1).replace("\\'", "'") if m else ''
 WA_CHANNEL = 'https://whatsapp.com/channel/0029Vb9zANk6mYPRzJeEno2u'
-ABOUT_SLUG = {'en': 'about', 'fr': 'a-propos', 'de': 'ueber-uns', 'lb': 'iwwer-eis', 'pt': 'sobre'}
+ABOUT_SLUG = {'en': 'about', 'fr': 'a-propos', 'de': 'ueber-uns', 'lb': 'iwwer-eis', 'pt': 'sobre', 'es': 'quien-soy', 'it': 'chi-sono', 'ru': 'obo-mne'}
 def p_about(l): return f'{l}/{ABOUT_SLUG[l]}/'
 def p_guide(l, k): return f'{l}/guide/{GUIDES[k]["t"][l][0]}/'
 GT = {  # shared guide and About strings
@@ -617,52 +762,106 @@ GT = {  # shared guide and About strings
             m2='Nada é adivinhado: se a página não indica horários, preço ou idades, a ficha diz isso.',
             m3='As páginas são refeitas todas as noites: os eventos passados desaparecem e «este fim de semana» está sempre atualizado.', m4='O site é gratuito, sem publicidade e sem fichas pagas.',
             contact='Contacto e informação legal'),
+ 'es': dict(guides='Guías para padres', town='Localidad', at='de un vistazo', n_ok='{n} lugares, con edades, precios y horarios tomados de cada página oficial. Actualizado el {d}.',
+            n_okE='{n} lugares y eventos, con fechas, edades y precios tomados de cada página oficial. Actualizado el {d}.', site='Web oficial', map='Ver en el mapa',
+            q1='¿Cuántas opciones hay en Luxemburgo?', a1='Luxembourg with kids recoge {n} {nn}, por ejemplo {ex}.', q2='¿Adónde ir con un bebé?',
+            a2='Estos lugares reciben a niños desde su primer año: {ex}.', q3='¿Qué hay en la Ciudad de Luxemburgo?', a3='{ex}.', by='Por {who}, un padre en Luxemburgo',
+            mH='Cómo se hacen las fichas', m1='Cada ficha procede de una agenda pública o de la web oficial del lugar, con un enlace a ella.',
+            m2='Nada se adivina: si la página no indica el horario, el precio o la edad, la ficha lo dice.',
+            m3='Las páginas se rehacen cada noche: los eventos pasados desaparecen y «este fin de semana» está siempre al día.', m4='El sitio es gratuito, sin publicidad ni fichas de pago.',
+            contact='Contacto y aviso legal'),
+ 'it': dict(guides='Guide per genitori', town='Località', at='in sintesi', n_ok='{n} luoghi, con età, prezzi e orari presi da ogni pagina ufficiale. Aggiornato il {d}.',
+            n_okE='{n} luoghi ed eventi, con date, età e prezzi presi da ogni pagina ufficiale. Aggiornato il {d}.', site='Sito ufficiale', map='Vedi sulla mappa',
+            q1='Quante opzioni ci sono in Lussemburgo?', a1='Luxembourg with kids elenca {n} {nn}, per esempio {ex}.', q2='Dove andare con un bebè?',
+            a2='Questi luoghi accolgono i bambini fin dal primo anno: {ex}.', q3='Cosa c’è a Lussemburgo città?', a3='{ex}.', by='Di {who}, un papà in Lussemburgo',
+            mH='Come nascono le schede', m1='Ogni scheda proviene da un’agenda pubblica o dal sito ufficiale del luogo, con il link.',
+            m2='Niente è inventato: se la pagina non indica orari, prezzo o età, la scheda lo dice.',
+            m3='Le pagine vengono rifatte ogni notte: gli eventi passati spariscono e «questo weekend» è sempre aggiornato.', m4='Il sito è gratuito, senza pubblicità e senza schede a pagamento.',
+            contact='Contatti e note legali'),
+ 'ru': dict(guides='Гиды для родителей', town='Город', at='коротко', n_ok='Мест: {n}, с возрастом, ценами и часами работы с официальных страниц. Обновлено {d}.',
+            n_okE='Мест и событий: {n}, с датами, возрастом и ценами с официальных страниц. Обновлено {d}.', site='Официальный сайт', map='Показать на карте',
+            q1='Какой выбор есть в Люксембурге?', a1='На Luxembourg with kids есть раздел «{nn}», мест в нём: {n}, например {ex}.', q2='Куда пойти с младенцем?',
+            a2='Здесь рады детям с первого года жизни: {ex}.', q3='Что есть в городе Люксембург?', a3='{ex}.', by='Автор: {who}, папа из Люксембурга',
+            mH='Как составляются карточки', m1='Каждая карточка основана на открытой афише или официальном сайте места и содержит ссылку на него.',
+            m2='Мы ничего не додумываем: если на странице нет часов работы, цены или возраста, так и написано.',
+            m3='Страницы обновляются каждую ночь: прошедшие события исчезают, а «эти выходные» всегда актуальны.', m4='Сайт бесплатный, без рекламы и платных карточек.',
+            contact='Контакты и правовая информация'),
 }
 GUIDES = {
  'indoor': {'f': lambda x: x['kind'] != 'event' and x['cat'] == 'play' and x['io'] == 'in' and (x.get('sub') or '') in ('indoor play', 'indoor playground', 'trampoline park', 'play café', 'baby gym', 'role-play city', ''),
   't': {'en': ('indoor-play-centres', 'Indoor play centres in Luxembourg: a guide for parents'), 'fr': ('aires-de-jeux-couvertes', 'Aires de jeux couvertes au Luxembourg : le guide des parents'),
         'de': ('indoorspielplaetze', 'Indoorspielplätze in Luxemburg: ein Ratgeber für Eltern'), 'lb': ('indoor-spillplazen', 'Indoor-Spillplazen zu Lëtzebuerg: e Guide fir Elteren'),
-        'pt': ('parques-infantis-cobertos', 'Parques infantis cobertos no Luxemburgo: guia para pais')},
-  'nn': {'en': 'indoor play centres', 'fr': 'aires de jeux couvertes', 'de': 'Indoorspielplätze', 'lb': 'Indoor-Spillplazen', 'pt': 'parques infantis cobertos'},
+        'pt': ('parques-infantis-cobertos', 'Parques infantis cobertos no Luxemburgo: guia para pais'),
+        'es': ('parques-infantiles-cubiertos', 'Parques infantiles cubiertos en Luxemburgo: guía para padres'),
+        'it': ('parchi-gioco-al-coperto', 'Parchi gioco al coperto in Lussemburgo: guida per genitori'),
+        'ru': ('krytye-igrovye-ploshchadki', 'Крытые игровые площадки в Люксембурге: гид для родителей')},
+  'nn': {'en': 'indoor play centres', 'fr': 'aires de jeux couvertes', 'de': 'Indoorspielplätze', 'lb': 'Indoor-Spillplazen', 'pt': 'parques infantis cobertos', 'es': 'parques infantiles cubiertos', 'it': 'parchi gioco al coperto', 'ru': 'крытые игровые площадки'},
   'i': {'en': 'Soft play, climbing frames, trampoline parks and play cafés for cold or rainy days, from toddlers up.',
         'fr': 'Structures de jeux, trampolines et cafés-jeux pour les jours froids ou pluvieux, dès les tout-petits.',
         'de': 'Spiellandschaften, Trampolinparks und Spielcafés für kalte oder verregnete Tage, schon für die Kleinsten.',
         'lb': 'Spilllandschaften, Trampolinsparken a Spillcafeeën fir kal oder verreent Deeg, och fir déi Klengst.',
-        'pt': 'Estruturas de brincar, parques de trampolins e cafés para brincar, para dias frios ou chuvosos, desde os mais pequenos.'}},
+        'pt': 'Estruturas de brincar, parques de trampolins e cafés para brincar, para dias frios ou chuvosos, desde os mais pequenos.',
+        'es': 'Zonas de juego blando, parques de camas elásticas y cafés con juegos para días fríos o lluviosos, desde los más pequeños.',
+        'it': 'Strutture gioco, parchi di trampolini e caffè con area giochi per le giornate fredde o piovose, fin dai più piccoli.',
+        'ru': 'Игровые лабиринты, батутные парки и детские кафе для холодных и дождливых дней, даже для самых маленьких.'}},
  'playgrounds': {'f': lambda x: x['kind'] != 'event' and (x.get('sub') or '') in ('park and playground', 'playground'),
   't': {'en': ('playgrounds-parks', 'Playgrounds and parks in Luxembourg: a guide for parents'), 'fr': ('aires-de-jeux-parcs', 'Aires de jeux et parcs au Luxembourg : le guide des parents'),
         'de': ('spielplaetze-parks', 'Spielplätze und Parks in Luxemburg: ein Ratgeber für Eltern'), 'lb': ('spillplazen-parken', 'Spillplazen a Parken zu Lëtzebuerg: e Guide fir Elteren'),
-        'pt': ('parques-infantis-jardins', 'Parques infantis e jardins no Luxemburgo: guia para pais')},
-  'nn': {'en': 'playgrounds and parks', 'fr': 'aires de jeux et parcs', 'de': 'Spielplätze und Parks', 'lb': 'Spillplazen a Parken', 'pt': 'parques infantis e jardins'},
+        'pt': ('parques-infantis-jardins', 'Parques infantis e jardins no Luxemburgo: guia para pais'),
+        'es': ('parques-infantiles-jardines', 'Parques infantiles y jardines en Luxemburgo: guía para padres'),
+        'it': ('parchi-gioco-giardini', 'Parchi gioco e giardini in Lussemburgo: guida per genitori'),
+        'ru': ('detskie-ploshchadki-parki', 'Детские площадки и парки в Люксембурге: гид для родителей')},
+  'nn': {'en': 'playgrounds and parks', 'fr': 'aires de jeux et parcs', 'de': 'Spielplätze und Parks', 'lb': 'Spillplazen a Parken', 'pt': 'parques infantis e jardins', 'es': 'parques infantiles y jardines', 'it': 'parchi gioco e giardini', 'ru': 'детские площадки и парки'},
   'i': {'en': 'Public playgrounds, parks and farms where children can run, climb and see animals.',
         'fr': 'Aires de jeux publiques, parcs et fermes où les enfants peuvent courir, grimper et voir des animaux.',
         'de': 'Öffentliche Spielplätze, Parks und Bauernhöfe, wo Kinder rennen, klettern und Tiere sehen können.',
         'lb': 'Ëffentlech Spillplazen, Parken a Bauerenhäff, wou Kanner kënne lafen, klammen an Déiere gesinn.',
-        'pt': 'Parques infantis públicos, jardins e quintas onde as crianças podem correr, trepar e ver animais.'}},
+        'pt': 'Parques infantis públicos, jardins e quintas onde as crianças podem correr, trepar e ver animais.',
+        'es': 'Parques infantiles públicos, jardines y granjas donde los niños pueden correr, trepar y ver animales.',
+        'it': 'Parchi gioco pubblici, giardini e fattorie dove i bambini possono correre, arrampicarsi e vedere animali.',
+        'ru': 'Общественные детские площадки, парки и фермы, где дети могут бегать, лазать и смотреть на животных.'}},
  'pools': {'f': lambda x: x['kind'] != 'event' and x['cat'] == 'swim',
   't': {'en': ('family-swimming-pools', 'Family swimming pools in Luxembourg: a guide for parents'), 'fr': ('piscines-familles', 'Piscines pour les familles au Luxembourg : le guide des parents'),
         'de': ('familienbaeder', 'Familienbäder in Luxemburg: ein Ratgeber für Eltern'), 'lb': ('schwemme-fir-familljen', 'Schwämme fir Familljen zu Lëtzebuerg: e Guide fir Elteren'),
-        'pt': ('piscinas-familias', 'Piscinas para famílias no Luxemburgo: guia para pais')},
-  'nn': {'en': 'family swimming pools', 'fr': 'piscines familiales', 'de': 'Familienbäder', 'lb': 'Schwämme fir Familljen', 'pt': 'piscinas para famílias'},
+        'pt': ('piscinas-familias', 'Piscinas para famílias no Luxemburgo: guia para pais'),
+        'es': ('piscinas-familias', 'Piscinas para familias en Luxemburgo: guía para padres'),
+        'it': ('piscine-famiglie', 'Piscine per famiglie in Lussemburgo: guida per genitori'),
+        'ru': ('basseyny-dlya-semey', 'Бассейны для семей в Люксембурге: гид для родителей')},
+  'nn': {'en': 'family swimming pools', 'fr': 'piscines familiales', 'de': 'Familienbäder', 'lb': 'Schwämme fir Familljen', 'pt': 'piscinas para famílias', 'es': 'piscinas para familias', 'it': 'piscine per famiglie', 'ru': 'бассейны для семей'},
   'i': {'en': 'Public and leisure pools for families, plus baby swimming.', 'fr': 'Piscines publiques et de loisirs pour les familles, et bébés nageurs.',
         'de': 'Öffentliche Schwimmbäder und Freizeitbäder für Familien, dazu Babyschwimmen.', 'lb': 'Ëffentlech Schwämmen a Fräizäitbieder fir Familljen, an och Bëbeeschwammen.',
-        'pt': 'Piscinas públicas e de lazer para famílias, e natação para bebés.'}},
+        'pt': 'Piscinas públicas e de lazer para famílias, e natação para bebés.',
+        'es': 'Piscinas públicas y de ocio para familias, además de natación para bebés.',
+        'it': 'Piscine pubbliche e ricreative per famiglie, più il nuoto per bebè.',
+        'ru': 'Общественные бассейны и аквапарки для семей, а также плавание для малышей.'}},
  'museums': {'f': lambda x: x['kind'] != 'event' and x['cat'] == 'museum' and bool(re.search(r'\bfree\b', x.get('price') or '', re.I)),
   't': {'en': ('museums-free-for-children', 'Museums free for children in Luxembourg'), 'fr': ('musees-gratuits-enfants', 'Musées gratuits pour les enfants au Luxembourg'),
         'de': ('museen-kostenlos-fuer-kinder', 'Museen mit freiem Eintritt für Kinder in Luxemburg'), 'lb': ('museeen-gratis-fir-kanner', 'Muséeën, gratis fir Kanner, zu Lëtzebuerg'),
-        'pt': ('museus-gratis-criancas', 'Museus gratuitos para crianças no Luxemburgo')},
-  'nn': {'en': 'museums free for children', 'fr': 'musées gratuits pour les enfants', 'de': 'Museen mit freiem Eintritt für Kinder', 'lb': 'Muséeën, déi fir Kanner gratis sinn', 'pt': 'museus gratuitos para crianças'},
+        'pt': ('museus-gratis-criancas', 'Museus gratuitos para crianças no Luxemburgo'),
+        'es': ('museos-gratis-ninos', 'Museos gratis para niños en Luxemburgo'),
+        'it': ('musei-gratis-bambini', 'Musei gratuiti per bambini in Lussemburgo'),
+        'ru': ('muzei-besplatno-dlya-detey', 'Музеи Люксембурга, бесплатные для детей')},
+  'nn': {'en': 'museums free for children', 'fr': 'musées gratuits pour les enfants', 'de': 'Museen mit freiem Eintritt für Kinder', 'lb': 'Muséeën, déi fir Kanner gratis sinn', 'pt': 'museus gratuitos para crianças', 'es': 'museos gratis para niños', 'it': 'musei gratuiti per bambini', 'ru': 'музеи, бесплатные для детей'},
   'i': {'en': 'Museums where children get in free, as stated on each official page.', 'fr': 'Musées où l’entrée est gratuite pour les enfants, selon la page officielle de chacun.',
         'de': 'Museen, in denen Kinder laut offizieller Seite keinen Eintritt zahlen.', 'lb': 'Muséeën, wou Kanner laut der offizieller Säit gratis erakommen.',
-        'pt': 'Museus onde as crianças entram de graça, segundo a página oficial de cada um.'}},
+        'pt': 'Museus onde as crianças entram de graça, segundo a página oficial de cada um.',
+        'es': 'Museos donde los niños entran gratis, según la página oficial de cada uno.',
+        'it': 'Musei in cui i bambini entrano gratis, secondo la pagina ufficiale di ciascuno.',
+        'ru': 'Музеи, куда дети проходят бесплатно, согласно официальной странице каждого.'}},
  'xmas': {'f': lambda x: x['cat'] == 'xmas' and (x['kind'] != 'event' or within(x, TODAY, H30)),
   't': {'en': ('christmas-markets-with-kids', 'Christmas markets and winter fun with kids in Luxembourg'), 'fr': ('marches-de-noel-enfants', 'Marchés de Noël et plaisirs d’hiver avec les enfants au Luxembourg'),
         'de': ('weihnachtsmaerkte-mit-kindern', 'Weihnachtsmärkte und Winterspaß mit Kindern in Luxemburg'), 'lb': ('chreschtmaert-mat-kanner', 'Chrëschtmäert a Wanterspaass mat Kanner zu Lëtzebuerg'),
-        'pt': ('mercados-de-natal-criancas', 'Mercados de Natal e diversão de inverno com crianças no Luxemburgo')},
-  'nn': {'en': 'Christmas markets and winter activities', 'fr': 'marchés de Noël et activités d’hiver', 'de': 'Weihnachtsmärkte und Winteraktivitäten', 'lb': 'Chrëschtmäert a Wanteraktivitéiten', 'pt': 'mercados de Natal e atividades de inverno'},
+        'pt': ('mercados-de-natal-criancas', 'Mercados de Natal e diversão de inverno com crianças no Luxemburgo'),
+        'es': ('mercados-de-navidad-ninos', 'Mercados de Navidad y diversión de invierno con niños en Luxemburgo'),
+        'it': ('mercatini-di-natale-bambini', 'Mercatini di Natale e divertimento invernale con i bambini in Lussemburgo'),
+        'ru': ('rozhdestvenskie-yarmarki-s-detmi', 'Рождественские ярмарки и зимние развлечения с детьми в Люксембурге')},
+  'nn': {'en': 'Christmas markets and winter activities', 'fr': 'marchés de Noël et activités d’hiver', 'de': 'Weihnachtsmärkte und Winteraktivitäten', 'lb': 'Chrëschtmäert a Wanteraktivitéiten', 'pt': 'mercados de Natal e atividades de inverno', 'es': 'mercados de Navidad y actividades de invierno', 'it': 'mercatini di Natale e attività invernali', 'ru': 'рождественские ярмарки и зимние развлечения'},
   'i': {'en': 'Christmas markets, ice rinks and winter events that welcome children this season.', 'fr': 'Marchés de Noël, patinoires et événements d’hiver qui accueillent les enfants cette saison.',
         'de': 'Weihnachtsmärkte, Eisbahnen und Winterveranstaltungen für Kinder in dieser Saison.', 'lb': 'Chrëschtmäert, Äisbunnen a Wanterevenementer fir Kanner dës Saison.',
-        'pt': 'Mercados de Natal, pistas de gelo e eventos de inverno para crianças nesta época.'}},
+        'pt': 'Mercados de Natal, pistas de gelo e eventos de inverno para crianças nesta época.',
+        'es': 'Mercados de Navidad, pistas de hielo y eventos de invierno para niños esta temporada.',
+        'it': 'Mercatini di Natale, piste di pattinaggio ed eventi invernali per bambini in questa stagione.',
+        'ru': 'Рождественские ярмарки, катки и зимние события для детей в этом сезоне.'}},
 }
 GUIDE_ORDER = ['indoor', 'playgrounds', 'pools', 'museums', 'xmas']
 for g in GUIDES.values():
@@ -965,18 +1164,19 @@ with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
 s = S['en']
 ll = [f'# {s["brand"]}', '',
       f'> A free, map-first guide to things to do with babies, toddlers and children in Luxembourg: {len(PLACES)} places and {len(ev30)} family events in the next 30 days, '
-      'with dates, opening hours, prices, age ranges and a link to each official page. Available in English, French, German, Luxembourgish and Portuguese. '
+      'with dates, opening hours, prices, age ranges and a link to each official page. Available in English, French, German, Luxembourgish, Portuguese, Spanish, Italian and Russian. '
       f'Pages are rebuilt daily; listings last updated {UPD.isoformat()}.', '',
       'Every listing states only what its official page says; unknown hours or prices are marked as such. Parents should check the official page before going.', '',
       '## Start here', '',
       f'- [Things to do with kids in Luxembourg]({BASE}en/): overview, this weekend, FAQ',
       f'- [Que faire avec des enfants au Luxembourg]({BASE}fr/)', f'- [Was mit Kindern in Luxemburg unternehmen]({BASE}de/)',
-      f'- [Wat mat Kanner zu Lëtzebuerg maachen]({BASE}lb/)', f'- [O que fazer com crianças no Luxemburgo]({BASE}pt/)', f'- [Interactive map]({BASE}): filter by age, date and travel time from home', '',
+      f'- [Wat mat Kanner zu Lëtzebuerg maachen]({BASE}lb/)', f'- [O que fazer com crianças no Luxemburgo]({BASE}pt/)',
+      f'- [Qué hacer con niños en Luxemburgo]({BASE}es/)', f'- [Cosa fare con i bambini in Lussemburgo]({BASE}it/)', f'- [Куда пойти с детьми в Люксембурге]({BASE}ru/)', f'- [Interactive map]({BASE}): filter by age, date and travel time from home', '',
       '## Ideas', ''] + [f'- [{LISTS[k]["en"][1]}]({BASE + p_list("en", k)})' for k in LIST_ORDER] + ['', '## Guides for parents', ''] + [f'- [{GUIDES[k]["t"]["en"][1]}]({BASE + p_guide("en", k)}): {len(GITEMS[k])} places' for k in GLIVE] + \
      ['', f'- [About: who makes this site and how listings are checked]({BASE + p_about("en")})', ''] + ['', '## By type of activity', ''] + \
      [f'- [{CAT[c][1]["en"][1]} in Luxembourg]({BASE + p_cat("en", c)}): {len(BYCAT[c])} listings' for c in CATS] + ['', '## By town', ''] + \
      [f'- [Things to do with kids in {town_name(t, "en")}]({BASE + p_town("en", t)})' for t in TOWN_PAGES] + ['', '## Optional', '',
-      f'- [Sitemap]({BASE}sitemap.xml): every activity page in five languages', '']
+      f'- [Sitemap]({BASE}sitemap.xml): every activity page in {len(LANGS)} languages', '']
 with open(os.path.join(SITE, 'llms.txt'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(ll))
 print(f'{len(LIVE)} listings ({len(PLACES)} places, {len(EVENTS)} events), {len(CATS)} categories, {len(TOWN_PAGES)} towns, {len(seen_p) + 1} URLs in sitemap')
