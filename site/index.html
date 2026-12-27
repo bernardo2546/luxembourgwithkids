@@ -748,6 +748,16 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .pcb{display:flex;gap:6px}
 .pcb a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;font-weight:900;font-size:13px;text-decoration:none;text-align:center;line-height:1.1;padding:0 6px}
 .pcg{background:#1a56c7;color:#fff}.pci{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+/* Desktop: small tab on the panel's edge that folds the panel away for a full map (27 Dec) */
+.ptab{display:none}
+@media(min-width:761px){
+ .ptab{position:fixed;left:calc(var(--pw) + 20px);top:50%;margin-top:-28px;z-index:29;display:grid;place-items:center;width:24px;height:56px;padding:0;border:0;border-radius:0 14px 14px 0;background:var(--card);color:var(--mute);box-shadow:3px 2px 10px rgba(30,70,40,.22);cursor:pointer;transition:left .25s ease}
+ .ptab:hover{color:var(--ink)}
+ .lwpanel{transition:transform .25s ease,visibility 0s}
+ .pcol .lwpanel{transform:translateX(calc(-100% - 60px));visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+ .pcol .ptab{left:0}.pcol .ptab svg{transform:rotate(180deg)}
+ .pcol .mtools,.pcol .hint{left:20px}
+}
 </style>
 </head>
 <body>
