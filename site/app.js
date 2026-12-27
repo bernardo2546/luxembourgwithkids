@@ -830,9 +830,18 @@ for(const id of['trA','trB'])$(id).addEventListener('input',e=>{let v=+e.target.
 /* address search: Photon, limited to LU + border bbox, Luxembourg results first, pick from suggestions */
 let geoT=0,geoRes=[],geoSeq=0;
 const geoLabel=p=>[[p.street||p.name,p.housenumber].filter(Boolean).join(' '),[p.postcode,p.city||p.district||p.county].filter(Boolean).join(' '),p.countrycode&&p.countrycode!=='LU'?p.countrycode:''].filter(Boolean).join(', ');
+/* Photon guesses the postcode when OpenStreetMap has none for a house or street, and in Luxembourg the guess is often a neighbouring street's.
+   lib/postcodes.json (official address register, CC0, via Overture Maps) maps street name -> [postcode, lon*1e4, lat*1e4, ...]; the nearest point within 1 km wins.
+   Loaded on first use; without it Photon's postcodes stay as they are. */
+let geoPc=null;
+const geoNorm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(Boolean).join(' ');
+const geoPcLoad=()=>geoPc||(geoPc=fetch('lib/postcodes.json?v='+VER).then(r=>r.ok?r.json():Promise.reject(r.status)).catch(()=>{geoPc=null;return {}}));
+function geoFix(x,T){const p=x.p,k=geoNorm(p.street||p.name),a=p.countrycode==='LU'&&Object.hasOwn(T,k)?T[k]:[];let best=1,pc=0;
+ for(let i=0;i<a.length;i+=3){const d=Math.hypot((a[i+1]/1e4-x.lon)*72.2,(a[i+2]/1e4-x.lat)*111.2);if(d<best){best=d;pc=a[i]}}
+ if(pc)p.postcode=String(pc);return x}
 function geoSearch(q){const my=++geoSeq;
- return fetch('https://photon.komoot.io/api/?limit=10&lat=49.61&lon=6.13&location_bias_scale=0.6&bbox=5.6,49.3,6.7,50.25&q='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{if(my!==geoSeq)return geoRes;
-  const seen=new Set();geoRes=(j.features||[]).map(f=>({lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],p:f.properties||{}})).filter(x=>{const k=geoLabel(x.p);if(!k||seen.has(k))return false;seen.add(k);return true})
+ return Promise.all([fetch('https://photon.komoot.io/api/?limit=20&lat=49.61&lon=6.13&location_bias_scale=0.6&bbox=5.6,49.3,6.7,50.25&q='+encodeURIComponent(q)).then(r=>r.json()),geoPcLoad()]).then(([j,T])=>{if(my!==geoSeq)return geoRes;
+  const seen=new Set();geoRes=(j.features||[]).map(f=>({lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],p:f.properties||{}})).map(x=>geoFix(x,T)).filter(x=>{const k=geoLabel(x.p);if(!k||seen.has(k))return false;seen.add(k);return true})
    .map((x,i)=>(x.i=i,x));geoRes=geoRank(q,geoRes).slice(0,5);return geoRes})}
 const geoRank=(q,r)=>r.map(x=>(x.s=(x.p.countrycode==='LU'?0:1000)-geoMatch(q,x.p)*10+x.i,x)).sort((x,y)=>x.s-y.s);
 /* how well a result matches what was typed: house number, postcode, street words, exact name. Keeps Photon's own order as the tie-break (not distance from the city centre, which pushed exact addresses down) */
@@ -844,6 +853,7 @@ function geoMatch(q,p){const n=s=>(s||'').toLowerCase().normalize('NFD').replace
  if(n(p.name)===n(q))m+=2;return m}
 function geoShow(){const L=$('addrL');L.innerHTML=geoRes.map((r,i)=>'<li role="option" data-i="'+i+'">'+esc(geoLabel(r.p))+'</li>').join('');L.hidden=!geoRes.length}
 function geoPick(r){$('addrL').hidden=true;$('addr').value='';$('addr').placeholder=geoLabel(r.p);st.home={name:geoLabel(r.p),lat:r.lat,lon:r.lon};locOn(false);render();if(map)map.easeTo({center:[r.lon,r.lat],zoom:Math.max(map.getZoom(),10)})}
+$('addr').addEventListener('focus',geoPcLoad);
 $('addr').addEventListener('input',()=>{clearTimeout(geoT);$('addr').classList.remove('bad');const q=$('addr').value.trim();if(q.length<3){$('addrL').hidden=true;return}if(geoRes.length&&!$('addrL').hidden){geoRes=geoRank(q,geoRes);geoShow()}geoT=setTimeout(()=>geoSearch(q).then(geoShow).catch(()=>{}),300)});
 $('addrL').addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();geoPick(geoRes[+li.dataset.i])}});
 $('addr').addEventListener('blur',()=>setTimeout(()=>{$('addrL').hidden=true},150));
