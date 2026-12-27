@@ -520,11 +520,30 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .ed input,.ed select{height:22px;min-height:22px;font-size:12px;font-weight:800;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:0 4px}
 .ed input{width:52px}.ed select{padding:0 2px}
 @media(max-width:760px){.ed input,.ed select{height:34px;font-size:16px}.ed input{width:70px}}
-/* map popup: each activity row has an external-link icon to its official page */
-.pp .itw{position:relative}
-.pp .itw .it{padding-right:46px}
-.pp .ext{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:var(--coralink)}
-.pp .ext:hover{filter:brightness(1.08)}
+/* pin card: what it is, then one labelled row each for hours, price and trip, then the links */
+.pp .hcat{margin-bottom:1px}.pp h4{line-height:1.25;overflow-wrap:anywhere}
+.pp .pd{margin:6px 0 0;font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.pp .tn svg{width:14px;height:14px;vertical-align:-2px}
+.prs{margin-top:10px;border-top:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;padding:7px 0;border-bottom:1px solid var(--line)}
+.pr>svg{width:18px;height:18px;margin-top:2px;color:color-mix(in srgb,var(--c) 85%,var(--ink))}
+.pr small{display:block;font-size:11.5px;font-weight:700;color:var(--mute);line-height:1.35}
+.pr b{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.pr.one>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px}.pr.one small{font-size:12.5px}
+.pr em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:1px}
+.pwh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:14px;line-height:1.4}.pwh.shut b{color:var(--mute);font-weight:600}
+.pr details{font-size:12.5px;color:var(--mute);line-height:1.45}.pr summary{cursor:pointer;font-weight:700;padding:3px 0}
+.pbs{display:flex;gap:8px;margin:0 -14px -14px;padding:10px 14px 14px;position:sticky;bottom:-14px;background:var(--card)}  /* the links stay in view when the card scrolls */
+.pr:last-child{border-bottom:0}
+.pbs a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:4px 8px;border-radius:12px;font-size:13px;font-weight:800;line-height:1.15;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.pbs svg{flex:none;width:16px;height:16px}.pbs a.pwb{background:var(--coral);border-color:var(--coral);color:var(--coralink)}.pbs a:hover{filter:brightness(.97)}
+.pp .pbk{background:none;border:0;padding:0;min-height:34px;font-weight:800;font-size:13px;color:var(--coral);cursor:pointer}
+.pn{font-size:12px;font-weight:800;color:var(--mute);margin-top:8px}
+.pp .it{position:relative;padding-right:28px}.pp .it .iw{display:block}.pp .it i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font:700 20px/1 system-ui,sans-serif;color:var(--mute)}
+.maplibregl-popup-content{width:300px;box-sizing:border-box}
+@media(min-width:761px){.maplibregl-popup-content{max-height:min(600px,calc(100vh - 90px));overflow:auto;overscroll-behavior:contain}}
+@media(max-width:760px){.pg .sl{height:104px}.pg:not(:has(.sl)){display:none}.pp:not(:has(.sl)) .hcat{padding-right:34px}}
+@media(max-width:760px) and (max-height:740px){.pp .pg{display:none}.pp .hcat,.pp .pbk{padding-right:34px}}  /* short phones: facts before the photo */
 /* activity card, design H */
 .card.hc{display:grid;grid-template-columns:150px minmax(0,1fr);padding:0;gap:0;overflow:hidden}
 .hph{position:relative;min-height:170px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,var(--card)),color-mix(in srgb,var(--c) 12%,var(--card)));display:grid;place-items:center}

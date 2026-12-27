@@ -474,7 +474,7 @@ function pgControl(){
  pgSet=v=>{if(!!st.pg!==v)b.onclick()};sync();  // shown as the Playgrounds chip under More filters (off by default), not as a map button
  const pp=new maplibregl.Popup({offset:10,maxWidth:'240px'});
  map.on('click','pg',e=>{const f=e.features[0],p=f.properties,c=f.geometry.coordinates;
-  pp.setLngLat(c).setHTML('<div class="pp"><h4>'+esc(p.n||pgt(2))+'</h4><div class="tn">'+esc(p.t||'')+'</div><p>'+esc(pgt(3))+'</p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+c[1]+'&mlon='+c[0]+'#map=19/'+c[1]+'/'+c[0]+'">OpenStreetMap</a></div>').addTo(map)});
+  pp.setLngLat(c).setHTML('<div class="pp"><h4>'+esc(p.n||pgt(2))+'</h4><div class="tn">'+esc(p.t||'')+'</div><p>'+esc(pgt(3))+'</p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+c[1]+'&mlon='+c[0]+'#map=19/'+c[1]+'/'+c[0]+'">OpenStreetMap</a><div class="pbs">'+lnk('pgm',gmUrl(c[1]+','+c[0]),PINI,pw('gm'))+'</div></div>').addTo(map)});
  map.on('mouseenter','pg',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','pg',()=>map.getCanvas().style.cursor='');
 }
 // desktop: keep the map's focus clear of the floating panel on the left
@@ -552,19 +552,7 @@ function gallery(g){
  return '<div class="pg">'+slider(ps,'slp0',x.venue)+fb+'</div>';
 }
 const EXT='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';  // external-link icon: opens the official page
-function popHtml(g){
- const x=g[0];
- return '<div class="pp">'+gallery(g)+'<h4>'+esc(x.venue)+'</h4><div class="tn">'+esc(x.town)+'</div>'+
- g.slice(0,5).map(i=>'<div class="itw" data-id="'+i.id+'"><button class="it" type="button" data-id="'+i.id+'"><b>'+esc(L(i.t))+'</b><span>'+dayTxt(i.occ.d)+', '+esc(L(i.occ.time))+' · '+esc(L(i.price))+'</span></button>'
-  +(i.url?'<a class="go ext" href="'+esc(i.url)+'" target="_blank" rel="noopener" title="'+esc(t(i.kind==='place'?'site':'page'))+'" aria-label="'+esc(t(i.kind==='place'?'site':'page'))+'">'+EXT+'</a>':'')+'</div>').join('')+
- (g.length>5?'<div class="tn">+'+(g.length-5)+'</div>':'')+
- '<div class="tr">'+t('car')+' '+x.tt.car+' '+t('min')+' · '+t('bus')+' '+x.tt.pt+' '+t('min')+'</div>'+repLink(x,'prep',1)+'</div>';
-}
-function openPop(k,below){const m=markers[k];if(!m)return;popup._key=k;
- // phones: card below the pin when the pin is in the top half (it fits above the list there), else above it
- const dn=MOB.matches&&(below||map.project(m.getLngLat()).y<map.getContainer().clientHeight*.45);popup.options.anchor=dn?'top':undefined;popup.setOffset(dn?[0,26]:[0,-50]);
- popup.setLngLat(m.getLngLat()).setHTML(popHtml(m._items)).addTo(map)}
-document.addEventListener('click',e=>{const b=e.target.closest('.pp .it');if(!b)return;if(MOB.matches)setSheet(SFULL);st.sel=b.dataset.id;renderList();const c=document.querySelector('.card[data-id="'+b.dataset.id+'"]');if(c)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+// The pin card itself (popHtml, openPop) sits below, after the card icons.
 
 /* ---------- list ---------- */
 const dayTxt=d=>key(d)===key(TODAY)?t('today'):key(d)===key(addD(TODAY,1))?t('tomorrow'):fmt(d,{weekday:'short',day:'numeric',month:'short'});
@@ -592,6 +580,128 @@ const CI={clock:CSV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),in
  out:CSV('<path d="M12 3l6 9h-4l5 7H5l5-7H6z M12 19v3"/>'),age:CSV('<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 11h8M9 22l3-7 3 7"/>'),
  car:CSV('<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19.5v-3M17 19.5v-3"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>'),
  bus:CSV('<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21v-3M16 21v-3"/>')};
+/* Pin card (27 Dec, Bernardo: "too messy"): one activity at a time, always in the same order: what it is, when (only the
+   chosen dates), price, trip time for the chosen transport, then Google Maps and the official page. Pins that hold
+   several activities show a short list first; tapping one opens its card in place. */
+const PW={
+ en:{hrs:'Opening hours',whn:'When',byCar:'By car',byPt:'By public transport',abt:'about ',shut:'Closed',allH:'All opening hours',last:'Last entry ',book:'Booking needed',hol:d=>d+' is a public holiday: hours may differ',moreD:n=>'+ '+n+' more dates',here:n=>n+' activities here',gm:'Google Maps',nt:'(opens in a new tab)'},
+ fr:{hrs:'Horaires',whn:'Quand',byCar:'En voiture',byPt:'En transports en commun',abt:'environ ',shut:'Fermé',allH:'Tous les horaires',last:'Dernière entrée ',book:'Réservation nécessaire',hol:d=>d+' : jour férié, horaires à vérifier',moreD:n=>'+ '+n+' autres dates',here:n=>n+' activités ici',gm:'Google Maps',nt:'(nouvel onglet)'},
+ de:{hrs:'Öffnungszeiten',whn:'Wann',byCar:'Mit dem Auto',byPt:'Mit Bus & Bahn',abt:'ca. ',shut:'Geschlossen',allH:'Alle Öffnungszeiten',last:'Letzter Einlass ',book:'Reservierung nötig',hol:d=>d+' ist Feiertag: Zeiten können abweichen',moreD:n=>'+ '+n+' weitere Termine',here:n=>n+' Aktivitäten hier',gm:'Google Maps',nt:'(neuer Tab)'},
+ lb:{hrs:'Ëffnungszäiten',whn:'Wéini',byCar:'Mam Auto',byPt:'Mam ëffentlechen Transport',abt:'ongeféier ',shut:'Zou',allH:'All Ëffnungszäiten',last:'Leschten Entrée ',book:'Reservatioun néideg',hol:d=>d+' ass Feierdag: Zäite kënnen anescht sinn',moreD:n=>'+ '+n+' weider Datumer',here:n=>n+' Aktivitéiten hei',gm:'Google Maps',nt:'(neien Tab)'},
+ pt:{hrs:'Horário',whn:'Quando',byCar:'De carro',byPt:'De transportes públicos',abt:'cerca de ',shut:'Fechado',allH:'Horário completo',last:'Última entrada ',book:'Reserva necessária',hol:d=>d+' é feriado: o horário pode mudar',moreD:n=>'+ '+n+' outras datas',here:n=>n+' atividades aqui',gm:'Google Maps',nt:'(novo separador)'},
+ zh:{hrs:'开放时间',whn:'时间',byCar:'开车',byPt:'公共交通',abt:'约',shut:'关闭',allH:'全部开放时间',last:'最后入场 ',book:'需要预约',hol:d=>d+'是公共假日：时间可能不同',moreD:n=>'另有 '+n+' 个日期',here:n=>'此处有 '+n+' 项活动',gm:'Google 地图',nt:'（新标签页）'}};
+const pw=k=>(PW[st.lang]||PW.en)[k];
+// Strict reader for hours texts ("Tue to Fri 10:00 to 19:00, Sat 10:00 to 18:00; closed 25 Dec"), so the card can show just
+// the chosen days. It must understand every word: anything it does not know returns null and the full text is shown instead.
+const hoursFor=(()=>{
+ const TM='\\d{1,2}:\\d{2}',D='(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)',DR=D+'(?: to '+D+')?',SEP='(?:, and |, | and )',M='(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*',
+  DS='(?:Daily|daily|[Ww]eekends|'+DR+')(?:'+SEP+'(?:'+DR+'|holidays))*',
+  DT1='\\d{1,2}(?:(?:–| and )\\d{1,2})? '+M+'(?: to \\d{1,2} '+M+')?',DT=DT1+'(?:'+SEP+DT1+')*',R=TM+' to '+TM,
+  at=s=>new RegExp('^(?:'+s+')'),rx={dt:at('('+DT+') (?:until ('+TM+')|('+R+'))'),shut:at('closed (?:('+DS+')(?: and ('+DT+'))?|('+DT+'))(?![\\w ])'),closes:at('closes ('+TM+') on ('+DT+')'),
+   days:at('('+DS+') (?:('+R+'(?: and '+R+')*)|(?:until|to) ('+TM+'))'),bare:at('('+R+')(?=$|[,;(])'),last:at('last (?:[a-z]+ )?entry ('+TM+')'),book:at('by reservation only|book ahead|book online')};
+ const pad=s=>s.padStart(5,'0'),rs=s=>s.split(' and ').map(r=>r.split(' to ').map(pad)),MN='JanFebMarAprMayJunJulAugSepOctNovDec';
+ const days=s=>{const o=new Set();let hol=false;s.split(/, and |, | and /).forEach(p=>{if(/^daily$/i.test(p))[0,1,2,3,4,5,6].forEach(d=>o.add(d));else if(/^weekends$/i.test(p)){o.add(6);o.add(0)}else if(p==='holidays')hol=true;
+  else{const [a,b]=p.split(' to ').map(z=>DN[z.toLowerCase()]);o.add(a);if(b!=null)for(let d=a;d!==b;){d=(d+1)%7;o.add(d)}}});return[o,hol]};
+ const dates=s=>{const o=[],md=(d,m)=>[MN.indexOf(m.slice(0,3))/3,+d];let m;const re=new RegExp('(\\d{1,2})(?:(–| and )(\\d{1,2}))? ('+M+')(?: to (\\d{1,2}) ('+M+'))?','g');
+  while(m=re.exec(s)){const a=md(m[1],m[4]),b=m[5]?md(m[5],m[6]):m[2]==='–'?md(m[3],m[4]):a;
+   for(let d=new Date(2026,a[0],a[1]),i=0;i<200;i++,d=addD(d,1)){o.push(d.getMonth()+'-'+d.getDate());if(d.getMonth()===b[0]&&d.getDate()===b[1])break}
+   if(m[2]===' and ')o.push(a[0]+'-'+ +m[3])}return o};
+ function read(text){
+  let s=text.replace(/\((?:holiday closures not listed|2026 hours|big pool, weekends only|closed Mon and Tue)\)/g,'').replace(/^(?:Gallery|Games:|Food hall|Shops(?= daily)|Until 21 March 2027:|Winter \(to 31 March\):)\s+/,'').replace(/\s+/g,' ').trim();
+  const h={win:{},hol:null,sp:{},last:'',book:false};let any=false,prev=null,m;
+  while(s){
+   if(m=rx.dt.exec(s))dates(m[1]).forEach(k=>h.sp[k]=m[2]?{to:pad(m[2])}:{w:rs(m[3])});
+   else if(m=rx.closes.exec(s))dates(m[2]).forEach(k=>h.sp[k]={to:pad(m[1])});
+   else if(m=rx.shut.exec(s)){if(m[1]){const [o,hd]=days(m[1]);o.forEach(d=>h.win[d]=[]);if(hd)h.hol=[]}if(m[2]||m[3])dates(m[2]||m[3]).forEach(k=>h.sp[k]={w:[]})}
+   else if(m=rx.days.exec(s)){const [o,hd]=days(m[1]);any=true;
+    if(m[2]){prev=rs(m[2]);o.forEach(d=>h.win[d]=prev);if(hd)h.hol=prev}
+    else{if(!prev)return null;o.forEach(d=>{const b=h.win[d]&&h.win[d].length?h.win[d]:prev;h.win[d]=b.slice(0,-1).concat([[b[b.length-1][0],pad(m[3])]])})}}
+   else if(!any&&(m=rx.bare.exec(s))){any=true;prev=rs(m[1]);for(let d=0;d<7;d++)h.win[d]=prev}
+   else if(m=rx.last.exec(s))h.last=pad(m[1]);
+   else if(m=rx.book.exec(s))h.book=true;
+   else if(m=/^(closed|open) on (?:public )?holidays/.exec(s))h.hol=m[1]==='closed'?[]:prev;
+   else return null;
+   s=s.slice(m[0].length).trim();if(s&&!/^[,;]/.test(s))return null;s=s.replace(/^[,;]\s*/,'');
+  }
+  return any?h:null}
+ const C=new Map();return text=>{if(!C.has(text))C.set(text,text?read(text):null);return C.get(text)}})();
+// Public holidays (month-day, months from 0), with the movable ones of 2027
+const HOLS=['0-1','4-1','4-9','5-23','7-15','10-1','11-25','11-26'],HOLM=['2027-03-29','2027-05-06','2027-05-17'];
+const isHol=d=>HOLS.includes(d.getMonth()+'-'+d.getDate())||HOLM.includes(key(d));
+function hoursOn(h,d){  // [[from,to],...] on that day; empty = closed
+ const sp=h.sp[d.getMonth()+'-'+d.getDate()],b=isHol(d)&&h.hol||h.win[d.getDay()]||[];
+ if(!sp)return b;if(sp.w)return sp.w;return b.filter(r=>r[0]<sp.to).map(r=>[r[0],r[1]>sp.to||r[1]<r[0]?sp.to:r[1]])}
+// The opening hours or event times inside the chosen dates: rows of [days, text], plus notes.
+function whenRows(x){
+ const [a,b]=win(),place=x.kind==='place',D=[],raw=[],full=[];let last='',book=false,hol=null;
+ const dash=s=>s.replace(/(\d{1,2}:\d{2})\s*(?:to|bis|à|a|至)\s*(\d{1,2}:\d{2})/g,'$1–$2');
+ for(let d=a,i=0;d<=b;d=addD(d,1),i++){const k=key(d),out=[];let shut=false;
+  for(const s of x.s){if(k<s.from||k>s.to)continue;
+   if(s.dow&&!s.dow.includes(d.getDay())||s.except&&s.except.includes(k)){shut=true;continue}
+   const h=hoursFor(s.time);
+   if(!place&&(!timeOk(s.time)||k===key(TODAY)&&endedToday(s.time)||!napOk(s.time)))continue;
+   if(!h||!place&&/^\d/.test(s.time)){if(place){if(!raw.includes(s.time))raw.push(s.time)}else out.push(dash(L(s.time)));continue}
+   const w=hoursOn(h,d);if(!w.length){shut=true;continue}
+   if(isHol(d)&&!h.hol&&!h.sp[d.getMonth()+'-'+d.getDate()])hol=hol||d;
+   if(h.last)last=h.last;if(h.book)book=true;if(place&&!/^(Daily )?\d{1,2}:\d{2} to \d{1,2}:\d{2}$/i.test(s.time)&&!full.includes(s.time))full.push(s.time);
+   out.push(w.map(r=>r.join('–')).join(', '))}
+  if(out.length)D.push([d,[...new Set(out)].join(', ')]);else if(shut&&place)D.push([d,''])}
+ const n=D.length,fd=d=>fmt(d,{day:'numeric',month:'short'}),wd=i=>fmt(new Date(2026,10,1+i),{weekday:'short'}),rows=[];let more=0;  // 1 Nov 2026 is a Sunday
+ const span=a=>a.forEach(g=>rows.push([g.n===1?dayTxt(g.a):fd(g.a)+' – '+fd(g.b),g.t]));
+ const runs=l=>{const o=[];l.forEach(([d,t])=>{const p=o[o.length-1];if(p&&p.t===t&&key(addD(p.b,1))===key(d)){p.b=d;p.n++}else o.push({a:d,b:d,t,n:1})});return o};
+ if(place&&D.some(r=>r[1])){
+  if((b-a)/864e5<7.5)span(runs(D));
+  else{  // long range: the normal week, then the days that differ from it
+   const wk={};D.forEach(([d,t])=>{const c=wk[d.getDay()]=wk[d.getDay()]||{};c[t]=(c[t]||0)+1});
+   const nm={};for(const g in wk)nm[g]=Object.keys(wk[g]).sort((p,q)=>wk[g][q]-wk[g][p])[0];
+   const o=[];[1,2,3,4,5,6,0].forEach(g=>{if(nm[g]==null)return;const p=o[o.length-1];if(p&&p.t===nm[g]&&p.b===(g+6)%7)p.b=g;else o.push({a:g,b:g,t:nm[g]})});
+   o.forEach(g=>rows.push([g.a===g.b?wd(g.a):wd(g.a)+' – '+wd(g.b),g.t]));
+   const od=runs(D.filter(([d,t])=>nm[d.getDay()]!==t));span(od.slice(0,3))}
+ }else if(!place){const o=runs(D);span(o.slice(0,3));more=o.slice(3).reduce((s,g)=>s+g.n,0)}
+ raw.forEach(s=>rows.push(['',L(s)]));
+ if(!rows.length&&x.occ)rows.push([place?'':dayTxt(x.occ.d),dash(L(x.occ.time))]);
+ const notes=[];if(last)notes.push(pw('last')+last);if(book)notes.push(pw('book'));if(hol&&n<=8)notes.push(pw('hol')(fmt(hol,{day:'numeric',month:'short'})));if(more)notes.push(pw('moreD')(more));
+ return{rows,notes,full}}
+// Google Maps: by name and street address when the listing has one (opens the venue's own page there), else the exact spot
+const gmUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const gmFor=x=>gmUrl(/\d/.test((x.address||'').replace(/\b(L|F|D|B)-?\d{4,5}\b|\b\d{4,5}\b/g,''))?[x.venue,x.address,x.town,{LU:'Luxembourg',FR:'France',DE:'Germany',BE:'Belgium'}[x.country]].filter((p,i,a)=>p&&a.indexOf(p)===i).join(', '):x.lat+','+x.lon);
+const PINI=CSV('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),EURI=CSV('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M7 11h6M7 13.5h6"/>');
+const lnk=(cls,u,ic,txt)=>'<a class="'+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="'+esc(txt+' '+pw('nt'))+'">'+ic+'<span>'+esc(txt)+'</span></a>';
+const tripTxt=x=>{const m=st.mode==='car'?x.tt.car:x.tt.pt;return(st.mode==='car'?'':pw('abt'))+m+' '+t('min')};
+function popOne(x,n){
+ const car=st.mode==='car',W=whenRows(x),row=(ic,l,v,c)=>'<div class="pr'+(c||'')+'">'+ic+'<div><small>'+esc(l)+'</small>'+v+'</div></div>',where=[x.venue,x.town].filter((p,i,a)=>p&&p!==L(x.t)&&p!==x.t&&a.indexOf(p)===i).join(', ');
+ return '<div class="pp" style="--c:'+COL[x.cat]+'">'+gallery([x])+(n>1?'<button type="button" class="pbk">‹ '+esc(pw('here')(n))+'</button>':'')+
+ '<div class="hcat">'+(SUBE[x.sc]||GE[x.cat]||'')+' '+esc(cn(x.sc)||cn(x.cat))+'</div><h4>'+esc(L(x.t))+'</h4>'+(where?'<div class="tn">'+esc(where)+'</div>':'')+
+ (x.d?'<p class="pd">'+esc(L(x.d))+'</p>':'')+
+ '<div class="prs">'+row(CI.clock,pw(x.kind==='place'?'hrs':'whn'),
+   W.rows.map(([d,v])=>'<div class="pwh'+(v?'':' shut')+'">'+(d?'<span>'+esc(d)+'</span>':'')+'<b>'+esc(v||pw('shut'))+'</b></div>').join('')+(W.notes.length?'<em>'+esc(W.notes.join(' · '))+'</em>':'')+
+   (W.full.length?'<details><summary>'+esc(pw('allH'))+'</summary>'+W.full.map(s=>esc(L(s))).join('<br>')+'</details>':''))+
+  row(EURI,t('priceL'),'<b>'+esc(L(x.price))+'</b>',' one')+row(CI[car?'car':'bus'],pw(car?'byCar':'byPt'),'<b>'+esc(tripTxt(x))+'</b>',' one')+'</div>'+
+ '<div class="pbs">'+lnk('pgm',gmFor(x),PINI,pw('gm'))+(x.url?lnk('pwb',x.url,EXT,t(x.kind==='place'?'site':'page')):'')+'</div>'+repLink(x,'prep',1)+'</div>'}
+function popHtml(g){
+ const one=g.length===1?g[0]:g.find(i=>i.id===popup._id);if(one)return popOne(one,g.length);
+ const x=g[0];
+ return '<div class="pp">'+gallery(g)+'<h4>'+esc(x.venue)+'</h4><div class="tn">'+esc(x.town)+' · '+CI[st.mode==='car'?'car':'bus']+' '+esc(tripTxt(x))+'</div>'+
+ '<div class="pn">'+esc(pw('here')(g.length))+'</div>'+
+ g.map(i=>{const r=whenRows(i).rows.find(r=>r[1])||['',''];return '<button class="it" type="button" data-id="'+esc(i.id)+'"><b>'+esc(L(i.t))+'</b><span class="iw">'+esc([r[0],r[1]].filter(Boolean).join(', '))+'</span><span class="iw">'+esc(L(i.price))+'</span><i aria-hidden="true">›</i></button>'}).join('')+
+ '<div class="pbs">'+lnk('pgm',gmFor(x),PINI,pw('gm'))+'</div></div>';
+}
+// keep the whole card in view: nudge the map when it would run past an edge (or under the desktop panel)
+function popFit(){if(!popup.isOpen())return;const e=popup.getElement(),c=e&&e.querySelector('.maplibregl-popup-content');if(!c)return;
+ const r=c.getBoundingClientRect(),m=map.getContainer().getBoundingClientRect(),p=10;let l=m.left+p,tp=m.top+p,b=m.bottom-p;
+ if(MOB.matches){const q=document.querySelector('.qk'),s=document.querySelector('.res');if(q)tp=Math.max(tp,q.getBoundingClientRect().bottom+6);if(s){const y=s.getBoundingClientRect().top;if(y>tp+200)b=Math.min(b,y-6)}}
+ else{const s=$('res').getBoundingClientRect();if(s.right<m.right-320)l=Math.max(l,s.right+p)}
+ const dx=r.left<l?r.left-l:r.right>m.right-p?r.right-m.right+p:0,dy=r.top<tp?r.top-tp:r.bottom>b?Math.min(r.bottom-b,r.top-tp):0;
+ if(Math.abs(dx)>1||Math.abs(dy)>1)map.panBy([dx,dy],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:250})}
+function popShow(id){const m=markers[popup._key];if(!m)return;popup._id=id;popup.setHTML(popHtml(m._items));
+ const c=popup.getElement().querySelector('.maplibregl-popup-content');if(c)c.scrollTop=0;popFit()}
+function openPop(k,below,id){const m=markers[k];if(!m)return;popup._key=k;popup._id=id||null;
+ // phones: card below the pin when the pin is in the top half (it fits above the list there), else above it
+ const dn=MOB.matches&&(below||map.project(m.getLngLat()).y<map.getContainer().clientHeight*.45);popup.options.anchor=dn?'top':undefined;popup.setOffset(dn?[0,26]:[0,-50]);
+ popup.setLngLat(m.getLngLat()).setHTML(popHtml(m._items)).addTo(map);if(!below)popFit()}
+document.addEventListener('click',e=>{if(e.target.closest('.pp .pbk')){popShow(null);return}
+ const b=e.target.closest('.pp .it');if(!b)return;st.sel=b.dataset.id;renderList();popShow(st.sel);
+ if(!MOB.matches){const c=document.querySelector('.card[data-id="'+b.dataset.id+'"]');if(c)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 // Cards without a photo (or whose photos all fail to load) show a drawing for their category instead (Bernardo, 18 Dec).
 // Each scene is drawn on a 120x120 square, set 20 down on a 120x160 canvas: 'lo' fills the strip below it (ground, floor)
 // and 'hi' optionally the strip above it, so the picture still fills the tall, narrow photo spot on phones.
@@ -770,7 +880,7 @@ function selCard(id){
  // below the pin in the free map area instead of behind the list
  let off=[0,0];if(MOB.matches){const q=document.querySelector('.qk'),top=(q&&q.getBoundingClientRect().bottom||140)+44;off=[0,Math.round(top-map.getContainer().clientHeight/2)]}
  map.flyTo({center:[x.lon,x.lat],zoom:Math.max(map.getZoom(),13),offset:off,essential:true});
- const k=x.lat.toFixed(4)+','+x.lon.toFixed(4);if(markers[k])openPop(k,true);
+ const k=x.lat.toFixed(4)+','+x.lon.toFixed(4);if(markers[k]){openPop(k,true,id);if(!MOB.matches)map.once('moveend',popFit)}
  if(MOB.matches)setSheet(0);else $('map').scrollIntoView({block:'nearest'});
 }
 
