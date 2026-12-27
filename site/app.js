@@ -998,7 +998,8 @@ function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
  words();
  {const R2=st.age2!=null;$('ageV').textContent=R2?kidsTxt(st.age,st.age2):ageTxt(st.age);$('ageL').textContent=t(R2?'kidsAges':'age');$('kids').textContent=t(R2?'kidOne':'kidAdd');$('age').hidden=R2;$('ageR').hidden=!R2;$('ageV').classList.toggle('ev',!R2);$('ageV').tabIndex=R2?-1:0;if(R2)$('ageV').removeAttribute('role');else $('ageV').setAttribute('role','button');
   if(R2){$('agA').value=st.age;$('agB').value=st.age2;$('agFill').style.cssText='left:'+(st.age/144*100)+'%;right:'+(100-st.age2/144*100)+'%'}}$('maxV').textContent=st.max+' '+t('min');
- $('age').value=st.age;$('max').value=st.max;$('when').value=st.when;{const cu=st.when==='cu';$('cdates').hidden=!cu;$('cdA').setAttribute('aria-label',t('cdA'));$('cdB').setAttribute('aria-label',t('cdB'));if(cu){const[s,e]=win();$('cdA').value=key(s);$('cdB').value=key(e);$('cdA').min=key(TODAY);$('cdB').min=key(s)}}if($('from'))$('from').value=st.home?'':st.from;
+ $('age').value=st.age;$('max').value=st.max;$('when').value=st.when;{const cu=st.when==='cu';$('cdates').hidden=!cu;$('cdA').setAttribute('aria-label',t('cdA'));$('cdB').setAttribute('aria-label',t('cdB'));if(cu){const[s,e]=win();$('cdA').value=key(s);$('cdB').value=key(e);$('cdA').min=key(TODAY);$('cdB').min=key(s)}}{const f=document.activeElement,k=f&&f.closest&&f.closest('#whenB')?f.dataset.v:null;$('whenB').innerHTML=[...$('when').options].map(o=>'<button type="button" data-v="'+o.value+'" aria-pressed="'+(o.value===st.when)+'">'+(o.value==='cu'?QCAL:'')+esc(o.text)+'</button>').join('');if(k){const b=$('whenB').querySelector('[data-v="'+k+'"]');if(b)b.focus()}}  // keep keyboard focus on the button just used
+ if($('from'))$('from').value=st.home?'':st.from;
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
  for(const g of['mode','io','lang'])for(const btn of $(g).children)btn.setAttribute('aria-pressed',btn.dataset.v===st[g]);if($('langSel'))$('langSel').value=st.lang;
  LAST=compute();renderCats();renderLangs();renderList();drawMap(LAST);
@@ -1024,7 +1025,10 @@ $('fx').addEventListener('click',e=>{const b=e.target.closest('.fxc');if(!b||b.d
 $('fx').addEventListener('click',e=>{for(const k in POPS)if(e.target.closest('#'+k+'B')){e.stopImmediatePropagation();for(const j in POPS)popSet(j,j===k&&!popOpen(k))}},true);
 const refit=()=>{if(map)map.fitBounds(boundsFor(),{padding:fpad(40)})};
 if($('from'))$('from').addEventListener('change',e=>{if(e.target.value==='')return;st.from=+e.target.value;st.home=null;locOn(false);render();refit()});
-$('when').addEventListener('change',e=>{st.when=e.target.value;if(st.when==='0')st.trAuto=true;render()});
+/* 27 Dec (Bernardo picked design A): the day is a set of buttons, in the panel under the day chip and on the phone's filter page.
+   The hidden #when select only holds the choices and their translated names. */
+$('whenB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.when=b.dataset.v;if(st.when==='0')st.trAuto=true;
+ if(st.when!=='cu'&&qpOpen==='when')qpOpen=null;render()});  // a choice closes the panel; Pick dates keeps it open for the two date fields
 for(const id of['cdA','cdB'])$(id).addEventListener('change',()=>{st.cd=[$('cdA').value,$('cdB').value];if(st.cd[1]&&st.cd[0]>st.cd[1])st.cd[1]=st.cd[0];render()});
 $('age').addEventListener('input',e=>{st.age=+e.target.value;render()});
 /* Several kids: "+ Another child" turns the age slider into a youngest-to-oldest range; activities that suit at least one of the kids show */
@@ -1204,15 +1208,15 @@ function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGM
   const top=document.querySelector('.top'),hero=document.querySelector('.hero');top.prepend(hero);hero.after(ADDR);document.querySelector('.mhead b').after(ABTN,LSEL)}
  else{ADDRMK.after(ADDR);document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FBAR.append(QK,MFIL,QP);$('ctl').before(FBAR);FTR.append(ABTN,LSEL);document.body.appendChild(FTR);LANG.classList.add('flang')}
  LANG.classList.toggle('flang',!MOB.matches)}
-const QK=document.createElement('div');QK.className='qk';QK.innerHTML='<label class="qkw"><span id="qkW"></span> <i>▾</i><select id="qkWs" aria-label="When"></select></label><button type="button" data-f="age"><span id="qkA"></span> <i>▾</i></button><button type="button" data-f="max"><span id="qkT"></span> <i>▾</i></button><button type="button" data-f="tod" id="qkTb"><span id="qkR"></span> <i>▾</i></button>';
+const QK=document.createElement('div');QK.className='qk';QK.innerHTML='<button type="button" data-f="when"><span id="qkW"></span> <i>▾</i></button><button type="button" data-f="age"><span id="qkA"></span> <i>▾</i></button><button type="button" data-f="max"><span id="qkT"></span> <i>▾</i></button><button type="button" data-f="tod" id="qkTb"><span id="qkR"></span> <i>▾</i></button>';
 document.body.appendChild(QK);
 /* 19 Dec (Bernardo): the age, trip and time chips open a small slider right under the chips instead of the filter page
    (on phones the time chip only shows on Today). 27 Dec: desktop works the same way; its filter button unfolds the rest (inside/out, nap, categories). The real controls move in and out, so they keep working the same. */
 const QP=document.createElement('div');QP.className='qp';QP.hidden=true;document.body.appendChild(QP);
 const QPF={};['f-age','f-trip','f-mode','f-tod','f-when'].forEach(c=>{const el=document.querySelector('.ctl>.'+c),mk=document.createComment(c);el.before(mk);QPF[c]=[el,mk]});
-let qpOpen=null;  // 'age', 'max', 'tod', 'when' (desktop: the two dates of a custom range) or null
+let qpOpen=null;  // 'age', 'max', 'tod', 'when' or null
 function qpSync(){const show=!MOB.matches||!document.body.classList.contains('fopen'),noT=MOB.matches&&st.when!=='0';
- if(qpOpen==='tod'&&noT||qpOpen==='when'&&(MOB.matches||st.when!=='cu'))qpOpen=null;$('qkTb').hidden=noT;  // phones: the time chip only shows on Today
+ if(qpOpen==='tod'&&noT)qpOpen=null;$('qkTb').hidden=noT;  // phones: the time chip only shows on Today
  const want=!show?[]:qpOpen==='age'?['f-age']:qpOpen==='max'?['f-trip','f-mode']:qpOpen==='tod'?['f-tod']:qpOpen==='when'?['f-when']:[];
  const cur=[...QP.children].map(e=>[...e.classList].find(c=>c in QPF));
  if(cur.join()!==want.join()){for(const c in QPF){const[el,mk]=QPF[c];if(el.parentNode===QP&&!want.includes(c))mk.after(el)}want.forEach(c=>QP.appendChild(QPF[c][0]))}
@@ -1222,10 +1226,9 @@ QK.addEventListener('click',e=>{const b=e.target.closest('button');if(b){qpOpen=
 window.LWK_QP=qpSync;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qpOpen){const b=QK.querySelector('[data-f='+qpOpen+']');qpOpen=null;qpSync();if(b)b.focus()}});
 document.addEventListener('pointerdown',e=>{if(qpOpen&&!e.target.closest('.qp,.qk')){qpOpen=null;qpSync()}});
-$('qkWs').addEventListener('change',e=>{st.when=e.target.value;if(st.when==='0')st.trAuto=true;if(st.when==='cu'){if(MOB.matches)fopen(true);else qpOpen='when'}render();qpSync()});
-function qkSync(){const w=$('when'),ws=$('qkWs');if(!ws)return;ws.innerHTML=w.innerHTML;ws.value=w.value;const o=w.options[w.selectedIndex];
- $('qkW').innerHTML=QCAL+esc(o?o.text:'');{const y=m=>Math.floor(m/12);$('qkA').textContent='👶 '+(st.age2!=null?(st.age>=24&&st.age2>=24?y(st.age)+'–'+y(st.age2)+' '+t('yrs'):kidsTxt(st.age,st.age2)):st.age<24?ageTxt(st.age):y(st.age)+' '+t('yrs'))}/* compact on the chip so all four chips fit */$('qkT').textContent=(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent;$('qkR').textContent='🕘 '+$('trV').textContent.replace(/–24:00$/,'');
- $('ctl').classList.toggle('cu',st.when==='cu');
+function qkSync(){const w=$('when'),o=w.options[w.selectedIndex];
+ let wt=o?o.text:'';if(st.when==='cu'){const[a,b]=win(),f=d=>fmt(d,{day:'numeric',month:'short'});wt=f(a)===f(b)?f(a):f(a)+' – '+f(b)}  // picked dates show on the chip
+ $('qkW').innerHTML=QCAL+esc(wt);{const y=m=>Math.floor(m/12);$('qkA').textContent='👶 '+(st.age2!=null?(st.age>=24&&st.age2>=24?y(st.age)+'–'+y(st.age2)+' '+t('yrs'):kidsTxt(st.age,st.age2)):st.age<24?ageTxt(st.age):y(st.age)+' '+t('yrs'))}/* compact on the chip so all four chips fit */$('qkT').textContent=(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent;$('qkR').textContent='🕘 '+$('trV').textContent.replace(/–24:00$/,'');
  MFIL.classList.toggle('dot',st.io!==DEF.io||!!st.nap.on||st.off.length>0||st.la.length>0);}  // desktop: a dot when a filter behind the button is in use
 {const mo=new MutationObserver(qkSync),o={subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']};mo.observe($('ctl'),o);mo.observe(QP,o)}
 function layout(){panelize();qkSync();qpSync();const f=document.querySelector('footer');if(f&&f.parentNode!==$('res'))$('res').appendChild(f);
