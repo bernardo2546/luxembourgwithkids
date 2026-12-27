@@ -488,7 +488,6 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .fx{flex:1 0 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px -12px 0;padding:2px 12px 4px;touch-action:pan-x}
 .fx::-webkit-scrollbar{display:none}
 .fx:empty{display:none}
-.fxc.fxs{border-color:var(--coral,#ff6f4e);color:var(--coral,#ff6f4e)}.fxc.fxs:active{transform:scale(.96)}
 .fxc{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;background:var(--card,#fff);border:1.5px solid var(--line);font-family:inherit;font-weight:800;font-size:14px;line-height:1;color:var(--ink);white-space:nowrap;cursor:pointer}
 .fxc small{font-weight:800;font-size:12px;color:var(--mute)}
 .fxc.on{background:var(--ink);border-color:var(--ink);color:#fff}.fxc.on small{color:#cfe3d3}
@@ -655,6 +654,8 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 @media(max-width:380px){.qk{gap:4px;padding:0 8px}.qk button,.qk label{padding:0 6px;font-size:12.5px;gap:2px}}
 .toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:90px;width:min(440px,calc(100vw - 20px));background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}.toast[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.aloc.busy svg{animation:none}}
+/* 27 Dec (Bernardo): no locate buttons on desktop, where the browser location did not work; phones keep both */
+@media(min-width:761px){.mloc,.mtools .aloc{display:none}.mtools .addr input{padding-right:14px}}
 </style>
 </head>
 <body>
