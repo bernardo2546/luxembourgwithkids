@@ -404,7 +404,6 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .res .sum h2{font-size:22px}
 }
 /* ---------- 15 Dec evening: compact panel (weather beside the title, grid filters, scroll-away filters, saved views) ---------- */
-.tofil{display:none}
 .vrow{flex-basis:100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .vsp{flex:1}
 .vb{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:32px;padding:0 12px;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);white-space:nowrap}
@@ -442,8 +441,6 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .lwpanel .sum{position:sticky;top:0;z-index:4;background:light-dark(#fff,#221c17);margin:0 -14px 10px;padding:10px 14px 8px;align-items:center}
  .lwpanel .sum h2{font-size:20px}
  .lwpanel.past .sum{box-shadow:0 8px 12px -10px rgba(30,70,40,.35)}
- .lwpanel.past .tofil{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:0;background:var(--soft);border-radius:999px;min-height:30px;padding:0 12px;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink);max-width:100%}
- .tofil span{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .lwpanel .sum p{flex-basis:100%}
 }
 @media(max-width:760px){
@@ -623,6 +620,39 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .about .x{position:absolute;top:12px;right:12px;border:0;background:var(--soft);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
 @media(max-width:760px){.top .abtn{display:grid;place-items:center;width:32px;min-height:32px;height:32px;padding:0;margin-left:4px;box-shadow:none;background:none}.top .abtn span{display:none}.top .abtn .abi{width:22px;height:22px;opacity:.75}.wxchip .wd~.wd{display:none}}
 @media(max-width:380px){.wxchip .wd{display:none}}@media(max-width:340px){.top .abtn{display:none!important}}
+/* 27 Dec (Bernardo): desktop filters work like the phone. One row of chips (when / age / trip / time) plus a round filter button;
+   a chip opens its slider as a drop-down over the list, the button unfolds the rest (inside/out, nap, categories). */
+@media(min-width:761px){
+ .lwpanel .hero{padding:0;height:0}
+ .lwpanel .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .lwpanel .fbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:6px;padding:8px 14px;background:light-dark(#fff,#221c17)}
+ .lwpanel .qk{position:static;display:flex;flex:1;min-width:0;gap:6px;padding:0;overflow:visible}
+ .lwpanel .qk button,.lwpanel .qk label{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:1 1 auto;min-width:0;height:38px;padding:0 10px;border:0;border-radius:999px;font-family:inherit;font-weight:800;font-size:14px;line-height:1.3;color:var(--ink);background:var(--soft);white-space:nowrap;cursor:pointer}
+ .lwpanel .qk button{flex-shrink:0}.lwpanel .qk button i{display:none}  /* only a long date name may shorten */
+ .lwpanel .qk i{flex:none;font-style:normal;font-size:11px;color:var(--mute)}
+ .lwpanel .qk select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+ .lwpanel .qk span svg{vertical-align:-3px}
+ .lwpanel .qk span{overflow:hidden;text-overflow:ellipsis}
+ .lwpanel .qk button:hover,.lwpanel .qk label:hover{background:light-dark(#d6ebd1,#3a3027)}
+ .lwpanel .qk button.on{background:var(--ink);color:var(--bg)}.lwpanel .qk button.on i{color:inherit}
+ .lwpanel .qk label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+ .lwpanel .mfil{position:relative;display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--bg);cursor:pointer}
+ .lwpanel .mfil svg{width:18px;height:18px}.lwpanel .mfil span{display:none}
+ .lwpanel .mfil.dot::after{content:"";position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--coral);border:2px solid var(--card)}
+ .lwpanel .qp{display:flex;flex-direction:column;gap:12px;position:absolute;top:calc(100% - 2px);left:14px;right:14px;z-index:7;background:var(--card);border-radius:18px;padding:14px 18px 16px;box-shadow:0 10px 30px rgba(30,70,40,.28)}
+ .lwpanel .qp[hidden]{display:none}
+ .lwpanel .qp .f{margin:0;flex:none}.lwpanel .qp #mode button[data-v=car]{flex:1}
+ .lwpanel .qp .f-when>label,.lwpanel .qp #when,.lwpanel .qp .f-mode>.t{display:none}
+ .lwpanel .ctl{display:none}
+ body.fopen .lwpanel .ctl{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:0 14px 8px;padding:12px 14px}
+ .lwpanel .ctl>.f-age,.lwpanel .ctl>.f-trip,.lwpanel .ctl>.f-tod,.lwpanel .ctl>.f-mode,.lwpanel .ctl>.f-when,.lwpanel .catbtn{display:none}
+ .lwpanel .ctl.cu>.f-when{display:flex}.lwpanel .ctl.cu>.f-when #when{display:none}
+ .lwpanel .ctl>.f{flex:none}
+ .lwpanel .more,.lwpanel .more[hidden]{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:0;order:3}
+ .lwpanel .vrow{border:0;padding:0;order:4}.lwpanel .vrow:has(#vReset[hidden]){display:none}
+ .lwpanel .sum{top:54px}
+}
+@media(min-width:761px) and (max-width:900px){.lwpanel .qk{gap:4px}.lwpanel .qk button,.lwpanel .qk label{padding:0 6px;font-size:13px}.lwpanel .qk i{display:none}}
 /* 19 Dec: address field has its own blue locate arrow; phones get quick sliders (age, trip, time of day on Today) under the chips */
 .mtools .aloc{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:none;box-shadow:none;display:grid;place-items:center}
 .addr input{padding-right:42px}
@@ -702,7 +732,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 
   <section class="res" id="res" aria-label="Results">
    <div class="grab" id="grab" aria-hidden="true"></div>
-   <div class="sum"><h2 id="count" aria-live="polite"></h2><label class="sort"><span id="sortL">Sort by</span> <select id="sort"><option value="time">Time</option><option value="rel">Relevance</option><option value="dist">Distance</option></select></label><button type="button" class="tofil" id="toFil"><span id="fsum"></span><b data-t="filters"></b> ▴</button><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
+   <div class="sum"><h2 id="count" aria-live="polite"></h2><label class="sort"><span id="sortL">Sort by</span> <select id="sort"><option value="time">Time</option><option value="rel">Relevance</option><option value="dist">Distance</option></select></label><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
    <div class="cards" id="cards"></div>
   </section>
  </main>

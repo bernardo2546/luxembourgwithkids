@@ -941,8 +941,8 @@ function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.sty
  /* a drag that ends on a card must not also open it */
  r.addEventListener('click',e=>{if(Date.now()-tlast<400){e.stopPropagation();e.preventDefault()}},true);
 })();
-const fopen=o=>{document.body.classList.toggle('fopen',o);if(o)$('ctl').scrollTop=0;if(typeof qpSync==='function')qpSync()};
-$('mFil').addEventListener('click',()=>fopen(true));$('mFilX').addEventListener('click',()=>fopen(false));$('mShow').addEventListener('click',()=>{fopen(false);setSheet(SFULL)});
+const fopen=o=>{document.body.classList.toggle('fopen',o);$('mFil').setAttribute('aria-expanded',o);if(o){$('ctl').scrollTop=0;if(!MOB.matches)PANEL.scrollTo({top:0})}if(typeof qpSync==='function')qpSync()};
+$('mFil').addEventListener('click',()=>fopen(MOB.matches||!document.body.classList.contains('fopen')));$('mFilX').addEventListener('click',()=>fopen(false));$('mShow').addEventListener('click',()=>{fopen(false);setSheet(SFULL)});
 $('lang').addEventListener('click',()=>{if(MOB.matches)document.querySelector('.top').classList.remove('open')});
 let meMk=null;
 /* a short message under the top bar, so a blocked or failed location is never silent (the map tip is hidden on phones) */
@@ -956,8 +956,10 @@ function locOn(o){LOCB.forEach(b=>b.classList.toggle('on',o))}
 function locBusy(o){LOCB.forEach(b=>b.classList.toggle('busy',o))}
 LOCB.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();locate()}));
 /* Meadow layout: on desktop the header, weather, filters and list share one floating panel over a full-screen map;
-   on phones a row of quick chips (when / age / trip) sits under the floating header. */
+   a row of quick chips (when / age / trip / time) sits under the header, on phones over the map, on desktop inside the panel. */
 const PANEL=document.createElement('div');PANEL.className='lwpanel';
+const FBAR=document.createElement('div');FBAR.className='fbar';  // desktop: the chips, the filter button and the open slider
+const MFIL=$('mFil'),MFILMK=document.createComment('mfil');MFIL.before(MFILMK);
 const HOMES=['.top','.hero','.ctl','.res'].map(q=>{const el=document.querySelector(q),mk=document.createComment(q);el.before(mk);return[el,mk]});
 const LANG=$('lang'),LANGMK=document.createComment('lang');LANG.before(LANGMK);
 const LSEL=$('langSel'),LSELMK=document.createComment('lsel');LSEL.before(LSELMK);
@@ -965,39 +967,40 @@ const ABTN=document.querySelector('.top .abtn'),ABMK=document.createComment('abt
 const FTR=document.createElement('div');FTR.className='ftr';  // desktop: Who am I + language dropdown, top right of the page
 const ADDR=$('addrF'),ADDRMK=document.createComment('addr');ADDR.before(ADDRMK);
 /* 19 Dec (Bernardo picked design A): on phones one bar holds weather, address and the filter button; language and Who am I sit in the filter page header */
-function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);FTR.remove();PANEL.remove();
+function panelize(){if(MOB.matches){HOMES.forEach(([el,mk])=>mk.after(el));LANGMK.after(LANG);MFILMK.after(MFIL);document.body.append(QK,QP);FTR.remove();PANEL.remove();
   const top=document.querySelector('.top'),hero=document.querySelector('.hero');top.prepend(hero);hero.after(ADDR);document.querySelector('.mhead b').after(ABTN,LSEL)}
- else{ADDRMK.after(ADDR);document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FTR.append(ABTN,LSEL);document.body.appendChild(FTR);LANG.classList.add('flang')}
+ else{ADDRMK.after(ADDR);document.body.appendChild(PANEL);HOMES.forEach(([el])=>PANEL.appendChild(el));FBAR.append(QK,MFIL,QP);$('ctl').before(FBAR);FTR.append(ABTN,LSEL);document.body.appendChild(FTR);LANG.classList.add('flang')}
  LANG.classList.toggle('flang',!MOB.matches)}
 const QK=document.createElement('div');QK.className='qk';QK.innerHTML='<label class="qkw"><span id="qkW"></span> <i>▾</i><select id="qkWs" aria-label="When"></select></label><button type="button" data-f="age"><span id="qkA"></span> <i>▾</i></button><button type="button" data-f="max"><span id="qkT"></span> <i>▾</i></button><button type="button" data-f="tod" id="qkTb"><span id="qkR"></span> <i>▾</i></button>';
 document.body.appendChild(QK);
-/* 19 Dec (Bernardo): on phones, the age, trip and time chips open a small slider right under the chips instead of the filter page
-   (the time chip only on Today). The real controls move in and out, so they keep working the same. */
+/* 19 Dec (Bernardo): the age, trip and time chips open a small slider right under the chips instead of the filter page
+   (on phones the time chip only shows on Today). 27 Dec: desktop works the same way; its filter button unfolds the rest (inside/out, nap, categories). The real controls move in and out, so they keep working the same. */
 const QP=document.createElement('div');QP.className='qp';QP.hidden=true;document.body.appendChild(QP);
-const QPF={};['f-age','f-trip','f-mode','f-tod'].forEach(c=>{const el=document.querySelector('.ctl>.'+c),mk=document.createComment(c);el.before(mk);QPF[c]=[el,mk]});
-let qpOpen=null;  // 'age', 'max' or null
-function qpSync(){const show=MOB.matches&&!document.body.classList.contains('fopen');
- if(qpOpen==='tod'&&st.when!=='0')qpOpen=null;$('qkTb').hidden=st.when!=='0';  // the time chip only shows on Today
- const want=!show?[]:qpOpen==='age'?['f-age']:qpOpen==='max'?['f-trip','f-mode']:qpOpen==='tod'?['f-tod']:[];
+const QPF={};['f-age','f-trip','f-mode','f-tod','f-when'].forEach(c=>{const el=document.querySelector('.ctl>.'+c),mk=document.createComment(c);el.before(mk);QPF[c]=[el,mk]});
+let qpOpen=null;  // 'age', 'max', 'tod', 'when' (desktop: the two dates of a custom range) or null
+function qpSync(){const show=!MOB.matches||!document.body.classList.contains('fopen'),noT=MOB.matches&&st.when!=='0';
+ if(qpOpen==='tod'&&noT||qpOpen==='when'&&(MOB.matches||st.when!=='cu'))qpOpen=null;$('qkTb').hidden=noT;  // phones: the time chip only shows on Today
+ const want=!show?[]:qpOpen==='age'?['f-age']:qpOpen==='max'?['f-trip','f-mode']:qpOpen==='tod'?['f-tod']:qpOpen==='when'?['f-when']:[];
  const cur=[...QP.children].map(e=>[...e.classList].find(c=>c in QPF));
  if(cur.join()!==want.join()){for(const c in QPF){const[el,mk]=QPF[c];if(el.parentNode===QP&&!want.includes(c))mk.after(el)}want.forEach(c=>QP.appendChild(QPF[c][0]))}
- QP.hidden=!want.length;QK.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===qpOpen));
+ QP.hidden=!want.length;QK.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.f===qpOpen);b.setAttribute('aria-expanded',b.dataset.f===qpOpen)});
  document.documentElement.style.setProperty('--qph',QP.hidden?'0px':(QP.offsetHeight+8)+'px')}
 QK.addEventListener('click',e=>{const b=e.target.closest('button');if(b){qpOpen=qpOpen===b.dataset.f?null:b.dataset.f;qpSync()}});
 window.LWK_QP=qpSync;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qpOpen){const b=QK.querySelector('[data-f='+qpOpen+']');qpOpen=null;qpSync();if(b)b.focus()}});
 document.addEventListener('pointerdown',e=>{if(qpOpen&&!e.target.closest('.qp,.qk')){qpOpen=null;qpSync()}});
-$('qkWs').addEventListener('change',e=>{st.when=e.target.value;if(st.when==='0')st.trAuto=true;if(st.when==='cu')fopen(true);render();qpSync()});
+$('qkWs').addEventListener('change',e=>{st.when=e.target.value;if(st.when==='0')st.trAuto=true;if(st.when==='cu'){if(MOB.matches)fopen(true);else qpOpen='when'}render();qpSync()});
 function qkSync(){const w=$('when'),ws=$('qkWs');if(!ws)return;ws.innerHTML=w.innerHTML;ws.value=w.value;const o=w.options[w.selectedIndex];
  $('qkW').innerHTML=QCAL+esc(o?o.text:'');{const y=m=>Math.floor(m/12);$('qkA').textContent='👶 '+(st.age2!=null?(st.age>=24&&st.age2>=24?y(st.age)+'–'+y(st.age2)+' '+t('yrs'):kidsTxt(st.age,st.age2)):st.age<24?ageTxt(st.age):y(st.age)+' '+t('yrs'))}/* compact on the chip so all four chips fit */$('qkT').textContent=(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent;$('qkR').textContent='🕘 '+$('trV').textContent.replace(/–24:00$/,'');
- $('fsum').textContent=[o?o.text:'',$('ageV').textContent,(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent].join(' · ');}
+ $('ctl').classList.toggle('cu',st.when==='cu');
+ MFIL.classList.toggle('dot',st.io!==DEF.io||!!st.nap.on||st.off.length>0);}  // desktop: a dot when a filter behind the button is in use
 {const mo=new MutationObserver(qkSync),o={subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']};mo.observe($('ctl'),o);mo.observe(QP,o)}
 function layout(){panelize();qkSync();qpSync();const f=document.querySelector('footer');if(f&&f.parentNode!==$('res'))$('res').appendChild(f);
  {const u=$('upd');if(u){if(MOB.matches){if(f&&u.parentNode!==f)f.appendChild(u)}else if(u.parentNode!==document.body)document.body.appendChild(u)}}  // "Updated as of": discreet, bottom right  // footer (credits, legal links) always ends the results list
- if(!MOB.matches){document.body.classList.remove('fopen');document.querySelector('.top').classList.remove('open')}setSheet(sheetI);if(map)setTimeout(()=>map.resize(),50)}
-/* desktop: the whole panel scrolls, so filters scroll away and the list gets the full height; the results bar sticks and shows a filter summary */
-new IntersectionObserver(es=>{for(const e of es)PANEL.classList.toggle('past',!e.isIntersecting&&!MOB.matches)},{root:PANEL,threshold:0}).observe($('ctl'));
-$('toFil').addEventListener('click',()=>PANEL.scrollTo({top:0,behavior:'smooth'}));
-MOB.addEventListener('change',()=>{layout();if(map)clusterSync()});addEventListener('resize',()=>{if(MOB.matches)setSheet(sheetI)});layout();
+ if(!MOB.matches)document.querySelector('.top').classList.remove('open');setSheet(sheetI);if(map)setTimeout(()=>map.resize(),50)}
+/* desktop: the whole panel scrolls; the chips and the results bar stay on top, with a shadow once the header has scrolled away */
+new IntersectionObserver(es=>{for(const e of es)PANEL.classList.toggle('past',!e.isIntersecting&&!MOB.matches)},{root:PANEL,threshold:0}).observe(document.querySelector('.top'));
+MOB.addEventListener('change',()=>{qpOpen=null;fopen(false);layout();if(map)clusterSync()});addEventListener('resize',()=>{if(MOB.matches)setSheet(sheetI)});layout();
 /* Links from the browse pages: ?lang=xx sets the language, ?id=<listing> opens that listing on the map
    (widening the dates or trip length, or showing hidden results, only when it would otherwise be filtered out). */
 (function(){const q=new URLSearchParams(location.search);if(!q.has('id')&&!q.has('lang'))return;
