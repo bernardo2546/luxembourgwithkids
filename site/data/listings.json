@@ -7479,41 +7479,6 @@
   "photos": []
  },
  {
-  "id": "sit-trier_beast",
-  "cat": "music",
-  "t": "Die Schöne und das Biest (family fairy tale)",
-  "kind": "event",
-  "venue": "Theater Trier",
-  "town": "Trier",
-  "lat": 49.7547,
-  "lon": 6.6418,
-  "a": [
-   60,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-26",
-    "time": "Several dates, see listing"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "Beauty and the Beast as Theater Trier’s family Christmas play. In German.",
-  "url": "https://www.theater-trier.de/produktionen/die-schoene-und-das-biest.html",
-  "lang": "DE",
-  "logo": "theater-trier.de",
-  "sub": "show",
-  "organiser": "Theater Trier",
-  "address": "Am Augustinerhof 1",
-  "country": "DE",
-  "photos": [
-   "https://www.theater-trier.de/uploads/Spielzeit%2026-27/01_Produktionen/05_Die%20Sch%C3%B6ne%20und%20das%20Biest/Theater%20Trier_Die%20Sch%C3%B6ne%20und%20das%20Biest_Foto%20%C2%A9%20Martin%20Kaufhold%20%289%29.jpg?default&v=tn0d9t"
-  ]
- },
- {
   "id": "sit-trier_haensel",
   "cat": "music",
   "t": "Hänsel und Gretel (opera)",
@@ -28377,5 +28342,1260 @@
   "address": "276 rue de Rollingergrund, L-2441",
   "country": "LU",
   "photos": []
+ },
+ {
+  "id": "ok-prison-island",
+  "cat": "play",
+  "t": "Prison Island Luxembourg",
+  "kind": "place",
+  "venue": "Prison Island Luxembourg",
+  "town": "Luxembourg-Howald",
+  "lat": 49.58866,
+  "lon": 6.13874,
+  "a": [
+   96,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "Tue 14:00 to 21:00, Wed 17:00 to 21:00, Thu 14:00 to 22:00, Fri 17:00 to 23:00, Sat 10:00 to 23:00, Sun 10:00 to 20:00; other hours in holidays"
+   }
+  ],
+  "price": "€20 for 1 hour under 14, €26 from 14",
+  "priceBand": "€20 to €40",
+  "d": "Team game with 28 challenges of logic, agility and strength in prison cells, for teams of 2 to 5. From age 8; under 14 with a parent in the team.",
+  "url": "https://prisonisland-luxembourg.lu/",
+  "lang": "",
+  "logo": "prisonisland-luxembourg.lu",
+  "sub": "immersive games",
+  "organiser": "Prison Island Luxembourg",
+  "address": "34 Rangwee, L-2412",
+  "country": "LU",
+  "photos": [
+   "https://prisonisland-luxembourg.lu/wp-content/uploads/2026/02/6-1024x536.webp",
+   "https://prisonisland-luxembourg.lu/wp-content/uploads/2026/02/Photo-Prison-Island-1024x536.jpg",
+   "https://prisonisland-luxembourg.lu/wp-content/uploads/2026/02/7-1024x536.webp"
+  ]
+ },
+ {
+  "id": "ok-kinepolis-kirchberg",
+  "cat": "music",
+  "t": "Kinepolis Kirchberg",
+  "kind": "place",
+  "venue": "Kinepolis Kirchberg",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.63338,
+  "lon": 6.17212,
+  "a": [
+   24,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "See the programme for film times"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Big cinema with family films. Reduced price up to age 18. Children under 2 are not admitted.",
+  "url": "https://www.kinepolis.lu/en/cinema/kinepolis-kirchberg/",
+  "lang": "",
+  "logo": "kinepolis.lu",
+  "sub": "cinema",
+  "organiser": "Kinepolis Kirchberg",
+  "address": "45 avenue John F. Kennedy, L-1855",
+  "country": "LU",
+  "photos": [
+   "https://www.kinepolis.lu/media/25tkzc50/kinepoliskirchberg_backdrop.png?width=1550"
+  ]
+ },
+ {
+  "id": "ok-kinepolis-belval",
+  "cat": "music",
+  "t": "Kinepolis Belval",
+  "kind": "place",
+  "venue": "Kinepolis Belval",
+  "town": "Esch-sur-Alzette (Belval)",
+  "lat": 49.50113,
+  "lon": 5.94489,
+  "a": [
+   24,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "See the programme for film times"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Big cinema with family films. Reduced price up to age 18. Children under 2 are not admitted.",
+  "url": "https://www.kinepolis.lu/en/cinema/kinepolis-belval/",
+  "lang": "",
+  "logo": "kinepolis.lu",
+  "sub": "cinema",
+  "organiser": "Kinepolis Belval",
+  "address": "7 avenue du Rock’n’Roll, L-4361",
+  "country": "LU",
+  "photos": [
+   "https://www.kinepolis.lu/media/ndyncow2/kinepolisbelval_backdrop.png?width=1550"
+  ]
+ },
+ {
+  "id": "ok-cine-utopia",
+  "cat": "music",
+  "t": "Ciné Utopia",
+  "kind": "place",
+  "venue": "Ciné Utopia",
+  "town": "Luxembourg-Limpertsberg",
+  "lat": 49.61697,
+  "lon": 6.12103,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "See the programme for film times"
+   }
+  ],
+  "price": "€10.50 up to age 11, €10.60 age 12 to 17, €13.30 adults",
+  "priceBand": "€10 to €20",
+  "d": "Smaller city cinema with a mixed programme.",
+  "url": "https://www.visitluxembourg.com/place/cine-utopia",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "cinema",
+  "organiser": "Ciné Utopia",
+  "address": "16 avenue de la Faïencerie, L-1510",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/46fRrxXCF8g/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9odHRwc2FwcHZpc2l0bHV4ZW1ib3VyZ2NvbWltYWdlczU0MDktcmVzaXplLTE2ODB4MTA1MHgxMDAuanBn"
+  ]
+ },
+ {
+  "id": "ok-cine-scala",
+  "cat": "music",
+  "t": "Ciné Scala, Diekirch",
+  "kind": "place",
+  "venue": "Ciné Scala",
+  "town": "Diekirch",
+  "lat": 49.86344,
+  "lon": 6.15039,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "See the programme for film times"
+   }
+  ],
+  "price": "€7.50 children, €8.50 adults",
+  "priceBand": "under €10",
+  "d": "Regional cinema in Diekirch.",
+  "url": "https://www.cinescala.lu/en/about-us",
+  "lang": "",
+  "logo": "cinescala.lu",
+  "sub": "cinema",
+  "organiser": "Ciné Scala",
+  "address": "46 rue de l’Industrie",
+  "country": "LU",
+  "photos": [
+   "https://www.cinescala.lu/fileadmin/_processed_/1/5/csm_IMG_0123_51698719fa.jpg"
+  ]
+ },
+ {
+  "id": "ok-cine-starlight",
+  "cat": "music",
+  "t": "CinéStarlight, Dudelange",
+  "kind": "place",
+  "venue": "CinéStarlight",
+  "town": "Dudelange",
+  "lat": 49.47481,
+  "lon": 6.083,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "See the programme for film times"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Regional cinema in Dudelange.",
+  "url": "https://cinestarlight.lu",
+  "lang": "",
+  "logo": "cinestarlight.lu",
+  "sub": "cinema",
+  "organiser": "CinéStarlight",
+  "address": "1b rue du Centenaire, L-3475",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "ok-cine-sura",
+  "cat": "music",
+  "t": "Ciné Sura, Echternach",
+  "kind": "place",
+  "venue": "Ciné Sura",
+  "town": "Echternach",
+  "lat": 49.81246,
+  "lon": 6.42183,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "See the programme for film times"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Regional cinema with blockbusters and smaller films. Closed on Mondays.",
+  "url": "http://www.cinesura.com",
+  "lang": "",
+  "logo": "cinesura.com",
+  "sub": "cinema",
+  "organiser": "Ciné Sura",
+  "address": "18 rue de la Montagne, L-6470",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "ok-cine-orion",
+  "cat": "music",
+  "t": "Ciné Orion, Troisvierges",
+  "kind": "place",
+  "venue": "Ciné Orion",
+  "town": "Troisvierges",
+  "lat": 50.11965,
+  "lon": 5.99069,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "See the programme for film times"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Regional cinema in the north, from blockbusters to small films.",
+  "url": "https://www.orion.lu/en/movies",
+  "lang": "",
+  "logo": "orion.lu",
+  "sub": "cinema",
+  "organiser": "Ciné Orion",
+  "address": "24 rue de la Gare, L-9906",
+  "country": "LU",
+  "photos": [
+   "https://www.visit-eislek.lu/images/Dx9_jztciYg/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9odHRwc2FwcHZpc2l0bHV4ZW1ib3VyZ2NvbWltYWdlczQ0MjUtcmVzaXplLTE2ODB4MTA1MHgxMDAuanBn"
+  ]
+ },
+ {
+  "id": "ok-base1",
+  "cat": "library",
+  "t": "Makerspace Base1",
+  "kind": "place",
+  "venue": "Forum Geesseknäppchen",
+  "town": "Luxembourg City",
+  "lat": 49.60065,
+  "lon": 6.1138,
+  "a": [
+   96,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-04",
+    "to": "2027-07-15",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "time": "Mon to Fri 12:30 to 18:30 in term time"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Open workshop with 3D printers, robots, a laser cutter and music and video tools, with someone there to help. For ages 8 to 30, no school link needed.",
+  "url": "https://base1.lu/en/makerspace-walk-in/",
+  "lang": "",
+  "logo": "base1.lu",
+  "sub": "workshop",
+  "organiser": "Base1",
+  "address": "40 boulevard Pierre Dupong, L-1430",
+  "country": "LU",
+  "photos": [
+   "https://base1.lu/wp-content/uploads/2025/09/vignette-space.png"
+  ]
+ },
+ {
+  "id": "ok-codeclub-forum",
+  "cat": "library",
+  "t": "Code Club Forum",
+  "kind": "place",
+  "venue": "Forum Geesseknäppchen",
+  "town": "Luxembourg City",
+  "lat": 49.60085,
+  "lon": 6.11384,
+  "a": [
+   96,
+   168
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-05",
+    "to": "2027-07-15",
+    "dow": [
+     2
+    ],
+    "time": "14:00 to 17:00 in term time"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Free coding club for ages 8 to 14. Drop in any time in the afternoon, no booking needed.",
+  "url": "https://codeclub.lu/en/rejoindre/clubs/forum",
+  "lang": "",
+  "logo": "codeclub.lu",
+  "sub": "workshop",
+  "organiser": "Code Club Luxembourg",
+  "address": "40 boulevard Pierre Dupong, L-1430",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "ok-coderdojo-differdange",
+  "cat": "library",
+  "t": "CoderDojo Differdange",
+  "kind": "place",
+  "venue": "WARP3",
+  "town": "Differdange",
+  "lat": 49.52376,
+  "lon": 5.89181,
+  "a": [
+   120,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-07",
+    "to": "2027-07-15",
+    "dow": [
+     4
+    ],
+    "time": "18:00 to 20:00, not in school holidays"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Free coding evening for ages 10 to 18, no booking needed. The robot group for ages 10 to 13 needs sign-up. A parent stays with younger children.",
+  "url": "https://codeclub.lu/en/rejoindre/clubs/coderdojo-differdange",
+  "lang": "",
+  "logo": "codeclub.lu",
+  "sub": "workshop",
+  "organiser": "Code Club Luxembourg",
+  "address": "35 rue du Chemin de Fer, L-4556",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "ok-skatepark-hollerich",
+  "cat": "sport",
+  "t": "Skatepark Hollerich (indoor)",
+  "kind": "place",
+  "venue": "Skatepark Hollerich",
+  "town": "Luxembourg-Hollerich",
+  "lat": 49.60092,
+  "lon": 6.11529,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "Mon to Thu 11:00 to 22:00 (Mon and Wed BMX only from 18:00), Fri and Sat 11:00 to 23:00, Sun 13:00 to 20:00 (from 11:00 in school holidays)"
+   }
+  ],
+  "price": "€1",
+  "priceBand": "under €10",
+  "d": "Indoor skatepark for skateboards, scooters, inline skates and BMX. Gear can be hired.",
+  "url": "https://www.kockelscheuer.com/skatepark",
+  "lang": "",
+  "logo": "kockelscheuer.com",
+  "sub": "skatepark",
+  "organiser": "Skatepark Hollerich",
+  "address": "rue de l’Abattoir, L-1111",
+  "country": "LU",
+  "photos": [
+   "https://www.vdl.lu/sites/default/files/styles/max_width_1400/public/media/header_image/2024-07/image00118.jpg?itok=kx1UTs3e"
+  ]
+ },
+ {
+  "id": "ok-kandel-riding",
+  "cat": "sport",
+  "t": "Kandel Frères riding school",
+  "kind": "place",
+  "venue": "Kandel Frères",
+  "town": "Strassen",
+  "lat": 49.62819,
+  "lon": 6.06327,
+  "a": [
+   96,
+   216
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "By appointment"
+   }
+  ],
+  "price": "€38 group lesson (60 min), €48 private lesson (30 min)",
+  "priceBand": "€40 and over",
+  "d": "Riding lessons for children from age 8, one by one or as a course of 10. Book ahead.",
+  "url": "https://www.kandelfreres.lu/index.php/de/ridingschool",
+  "lang": "",
+  "logo": "kandelfreres.lu",
+  "sub": "horse riding",
+  "organiser": "Kandel Frères",
+  "address": "61 chaussée Blanche, L-8014",
+  "country": "LU",
+  "photos": [
+   "https://www.kandelfreres.lu/images/ridingschool/01.jpg",
+   "https://www.kandelfreres.lu/images/ridingschool/02.jpg",
+   "https://www.kandelfreres.lu/images/ridingschool/03.jpg"
+  ]
+ },
+ {
+  "id": "ok-archery-echternach",
+  "cat": "sport",
+  "t": "Archery taster session, Echternach",
+  "kind": "event",
+  "venue": "Youth hostel Echternach",
+  "town": "Echternach",
+  "lat": 49.8014,
+  "lon": 6.41565,
+  "a": [
+   144,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-09",
+    "to": "2027-01-09",
+    "time": "13:30 to 15:30 or 16:00 to 18:00"
+   },
+   {
+    "from": "2027-02-06",
+    "to": "2027-02-06",
+    "time": "13:30 to 15:30 or 16:00 to 18:00"
+   },
+   {
+    "from": "2027-03-06",
+    "to": "2027-03-06",
+    "time": "13:30 to 15:30 or 16:00 to 18:00"
+   },
+   {
+    "from": "2027-04-10",
+    "to": "2027-04-10",
+    "time": "13:30 to 15:30 or 16:00 to 18:00"
+   },
+   {
+    "from": "2027-05-15",
+    "to": "2027-05-15",
+    "time": "13:30 to 15:30 or 16:00 to 18:00"
+   },
+   {
+    "from": "2027-06-19",
+    "to": "2027-06-19",
+    "time": "13:30 to 15:30 or 16:00 to 18:00"
+   }
+  ],
+  "price": "€20 age 12 to 17, €30 adults",
+  "priceBand": "€20 to €40",
+  "d": "Two hours of archery for beginners from age 12. Under 16 with a paying adult. Book ahead.",
+  "url": "https://youthhostels.lu/en/events/discover-the-world-of-archery/",
+  "lang": "",
+  "logo": "youthhostels.lu",
+  "sub": "archery",
+  "organiser": "Youth Hostels Luxembourg",
+  "address": "100 rue Grégoire Schouppe, L-6479",
+  "country": "LU",
+  "photos": [
+   "https://youthhostels.lu/wp-content/uploads/2025/09/echternach-2209-146-1024x768.jpg"
+  ]
+ },
+ {
+  "id": "ok-discgolf-dudelange",
+  "cat": "play",
+  "t": "Disc golf Dudelange",
+  "kind": "place",
+  "venue": "Disc golf Dudelange",
+  "town": "Dudelange",
+  "lat": 49.48432,
+  "lon": 6.08856,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Free 4-basket disc golf course, short and flat, good for a first try. Discs can be hired at the sports centre next door.",
+  "url": "https://udisc.com/courses/dudelange-discgolf-park-QllH",
+  "lang": "",
+  "logo": "udisc.com",
+  "sub": "outdoor activity",
+  "organiser": "Disc golf Dudelange",
+  "address": "Dudelange",
+  "country": "LU",
+  "photos": [
+   "https://d22ksth68ujgu2.cloudfront.net/c17382a59a743a2c520875eddde517ce_m_IhDSygE3t8RnAlZBXp1dUAlVj7rb.jpg"
+  ]
+ },
+ {
+  "id": "ok-discgolf-belval",
+  "cat": "play",
+  "t": "Disc golf Park Um Belval",
+  "kind": "place",
+  "venue": "Disc golf Park Um Belval",
+  "town": "Belvaux",
+  "lat": 49.50544,
+  "lon": 5.93904,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "Public outdoor space, opening hours not published"
+   }
+  ],
+  "price": "Free",
+  "priceBand": "free",
+  "d": "Free 9-basket disc golf course on flat ground. Bring your own discs.",
+  "url": "https://udisc.com/courses/parc-um-belval-f9pj",
+  "lang": "",
+  "logo": "udisc.com",
+  "sub": "outdoor activity",
+  "organiser": "Disc golf Park Um Belval",
+  "address": "Park Um Belval",
+  "country": "LU",
+  "photos": [
+   "https://d22ksth68ujgu2.cloudfront.net/b5cee7d9d8e80f0264266b9007d3d499_m_IMG_5856.jpg"
+  ]
+ },
+ {
+  "id": "ok-kayak-sauer",
+  "cat": "sport",
+  "t": "Kayak and canoe hire on the Sûre, Wallendorf-Pont",
+  "kind": "place",
+  "venue": "Ronn’s Bikes, Kajak & Kanu",
+  "town": "Wallendorf-Pont",
+  "lat": 49.87395,
+  "lon": 6.29026,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-04-01",
+    "to": "2027-09-30",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "€22 kayak, €42.50 double kayak with a child, €47.50 canoe for 2 adults and a child",
+  "priceBand": "€40 and over",
+  "d": "Paddle down the Sûre by kayak or canoe, also for beginners. A small child can sit in the boat with adults.",
+  "url": "http://www.kanuverleihaufdersauer.lu",
+  "lang": "",
+  "logo": "kanuverleihaufdersauer.lu",
+  "sub": "water sports",
+  "organiser": "Ronn’s Bikes, Kajak & Kanu",
+  "address": "7 route d’Echternach, L-9392",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/2OdYRXdvKvE/rs:fill:2500:0/cb:/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9odHRwc2FwcHZpc2l0bHV4ZW1ib3VyZ2NvbWltYWdlczIxNzkxLXJlc2l6ZS0xNjgweDEwNTB4MTAwLmpwZw"
+  ]
+ },
+ {
+  "id": "ok-gaume-paintball",
+  "cat": "play",
+  "t": "Gaume Paintball, Saint-Léger",
+  "kind": "place",
+  "venue": "Gaume Paintball",
+  "town": "Saint-Léger",
+  "lat": 49.59903,
+  "lon": 5.65742,
+  "a": [
+   96,
+   216
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "Open all year, for groups who book"
+   }
+  ],
+  "price": "€250 for 8 to 12 children, €20 per extra child",
+  "priceBand": "€40 and over",
+  "d": "Paintball for ages 8 to 12 and outdoor laser game from age 8, for groups of at least 8. A birthday party idea.",
+  "url": "https://www.gaumepaintball.com/tarifs-et-reservation/",
+  "lang": "",
+  "logo": "gaumepaintball.com",
+  "sub": "paintball",
+  "organiser": "Gaume Paintball",
+  "address": "Saint-Léger",
+  "country": "BE",
+  "photos": []
+ },
+ {
+  "id": "ok-action-center",
+  "cat": "play",
+  "t": "Action Center: karting, laser game and bowling",
+  "kind": "place",
+  "venue": "Action Center",
+  "town": "Burg-Reuland",
+  "lat": 50.23324,
+  "lon": 6.07977,
+  "a": [
+   96,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "dow": [
+     0,
+     3,
+     5,
+     6
+    ],
+    "time": "Wed 13:30 to 21:00, Fri 13:30 to 23:30, Sat 11:00 to 23:30, Sun 12:00 to 21:00"
+   }
+  ],
+  "price": "€20 karting (11 min) or laser game (20 min)",
+  "priceBand": "€10 to €20",
+  "d": "Indoor centre near the northern border with junior karts and laser game from age 8, bowling, 3D minigolf and virtual reality.",
+  "url": "https://www.actioncenter.be/fr/",
+  "lang": "",
+  "logo": "actioncenter.be",
+  "sub": "arcade and bowling",
+  "organiser": "Action Center",
+  "address": "Gewerbezone Schirm 59, 4790",
+  "country": "BE",
+  "photos": [
+   "https://www.actioncenter.be/wp-content/uploads/d7178619eaaf05e7df100109875c87bbe652f35c.jpeg",
+   "https://www.actioncenter.be/wp-content/uploads/Lasergame-1-1.jpg"
+  ]
+ },
+ {
+  "id": "ok-snowworld",
+  "cat": "sport",
+  "t": "SnowWorld Amnéville: indoor ski and sledging",
+  "kind": "place",
+  "venue": "SnowWorld Amnéville",
+  "town": "Amnéville",
+  "lat": 49.24927,
+  "lon": 6.12829,
+  "a": [
+   36,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-05-02",
+    "time": "10:00 to 22:00"
+   },
+   {
+    "from": "2027-05-03",
+    "to": "2027-06-27",
+    "dow": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "Wed and Thu 12:00 to 20:00, Fri 12:00 to 22:00, Sat 10:00 to 22:00, Sun 10:00 to 20:00"
+   }
+  ],
+  "price": "€9.95 for 1 hour of sledging; ski prices on the website",
+  "priceBand": "under €10",
+  "d": "Real snow all year: ski slopes and a sledging run, from age 3. One adult goes free with sledging children up to 12.",
+  "url": "https://www.snowworld.com/en/amneville",
+  "lang": "",
+  "logo": "snowworld.com",
+  "sub": "ski",
+  "organiser": "SnowWorld Amnéville",
+  "address": "chemin des Terrasses du Soleil, 57360",
+  "country": "FR",
+  "photos": [
+   "https://d2e28pw8h97kj5.cloudfront.net/images/zze5126n/production/eaa207f7fedffdd5237524afc40e43490efe571b-6000x4000.jpg?rect=0,313,6000,3375&w=800&h=450&q=80&fit=max&auto=format"
+  ]
+ },
+ {
+  "id": "ok-zoo-amneville",
+  "cat": "animals",
+  "t": "Zoo d’Amnéville",
+  "kind": "place",
+  "venue": "Zoo d’Amnéville",
+  "town": "Amnéville",
+  "lat": 49.24556,
+  "lon": 6.13798,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "time": "Open all year, hours change with the season, check the website"
+   }
+  ],
+  "price": "From €26 age 3 to 11, from €31 adults, under 3 free",
+  "priceBand": "€20 to €40",
+  "d": "Big zoo between Metz and Thionville, open all year.",
+  "url": "https://zoo-amneville.com/en/",
+  "lang": "",
+  "logo": "zoo-amneville.com",
+  "sub": "animal park",
+  "organiser": "Zoo d’Amnéville",
+  "address": "1 rue du Tigre",
+  "country": "FR",
+  "photos": [
+   "https://zoo-amneville.com/wp-content/uploads/ara_ararauna-1400x934.webp",
+   "https://zoo-amneville.com/wp-content/uploads/DSC05691-scaled-1-1400x935.webp"
+  ]
+ },
+ {
+  "id": "ok-moselle-wakepark",
+  "cat": "sport",
+  "t": "Moselle Wake Park and Crazy Splash",
+  "kind": "place",
+  "venue": "Moselle Wake Park and Crazy Splash",
+  "town": "Basse-Ham",
+  "lat": 49.38258,
+  "lon": 6.2247,
+  "a": [
+   72,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-27",
+    "to": "2027-10-03",
+    "time": "Slow beginner slots Sat, Sun and holidays 10:00 to 12:00, weekdays 13:00 to 14:30"
+   }
+  ],
+  "price": "€25 for 1 hour on the big cable, gear included",
+  "priceBand": "€20 to €40",
+  "d": "Wakeboard, water ski and towed rings from age 8. The inflatable water course (from age 6) opens 29 May to 5 September. Children must be able to swim.",
+  "url": "https://www.mosellewakepark.fr/",
+  "lang": "",
+  "logo": "mosellewakepark.fr",
+  "sub": "water sports",
+  "organiser": "Moselle Wake Park and Crazy Splash",
+  "address": "rue du Rhône, 57970",
+  "country": "FR",
+  "photos": [
+   "https://images.squarespace-cdn.com/content/v1/5fbae3bc07c4685cab968eae/522a8196-35b3-4670-b078-93feffe0dcad/DSC04228-1.jpg",
+   "https://images.squarespace-cdn.com/content/v1/5fbae3bc07c4685cab968eae/0a151cd8-23ce-43e5-88d5-bb5d5f4c3fed/DSC04618.JPG"
+  ]
+ },
+ {
+  "id": "ok-toboggan-saarburg",
+  "cat": "play",
+  "t": "Summer toboggan run Saarburg",
+  "kind": "place",
+  "venue": "Sommerrodelbahn Saarburg",
+  "town": "Saarburg",
+  "lat": 49.61325,
+  "lon": 6.54425,
+  "a": [
+   36,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-21",
+    "to": "2027-07-14",
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "11:00 to 18:00"
+   },
+   {
+    "from": "2027-07-15",
+    "to": "2027-08-31",
+    "time": "11:00 to 18:00"
+   },
+   {
+    "from": "2027-09-01",
+    "to": "2027-10-31",
+    "dow": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "11:00 to 18:00"
+   }
+  ],
+  "price": "€3 per ride, €25 for 10 rides, cash only",
+  "priceBand": "€20 to €40",
+  "d": "Summer toboggan ride down the hill. Alone from age 8, from age 3 with an adult; bring proof of age.",
+  "url": "https://www.sommerrodelbahn-saarburg.de/",
+  "lang": "",
+  "logo": "sommerrodelbahn-saarburg.de",
+  "sub": "outdoor activity",
+  "organiser": "Sommerrodelbahn Saarburg",
+  "address": "In den Urlaub 9, 54439",
+  "country": "DE",
+  "photos": [
+   "https://www.sommerrodelbahn-saarburg.de/images/home/browser/Foto%2082.jpg"
+  ]
+ },
+ {
+  "id": "ok-greifvogelpark",
+  "cat": "animals",
+  "t": "Bird of prey park Saarburg",
+  "kind": "place",
+  "venue": "Greifvogelpark Saarburg",
+  "town": "Saarburg",
+  "lat": 49.6165,
+  "lon": 6.53306,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-01",
+    "to": "2027-10-31",
+    "time": "10:00 to 17:00, flight show at 15:00, also 11:00 at weekends and in holidays"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Birds of prey up close, with a flight show of about an hour.",
+  "url": "http://www.greifvogelpark-saarburg.de",
+  "lang": "",
+  "logo": "greifvogelpark-saarburg.de",
+  "sub": "animal park",
+  "organiser": "Greifvogelpark Saarburg",
+  "address": "Am Engelbach 1, 54439",
+  "country": "DE",
+  "photos": []
+ },
+ {
+  "id": "ok-treetop-saarschleife",
+  "cat": "animals",
+  "t": "Treetop walk at the Saar bend, Orscholz",
+  "kind": "place",
+  "venue": "Baumwipfelpfad Saarschleife",
+  "town": "Mettlach-Orscholz",
+  "lat": 49.50212,
+  "lon": 6.54023,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-03-31",
+    "time": "9:30 to 16:00, last entry 15:00; closed on some days, check the website"
+   },
+   {
+    "from": "2027-04-01",
+    "to": "2027-04-30",
+    "time": "9:30 to 17:00, last entry 16:00"
+   },
+   {
+    "from": "2027-05-01",
+    "to": "2027-10-31",
+    "time": "9:30 to 18:00, last entry 17:00"
+   }
+  ],
+  "price": "€11 age 6 to 14, under 6 free",
+  "priceBand": "€10 to €20",
+  "d": "Walk among the treetops up to a lookout tower over the bend of the Saar.",
+  "url": "https://www.baumwipfelpfad.de/baumwipfelpfad-saarschleife",
+  "lang": "",
+  "logo": "baumwipfelpfad.de",
+  "sub": "walk",
+  "organiser": "Baumwipfelpfad Saarschleife",
+  "address": "Cloefstraße, 66693",
+  "country": "DE",
+  "photos": [
+   "https://www.baumwipfelpfad.de/images/baumwipfelpfadde/baumwipfelpfad-saarschleife_1.jpg",
+   "https://www.baumwipfelpfad.de/images/baumwipfelpfadde/baumwipfelpfad-saarschleife-8.jpg"
+  ]
+ },
+ {
+  "id": "ok-dinopark",
+  "cat": "play",
+  "t": "Dinosaur park Teufelsschlucht",
+  "kind": "place",
+  "venue": "Dinosaurierpark Teufelsschlucht",
+  "town": "Ernzen",
+  "lat": 49.84508,
+  "lon": 6.43482,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-12",
+    "to": "2027-11-07",
+    "time": "10:00 to 18:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Outdoor trail past life-size dinosaurs, a research camp for kids and a walk to the Teufelsschlucht gorge, not far from Echternach.",
+  "url": "https://www.dinopark-teufelsschlucht.de/",
+  "lang": "",
+  "logo": "dinopark-teufelsschlucht.de",
+  "sub": "theme park",
+  "organiser": "Dinosaurierpark Teufelsschlucht",
+  "address": "Ferschweiler Straße 50, 54668",
+  "country": "DE",
+  "photos": [
+   "https://resc.deskline.net/images/RPT/1/8854bbe7-2395-4c5b-a345-4d1c2690b083/99/image.jpg"
+  ]
+ },
+ {
+  "id": "ok-eifelpark",
+  "cat": "play",
+  "t": "Eifelpark Gondorf",
+  "kind": "place",
+  "venue": "Eifelpark Gondorf",
+  "town": "Gondorf",
+  "lat": 49.9634,
+  "lon": 6.61759,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-03-20",
+    "to": "2027-10-31",
+    "time": "10:00 to 17:00, to 18:00 in summer; closed on some days, check the website"
+   }
+  ],
+  "price": "€34.50 from 105 cm, €37.50 from 150 cm, smaller children free (2026 prices)",
+  "priceBand": "€20 to €40",
+  "d": "Theme park and wildlife park with roller coasters, water rides, slides and bears.",
+  "url": "https://www.eifelpark.de/en/",
+  "lang": "",
+  "logo": "eifelpark.de",
+  "sub": "theme park",
+  "organiser": "Eifelpark Gondorf",
+  "address": "Weißstraße 12, 54647",
+  "country": "DE",
+  "photos": []
+ },
+ {
+  "id": "ok-spielwerk",
+  "cat": "play",
+  "t": "SpielWerk: glow-in-the-dark minigolf",
+  "kind": "place",
+  "venue": "SpielWerk",
+  "town": "Saarbrücken",
+  "lat": 49.20646,
+  "lon": 7.02328,
+  "a": [
+   36,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "dow": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ],
+    "except": [
+     "2026-12-31",
+     "2027-01-01"
+    ],
+    "time": "Wed and Thu 15:00 to 21:00, Fri 15:00 to 22:00, Sat 12:00 to 22:00, Sun and holidays 12:00 to 20:00"
+   }
+  ],
+  "price": "€10 age 3 to 13, €12 from 14, family ticket €40",
+  "priceBand": "€40 and over",
+  "d": "Indoor 3D minigolf under black light. Under 15 with an adult. Laser game from age 12.",
+  "url": "https://www.spielwerk-sb.de/minigolf/",
+  "lang": "",
+  "logo": "spielwerk-sb.de",
+  "sub": "minigolf",
+  "organiser": "SpielWerk",
+  "address": "Neumühler Weg 28, 66130",
+  "country": "DE",
+  "photos": [
+   "https://tourismus.saarbruecken.de/cache/media/attachments/2019/03/67270_x_y_8288e8_03.jpg"
+  ]
+ },
+ {
+  "id": "ok-voelklingen",
+  "cat": "museum",
+  "t": "Völklingen Ironworks",
+  "kind": "place",
+  "venue": "Weltkulturerbe Völklinger Hütte",
+  "town": "Völklingen",
+  "lat": 49.24785,
+  "lon": 6.84568,
+  "a": [
+   60,
+   216
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-03-31",
+    "except": [
+     "2026-12-31"
+    ],
+    "time": "10:00 to 18:00"
+   },
+   {
+    "from": "2027-04-01",
+    "to": "2027-11-01",
+    "time": "10:00 to 19:00"
+   }
+  ],
+  "price": "Under 18 free, adult price on the website",
+  "priceBand": "unknown",
+  "d": "Huge old ironworks to explore, up to the top of the blast furnaces. The hands-on science area is closed until the end of March.",
+  "url": "https://tourismus.saarbruecken.de/besuchen/sehenswuerdigkeiten/weltkulturerbe_voelklinger_huette",
+  "lang": "",
+  "logo": "tourismus.saarbruecken.de",
+  "sub": "industrial heritage",
+  "organiser": "Weltkulturerbe Völklinger Hütte",
+  "address": "Rathausstraße 75-79, 66333",
+  "country": "DE",
+  "photos": [
+   "https://tourismus.saarbruecken.de/cache/media/attachments/2025/08/123168_x1200_y600_f7e4fc_08.jpg",
+   "https://tourismus.saarbruecken.de/cache/media/attachments/2023/06/103202_x1200_y598_29822a_06.jpg"
+  ]
+ },
+ {
+  "id": "ok-euro-space-center",
+  "cat": "museum",
+  "t": "Euro Space Center",
+  "kind": "place",
+  "venue": "Euro Space Center",
+  "town": "Transinne",
+  "lat": 50.00822,
+  "lon": 5.219,
+  "a": [
+   60,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2027-06-30",
+    "except": [
+     "2026-12-31",
+     "2027-01-01"
+    ],
+    "time": "9:00 to 16:00 (last entry) at weekends, on public holidays and in Belgian school holidays; closed 31 Dec and 1 Jan"
+   }
+  ],
+  "price": "€32 children, €36 adults, under 110 cm free",
+  "priceBand": "€20 to €40",
+  "d": "Space centre with astronaut simulators such as a moon walk and a free-fall slide. The simulators need a height of 1.10 m.",
+  "url": "https://www.eurospacecenter.be/en/infos-tarifs",
+  "lang": "",
+  "logo": "eurospacecenter.be",
+  "sub": "science centre",
+  "organiser": "Euro Space Center",
+  "address": "Devant les Hêtres 1, 6890",
+  "country": "BE",
+  "photos": [
+   "https://www.365.be/media/xpodobfy/2-free-fall-slide.jpg"
+  ]
+ },
+ {
+  "id": "ok-bastogne-war-museum",
+  "cat": "museum",
+  "t": "Bastogne War Museum",
+  "kind": "place",
+  "venue": "Bastogne War Museum",
+  "town": "Bastogne",
+  "lat": 50.01061,
+  "lon": 5.73925,
+  "a": [
+   72,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-30",
+    "time": "9:30 to 18:00"
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "time": "9:30 to 17:00"
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-06-30",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "€15.50 age 6 to 18, €28 adults, under 6 free, family of 4 €72",
+  "priceBand": "€40 and over",
+  "d": "Museum about the Second World War and the Battle of the Bulge.",
+  "url": "https://www.bastognewarmuseum.be/en/your-visit/",
+  "lang": "",
+  "logo": "bastognewarmuseum.be",
+  "sub": "museum",
+  "organiser": "Bastogne War Museum",
+  "address": "Colline du Mardasson 5, 6600",
+  "country": "BE",
+  "photos": []
+ },
+ {
+  "id": "ok-plopsaland-ardennes",
+  "cat": "play",
+  "t": "Plopsaland Ardennes, Coo",
+  "kind": "place",
+  "venue": "Plopsaland Ardennes",
+  "town": "Stavelot (Coo)",
+  "lat": 50.39496,
+  "lon": 5.87639,
+  "a": [
+   0,
+   144
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-02-06",
+    "to": "2027-06-30",
+    "time": "Not open every day, check the website"
+   }
+  ],
+  "price": "From €20",
+  "priceBand": "€10 to €20",
+  "d": "Theme park with rides for small and bigger children, next to the Coo waterfall. Reopens on 6 February 2027.",
+  "url": "https://www.plopsa.com/en/plopsaland-ardennes",
+  "lang": "",
+  "logo": "plopsa.com",
+  "sub": "theme park",
+  "organiser": "Plopsaland Ardennes",
+  "address": "Coo 4, 4970",
+  "country": "BE",
+  "photos": [
+   "https://www.plopsa.com/sites/default/files/styles/io_800/public/images/2025-03/PSC_Vlindervlucht_Hero.jpg.webp",
+   "https://www.plopsa.com/sites/default/files/styles/io_600/public/images/2025-03/PSC_MegaMindyFlyer_Hero.jpg.webp"
+  ]
  }
 ]
