@@ -655,6 +655,17 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 @media(max-width:380px){.qk{gap:4px;padding:0 8px}.qk button,.qk label{padding:0 6px;font-size:12.5px;gap:2px}}
 .toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:90px;width:min(440px,calc(100vw - 20px));background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}.toast[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.aloc.busy svg{animation:none}}
+
+/* Saved activities (27 Dec): green Save button on card photos, Saved view toggle in the list header */
+.svc{position:absolute;left:6px;top:6px;z-index:3;display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 10px;border-radius:999px;border:0;background:#2e9e5b;color:#fff;font:900 12.5px Nunito,system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.svc:hover{background:#25874d}.svc.on{background:#fff;color:#1f7a45;box-shadow:0 0 0 2px #2e9e5b,0 1px 5px rgba(0,0,0,.2)}
+.svb{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;border:1.5px solid #2e9e5b;background:#fff;color:#1f7a45;font:900 13px Nunito,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.svb b{background:#2e9e5b;color:#fff;border-radius:999px;padding:1px 7px;font-size:12px}
+.svb.on{background:#2e9e5b;color:#fff}
+.svmode .sort,.svmode #fx,.svmode #hidden{display:none!important}
+.card.ended{opacity:.6}
+.svnote{text-align:center;color:var(--mute);font-size:12.5px;font-weight:700;margin:8px 0 20px}
+@media(max-width:640px){.svb span{display:none}.svb{height:30px;padding:0 10px}.svc{height:26px;padding:0 8px;font-size:12px;left:4px;top:4px}}
 </style>
 </head>
 <body>
@@ -702,7 +713,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 
   <section class="res" id="res" aria-label="Results">
    <div class="grab" id="grab" aria-hidden="true"></div>
-   <div class="sum"><h2 id="count" aria-live="polite"></h2><label class="sort"><span id="sortL">Sort by</span> <select id="sort"><option value="time">Time</option><option value="rel">Relevance</option><option value="dist">Distance</option></select></label><button type="button" class="tofil" id="toFil"><span id="fsum"></span><b data-t="filters"></b> ▴</button><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
+   <div class="sum"><h2 id="count" aria-live="polite"></h2><button type="button" class="svb" id="svBtn" aria-pressed="false"></button><label class="sort"><span id="sortL">Sort by</span> <select id="sort"><option value="time">Time</option><option value="rel">Relevance</option><option value="dist">Distance</option></select></label><button type="button" class="tofil" id="toFil"><span id="fsum"></span><b data-t="filters"></b> ▴</button><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
    <div class="cards" id="cards"></div>
   </section>
  </main>
