@@ -750,6 +750,15 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .pcb{display:flex;gap:6px}
 .pcb a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;font-weight:900;font-size:13px;text-decoration:none;text-align:center;line-height:1.1;padding:0 6px}
 .pcg{background:#1a56c7;color:#fff}.pci{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+
+/* 27 Dec (Bernardo): Save on cards is a green bookmark at the top right */
+.svk{position:absolute;top:4px;right:4px;z-index:3;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer;padding:0}
+.svk svg{width:24px;height:24px;fill:none;stroke:#2e9e5b;stroke-width:2.2;stroke-linejoin:round;transition:transform .15s}
+.svk:hover{background:rgba(46,158,91,.1)}.svk.on svg{fill:#2e9e5b}.svk:active svg{transform:scale(.85)}
+.card.hc .hcat{padding-right:34px}
+.card.hc:has(.hrep) .hrep{right:42px}
+.svb svg{width:15px;height:15px;fill:#2e9e5b;stroke:#2e9e5b;stroke-width:2;stroke-linejoin:round}.svb.on svg{fill:#fff;stroke:#fff}
+.psv svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}.psv.on svg{fill:currentColor}
 </style>
 </head>
 <body>

@@ -749,7 +749,7 @@ function popOne(x,n){
    W.rows.map(([d,v])=>'<div class="pwh'+(v?'':' shut')+'">'+(d?'<span>'+esc(d)+'</span>':'')+'<b>'+esc(v||pw('shut'))+'</b></div>').join('')+(W.notes.length?'<em>'+esc(W.notes.join(' · '))+'</em>':'')+
    (W.full.length?'<details><summary>'+esc(pw('allH'))+'</summary>'+W.full.map(s=>esc(L(s))).join('<br>')+'</details>':''))+
   row(EURI,t('priceL'),'<b>'+esc(L(x.price))+'</b>',' one')+row(CI[car?'car':'bus'],pw(car?'byCar':'byPt'),'<b>'+esc(tripTxt(x))+'</b>',' one')+'</div>'+
- '<div class="pact">'+saveBtn(x.id).replace('class="svc','class="svc psv')+(calDays(x).length?'<button type="button" class="pcal0'+(CAL&&CAL.id===x.id?' on':'')+'" aria-expanded="'+!!(CAL&&CAL.id===x.id)+'">📅 '+esc(pw('calA'))+'</button>':'')+'</div>'+calPanel(x)+
+ '<div class="pact">'+saveBtn(x.id,1)+(calDays(x).length?'<button type="button" class="pcal0'+(CAL&&CAL.id===x.id?' on':'')+'" aria-expanded="'+!!(CAL&&CAL.id===x.id)+'">📅 '+esc(pw('calA'))+'</button>':'')+'</div>'+calPanel(x)+
  '<div class="pbs">'+lnk('pgm',gmFor(x),PINI,pw('gm'))+(x.url?lnk('pwb',x.url,EXT,t(x.kind==='place'?'site':'page')):'')+'</div>'+repLink(x,'prep',1)+'</div>'}
 function popHtml(g){
  const one=g.length===1?g[0]:g.find(i=>i.id===popup._id);if(one)return popOne(one,g.length);
@@ -866,13 +866,16 @@ const repLink=(x,cls,txt)=>REPORT_WA?'<a class="'+cls+'" href="'+esc(repHref(x))
 /* Saved activities (27 Dec, Bernardo): a green Save button on each card and a "Saved activities" view in the list
    pane. Saved ids stay in this browser (localStorage 'lwkSaved', newest first): no account, no database. */
 let SAVED=[],SVL=[];try{SAVED=JSON.parse(localStorage.getItem('lwkSaved')||'[]').filter(i=>typeof i==='string')}catch(e){}
-function saveBtn(id){const on=SAVED.includes(id);return '<button type="button" class="svc'+(on?' on':'')+'" data-sv="'+esc(id)+'" aria-pressed="'+on+'">'+(on?'✓ '+esc(t('svSaved')):'♡ '+esc(t('svSave')))+'</button>'}
+// cards: a green bookmark ribbon at the top right (outline = not saved, filled = saved); pin card: the same icon with its label
+const BMK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z"/></svg>';
+function saveBtn(id,big){const on=SAVED.includes(id),lb=t(on?'svSaved':'svSave');
+ return '<button type="button" class="'+(big?'svc psv':'svk')+(on?' on':'')+'" data-sv="'+esc(id)+'" aria-pressed="'+on+'" title="'+esc(lb)+'"'+(big?'':' aria-label="'+esc(lb)+'"')+'>'+BMK+(big?'<span>'+esc(lb)+'</span>':'')+'</button>'}
 function svSync(){const b=$('svBtn');if(!b)return;b.classList.toggle('on',!!st.sv);b.title=t(st.sv?'svBack':'svList');b.setAttribute('aria-pressed',!!st.sv);
- b.innerHTML=st.sv?'← '+esc(t('svBack')):'♥ <span>'+esc(t('svList'))+'</span> <b>'+SAVED.length+'</b>';$('res').classList.toggle('svmode',!!st.sv)}
+ b.innerHTML=st.sv?'← '+esc(t('svBack')):BMK+'<span>'+esc(t('svList'))+'</span> <b>'+SAVED.length+'</b>';$('res').classList.toggle('svmode',!!st.sv)}
 function toggleSave(id){const i=SAVED.indexOf(id);if(i<0){SAVED.unshift(id);gc('save/'+id,'Save: '+id)}else SAVED.splice(i,1);
  try{localStorage.setItem('lwkSaved',JSON.stringify(SAVED))}catch(e){}
  if(st.sv){renderList();drawMap(LAST);if(popup&&popup.isOpen()&&popup._key&&markers[popup._key])popShow(popup._id);return}
- document.querySelectorAll('#cards .svc[data-sv="'+CSS.escape(id)+'"]').forEach(b=>b.outerHTML=saveBtn(id));svSync();if(popup&&popup.isOpen())popShow(popup._id)}
+ document.querySelectorAll('#cards .svk[data-sv="'+CSS.escape(id)+'"]').forEach(b=>b.outerHTML=saveBtn(id));svSync();if(popup&&popup.isOpen())popShow(popup._id)}
 // Saved items whatever the filters say (dates, trip, age, categories): next date within a year, ended events last.
 function savedList(){const o=st.off;st.off=[];const A=compute();st.off=o;const by={};for(const x of A)by[x.id]=x;
  const l=SAVED.map(id=>by[id]).filter(Boolean).map(x=>{if(!x.occ){const it=ITEMS.find(i=>i.id===x.id);x.occ=it&&nextOcc(it,TODAY,addD(TODAY,366),false)}x.ended=!x.occ;x.ok=true;return x});
@@ -883,7 +886,7 @@ function renderSaved(){SVL=savedList();svSync();
 function card(x){
  const B=bracket(x.price),car=st.mode==='car';
  return '<article class="card hc'+(x.id===st.sel?' sel':'')+(x.ok?'':' dim')+(x.ended?' ended':'')+'" data-id="'+x.id+'" tabindex="0" style="--c:'+COL[x.cat]+'">'+
- '<div class="hph"><div class="fba a-'+artKey(x)+'" aria-hidden="true"></div>'+slider(phs(x),'slc',L(x.t))+saveBtn(x.id)+'</div>'+
+ '<div class="hph"><div class="fba a-'+artKey(x)+'" aria-hidden="true"></div>'+slider(phs(x),'slc',L(x.t))+'</div>'+saveBtn(x.id)+
  repLink(x,'hrep')+'<div class="hb"><div class="hcat">'+(GE[x.cat]||'')+' '+esc(cn(x.cat))+'</div><h3>'+esc(L(x.t))+'</h3>'+
  '<div class="hl" title="'+esc(x.venue+', '+x.town)+'">'+esc(x.venue)+', '+esc(x.town)+'</div>'+
  '<div class="hl hwh" title="'+esc(whenTxt(x))+'">'+CI.clock+'<span>'+esc(x.ended?t('svEnded'):whenTxt(x))+'</span></div>'+
@@ -1127,8 +1130,8 @@ $('laAny').addEventListener('change',e=>{st.lu=e.target.checked;render()});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}if(e.target.id==='seeTm'){st.when='tm';render()}});
 setInterval(()=>{if(autoNow())render()},5*60*1000);  // keep "now" fresh while the page stays open
 $('svBtn').addEventListener('click',()=>{st.sv=!st.sv;st.sel=null;if(popup)popup.remove();if(st.sv)gc('saved-view','Saved activities');renderList();drawMap(LAST);$('res').scrollTop=0});
-$('cards').addEventListener('click',e=>{const sv=e.target.closest('.svc');if(sv){e.stopPropagation();toggleSave(sv.dataset.sv);return}if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
-$('cards').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('.svc')){const c=e.target.closest('.card');if(c)selCard(c.dataset.id)}});
+$('cards').addEventListener('click',e=>{const sv=e.target.closest('.svk');if(sv){e.stopPropagation();toggleSave(sv.dataset.sv);return}if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
+$('cards').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('.svk')){const c=e.target.closest('.card');if(c)selCard(c.dataset.id)}});
 if($('dg'))$('dg').addEventListener('submit',e=>{e.preventDefault();$('dgNote').style.fontWeight='800'});
 if($('dg'))$('dg').querySelector('.wa').addEventListener('click',()=>{$('dgNote').style.fontWeight='800'});
 /* real forecast (Open-Meteo, no key); falls back to the sample where fetch is blocked */
