@@ -33,6 +33,18 @@ jobs:
           UPD=$(git log -1 --format=%ct -- site/data)
           sed -i "s/__UPD__/${UPD}/g" site/index.html
           echo "LWK_UPD=${UPD}" >> "$GITHUB_ENV"
+      - name: Restore photo fingerprints
+        uses: actions/cache@v4
+        with:
+          path: /tmp/photo-fp.json
+          key: photo-fp-${{ github.run_id }}
+          restore-keys: photo-fp-
+      - name: Drop repeated photos, so no listing shows the same picture twice
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          python3 -m pip install -q --break-system-packages pillow
+          python3 .github/scripts/dedupe_photos.py site --cache /tmp/photo-fp.json
       - name: Save the live sitemap (to tell search engines only about new pages after deploy)
         continue-on-error: true
         run: curl -fsSL --max-time 30 -o /tmp/old-sitemap.xml "https://$(cat site/CNAME)/sitemap.xml" || true

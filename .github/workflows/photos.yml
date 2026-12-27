@@ -1,0 +1,19 @@
+name: Check for repeated photos
+
+on:
+  pull_request:
+    paths: ['site/data/listings.json', 'site/data/photos.json', 'site/data/more-photos.json', '.github/scripts/dedupe_photos.py']
+
+permissions:
+  contents: read
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # Only a report: the deploy drops repeats by itself.
+      - run: |
+          python3 -m pip install -q --break-system-packages pillow
+          python3 .github/scripts/dedupe_photos.py site --check || true
