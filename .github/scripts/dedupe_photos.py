@@ -129,18 +129,20 @@ def main():
                     for u in old:
                         if use[u] != u:
                             print('   repeat', unquote(u)[-70:], '\n       of', unquote(use[u])[-70:])
-            if x.get('photos'):
-                first = cover.get(x['id'])
-                x['photos'] = [u for u in dict.fromkeys(use[p] for p in x['photos']) if u != first or not first]
-            seen = {cover.get(x['id']), *(x.get('photos') or [])}
-            if x['id'] in extra:
-                extra[x['id']] = [u for u in dict.fromkeys(use[p] for p in extra[x['id']]) if u not in seen]
-                if not extra[x['id']]:
-                    del extra[x['id']]
+            seen = set()
+            if cover.get(x['id']):
+                cover[x['id']] = use[cover[x['id']]]
+                seen.add(cover[x['id']])
+            for d, k in ((x, 'photos'), (extra, x['id'])):
+                if d.get(k):
+                    d[k] = [u for u in dict.fromkeys(use[p] for p in d[k]) if u not in seen]
+                    seen.update(d[k])
+                    if not d[k]:
+                        del d[k]
     print(f'{found} listings had repeated photos')
     if o.check:
         sys.exit(1 if found else 0)
-    for n, d, ind in (('listings', items, 1), ('more-photos', more, 0)):
+    for n, d, ind in (('listings', items, 1), ('photos', cover, None), ('more-photos', more, 0)):
         with open(path(n), 'w', encoding='utf-8') as f:
             json.dump(d, f, ensure_ascii=False, indent=ind)
 
