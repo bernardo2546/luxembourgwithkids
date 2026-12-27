@@ -213,6 +213,10 @@ main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-block:16
 .catbtn{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
 .cats{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
 .cats[hidden]{display:none}
+.langf{display:flex;flex-direction:column;align-items:stretch;gap:6px;order:7}.langf .cats{flex:none}
+.langf .cats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lany{display:flex;align-items:center;gap:8px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer}.lany[hidden]{display:none}
+.lany input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--ink)}
 .cats button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-weight:800;font-size:13px;cursor:pointer;color:var(--mute)}
 .cats button i{width:12px;height:12px;border-radius:50%;border:3px solid var(--c)}
 .cats button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:transparent}.cats button[aria-pressed=true] i{background:var(--c)}
@@ -713,6 +717,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
   <div class="f s f-mode"><span class="t" data-t="by"></span><div class="seg" id="mode"><button type="button" data-v="car" data-t="carS"></button><button type="button" data-v="pt" data-t="busS"></button></div></div>
   <div class="vrow"><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="more"></button><span class="vsp"></span><button type="button" class="vb" id="vReset" hidden></button></div>
   <div class="more" id="more" hidden>
+  <div class="f langf"><span class="t" id="laL"></span><div class="cats" id="las" role="group" aria-labelledby="laL"></div><label class="lany" id="laAnyW" hidden><input type="checkbox" id="laAny"><span id="laAnyL"></span></label></div>
   <div class="catrow"><span class="t" id="catsL"></span><div class="cats" id="cats"></div></div>
   <div class="f s napf"><span class="t" data-t="napT"></span><div class="nap"><input type="checkbox" id="napOn" aria-label="Skip nap time"><select id="napA" aria-label="Nap starts"></select><span>–</span><select id="napB" aria-label="Nap ends"></select></div></div>
   </div>

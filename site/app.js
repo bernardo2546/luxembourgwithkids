@@ -114,9 +114,9 @@ zh:{kidsAges:'孩子们',kidAdd:'+ 再加一个孩子',kidOne:'只有一个孩�
  legend:{parents:'亲子游戏小组与课程',play:'室内游乐场',out:'户外与动物',culture:'文化与活动',active:'游泳与运动',shopping:'购物中心'},more:'更多筛选',tod:'时段',anyT:'全天',drag:'提示：拖动家的图标，或输入您的地址',addr:'您的地址',notF:'未找到地址',cats:'类别',selAll:'全选',selNone:'全不选',untilD:'至 ',nDates:n=>n+' 个日期，至 ',allc:'全部',ofc:(n,m)=>n+'/'+m,dgB:'WhatsApp 每周摘要，即将推出',srcLink:'来源与方法',
  foot:'活动信息来自公开活动日程和场所官方网站，出发前请务必查看活动页面。驾车时间按道路网络计算（依据限速，不含拥堵）；公共交通时间为粗略估算。简介、时间和价格均已翻译；场所、活动和主办方名称保留原文。地图数据 © OpenStreetMap 贡献者及 Overture Maps Foundation。'}};
 
-const st={from:0,home:null,age:12,age2:null,mode:'car',io:'auto',max:20,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[9,24],trAuto:true,sort:'dist',fx:[]};  // trAuto: on Today the time window starts now
+const st={from:0,home:null,age:12,age2:null,mode:'car',io:'auto',max:20,when:'0',cd:[],all:false,sel:null,lang:'en',nap:{on:false,a:'12:30',b:'14:30'},off:[],tr:[9,24],trAuto:true,sort:'dist',fx:[],la:[],lu:false};  // trAuto: on Today the time window starts now
 const DEF=Object.assign(JSON.parse(JSON.stringify(st)),{pg:false});  // the default view, for "Reset to default"
-const VIEWK=['from','home','age','age2','mode','io','max','when','cd','nap','off','tr','trAuto','pg','sort','fx'];  // what "Save my view" keeps (not language or pin grouping)
+const VIEWK=['from','home','age','age2','mode','io','max','when','cd','nap','off','tr','trAuto','pg','sort','fx','la','lu'];  // what "Save my view" keeps (not language or pin grouping)
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
 st.off=(st.off||[]).filter(c=>SUBS.includes(c));  // st.off = hidden types
 if(!st.v){if(st.max===25)st.max=30;st.v=2}
@@ -128,6 +128,13 @@ if(st.v<7){st.sort='dist';st.v=7}  // 19 Dec (Bernardo): nearest first by defaul
 const t=k=>T[st.lang][k]??T.en[k];
 // label above the Car / Public transport toggle (under More filters)
 Object.entries({en:'Getting there',fr:'Se déplacer en',de:'Unterwegs mit',lb:'Ënnerwee mat',zh:'出行方式',pt:'Como ir'}).forEach(([l,v])=>{if(T[l])T[l].by=v});
+// 27 Dec (Bernardo): filter on the language an activity is held in. laNo = shows without words, laAny = the box that adds listings with no language given
+Object.entries({en:['Activity language','No words','Also show places and activities with no language given','Nothing fits yet. Try another language, a longer trip or more dates.'],
+fr:['Langue de l’activité','Sans paroles','Afficher aussi les lieux et activités sans langue indiquée','Rien pour l’instant. Essayez une autre langue, un trajet plus long ou plus de dates.'],
+de:['Sprache der Aktivität','Ohne Worte','Auch Orte und Aktivitäten ohne Sprachangabe zeigen','Noch nichts Passendes. Versuch eine andere Sprache, einen längeren Weg oder mehr Tage.'],
+lb:['Sprooch vun der Aktivitéit','Ouni Wierder','Och Plazen an Aktivitéiten ouni Sproochenugab weisen','Nach näischt dobäi. Probéier eng aner Sprooch, e méi laange Wee oder méi Deeg.'],
+zh:['活动语言','无对白','同时显示未注明语言的地点和活动','暂无合适的活动。试试其他语言、更长的路程或更多日期。'],
+pt:['Língua da atividade','Sem palavras','Mostrar também locais e atividades sem língua indicada','Ainda nada. Experimenta outra língua, uma viagem mais longa ou mais datas.']}).forEach(([l,v])=>{if(T[l])[T[l].laT,T[l].laNo,T[l].laAny,T[l].laNone]=v});
 // Listing text in the chosen language: data/i18n/<lang>.json maps the English text to its translation
 // (titles, descriptions, prices, hours). Names stay as they are; anything missing falls back to English.
 const TR=window.LWK_I18N||{};
@@ -226,6 +233,20 @@ function nextOcc(it,a,b,nap){
  return null;
 }
 const rainy=d=>{const i=Math.round((d-TODAY)/864e5);const w=WX[i];return!!w&&w[3]>=50};
+/* Activity language (x.lang: codes such as "LU FR", "No words", or empty when the organiser gives none). A picked language keeps
+   what is held in it plus shows without words; listings with no language stay out unless the box (st.lu) is ticked. The chips
+   come from the listings, so a new language appears by itself. Names are in the language itself, so parents spot their own. */
+const LAN={LU:'Lëtzebuergesch',FR:'Français',DE:'Deutsch',EN:'English',PT:'Português',IT:'Italiano',ES:'Español',AR:'العربية',NL:'Nederlands',RU:'Русский',UK:'Українська',PL:'Polski',ZH:'中文'};
+const langsOf=x=>{const l=x.lang||'';return l==='No words'?['0']:l.split(' ').filter(c=>/^[A-Z]{2}$/.test(c))};
+const LANGS=(()=>{const n={};ITEMS.forEach(x=>langsOf(x).forEach(c=>n[c]=(n[c]||0)+1));const o=Object.keys(LAN),i=c=>c==='0'?999:o.includes(c)?o.indexOf(c):99;return Object.keys(n).sort((a,b)=>i(a)-i(b))})();
+st.la=(Array.isArray(st.la)?st.la:[]).filter(c=>LANGS.includes(c));
+const langOk=x=>{if(!st.la.length)return true;const l=langsOf(x);return l.length?l.includes('0')||l.some(c=>st.la.includes(c)):!!st.lu};
+function renderLangs(){
+ $('laL').textContent=t('laT');$('laAnyL').textContent=t('laAny');$('laAny').checked=!!st.lu;$('laAnyW').hidden=!st.la.length;
+ const h='<button type="button" data-la="" aria-pressed="'+!st.la.length+'">'+esc(t('allc'))+'</button>'
+  +LANGS.map(c=>'<button type="button" data-la="'+c+'" aria-pressed="'+st.la.includes(c)+'"'+(c==='0'?'':' lang="'+(c==='LU'?'lb':c.toLowerCase())+'"')+'>'+esc(c==='0'?t('laNo'):LAN[c]||c)+'</button>').join('');
+ if($('las').innerHTML!==h){const f=document.activeElement&&document.activeElement.dataset.la;$('las').innerHTML=h;if(f!=null)$('las').querySelector('[data-la="'+f+'"]').focus()}
+}
 function compute(){
  if(st.mode==='car')crRequest();
  const h=home(),[a,b]=win();
@@ -234,8 +255,8 @@ function compute(){
   const k=km(h.lat,h.lon,it.lat,it.lon),tt=trip(k),occ=nextOcc(it,a,b,true),any=occ||nextOcc(it,a,b,false);
   let mins=tt[st.mode];
   if(crReady()){let m=crAt(it.lat,it.lon);if(m!=null&&m>=900)m=null;tt.car=m==null?'90+':Math.round(m);if(st.mode==='car')mins=m==null?999:m}  // real driving time from the road network
-  const ageOk=st.age2!=null?it.a[0]<=st.age2&&it.a[1]>=st.age:st.age>=it.a[0]&&st.age<=it.a[1],near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io;
-  const ok=!!occ&&ageOk&&near&&ioOk;if(ok)CNT[it.sc]=(CNT[it.sc]||0)+1;
+  const ageOk=st.age2!=null?it.a[0]<=st.age2&&it.a[1]>=st.age:st.age>=it.a[0]&&st.age<=it.a[1],near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io,laOk=langOk(it);
+  const ok=!!occ&&ageOk&&near&&ioOk&&laOk;if(ok)CNT[it.sc]=(CNT[it.sc]||0)+1;
   return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok};
  }).map(x=>{if(x.ok&&fxPass(x))GCNT[x.cat]=(GCNT[x.cat]||0)+1;return x}).filter(it=>!st.off.includes(it.sc)).map(x=>{x.ok0=x.ok;x.ok=x.ok&&fxPass(x);return x});
 }
@@ -722,7 +743,7 @@ function renderList(){
  const late=st.when==='0'&&(nowMin()>=18*60||nowMin()>=16*60&&ok.filter(x=>x.kind==='event'&&/\d:\d\d/.test(x.occ&&x.occ.time||'')).length<3);  // evening: most places close and few timed events are left
  $('hidden').innerHTML=(late?'<span class="late">🌙 '+esc(t('late'))+' · <button class="linkbtn" id="seeTm" type="button">'+esc(t('seeTm'))+'</button></span>':'');
  const list=st.all?ok.concat(R.filter(x=>!x.ok&&x.occ).sort((p,q)=>p.mins-q.mins)):ok;
- $('cards').innerHTML=list.length?list.map(card).join(''):'<div class="empty">'+t('nothing')+'</div>';
+ $('cards').innerHTML=list.length?list.map(card).join(''):'<div class="empty">'+t(st.la.length?'laNone':'nothing')+'</div>';
 }
 function words(){
  document.documentElement.lang=st.lang==='zh'?'zh-CN':st.lang==='pt'?'pt-PT':st.lang;
@@ -759,8 +780,8 @@ function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
  $('age').value=st.age;$('max').value=st.max;$('when').value=st.when;{const cu=st.when==='cu';$('cdates').hidden=!cu;$('cdA').setAttribute('aria-label',t('cdA'));$('cdB').setAttribute('aria-label',t('cdB'));if(cu){const[s,e]=win();$('cdA').value=key(s);$('cdB').value=key(e);$('cdA').min=key(TODAY);$('cdB').min=key(s)}}if($('from'))$('from').value=st.home?'':st.from;
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
  for(const g of['mode','io','lang'])for(const btn of $(g).children)btn.setAttribute('aria-pressed',btn.dataset.v===st[g]);if($('langSel'))$('langSel').value=st.lang;
- LAST=compute();renderCats();renderList();drawMap(LAST);
- try{localStorage.setItem('lwk4',JSON.stringify(sharedKeep({from:st.from,home:st.home,age:st.age,age2:st.age2,mode:st.mode,io:st.io,max:st.max,when:st.when,cd:st.cd,v:st.v,lang:st.lang,nap:st.nap,off:st.off,tr:st.tr,trAuto:st.trAuto,pg:st.pg,ng:st.ng,sort:st.sort,fx:st.fx})))}catch(e){}
+ LAST=compute();renderCats();renderLangs();renderList();drawMap(LAST);
+ try{localStorage.setItem('lwk4',JSON.stringify(sharedKeep({from:st.from,home:st.home,age:st.age,age2:st.age2,mode:st.mode,io:st.io,max:st.max,when:st.when,cd:st.cd,v:st.v,lang:st.lang,nap:st.nap,off:st.off,tr:st.tr,trAuto:st.trAuto,pg:st.pg,ng:st.ng,sort:st.sort,fx:st.fx,la:st.la,lu:st.lu})))}catch(e){}
 }
 function selCard(id){
  st.sel=st.sel===id?null:id;renderList();drawMap(LAST);
@@ -868,6 +889,9 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   else{st.off=st.off.includes(d.q)?st.off.filter(x=>x!==d.q):st.off.concat(d.q);if(st.off.length===SUBS.length)st.off=[]}
   render();return}
  if(d.g){const ss=subsOf(d.g),on=gState(d.g)!=='on';st.off=st.off.filter(k=>!ss.includes(k));if(!on)st.off=st.off.concat(ss);render()}});
+$('las').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.la;
+ st.la=!c?[]:st.la.includes(c)?st.la.filter(x=>x!==c):st.la.concat(c);if(c&&st.la.includes(c))gc('activity-lang/'+c,'Activity language: '+c);render()});
+$('laAny').addEventListener('change',e=>{st.lu=e.target.checked;render()});
 $('hidden').addEventListener('click',e=>{if(e.target.id==='all'){st.all=!st.all;renderList()}if(e.target.id==='seeTm'){st.when='tm';render()}});
 setInterval(()=>{if(autoNow())render()},5*60*1000);  // keep "now" fresh while the page stays open
 $('cards').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)selCard(c.dataset.id)});
@@ -969,7 +993,7 @@ $('qkWs').addEventListener('change',e=>{st.when=e.target.value;if(st.when==='0')
 function qkSync(){const w=$('when'),ws=$('qkWs');if(!ws)return;ws.innerHTML=w.innerHTML;ws.value=w.value;const o=w.options[w.selectedIndex];
  $('qkW').innerHTML=QCAL+esc(o?o.text:'');{const y=m=>Math.floor(m/12);$('qkA').textContent='👶 '+(st.age2!=null?(st.age>=24&&st.age2>=24?y(st.age)+'–'+y(st.age2)+' '+t('yrs'):kidsTxt(st.age,st.age2)):st.age<24?ageTxt(st.age):y(st.age)+' '+t('yrs'))}/* compact on the chip so all four chips fit */$('qkT').textContent=(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent;$('qkR').textContent='🕘 '+$('trV').textContent.replace(/–24:00$/,'');
  $('ctl').classList.toggle('cu',st.when==='cu');
- MFIL.classList.toggle('dot',st.io!==DEF.io||!!st.nap.on||st.off.length>0);}  // desktop: a dot when a filter behind the button is in use
+ MFIL.classList.toggle('dot',st.io!==DEF.io||!!st.nap.on||st.off.length>0||st.la.length>0);}  // desktop: a dot when a filter behind the button is in use
 {const mo=new MutationObserver(qkSync),o={subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']};mo.observe($('ctl'),o);mo.observe(QP,o)}
 function layout(){panelize();qkSync();qpSync();const f=document.querySelector('footer');if(f&&f.parentNode!==$('res'))$('res').appendChild(f);
  {const u=$('upd');if(u){if(MOB.matches){if(f&&u.parentNode!==f)f.appendChild(u)}else if(u.parentNode!==document.body)document.body.appendChild(u)}}  // "Updated as of": discreet, bottom right  // footer (credits, legal links) always ends the results list
@@ -982,12 +1006,12 @@ MOB.addEventListener('change',()=>{qpOpen=null;fopen(false);layout();if(map)clus
 (function(){const q=new URLSearchParams(location.search);if(!q.has('id')&&!q.has('lang'))return;
  const lg=q.get('lang');if(lg&&T[lg])st.lang=lg;
  const id=q.get('id'),x=id&&ITEMS.find(i=>String(i.id)===id);
- const own=x?JSON.parse(JSON.stringify({off:st.off||[],when:st.when,max:st.max,all:!!st.all,fx:st.fx||[]})):null;
- if(x){st.off=(st.off||[]).filter(c=>c!==x.cat&&c!==x.sc);st.fx=[];render();let r=LAST.find(i=>i.id===x.id);
+ const own=x?JSON.parse(JSON.stringify({off:st.off||[],when:st.when,max:st.max,all:!!st.all,fx:st.fx||[],la:st.la})):null;
+ if(x){st.off=(st.off||[]).filter(c=>c!==x.cat&&c!==x.sc);st.fx=[];st.la=[];render();let r=LAST.find(i=>i.id===x.id);
   if(!r||!r.occ){st.when='120';render();r=LAST.find(i=>i.id===x.id)}
   if(r&&!r.near&&r.tt){st.max=Math.min(75,Math.max(st.max,Math.ceil((st.mode==='car'?r.tt.car:r.tt.pt)/5)*5));render();r=LAST.find(i=>i.id===x.id)}
   if(r&&!r.ok)st.all=true;
-  const wide=JSON.parse(JSON.stringify({off:st.off,when:st.when,max:st.max,all:!!st.all,fx:st.fx}));
+  const wide=JSON.parse(JSON.stringify({off:st.off,when:st.when,max:st.max,all:!!st.all,fx:st.fx,la:st.la}));
   if(JSON.stringify(wide)!==JSON.stringify(own))SHARED={own,wide}}
  render();
  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
