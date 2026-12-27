@@ -9177,7 +9177,7 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Thu 13:30 to 17:30, weekends 14:00 to 18:00"
+    "time": "Thu 13:30 to 17:30, Sat, Sun and holidays 10:00 to 18:00"
    }
   ],
   "price": "Free",
@@ -9552,8 +9552,17 @@
   "s": [
    {
     "from": "2026-12-14",
+    "to": "2027-02-28",
+    "except": [
+     "2026-12-25",
+     "2027-01-01"
+    ],
+    "time": "Daily 10:00 to 16:00, last entry 15:30; closed 25 Dec and 1 Jan"
+   },
+   {
+    "from": "2027-03-01",
     "to": "2027-03-20",
-    "time": "Daily 10:00 to 18:00 (holiday closures not listed)"
+    "time": "Daily 10:00 to 17:00, last entry 16:30"
    }
   ],
   "price": "€13 adults, €4 children 6 to 12",
