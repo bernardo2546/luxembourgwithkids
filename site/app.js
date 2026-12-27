@@ -1218,21 +1218,33 @@ function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.sty
  const move=e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>6)moved=true;if(!moved)return;e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],base+dy))+'px)'};
  const up=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(!moved){if(tgt&&tgt.closest('.grab'))setSheet(sheetI===SFULL?0:sheetI+1);else setSheet(sheetI);return}
   snap(dy,base,t0)};
- /* after a drag: a quick flick moves one step, otherwise settle at the nearest height */
- function snap(dy,b,t){const fast=Math.abs(dy)/(Date.now()-t)>0.5;if(fast)setSheet(sheetI+(dy<0?1:-1));else{const vis=r.offsetHeight-(b+dy);let best=0;SHEET.forEach((_,i)=>{if(Math.abs(sheetPx(i)-vis)<Math.abs(sheetPx(best)-vis))best=i});setSheet(best)}}
- for(const el of [$('grab'),r.querySelector('.sum')])el.addEventListener('pointerdown',down);
+ /* after a drag: with only two heights, the direction decides. A drag of 30 px or more (or any quick flick) goes one step that way;
+    a smaller one springs back. (Nearest-height snapping made a short swipe up from the peek fall back, so it took several tries.) */
+ function snap(dy,b,t){const fast=Math.abs(dy)/(Date.now()-t)>0.5;if(fast||Math.abs(dy)>=30)setSheet(sheetI+(dy<0?1:-1));else setSheet(sheetI)}
+ /* mouse and pen (narrow desktop windows): drag by the handle or the title bar. Touch goes through the touch handlers below. */
+ for(const el of [$('grab'),r.querySelector('.sum')])el.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')down(e)});
  addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
- /* touch anywhere on the sheet drags it up or down. Below full height the sheet does not scroll, so any vertical swipe moves it;
-    at full height the list scrolls, and pulling down once it is at the top drags the sheet down (as in Maps).
-    Sideways swipes are left alone so the photo sliders keep working. */
- let ty=null,tx=0,tdrag=false,tt0=0,tbase=0,tlast=0;
- r.addEventListener('touchstart',e=>{if(!MOB.matches||e.target.closest('.grab,.sum')||e.touches.length>1){ty=null;return}ty=e.touches[0].clientY;tx=e.touches[0].clientX;tdrag=false;tt0=Date.now();tbase=r.offsetHeight-sheetPx(sheetI)},{passive:true});
+ /* touch anywhere on the sheet drags it up or down: handle, title, chips row, list.
+    Peek height, or a touch on the handle/title bar: any vertical swipe moves the sheet. The touchmove is cancelled from the very first
+    move so iOS Safari never claims the gesture for itself; only on sideways scrollers (chips row, photo strips) we first wait a few px
+    to see which way the finger goes, and leave sideways swipes to them.
+    Full height, in the list: the list scrolls, and pulling down once it is at the top drags the sheet down (as in Maps). */
+ let ty=null,tx=0,tdrag=false,tt0=0,tbase=0,tlast=0,tbar=false,thz=false,tgrab=false,tfar=false;
+ r.addEventListener('touchstart',e=>{if(!MOB.matches||e.touches.length>1){ty=null;return}const g=e.target;
+  ty=e.touches[0].clientY;tx=e.touches[0].clientX;tdrag=false;tfar=false;tt0=Date.now();tbase=r.offsetHeight-sheetPx(sheetI);
+  tgrab=!!g.closest('.grab');tbar=sheetI<SFULL||!!g.closest('.grab,.sum');thz=!!g.closest('.fx,.slt')},{passive:true});
  r.addEventListener('touchmove',e=>{if(ty==null)return;if(e.touches.length>1){ty=null;return}const dy=e.touches[0].clientY-ty,dx=e.touches[0].clientX-tx;
-  if(!tdrag){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){ty=null;return}if(Math.abs(dy)<=6)return;
-   if(sheetI===SFULL&&(dy<0||r.scrollTop>0)){ty=null;return}
+  if(Math.abs(dx)>10||Math.abs(dy)>10)tfar=true;
+  if(!tdrag){
+   if(tbar){
+    if(thz){if(Math.max(Math.abs(dx),Math.abs(dy))<4)return;if(Math.abs(dx)>Math.abs(dy)){ty=null;return}}
+    if(e.cancelable)e.preventDefault();if(Math.abs(dy)<4)return}
+   else{if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){ty=null;return}if(Math.abs(dy)<=6)return;
+    if(dy<0||r.scrollTop>0){ty=null;return}}
    tdrag=true;ty=e.touches[0].clientY;tt0=Date.now();r.style.transition='none'}
-  e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],tbase+e.touches[0].clientY-ty))+'px)'},{passive:false});
- const tend=e=>{if(ty==null||!tdrag){ty=null;return}const dy=e.changedTouches[0].clientY-ty;ty=null;tdrag=false;tlast=Date.now();snap(dy,tbase,tt0)};
+  if(e.cancelable)e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],tbase+e.touches[0].clientY-ty))+'px)'},{passive:false});
+ const tend=e=>{if(ty==null){return}if(!tdrag){ty=null;if(e.type==='touchend'&&tgrab&&!tfar){tlast=Date.now();setSheet(sheetI===SFULL?0:sheetI+1)}return}
+  const dy=e.changedTouches[0].clientY-ty;ty=null;tdrag=false;tlast=Date.now();snap(dy,tbase,tt0)};
  r.addEventListener('touchend',tend);r.addEventListener('touchcancel',tend);
  /* only a real tap opens a card. Selecting one drops the list to its peek height and moves the map, so a stray one wrecks a scroll.
     No card opens after: a drag of the sheet, a touch that moved more than a few px, a touch while the list or a photo strip scrolled,
