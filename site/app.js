@@ -686,7 +686,7 @@ function card(x){
  '<div class="hf"><span class="'+(x.near?'':'over')+'" title="'+t(car?'car':'bus')+'">'+CI[car?'car':'bus']+(car?x.tt.car:x.tt.pt)+' '+t('min')+'</span>'+
  '<span>'+t(x.io)+'</span><span>'+ageRange(x.a)+'</span><b class="b'+B+'" title="'+esc(t('priceL')+': '+L(x.price))+'">'+BR[st.lang][B]+'</b>'+
  (x.url?'<a class="hgo" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t(x.kind==='place'?'site':'page')+' <span aria-hidden="true">↗</span></a>':'')+'</div></div>'+
- '</article>';
+ timeLeft(x)+'</article>';
 }
 // Start of the next occurrence in minutes after midnight, for the Time sort: the first session that is still on
 // in the chosen hours; something already running (or a place already open) counts from now. Places with no
@@ -705,6 +705,42 @@ const SORTS={
  // Relevance: the original ranking: date first, outdoor things pushed back on rainy days, places after events, nearer first
  rel:(()=>{const sk=x=>(x.occ?x.occ.d.getTime():9e15)+(st.io==='auto'&&x.occ&&rainy(x.occ.d)&&x.io==='out'?432e5:0)+x.mins*6e4+(x.kind==='place'?432e5:0);return(p,q)=>sk(p)-sk(q)})(),
  dist:(p,q)=>byTrip(p,q)||(p.occ?p.occ.d-q.occ.d:0)||startMin(p)-startMin(q)};
+/* Two sections (27 Dec, Bernardo picked design A): activities that are only on for a short time come first, soonest to end
+   at the top; places and regular groups follow, sorted as before. Short time = an event, unless it is a regular group
+   (3 or more dates over at least 3 weeks, or a parents'/swimming course running that long) or it runs for over 4 months. */
+const TL={
+ en:{h:'Only for a short time',p:'Always there',end:'Ending soonest first',pl:'Places and regular groups',plN:'Places and regular groups, nearest first',all:n=>'Show all '+n,few:'Show fewer',today:'Today only',last:'Last day',left:n=>n===1?'1 day left':n+' days left',until:d=>'Until '+d,only:d=>'Only '+d,dates:n=>n+' dates left'},
+ fr:{h:'Pour peu de temps',p:'Toujours possible',end:'Bientôt terminé d’abord',pl:'Lieux et groupes réguliers',plN:'Lieux et groupes réguliers, les plus proches d’abord',all:n=>'Tout afficher ('+n+')',few:'Afficher moins',today:'Aujourd’hui seulement',last:'Dernier jour',left:n=>n===1?'Encore 1 jour':'Encore '+n+' jours',until:d=>'Jusqu’au '+d,only:d=>'Le '+d+' seulement',dates:n=>'Encore '+n+' dates'},
+ de:{h:'Nur für kurze Zeit',p:'Immer da',end:'Was bald endet, zuerst',pl:'Orte und regelmäßige Gruppen',plN:'Orte und regelmäßige Gruppen, nächste zuerst',all:n=>'Alle '+n+' zeigen',few:'Weniger zeigen',today:'Nur heute',last:'Letzter Tag',left:n=>n===1?'Noch 1 Tag':'Noch '+n+' Tage',until:d=>'Bis '+d,only:d=>'Nur am '+d,dates:n=>'Noch '+n+' Termine'},
+ lb:{h:'Nëmme fir kuerz Zäit',p:'Ëmmer do',end:'Wat geschwënn ophält, als éischt',pl:'Plazen a reegelméisseg Gruppen',plN:'Plazen a reegelméisseg Gruppen, déi nootst als éischt',all:n=>'All '+n+' weisen',few:'Manner weisen',today:'Nëmmen haut',last:'Leschten Dag',left:n=>n===1?'Nach 1 Dag':'Nach '+n+' Deeg',until:d=>'Bis '+d,only:d=>'Nëmmen '+d,dates:n=>'Nach '+n+' Datumer'},
+ pt:{h:'Só por pouco tempo',p:'Sempre disponível',end:'O que acaba mais cedo primeiro',pl:'Locais e grupos regulares',plN:'Locais e grupos regulares, os mais próximos primeiro',all:n=>'Mostrar todas ('+n+')',few:'Mostrar menos',today:'Só hoje',last:'Último dia',left:n=>n===1?'Falta 1 dia':'Faltam '+n+' dias',until:d=>'Até '+d,only:d=>'Só a '+d,dates:n=>'Mais '+n+' datas'},
+ zh:{h:'限时活动',p:'随时可去',end:'即将结束的优先',pl:'场所与定期小组',plN:'场所与定期小组，距离近的优先',all:n=>'显示全部 '+n+' 项',few:'收起',today:'仅限今天',last:'最后一天',left:n=>'还剩 '+n+' 天',until:d=>'至'+d,only:d=>'仅'+d,dates:n=>'还有 '+n+' 场'}};
+const tl=()=>TL[st.lang]||TL.en;
+const dayGap=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const lastDay=x=>x.s.reduce((m,s)=>s.to>m?s.to:m,'');
+function shortTime(x){
+ if(x.kind!=='event'||!x.s.length)return false;
+ const span=dayGap(x.s.reduce((m,s)=>s.from<m?s.from:m,'9'),lastDay(x));
+ return!(span>120||span>=21&&(x.s.length>=3||(x.cat==='parents'||x.cat==='water')&&x.s.some(s=>dayGap(s.from,s.to)>=21)))}
+// Label on the photo: how long there is left, counted from today whatever dates are chosen in the filters
+function timeLeft(x){
+ if(!shortTime(x))return'';
+ const T0=key(TODAY),W=tl(),S=x.s.filter(s=>s.to>=T0).sort((a,b)=>a.from<b.from?-1:1);if(!S.length)return'';
+ const end=lastDay(x),n=dayGap(T0,end),d=fmt(pd(end),{day:'numeric',month:'short'}),hot=n<=6;
+ const apart=S.some((s,i)=>i&&dayGap(S[i-1].to,s.from)>7);  // separate dates, not one run
+ const txt=n===0?(x.s.length===1&&x.s[0].from===end?W.today:W.last):apart&&S.every(s=>s.from===s.to)?W.dates(S.length)
+  :S.length===1&&S[0].from===end?W.only(d):hot&&S[0].from<=T0?W.left(n):W.until(d);
+ return'<span class="tleft'+(hot?' hot':'')+'">'+esc(txt)+'</span>'}
+const TOPN=3;let topAll=false;  // the short-time box shows 3 until "Show all" is tapped
+function sections(ok,extra){
+ const W=tl(),top=ok.filter(shortTime),rest=ok.filter(x=>!shortTime(x)).concat(extra),dist=(st.sort in SORTS?st.sort:'dist')==='dist';
+ if(!top.length)return rest.map(x=>card(x)).join('');
+ if(dist)top.sort((p,q)=>{const a=lastDay(p),b=lastDay(q);return a<b?-1:a>b?1:byTrip(p,q)});
+ const fold=top.length>TOPN+1,open=topAll||!fold||top.slice(TOPN).some(x=>x.id===st.sel);  // a pin tapped on the map must find its card
+ const head=(c,e,h,sub,n)=>'<div class="sech '+c+'"><i aria-hidden="true">'+e+'</i><div><h3>'+esc(h)+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div><b>'+n+'</b></div>';
+ return'<section class="short">'+head('','✨',W.h,dist?W.end:'',top.length)+(open?top:top.slice(0,TOPN)).map(x=>card(x)).join('')+
+  (fold?'<button type="button" class="topall" aria-expanded="'+open+'">'+esc(open?W.few:W.all(top.length))+'</button>':'')+'</section>'+
+  (rest.length?head('alw','🏡',W.p,dist?W.plN:W.pl,rest.length)+rest.map(x=>card(x)).join(''):'')}
 let LAST=[];
 // A shared link (?id=) may widen the dates, trip length or categories to show its activity. Those wider settings are only
 // for viewing it: they are never saved, and closing it puts the visitor's own filters back (unless they changed them meanwhile).
@@ -721,8 +757,8 @@ function renderList(){
  const bits=[];if(far)bits.push(far+' '+t('far'));if(np)bits.push(np+' '+t('nap'));if(ag)bits.push(ag+' '+t('ages'));
  const late=st.when==='0'&&(nowMin()>=18*60||nowMin()>=16*60&&ok.filter(x=>x.kind==='event'&&/\d:\d\d/.test(x.occ&&x.occ.time||'')).length<3);  // evening: most places close and few timed events are left
  $('hidden').innerHTML=(late?'<span class="late">🌙 '+esc(t('late'))+' · <button class="linkbtn" id="seeTm" type="button">'+esc(t('seeTm'))+'</button></span>':'');
- const list=st.all?ok.concat(R.filter(x=>!x.ok&&x.occ).sort((p,q)=>p.mins-q.mins)):ok;
- $('cards').innerHTML=list.length?list.map(card).join(''):'<div class="empty">'+t('nothing')+'</div>';
+ const extra=st.all?R.filter(x=>!x.ok&&x.occ).sort((p,q)=>p.mins-q.mins):[];
+ $('cards').innerHTML=ok.length||extra.length?sections(ok,extra):'<div class="empty">'+t('nothing')+'</div>';
 }
 function words(){
  document.documentElement.lang=st.lang==='zh'?'zh-CN':st.lang==='pt'?'pt-PT':st.lang;
@@ -804,6 +840,8 @@ for(const k of['age','max']){const v=$(k+'V'),e=$(k+'E'),n=$(k+'N');
  n.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();edDone(k,true)}if(ev.key==='Escape')edDone(k,false)});
  e.addEventListener('focusout',()=>setTimeout(()=>{if(!e.contains(document.activeElement))edDone(k,true)},0))}
 $('ageU').addEventListener('change',()=>{const n=$('ageN');n.max=$('ageU').value==='y'?12:144;n.focus()});
+$('cards').addEventListener('click',e=>{if(!e.target.closest('.topall'))return;const open=e.target.getAttribute('aria-expanded')==='true';topAll=!open;if(open)st.sel=null;renderList();
+ const b=document.querySelector('.topall');if(b){b.focus({preventScroll:true});if(open)b.scrollIntoView({block:'center'})}});
 $('sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
 $('napOn').addEventListener('change',e=>{st.nap.on=e.target.checked;render()});
 for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='napA'?'a':'b']=e.target.value;render()});
