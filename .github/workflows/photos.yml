@@ -16,4 +16,4 @@ jobs:
       # Only a report: the deploy drops repeats by itself.
       - run: |
           python3 -m pip install -q --break-system-packages pillow
-          python3 .github/scripts/dbg.py
+          python3 .github/scripts/dedupe_photos.py site --check || true
