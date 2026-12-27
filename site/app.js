@@ -1236,13 +1236,15 @@ function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.sty
  r.addEventListener('touchend',tend);r.addEventListener('touchcancel',tend);
  /* only a real tap opens a card. Selecting one drops the list to its peek height and moves the map, so a stray one wrecks a scroll.
     No card opens after: a drag of the sheet, a touch that moved more than a few px, a touch while the list or a photo strip scrolled,
-    or the tap that stops a list still coasting after a flick (iOS Safari sends a click for that one). */
+    or the tap that stops a list still coasting after a flick (iOS Safari sends a click for that one, often with NO touchstart first,
+    so the touch guards alone miss it: hence also "the list scrolled since the last touch we saw" and "it scrolled in the last 300 ms"). */
  let gS=0,gE=0,gX=0,gY=0,gBad=false,lastScr=0;
  r.addEventListener('scroll',()=>{lastScr=Date.now()},{capture:true,passive:true});  // capture: also the photo strips inside cards
  r.addEventListener('touchstart',e=>{const p=e.touches[0];gS=Date.now();gX=p.clientX;gY=p.clientY;gBad=e.touches.length>1||gS-lastScr<200},{capture:true,passive:true});
  r.addEventListener('touchmove',e=>{const p=e.touches[0];if(Math.abs(p.clientX-gX)>10||Math.abs(p.clientY-gY)>10)gBad=true},{capture:true,passive:true});
  r.addEventListener('touchend',()=>{gE=Date.now();if(lastScr>gS)gBad=true},{capture:true,passive:true});
- r.addEventListener('click',e=>{const now=Date.now();if(now-tlast<400||(gBad&&now-gE<800)){e.stopPropagation();e.preventDefault()}},true);
+ r.addEventListener('click',e=>{const now=Date.now(),touch=gS>0;  // touch: this device has used touch here (mouse clicks on a narrow desktop window are left alone)
+  if(now-tlast<400||(gBad&&now-gE<800)||(touch&&(lastScr>gS||now-lastScr<300))){e.stopPropagation();e.preventDefault()}},true);
 })();
 const fopen=o=>{document.body.classList.toggle('fopen',o);$('mFil').setAttribute('aria-expanded',o);if(o){$('ctl').scrollTop=0;if(!MOB.matches)PANEL.scrollTo({top:0})}if(typeof qpSync==='function')qpSync()};
 $('mFil').addEventListener('click',()=>fopen(MOB.matches||!document.body.classList.contains('fopen')));$('mFilX').addEventListener('click',()=>fopen(false));$('mShow').addEventListener('click',()=>{fopen(false);setSheet(SFULL)});
