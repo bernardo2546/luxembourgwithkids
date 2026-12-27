@@ -132,9 +132,6 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px}
 .sum h2{margin:0;font-size:24px;font-weight:900;letter-spacing:-.01em}
 .sum p{margin:0;color:var(--mute);font-size:14px}
-.sort{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
-.sort select{font:inherit;font-weight:800;color:var(--ink);background:transparent;border:0;border-radius:8px;padding:2px 2px;cursor:pointer;min-height:28px;touch-action:manipulation}
-.sort select:focus-visible{outline:2px solid var(--coral)}
 .linkbtn{background:none;border:0;color:var(--coral);font-weight:800;cursor:pointer;padding:0;min-height:32px;font-size:14px}
 .cards{display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border-radius:22px;padding:16px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 14px;cursor:pointer;box-shadow:0 2px 10px light-dark(rgba(120,70,30,.07),rgba(0,0,0,.3));border:2px solid transparent;transition:border-color .15s}
@@ -618,6 +615,17 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .hgo{margin-left:auto;font-weight:900;font-size:12.5px;color:var(--coral);text-decoration:none;white-space:nowrap}
 .hgo:hover{text-decoration:underline}
 @media(max-width:640px){.card.hc{grid-template-columns:96px minmax(0,1fr)}.hgo{min-height:32px;display:inline-flex;align-items:center}}
+/* 27 Dec: two sections in the list, "Only for a short time" (tinted box) above "Always there"; the label on the photo says how long is left */
+.short{display:flex;flex-direction:column;gap:10px;background:#fff1ec;border-radius:24px;padding:12px 8px 10px;margin:0 -4px}
+.sech{display:flex;align-items:center;gap:10px;padding:0 6px}.sech.alw{margin-top:8px;padding:0 2px}
+.sech i{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:18px;background:#ffdccf}.sech.alw i{background:#dcefd8}
+.sech h3{margin:0;font-size:17.5px;line-height:1.2;font-weight:900}.sech p{margin:0;font-size:13px;font-weight:700;color:var(--mute)}
+.sech>div{min-width:0}.sech b{margin-left:auto;font-weight:900;font-size:14px;color:var(--mute)}
+.topall{min-height:44px;border-radius:999px;border:1.5px solid #ffc3b1;background:#fff;color:#b93a1c;font:900 14.5px Nunito,system-ui,sans-serif;cursor:pointer}
+.topall:hover{background:#fff8f5}.topall:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.tleft{position:absolute;left:6px;bottom:20px;z-index:2;max-width:108px;padding:4px 8px;border-radius:12px;background:#fff;color:#1f3326;font-weight:900;font-size:12px;line-height:1.15;box-shadow:0 1px 5px rgba(0,0,0,.28);pointer-events:none}
+.tleft.hot{background:#cf3f1c;color:#fff}
+@media(max-width:640px){.tleft{left:4px;max-width:88px;padding:4px 7px;font-size:11.5px}}
 /* phone sheet (18 Dec): at full height it stops below the quick chips, so its handle and header never hide under them; the handle and header stay pinned while the list scrolls */
 @media(max-width:760px){
  .res{top:calc(130px + env(safe-area-inset-top))}
@@ -752,7 +760,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 
   <section class="res" id="res" aria-label="Results">
    <div class="grab" id="grab" aria-hidden="true"></div>
-   <div class="sum"><h2 id="count" aria-live="polite"></h2><label class="sort"><span id="sortL">Sort by</span> <select id="sort"><option value="time">Time</option><option value="rel">Relevance</option><option value="dist">Distance</option></select></label><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
+   <div class="sum"><h2 id="count" aria-live="polite"></h2><p class="upd" id="upd" hidden></p><div class="fx" id="fx" role="group"></div><p id="hidden"></p></div>
    <div class="cards" id="cards"></div>
   </section>
  </main>
