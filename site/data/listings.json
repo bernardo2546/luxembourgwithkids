@@ -9299,10 +9299,7 @@
   "organiser": "MNHM",
   "address": "10 Bamertal",
   "country": "LU",
-  "photos": [
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2022_01_25-musee_histoires_diekirch-013_jhb0062.jpg",
-   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2022_01_25-musee_histoires_diekirch-011_jhb0050.jpg"
-  ]
+  "photos": []
  },
  {
   "id": "pl-binsfeld",
@@ -11134,17 +11131,20 @@
    {
     "from": "2026-12-14",
     "to": "2027-03-20",
-    "time": "Mon to Fri 09:00 to 18:00, Sat 09:00 to 19:00, Sun 10:00 to 18:00"
+    "time": "Mon to Fri 09:00 to 18:00, Sat 09:00 to 19:00, Sun 10:00 to 18:00",
+    "except": [
+     "2027-01-01"
+    ]
    }
   ],
-  "price": "Children 2+ €12.50 (60 min), babies 9 to 23 months €5, adults €5",
+  "price": "€13.50 for 60 min (18 months to 11 years), €6 babies 6 to 17 months, €5 adults, under 6 months free",
   "priceBand": "€10 to €20",
   "d": "Immersive mini-city where children play firefighter, doctor, pilot or baker.",
-  "url": "https://www.supermiro.lu/en/deals/4166-spilly-an-immersive-mini-city-for-your-kids",
+  "url": "https://www.spilly.lu/",
   "lang": "",
   "logo": "supermiro.lu",
   "sub": "role-play city",
-  "organiser": "Spilly Mini-City",
+  "organiser": "Spilly",
   "address": "80 route de Longwy, L-8060",
   "country": "LU",
   "photos": [
@@ -29558,5 +29558,186 @@
    "https://www.plopsa.com/sites/default/files/styles/io_800/public/images/2025-03/PSC_Vlindervlucht_Hero.jpg.webp",
    "https://www.plopsa.com/sites/default/files/styles/io_600/public/images/2025-03/PSC_MegaMindyFlyer_Hero.jpg.webp"
   ]
+ },
+ {
+  "id": "in-playgroundcafe",
+  "cat": "play",
+  "t": "Playground Café, Bissen",
+  "kind": "place",
+  "venue": "Playground Café",
+  "town": "Bissen (Roost)",
+  "lat": 49.78771,
+  "lon": 6.0969,
+  "a": [
+   0,
+   120
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-28",
+    "to": "2027-06-30",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "€10 per hour from age 3, €6 per hour under 3",
+  "priceBand": "€10 to €20",
+  "d": "Indoor play café with a toddler zone (0 to 3) and a bigger play area for older children. Book ahead at weekends.",
+  "url": "https://playgroundcafe.lu/",
+  "lang": "",
+  "logo": "playgroundcafe.lu",
+  "sub": "play café",
+  "organiser": "Playground Café",
+  "address": "10 route de Luxembourg, L-7759",
+  "country": "LU",
+  "photos": [
+   "https://playgroundcafe.lu/wp-content/uploads/2024/12/playgroundcafe5-scaled.jpg",
+   "https://playgroundcafe.lu/wp-content/uploads/2022/09/11.webp",
+   "https://playgroundcafe.lu/wp-content/uploads/2022/09/12.webp",
+   "https://playgroundcafe.lu/wp-content/uploads/2022/09/13.webp"
+  ]
+ },
+ {
+  "id": "in-laborartorium",
+  "cat": "museum",
+  "t": "Laborartorium, Livange",
+  "kind": "place",
+  "venue": "Laborartorium",
+  "town": "Livange",
+  "lat": 49.53417,
+  "lon": 6.12608,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-28",
+    "to": "2027-06-30",
+    "time": "09:00 to 19:00, only with a booking by phone or email"
+   }
+  ],
+  "price": "€18 per person, under 2 free",
+  "priceBand": "€10 to €20",
+  "d": "Hands-on experiment gallery for the whole family, with nature at giant scale: a giant snail, a giant ant and a ball pit.",
+  "url": "https://laborartorium.lu/en/",
+  "lang": "",
+  "logo": "laborartorium.lu",
+  "sub": "science gallery",
+  "organiser": "Laborartorium",
+  "address": "24 rue Geespelt, L-3378",
+  "country": "LU",
+  "photos": [
+   "https://laborartorium.lu/assets/hero-desktop-lu.jpg",
+   "https://laborartorium.lu/assets/location-inside-balls.webp",
+   "https://laborartorium.lu/assets/location-inside-ant.webp"
+  ]
+ },
+ {
+  "id": "pl-mhsd",
+  "cat": "museum",
+  "t": "Diekirch History Museum",
+  "kind": "place",
+  "venue": "Musée d’Histoire[s] Diekirch",
+  "town": "Diekirch",
+  "lat": 49.86898,
+  "lon": 6.1616,
+  "a": [
+   0,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-28",
+    "to": "2027-06-30",
+    "except": [
+     "2027-01-01",
+     "2027-02-07"
+    ],
+    "time": "Tue to Sun 10:00 to 18:00; closed Mon"
+   }
+  ],
+  "price": "€5 adults, under 12 free",
+  "priceBand": "under €10",
+  "d": "Town history museum with mosaics and a crypt, plus children’s workshops linked to the exhibitions.",
+  "url": "https://www.mhsd.lu/",
+  "lang": "",
+  "logo": "mhsd.lu",
+  "sub": "museum",
+  "organiser": "Musée d’Histoire[s] Diekirch",
+  "address": "13 rue du Curé, L-9217",
+  "country": "LU",
+  "photos": [
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2022_01_25-musee_histoires_diekirch-013_jhb0062.jpg",
+   "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2022_01_25-musee_histoires_diekirch-011_jhb0050.jpg"
+  ]
+ },
+ {
+  "id": "ok-crocus-quest",
+  "cat": "play",
+  "t": "Crocus Quest escape rooms and VR games",
+  "kind": "place",
+  "venue": "Crocus Quest",
+  "town": "Luxembourg-Gasperich",
+  "lat": 49.58176,
+  "lon": 6.11797,
+  "a": [
+   84,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-28",
+    "to": "2027-06-30",
+    "time": "Mon to Sun 09:30 to 23:00, book ahead"
+   }
+  ],
+  "price": "€32 to €50 per person for 60 minutes",
+  "priceBand": "€40 and over",
+  "d": "Escape rooms and free-roam virtual reality games. One VR game is made for ages 7 to 12, other VR games start at 9, 10 or 12.",
+  "url": "https://crocus-quest.com/en/",
+  "lang": "",
+  "logo": "crocus-quest.com",
+  "sub": "escape room",
+  "organiser": "Crocus Quest",
+  "address": "14 rue Robert Stumper, L-2557",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "ok-battlekart-trier",
+  "cat": "sport",
+  "t": "BattleKart Trier: karting inside a video game",
+  "kind": "place",
+  "venue": "BattleKart Trier",
+  "town": "Kenn (Trier)",
+  "lat": 49.79744,
+  "lon": 6.72445,
+  "a": [
+   132,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2026-12-28",
+    "to": "2027-06-30",
+    "time": "Mon to Fri 14:00 to 21:00, Sat 10:00 to 21:00, Sun 10:00 to 18:00"
+   }
+  ],
+  "price": "€14 to €17 under 15, €17 to €20 adults, per 15-minute game",
+  "priceBand": "€10 to €20",
+  "d": "Indoor electric karting on a track with projected video-game bonuses and traps. Drivers must be at least 1.45 m tall.",
+  "url": "https://www.battlekart.com/de/trier",
+  "lang": "",
+  "logo": "battlekart.com",
+  "sub": "karting",
+  "organiser": "BattleKart Trier",
+  "address": "Spitzstraße 20, 54344",
+  "country": "DE",
+  "photos": []
  }
 ]
