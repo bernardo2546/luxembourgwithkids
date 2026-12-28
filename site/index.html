@@ -104,7 +104,7 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .pin .tp{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid var(--c)}
 .pin b{position:absolute;top:-6px;right:-8px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;border-radius:999px;min-width:21px;height:21px;line-height:17px;text-align:center;padding:0 5px;border:2px solid var(--bg)}
 .pin.far{opacity:.45}
-.pin.on{z-index:5}.pin.on .bd{transform:scale(1.15)}
+.pin.op{z-index:8;opacity:1}.pin.on{z-index:5}.pin.on .bd{transform:scale(1.15)}
 .home{width:50px;height:60px;cursor:grab;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
 .home span{position:absolute;left:50%;top:62px;transform:translateX(-50%);font-weight:900;font-size:13px;color:#fff;background:var(--coral);border-radius:999px;padding:1px 9px;white-space:nowrap}
 .maplibregl-popup-content{background:var(--card);color:var(--ink);border-radius:18px;padding:14px;box-shadow:var(--shadow);font:14px/1.45 inherit;max-width:300px}
@@ -540,6 +540,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .pp .it{position:relative;padding-right:28px}.pp .it .iw{display:block}.pp .it i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font:700 20px/1 system-ui,sans-serif;color:var(--mute)}
 .maplibregl-popup-content{width:300px;box-sizing:border-box}
 @media(min-width:761px){.maplibregl-popup-content{max-height:min(600px,calc(100vh - 90px));overflow:auto;overscroll-behavior:contain}}
+@media(min-width:761px) and (max-width:1000px){.maplibregl-popup-content{max-height:min(600px,calc(100vh - 230px))}}  /* no room beside the pin: the card goes above or below it */
 @media(max-width:760px){.pg .sl{height:104px}.pg:not(:has(.sl)){display:none}.pp:not(:has(.sl)) .hcat{padding-right:34px}}
 @media(max-width:760px) and (max-height:740px){.pg .sl{height:88px}.pp .pd:not(.x){-webkit-line-clamp:2}.pr:first-child small{display:none}.prs{margin-top:7px}.pp .pir{padding:0 8px 4px}.pp .pir>*{min-height:46px;padding:4px 2px}}  /* short screens (iPhone Safari with its bars): photos stay, slightly lower, and the text is cut to 2 lines (tap for all) so the hours still show */
 @media(max-width:760px) and (max-height:600px){.pg .sl{height:68px}}

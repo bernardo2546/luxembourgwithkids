@@ -366,6 +366,10 @@ addEventListener('resize',()=>{for(const k in POPS)popSet(k,false);fxFit()});
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>fxFit());  // widths change once the web font arrives
 /* ---------- map ---------- */
 let map,popup,homeMk,markers={};
+// 28 Dec (Bernardo): an open card never covers its pin. The card sits under, above or beside the pin (about 44x54 px, standing on
+// its point), and the pin of the open card is always shown on its own, on top, even when it belongs to a group bubble.
+const POFF={top:[0,8],'top-left':[0,8],'top-right':[0,8],bottom:[0,-58],'bottom-left':[0,-58],'bottom-right':[0,-58],left:[27,-27],right:[-27,-27],center:[0,0]};
+function pinOpen(){for(const k in markers)markers[k].getElement().classList.toggle('op',popup.isOpen()&&popup._key===k);clusterSync()}
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'};  // 18 Dec (Bernardo): always light, even on phones set to dark mode
 const PAL={
  light:{abroad:'#e7ede3',land:'#f3f7ec',forest:'#b4d9a0',grass:'#d4ebc4',park:'#a3da8a',urban:'#eef1e6',ind:'#e9e7ef',water:'#8dd3f5',wline:'#5fbbe8',road:'#ffffff',casing:'#d9dccf',minor:'#ffffff',major:'#fff3c4',majorC:'#e5cf8c',mway:'#ffd08a',mwayC:'#e3aa5c',rail:'#a59fa8',bld:'#e3e7da',bldO:'#d2d7c8',label:'#3e5045',halo:'#ffffff',border:'#8a6f9e',town:'#1f3326'},
@@ -512,11 +516,11 @@ maplibregl.addProtocol('pm',async(p)=>{
 });
 
 function initMap(){
- map=new maplibregl.Map({container:'map',style:style(),bounds:boundsFor(),fitBoundsOptions:{padding:fpad(40)},maxBounds:[[5.2,49.2],[7.1,50.45]],minZoom:7,maxZoom:17,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+ map=new maplibregl.Map({container:'map',style:style(),bounds:boundsFor(),fitBoundsOptions:{padding:fpad(40)},maxBounds:[[4.9,48.5],[7.5,50.8]],minZoom:7,maxZoom:17,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
  map.touchZoomRotate.disableRotation();
  map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
- popup=new maplibregl.Popup({offset:[0,-50],maxWidth:'300px',closeButton:true});
- popup.on('close',()=>{if(st.sel){st.sel=null;renderList()}setTimeout(()=>{if(SHARED&&!popup.isOpen())sharedEnd()},0)});
+ popup=new maplibregl.Popup({offset:POFF,maxWidth:'300px',closeButton:true});
+ popup.on('close',()=>{setTimeout(pinOpen,0);if(st.sel){st.sel=null;renderList()}setTimeout(()=>{if(SHARED&&!popup.isOpen())sharedEnd()},0)});
  const el=document.createElement('div');el.className='home';el.setAttribute('aria-label','Your starting point, drag to move');
  el.innerHTML='<svg width="50" height="60" viewBox="-21 -51 42 52"><path d="M0 0C-4-7-20-14-20-31A20 20 0 1 1 20-31C20-14 4-7 0 0z" fill="#f2604f" stroke="#fff" stroke-width="3"/><path d="M-10-29l10-9 10 9v10h-20z" fill="#fff"/><rect x="-3" y="-27" width="6" height="8" fill="#f2604f"/></svg><span id="homeL"></span>';
  homeMk=new maplibregl.Marker({element:el,anchor:'bottom',draggable:true}).setLngLat([home().lon,home().lat]).addTo(map);
@@ -571,7 +575,7 @@ function clusterSync(){
  const singles=new Set(),cl={};
  if(st.ng&&!MOB.matches)Object.keys(markers).forEach(k=>singles.add(k));  // grouping switched off: every pin, no bubbles
  else map.querySourceFeatures('pins').forEach(f=>{const p=f.properties;if(p.cluster)cl[p.cluster_id]=f;else singles.add(p.k)});
- for(const k in markers){const m=markers[k],on=singles.has(k);if(on&&!m._on){m.addTo(map);m._on=true}else if(!on&&m._on){m.remove();m._on=false}}
+ for(const k in markers){const m=markers[k],on=singles.has(k)||popup&&popup.isOpen()&&popup._key===k;if(on&&!m._on){m.addTo(map);m._on=true}else if(!on&&m._on){m.remove();m._on=false}}
  cmk.forEach(m=>m.remove());cmk=[];
  for(const id in cl){const f=cl[id],n=f.properties.n,el=document.createElement('button');
   el.type='button';el.className='clu';el.textContent=n;el.title=String(n);
@@ -821,17 +825,22 @@ function popHtml(g){
 }
 // keep the whole card in view: nudge the map when it would run past an edge (or under the desktop panel)
 function popFit(){if(!popup.isOpen())return;const e=popup.getElement(),c=e&&e.querySelector('.maplibregl-popup-content');if(!c)return;
- const r=c.getBoundingClientRect(),m=map.getContainer().getBoundingClientRect(),p=10;let l=m.left+p,tp=m.top+p,b=m.bottom-p;
- if(MOB.matches){const q=document.querySelector('.qk'),s=document.querySelector('.res');if(q)tp=Math.max(tp,q.getBoundingClientRect().bottom+6);if(s){const y=s.getBoundingClientRect().top;if(y>tp+200)b=Math.min(b,y-6)}}
- else{const s=$('res').getBoundingClientRect();if(s.right<m.right-320)l=Math.max(l,s.right+p)}
- const dx=r.left<l?r.left-l:r.right>m.right-p?r.right-m.right+p:0,dy=r.top<tp?r.top-tp:r.bottom>b?Math.min(r.bottom-b,r.top-tp):0;
+ const r=c.getBoundingClientRect(),m=map.getContainer().getBoundingClientRect(),p=10,g=map.project(popup.getLngLat()),px=m.left+g.x,py=m.top+g.y;let l=m.left+p,tp=m.top+p,b=m.bottom-p;
+ const R={left:Math.min(r.left,px-24),right:Math.max(r.right,px+24),top:Math.min(r.top,py-54),bottom:Math.max(r.bottom,py)};  // the card and its pin together
+ if(MOB.matches){const q=document.querySelector('.qk'),s=document.querySelector('.res');if(q)tp=Math.max(tp,q.getBoundingClientRect().bottom+4);if(s){const y=s.getBoundingClientRect().top;if(y>tp+200)b=Math.min(b,y-4)}}
+ else{const s=$('res').getBoundingClientRect();const f=m.right-s.right;if(f>=315)l=Math.max(l,s.right+Math.max(5,Math.min(22,f-310)))}  // clear of the panel and its tab
+ const dx=R.left<l?R.left-l:R.right>m.right-p?R.right-m.right+p:0,dy=R.top<tp?R.top-tp:R.bottom>b?Math.min(R.bottom-b,R.top-tp):0;
  if(Math.abs(dx)>1||Math.abs(dy)>1)map.panBy([dx,dy],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:250})}
 function popShow(id){const m=markers[popup._key];if(!m)return;popup._id=id;popup.setHTML(popHtml(m._items));
  const c=popup.getElement().querySelector('.maplibregl-popup-content');const q=c&&c.querySelector('.pcal');if(c)c.scrollTop=q?c.scrollHeight:0;popFit()}
+const mapLeft=()=>Math.max(0,$('res').getBoundingClientRect().right-map.getContainer().getBoundingClientRect().left);  // desktop: where the panel ends and the free map begins
 function openPop(k,below,id){const m=markers[k];if(!m)return;popup._key=k;popup._id=id||null;
- // phones: card below the pin when the pin is in the top half (it fits above the list there), else above it
- const dn=MOB.matches&&(below||map.project(m.getLngLat()).y<map.getContainer().clientHeight*.45);popup.options.anchor=dn?'top':undefined;popup.setOffset(dn?[0,26]:[0,-50]);
- popup.setLngLat(m.getLngLat()).setHTML(popHtml(m._items)).addTo(map);if(!below)popFit()}
+ const g=map.project(m.getLngLat()),w=map.getContainer().clientWidth;let an;
+ if(MOB.matches)an=below||g.y<map.getContainer().clientHeight*.45?'top':undefined;  // phones: below the pin when it is in the top half (it fits above the list there), else above it
+ else{const x0=mapLeft();  // desktop: beside the pin, on the right unless only the left has room
+  if(w-x0>=420)an=!below&&g.x+350>w&&g.x-350>x0?'right':'left';else if(below)an='top'}
+ popup.options.anchor=an;popup.setOffset(POFF);
+ popup.setLngLat(m.getLngLat()).setHTML(popHtml(m._items)).addTo(map);pinOpen();if(!below)popFit()}
 document.addEventListener('click',e=>{const pp=e.target.closest('.pp');if(pp){const x=(st.sv?SVL:LAST).find(i=>i.id===(popup._id||(markers[popup._key]&&markers[popup._key]._items[0].id)));
   const sv=e.target.closest('.svc');if(sv){toggleSave(sv.dataset.sv);return}
   if(x&&e.target.closest('.pcal0')){CAL=CAL&&CAL.id===x.id?null:{id:x.id};popShow(popup._id);if(CAL)gc('calendar-open/'+x.id);return}
@@ -1081,7 +1090,9 @@ function selCard(id){
  const x=(st.sv?SVL:LAST).find(i=>i.id===id);if(!x)return;
  // phones: the list drops to its peek height and the pin goes near the top, under the chips, so its card opens
  // below the pin in the free map area instead of behind the list
- let off=[0,0];if(MOB.matches){const q=document.querySelector('.qk'),top=(q&&q.getBoundingClientRect().bottom||140)+44;off=[0,Math.round(top-map.getContainer().clientHeight/2)]}
+ let off=[0,0];if(MOB.matches){const q=document.querySelector('.qk'),top=(q&&q.getBoundingClientRect().bottom||140)+60;off=[0,Math.round(top-map.getContainer().clientHeight/2)]}
+ // desktop: the pin and the card beside it share the free part of the map; with no room beside it, the card hangs below a pin near the top
+ else{const c=map.getContainer(),w=c.clientWidth,x0=mapLeft(),f=w-x0;off=f>=420?[Math.round(x0+Math.max(50,(f-354)/2+24)-w/2),0]:[Math.round(x0+f/2-w/2),Math.round(200-c.clientHeight/2)]}
  map.flyTo({center:[x.lon,x.lat],zoom:Math.max(map.getZoom(),13),offset:off,essential:true});
  const k=x.lat.toFixed(4)+','+x.lon.toFixed(4);if(markers[k]){openPop(k,true,id);if(!MOB.matches)map.once('moveend',popFit)}
  if(MOB.matches)setSheet(0);else $('map').scrollIntoView({block:'nearest'});
