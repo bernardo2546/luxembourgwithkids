@@ -717,7 +717,6 @@ def _ab(lang, key):
     line = next((ln for ln in src.split('\n') if ln.startswith(lang + ':{')), '')
     m = re.search(key + r":'((?:[^'\\]|\\.)*)'", line)
     return m.group(1).replace("\\'", "'") if m else ''
-WA_CHANNEL = 'https://whatsapp.com/channel/0029Vb9zANk6mYPRzJeEno2u'
 EMAIL = 'luxwithkids@gmail.com'
 ABOUT_SLUG = {'en': 'about', 'fr': 'a-propos', 'de': 'ueber-uns', 'lb': 'iwwer-eis', 'pt': 'sobre', 'es': 'quien-soy', 'it': 'chi-sono', 'ru': 'obo-mne'}
 def p_about(l): return f'{l}/{ABOUT_SLUG[l]}/'
@@ -1078,7 +1077,7 @@ for x in LIVE:
 
 # ---------------------------------------------------------------- guides and About pages
 PERSON = {'@type': 'Person', 'name': 'Bernardo', 'image': BASE + 'img/bernardo.jpg', 'url': BASE + p_about('en')}
-ORG = {'@type': 'Organization', 'name': 'Luxembourg with kids', 'url': BASE, 'logo': BASE + 'icons/icon-512.png', 'email': EMAIL, 'sameAs': [WA_CHANNEL], 'founder': PERSON}
+ORG = {'@type': 'Organization', 'name': 'Luxembourg with kids', 'url': BASE, 'logo': BASE + 'icons/icon-512.png', 'email': EMAIL, 'founder': PERSON}
 for lang in LANGS:
     s, g = S[lang], GT[lang]
     dlong = fdate(UPD, lang, True, False)
@@ -1089,8 +1088,7 @@ for lang in LANGS:
     paras = ''.join(f'<p>{esc(_ab(lang, k))}</p>' for k in ('ab1', 'ab2', 'ab3') if _ab(lang, k))
     paras += f'<p>{esc(_ab(lang, "abQ"))} <a href="mailto:{EMAIL}">{EMAIL}</a></p>'
     body = (f'<section class="hero about"><img class="me" src="{rel(path, "img/bernardo.jpg")}" alt="Bernardo" width="120" height="120">'
-            f'<h1>{esc(_ab(lang, "abH") or t)}</h1>{paras}'
-            f'<a class="btn" href="{WA_CHANNEL}" target="_blank" rel="noopener">{esc(_ab(lang, "abW"))}</a></section>'
+            f'<h1>{esc(_ab(lang, "abH") or t)}</h1>{paras}</section>'
             f'<div class="box" style="margin-top:18px"><h2>{esc(g["mH"])}</h2><ul>' + ''.join(f'<li>{esc(g[m])}</li>' for m in ('m1', 'm2', 'm3', 'm4')) + '</ul>'
             f'<p><a href="{rel(path, "legal.html")}#imprint">{esc(g["contact"])} →</a></p></div>')
     ld = [{'@context': 'https://schema.org', '@type': 'AboutPage', 'url': BASE + path, 'inLanguage': HTML_LANG[lang], 'name': t,
