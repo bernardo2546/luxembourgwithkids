@@ -18,6 +18,7 @@ final class WebController: UIViewController {
     private let location = CLLocationManager()
     private var asking: [Int] = []
     private var web: WKWebView!
+    private let topFade = CAGradientLayer()
 
     init(onReady: @escaping () -> Void) {
         self.onReady = onReady
@@ -53,7 +54,25 @@ final class WebController: UIViewController {
         super.viewDidLoad()
         location.delegate = self
         location.desiredAccuracy = kCLLocationAccuracyHundredMeters
-        web.load(URLRequest(url: SiteFiles.start))
+        // The map runs under the clock and battery: a soft light edge keeps them readable.
+        let light = UIColor(named: "LaunchBackground") ?? .white
+        topFade.colors = [light.withAlphaComponent(0.95).cgColor, light.withAlphaComponent(0.8).cgColor, light.withAlphaComponent(0).cgColor]
+        topFade.locations = [0, 0.6, 1]
+        web.layer.addSublayer(topFade)
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        topFade.frame = CGRect(x: 0, y: 0, width: view.bounds.width, height: view.safeAreaInsets.top + 8)
+        CATransaction.commit()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // Only now is the screen its final size; the page places its list by that size once, when it starts.
+        if web.url == nil { web.load(URLRequest(url: SiteFiles.start)) }
     }
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .darkContent }
