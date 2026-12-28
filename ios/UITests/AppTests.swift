@@ -21,6 +21,8 @@ final class AppTests: XCTestCase {
     func test1HomeCardAndCalendar() {
         start()
         shot("1-home")
+        sleep(10)
+        shot("1-home-later")
         let from = app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS 'activities found'")).firstMatch
             .coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)))
@@ -35,8 +37,13 @@ final class AppTests: XCTestCase {
         let iphone = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'iPhone'")).firstMatch
         XCTAssertTrue(iphone.waitForExistence(timeout: 5), app.debugDescription)
         iphone.tap()
-        sleep(5)
+        // The first time, a simulator can take a while to fill this screen.
+        let began = Date()
+        let shown = app.staticTexts["New Event"].waitForExistence(timeout: 60)
+        print("New Event shown: \(shown), after \(Int(Date().timeIntervalSince(began))) s")
+        sleep(2)
         shot("4-calendar")
+        XCTAssertTrue(shown, app.debugDescription)
     }
 
     func test2Location() {
