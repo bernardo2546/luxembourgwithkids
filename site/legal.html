@@ -19,7 +19,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,ui-roun
 section{background:var(--card);border-radius:22px;padding:22px 24px;margin:16px 0;box-shadow:0 6px 20px rgba(30,70,40,.08)}
 h1{font-size:26px;margin:0 0 4px;font-weight:900}h2{font-size:18px;margin:20px 0 6px}
 p,li{margin:0 0 8px}ul{padding-left:20px}a{color:var(--acc)}
-.ph{background:#ffe58a;color:#3b2a00;border-radius:4px;padding:0 4px;font-weight:800}
 small{color:var(--mute)}
 </style>
 </head>
@@ -31,11 +30,11 @@ small{color:var(--mute)}
  <p><small id="upd"></small></p>
 </div>
 <script>
-/* Placeholders the site owner must fill in: NAME, EMAIL (search for "[" in this file). No postal address: non-commercial site (owner's choice, 18 Dec 2026). */
-const NAME='<span class="ph">[Your name]</span>',MAIL='<span class="ph">[Your contact email]</span>';
+/* Name and contact email. No postal address: non-commercial site (owner's choice, 18 Dec 2026). */
+const NAME='Bernardo',MAIL='<a href="mailto:luxwithkids@gmail.com">luxwithkids@gmail.com</a>';
 const GH='GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (GitHub Pages)';
 const L={
-en:{back:'← Back to the map',upd:'Last updated: 19 December 2026',
+en:{back:'← Back to the map',upd:'Last updated: 28 December 2026',
 imp:`<h1>Legal notice</h1>
 <h2>Publisher</h2><p>Luxembourg with kids is a private, non-commercial hobby project: it has no ads, no paid or sponsored listings and no affiliate links, and earns no money. It is run by:<br>${NAME}<br>Email: ${MAIL}</p>
 <h2>Hosting</h2><p>${GH}.</p>
@@ -44,7 +43,7 @@ imp:`<h1>Legal notice</h1>
 <h2>Map data</h2><p>© OpenStreetMap contributors (ODbL) and Overture Maps Foundation. Weather: Open-Meteo.</p>`,
 priv:`<h1>Privacy</h1>
 <p><b>In short:</b> no account, no cookies, no ads, no personal profiles. We only count visits anonymously, and we don’t store your personal data on any server.</p>
-<h2>Who is responsible</h2><p>${NAME}, ${MAIL}.</p>
+<h2>Who is responsible</h2><p>${NAME}, ${MAIL}. If you email us, we use your address and message only to answer you.</p>
 <h2>What stays on your device</h2><p>Your settings (language, child’s age, filters, and the home point you type or drag on the map) are saved only in your browser’s local storage, so the page remembers them next time. They are never sent to us. You can delete them at any time by clearing this site’s data in your browser. The page also keeps an offline copy of its own files in your browser.</p>
 <h2>What your browser fetches from other services</h2><ul>
 <li><b>Hosting:</b> the page, map tiles, fonts and road data are served by GitHub Pages, which, like any web host, receives your IP address and may keep technical logs.</li>
@@ -56,7 +55,7 @@ priv:`<h1>Privacy</h1>
 <li><b>Visitor statistics:</b> we count visits with GoatCounter (goatcounter.com) and Umami (umami.is), which set no cookies and store no IP address or personal data. They record the page, referring site, browser type, screen size, country and language setting, plus anonymous counts of which language is picked and which event page or website links are clicked. We use them only to see what parents find useful.</li></ul>
 <h2>Your rights</h2><p>Under the GDPR you can ask what data we hold about you (normally none) and ask for it to be deleted, by email to ${MAIL}. You can also complain to the Luxembourg data protection authority, the CNPD (cnpd.public.lu).</p>
 <p>If we ever add a newsletter or anything else that uses your data, we will update this page first.</p>`},
-fr:{back:'← Retour à la carte',upd:'Dernière mise à jour : 19 décembre 2026',
+fr:{back:'← Retour à la carte',upd:'Dernière mise à jour : 28 décembre 2026',
 imp:`<h1>Mentions légales</h1>
 <h2>Éditeur</h2><p>Luxembourg with kids est un projet privé et non commercial : pas de publicité, pas de fiches payantes ou sponsorisées, pas de liens affiliés, et il ne rapporte aucun revenu. Il est édité par :<br>${NAME}<br>E-mail : ${MAIL}</p>
 <h2>Hébergement</h2><p>${GH}.</p>
@@ -65,7 +64,7 @@ imp:`<h1>Mentions légales</h1>
 <h2>Données cartographiques</h2><p>© contributeurs OpenStreetMap (ODbL) et Overture Maps Foundation. Météo : Open-Meteo.</p>`,
 priv:`<h1>Confidentialité</h1>
 <p><b>En bref :</b> pas de compte, pas de cookies, pas de publicité, pas de profils personnels. Nous comptons seulement les visites de façon anonyme et ne stockons pas vos données personnelles sur un serveur.</p>
-<h2>Responsable</h2><p>${NAME}, ${MAIL}.</p>
+<h2>Responsable</h2><p>${NAME}, ${MAIL}. Si vous nous écrivez, nous utilisons votre adresse et votre message uniquement pour vous répondre.</p>
 <h2>Ce qui reste sur votre appareil</h2><p>Vos réglages (langue, âge de l’enfant, filtres et le point de départ que vous saisissez ou déplacez sur la carte) sont enregistrés uniquement dans le stockage local de votre navigateur, pour que la page s’en souvienne. Ils ne nous sont jamais envoyés. Vous pouvez les effacer à tout moment en supprimant les données de ce site dans votre navigateur. La page garde aussi une copie hors ligne de ses propres fichiers dans votre navigateur.</p>
 <h2>Ce que votre navigateur demande à d’autres services</h2><ul>
 <li><b>Hébergement :</b> la page, les tuiles de carte, les polices et les données routières sont servies par GitHub Pages, qui, comme tout hébergeur, reçoit votre adresse IP et peut conserver des journaux techniques.</li>
@@ -77,7 +76,7 @@ priv:`<h1>Confidentialité</h1>
 <li><b>Statistiques de visite :</b> nous comptons les visites avec GoatCounter (goatcounter.com) et Umami (umami.is), qui ne posent aucun cookie et ne stocke ni adresse IP ni données personnelles. Ils enregistrent la page, le site d’origine, le type de navigateur, la taille d’écran, le pays et la langue, ainsi que des comptages anonymes de la langue choisie et des liens vers les pages d’événements ou sites web cliqués. Nous les utilisons seulement pour voir ce qui est utile aux parents.</li></ul>
 <h2>Vos droits</h2><p>Selon le RGPD, vous pouvez demander quelles données nous détenons sur vous (normalement aucune) et en demander l’effacement par e-mail à ${MAIL}. Vous pouvez aussi saisir l’autorité luxembourgeoise de protection des données, la CNPD (cnpd.public.lu).</p>
 <p>Si nous ajoutons un jour une newsletter ou autre chose qui utilise vos données, nous mettrons d’abord cette page à jour.</p>`},
-de:{back:'← Zurück zur Karte',upd:'Zuletzt aktualisiert: 19. Dezember 2026',
+de:{back:'← Zurück zur Karte',upd:'Zuletzt aktualisiert: 28. Dezember 2026',
 imp:`<h1>Impressum</h1>
 <h2>Herausgeber</h2><p>Luxembourg with kids ist ein privates, nicht kommerzielles Hobbyprojekt: keine Werbung, keine bezahlten oder gesponserten Einträge, keine Affiliate-Links, keine Einnahmen. Betrieben von:<br>${NAME}<br>E-Mail: ${MAIL}</p>
 <h2>Hosting</h2><p>${GH}.</p>
@@ -86,7 +85,7 @@ imp:`<h1>Impressum</h1>
 <h2>Kartendaten</h2><p>© OpenStreetMap-Mitwirkende (ODbL) und Overture Maps Foundation. Wetter: Open-Meteo.</p>`,
 priv:`<h1>Datenschutz</h1>
 <p><b>Kurz gesagt:</b> kein Konto, keine Cookies, keine Werbung, keine persönlichen Profile. Wir zählen Besuche nur anonym und speichern keine personenbezogenen Daten auf einem Server.</p>
-<h2>Verantwortlich</h2><p>${NAME}, ${MAIL}.</p>
+<h2>Verantwortlich</h2><p>${NAME}, ${MAIL}. Wenn Sie uns schreiben, verwenden wir Ihre Adresse und Nachricht nur, um Ihnen zu antworten.</p>
 <h2>Was auf Ihrem Gerät bleibt</h2><p>Ihre Einstellungen (Sprache, Alter des Kindes, Filter und der Startpunkt, den Sie eingeben oder auf der Karte verschieben) werden nur im lokalen Speicher Ihres Browsers gespeichert, damit die Seite sie beim nächsten Mal kennt. Sie werden nie an uns gesendet. Sie können sie jederzeit löschen, indem Sie die Daten dieser Website im Browser entfernen. Die Seite speichert außerdem eine Offline-Kopie ihrer eigenen Dateien in Ihrem Browser.</p>
 <h2>Was Ihr Browser bei anderen Diensten abruft</h2><ul>
 <li><b>Hosting:</b> Seite, Kartenkacheln, Schriften und Straßendaten liefert GitHub Pages, das wie jeder Webhoster Ihre IP-Adresse erhält und technische Protokolle führen kann.</li>
@@ -98,7 +97,7 @@ priv:`<h1>Datenschutz</h1>
 <li><b>Besucherstatistik:</b> Wir zählen Besuche mit GoatCounter (goatcounter.com) und Umami (umami.is), die keine Cookies setzen und weder IP-Adressen noch personenbezogene Daten speichern. Erfasst werden Seite, verweisende Website, Browsertyp, Bildschirmgröße, Land und Spracheinstellung sowie anonyme Zählungen der gewählten Sprache und der angeklickten Links zu Veranstaltungsseiten oder Websites. Wir nutzen sie nur, um zu sehen, was Eltern hilft.</li></ul>
 <h2>Ihre Rechte</h2><p>Nach der DSGVO können Sie per E-Mail an ${MAIL} Auskunft über Ihre Daten verlangen (in der Regel keine) und deren Löschung beantragen. Sie können sich auch bei der luxemburgischen Datenschutzbehörde CNPD (cnpd.public.lu) beschweren.</p>
 <p>Sollten wir einmal einen Newsletter oder etwas anderes einführen, das Ihre Daten nutzt, aktualisieren wir zuerst diese Seite.</p>`},
-lb:{back:'← Zréck op d’Kaart',upd:'Lescht Aktualiséierung: 19. Dezember 2026',
+lb:{back:'← Zréck op d’Kaart',upd:'Lescht Aktualiséierung: 28. Dezember 2026',
 imp:`<h1>Impressum</h1>
 <h2>Editeur</h2><p>Luxembourg with kids ass e privaten, net kommerzielle Hobbyprojet: keng Reklamm, keng bezuelten oder gesponsorten Agäng, keng Affiliate-Linken, an et bréngt keng Suen an. Et gëtt bedriwwen vun:<br>${NAME}<br>E-Mail: ${MAIL}</p>
 <h2>Hosting</h2><p>${GH}.</p>
@@ -107,7 +106,7 @@ imp:`<h1>Impressum</h1>
 <h2>Kaartendaten</h2><p>© OpenStreetMap-Contributeuren (ODbL) an Overture Maps Foundation. Wieder: Open-Meteo.</p>`,
 priv:`<h1>Dateschutz</h1>
 <p><b>Kuerz gesot:</b> kee Kont, keng Cookien, keng Reklamm, keng perséinlech Profiler. Mir zielen d’Visitte just anonym a späicheren Är perséinlech Donnéeën op kengem Server.</p>
-<h2>Verantwortlech</h2><p>${NAME}, ${MAIL}.</p>
+<h2>Verantwortlech</h2><p>${NAME}, ${MAIL}. Wann Dir eis schreift, benotze mir Är Adress an Äre Message nëmmen, fir Iech z’äntweren.</p>
 <h2>Wat op Ärem Apparat bleift</h2><p>Är Astellungen (Sprooch, Alter vum Kand, Filteren an de Startpunkt, deen Dir agitt oder op der Kaart réckelt) ginn nëmmen am lokale Späicher vun Ärem Browser gespäichert, fir datt d’Säit se d’nächst Kéier nach weess. Si ginn ni un eis geschéckt. Dir kënnt se ëmmer läschen, andeems Dir d’Donnéeë vun dëser Säit am Browser läscht. D’Säit hält och eng Offline-Kopie vun hiren eegene Fichieren an Ärem Browser.</p>
 <h2>Wat Äre Browser bei anere Servicer ofrifft</h2><ul>
 <li><b>Hosting:</b> d’Säit, d’Kaarteplättercher, d’Schrëften an d’Stroossendaten kommen vu GitHub Pages, dat wéi all Hoster Är IP-Adress kritt an technesch Logbicher kann halen.</li>
@@ -119,7 +118,7 @@ priv:`<h1>Dateschutz</h1>
 <li><b>Visitteurstatistik:</b> mir zielen d’Visitte mat GoatCounter (goatcounter.com) an Umami (umami.is), déi keng Cookië setzen an weder IP-Adressen nach perséinlech Donnéeë späicheren. Si halen d’Säit, d’Säit vun där Dir kommt, de Browsertyp, d’Gréisst vum Ecran, d’Land an d’Sproochastellung fest, plus anonym Zuele vun der gewielter Sprooch an de geklickte Linken op Evenementssäiten oder Websäiten. Mir benotzen se nëmmen, fir ze gesinn, wat den Elteren hëlleft.</li></ul>
 <h2>Är Rechter</h2><p>No der DSGVO kënnt Dir per E-Mail un ${MAIL} froen, wéi eng Donnéeë mir iwwer Iech hunn (normalerweis keng), a se läsche loossen. Dir kënnt Iech och bei der Lëtzebuerger Dateschutzautoritéit CNPD (cnpd.public.lu) beschwéieren.</p>
 <p>Wa mir eng Kéier en Newsletter oder soss eppes derbäisetzen, dat Är Donnéeë benotzt, aktualiséiere mir als éischt dës Säit.</p>`},
-pt:{back:'← Voltar ao mapa',upd:'Última atualização: 19 de dezembro de 2026',
+pt:{back:'← Voltar ao mapa',upd:'Última atualização: 28 de dezembro de 2026',
 imp:`<h1>Informação legal</h1>
 <h2>Editor</h2><p>O Luxembourg with kids é um projeto pessoal, privado e sem fins comerciais: não tem publicidade, nem atividades pagas ou patrocinadas, nem links de afiliados, e não gera qualquer receita. É gerido por:<br>${NAME}<br>E-mail: ${MAIL}</p>
 <h2>Alojamento</h2><p>${GH}.</p>
@@ -128,7 +127,7 @@ imp:`<h1>Informação legal</h1>
 <h2>Dados do mapa</h2><p>© colaboradores do OpenStreetMap (ODbL) e Overture Maps Foundation. Meteorologia: Open-Meteo.</p>`,
 priv:`<h1>Privacidade</h1>
 <p><b>Em resumo:</b> sem conta, sem cookies, sem publicidade, sem perfis pessoais. Apenas contamos as visitas de forma anónima e não guardamos os seus dados pessoais em nenhum servidor.</p>
-<h2>Responsável</h2><p>${NAME}, ${MAIL}.</p>
+<h2>Responsável</h2><p>${NAME}, ${MAIL}. Se nos escrever, usamos o seu endereço e a sua mensagem apenas para lhe responder.</p>
 <h2>O que fica no seu dispositivo</h2><p>As suas definições (língua, idade da criança, filtros e o ponto de partida que escreve ou arrasta no mapa) são guardadas apenas no armazenamento local do seu navegador, para que a página se lembre delas da próxima vez. Nunca nos são enviadas. Pode apagá-las a qualquer momento, eliminando os dados deste site no seu navegador. A página guarda também uma cópia offline dos seus próprios ficheiros no navegador.</p>
 <h2>O que o seu navegador pede a outros serviços</h2><ul>
 <li><b>Alojamento:</b> a página, os mosaicos do mapa, os tipos de letra e os dados rodoviários são servidos pelo GitHub Pages, que, como qualquer serviço de alojamento, recebe o seu endereço IP e pode guardar registos técnicos.</li>
@@ -140,7 +139,7 @@ priv:`<h1>Privacidade</h1>
 <li><b>Estatísticas de visitas:</b> contamos as visitas com o GoatCounter (goatcounter.com) e o Umami (umami.is), que não usam cookies nem guardam endereços IP ou dados pessoais. Registam a página, o site de origem, o tipo de navegador, o tamanho do ecrã, o país e a língua configurada, bem como contagens anónimas da língua escolhida e das ligações para páginas de eventos ou sites que são clicadas. Usamo-los apenas para perceber o que é útil para os pais.</li></ul>
 <h2>Os seus direitos</h2><p>Ao abrigo do RGPD, pode perguntar que dados temos sobre si (normalmente nenhuns) e pedir que sejam apagados, por e-mail para ${MAIL}. Pode também apresentar queixa à autoridade luxemburguesa de proteção de dados, a CNPD (cnpd.public.lu).</p>
 <p>Se um dia acrescentarmos uma newsletter ou outra coisa que use os seus dados, atualizaremos primeiro esta página.</p>`},
-es:{back:'← Volver al mapa',upd:'Última actualización: 19 de diciembre de 2026',
+es:{back:'← Volver al mapa',upd:'Última actualización: 28 de diciembre de 2026',
 imp:`<h1>Aviso legal</h1>
 <h2>Editor</h2><p>Luxembourg with kids es un proyecto personal, privado y sin ánimo de lucro: no tiene publicidad, ni fichas de pago o patrocinadas, ni enlaces de afiliados, y no genera ningún ingreso. Lo gestiona:<br>${NAME}<br>Correo electrónico: ${MAIL}</p>
 <h2>Alojamiento</h2><p>${GH}.</p>
@@ -149,7 +148,7 @@ imp:`<h1>Aviso legal</h1>
 <h2>Datos del mapa</h2><p>© colaboradores de OpenStreetMap (ODbL) y Overture Maps Foundation. Meteorología: Open-Meteo.</p>`,
 priv:`<h1>Privacidad</h1>
 <p><b>En resumen:</b> sin cuenta, sin cookies, sin publicidad, sin perfiles personales. Solo contamos las visitas de forma anónima y no guardamos sus datos personales en ningún servidor.</p>
-<h2>Responsable</h2><p>${NAME}, ${MAIL}.</p>
+<h2>Responsable</h2><p>${NAME}, ${MAIL}. Si nos escribe, usamos su dirección y su mensaje únicamente para responderle.</p>
 <h2>Lo que se queda en su dispositivo</h2><p>Sus ajustes (idioma, edad del niño, filtros y el punto de partida que escribe o arrastra en el mapa) se guardan únicamente en el almacenamiento local de su navegador, para que la página los recuerde la próxima vez. Nunca se nos envían. Puede borrarlos en cualquier momento eliminando los datos de este sitio en su navegador. La página también guarda en el navegador una copia sin conexión de sus propios archivos.</p>
 <h2>Lo que su navegador pide a otros servicios</h2><ul>
 <li><b>Alojamiento:</b> la página, las teselas del mapa, las fuentes y los datos de carreteras los sirve GitHub Pages, que, como cualquier servicio de alojamiento, recibe su dirección IP y puede conservar registros técnicos.</li>
@@ -161,7 +160,7 @@ priv:`<h1>Privacidad</h1>
 <li><b>Estadísticas de visitas:</b> contamos las visitas con GoatCounter (goatcounter.com) y Umami (umami.is), que no usan cookies ni guardan direcciones IP o datos personales. Registran la página, el sitio de procedencia, el tipo de navegador, el tamaño de la pantalla, el país y el idioma configurado, además de recuentos anónimos del idioma elegido y de los enlaces a páginas de eventos o webs en los que se hace clic. Solo los usamos para saber qué resulta útil a los padres.</li></ul>
 <h2>Sus derechos</h2><p>Conforme al RGPD, puede preguntar qué datos tenemos sobre usted (normalmente ninguno) y pedir que se eliminen, por correo electrónico a ${MAIL}. También puede presentar una reclamación ante la autoridad luxemburguesa de protección de datos, la CNPD (cnpd.public.lu).</p>
 <p>Si algún día añadimos un boletín u otra cosa que utilice sus datos, actualizaremos primero esta página.</p>`},
-it:{back:'← Torna alla mappa',upd:'Ultimo aggiornamento: 19 dicembre 2026',
+it:{back:'← Torna alla mappa',upd:'Ultimo aggiornamento: 28 dicembre 2026',
 imp:`<h1>Note legali</h1>
 <h2>Editore</h2><p>Luxembourg with kids è un progetto personale, privato e senza scopo di lucro: non contiene pubblicità, né schede a pagamento o sponsorizzate, né link di affiliazione, e non genera alcun guadagno. È gestito da:<br>${NAME}<br>E-mail: ${MAIL}</p>
 <h2>Hosting</h2><p>${GH}.</p>
@@ -170,7 +169,7 @@ imp:`<h1>Note legali</h1>
 <h2>Dati della mappa</h2><p>© collaboratori di OpenStreetMap (ODbL) e Overture Maps Foundation. Meteo: Open-Meteo.</p>`,
 priv:`<h1>Privacy</h1>
 <p><b>In breve:</b> nessun account, nessun cookie, nessuna pubblicità, nessun profilo personale. Contiamo soltanto le visite in forma anonima e non conserviamo i Suoi dati personali su alcun server.</p>
-<h2>Titolare</h2><p>${NAME}, ${MAIL}.</p>
+<h2>Titolare</h2><p>${NAME}, ${MAIL}. Se ci scrive, usiamo il Suo indirizzo e il Suo messaggio solo per risponderLe.</p>
 <h2>Che cosa resta sul Suo dispositivo</h2><p>Le Sue impostazioni (lingua, età del bambino, filtri e il punto di partenza che scrive o trascina sulla mappa) sono salvate soltanto nella memoria locale del Suo browser, perché la pagina le ricordi la volta successiva. Non ci vengono mai inviate. Può cancellarle in qualsiasi momento eliminando i dati di questo sito nel browser. La pagina conserva nel browser anche una copia offline dei propri file.</p>
 <h2>Che cosa il Suo browser chiede ad altri servizi</h2><ul>
 <li><b>Hosting:</b> la pagina, i riquadri della mappa, i caratteri e i dati stradali sono forniti da GitHub Pages, che, come ogni servizio di hosting, riceve il Suo indirizzo IP e può conservare registri tecnici.</li>
@@ -182,7 +181,7 @@ priv:`<h1>Privacy</h1>
 <li><b>Statistiche delle visite:</b> contiamo le visite con GoatCounter (goatcounter.com) e Umami (umami.is), che non usano cookie e non conservano indirizzi IP o dati personali. Registrano la pagina, il sito di provenienza, il tipo di browser, le dimensioni dello schermo, il Paese e la lingua impostata, oltre a conteggi anonimi della lingua scelta e dei link a pagine di eventi o siti web su cui si fa clic. Li usiamo solo per capire che cosa è utile ai genitori.</li></ul>
 <h2>I Suoi diritti</h2><p>In base al GDPR può chiedere quali dati abbiamo su di Lei (di norma nessuno) e chiederne la cancellazione, scrivendo a ${MAIL}. Può anche presentare un reclamo all’autorità lussemburghese per la protezione dei dati, la CNPD (cnpd.public.lu).</p>
 <p>Se un giorno aggiungeremo una newsletter o altro che utilizzi i Suoi dati, aggiorneremo prima questa pagina.</p>`},
-ru:{back:'← Назад к карте',upd:'Последнее обновление: 19 декабря 2026 года',
+ru:{back:'← Назад к карте',upd:'Последнее обновление: 28 декабря 2026 года',
 imp:`<h1>Правовая информация</h1>
 <h2>Издатель</h2><p>Luxembourg with kids — частный некоммерческий проект: здесь нет рекламы, платных или спонсорских карточек и партнёрских ссылок, и он не приносит дохода. Сайт ведёт:<br>${NAME}<br>Эл. почта: ${MAIL}</p>
 <h2>Хостинг</h2><p>${GH}.</p>
@@ -191,7 +190,7 @@ imp:`<h1>Правовая информация</h1>
 <h2>Данные карты</h2><p>© участники OpenStreetMap (ODbL) и Overture Maps Foundation. Погода: Open-Meteo.</p>`,
 priv:`<h1>Конфиденциальность</h1>
 <p><b>Коротко:</b> без регистрации, без файлов cookie, без рекламы, без личных профилей. Мы лишь анонимно считаем посещения и не храним ваши персональные данные ни на каком сервере.</p>
-<h2>Кто отвечает за сайт</h2><p>${NAME}, ${MAIL}.</p>
+<h2>Кто отвечает за сайт</h2><p>${NAME}, ${MAIL}. Если вы нам напишете, мы используем ваш адрес и сообщение только для ответа.</p>
 <h2>Что остаётся на вашем устройстве</h2><p>Ваши настройки (язык, возраст ребёнка, фильтры и точка отправления, которую вы вводите или перетаскиваете на карте) сохраняются только в локальном хранилище вашего браузера, чтобы страница помнила их в следующий раз. Они никогда не отправляются нам. Вы можете удалить их в любой момент, очистив данные этого сайта в браузере. Страница также хранит в браузере офлайн-копию собственных файлов.</p>
 <h2>Что ваш браузер запрашивает у других сервисов</h2><ul>
 <li><b>Хостинг:</b> страницу, фрагменты карты, шрифты и данные о дорогах предоставляет GitHub Pages, который, как любой хостинг, получает ваш IP-адрес и может вести технические журналы.</li>
@@ -203,7 +202,7 @@ priv:`<h1>Конфиденциальность</h1>
 <li><b>Статистика посещений:</b> мы считаем посещения с помощью GoatCounter (goatcounter.com) и Umami (umami.is), которые не используют файлы cookie и не хранят IP-адреса или персональные данные. Они записывают страницу, сайт, с которого вы пришли, тип браузера, размер экрана, страну и язык, а также анонимно подсчитывают, какой язык выбран и какие ссылки на страницы событий или сайты нажаты. Мы используем эти данные, только чтобы понять, что полезно родителям.</li></ul>
 <h2>Ваши права</h2><p>Согласно GDPR вы можете узнать, какие данные о вас у нас есть (обычно никаких), и попросить их удалить, написав на ${MAIL}. Вы также можете подать жалобу в люксембургский орган по защите данных, CNPD (cnpd.public.lu).</p>
 <p>Если мы когда-нибудь добавим рассылку или что-то ещё, где используются ваши данные, мы сначала обновим эту страницу.</p>`},
-zh:{back:'← 返回地图',upd:'最后更新：2026 年 12 月 19 日',
+zh:{back:'← 返回地图',upd:'最后更新：2026 年 12 月 28 日',
 imp:`<h1>法律声明</h1>
 <h2>发布者</h2><p>Luxembourg with kids 是一个私人、非商业的业余项目：没有广告，没有付费或赞助信息，没有联盟推广链接，也不产生任何收入。运营者：<br>${NAME}<br>电子邮件：${MAIL}</p>
 <h2>托管</h2><p>${GH}。</p>
@@ -212,7 +211,7 @@ imp:`<h1>法律声明</h1>
 <h2>地图数据</h2><p>© OpenStreetMap 贡献者（ODbL）及 Overture Maps Foundation。天气：Open-Meteo。</p>`,
 priv:`<h1>隐私政策</h1>
 <p><b>简而言之：</b>无需账户，不使用 Cookie，没有广告，不建立个人档案。我们只匿名统计访问量，不会在任何服务器上存储您的个人数据。</p>
-<h2>负责人</h2><p>${NAME}，${MAIL}。</p>
+<h2>负责人</h2><p>${NAME}，${MAIL}。如果您给我们发邮件，我们只会将您的地址和邮件内容用于回复您。</p>
 <h2>保存在您设备上的内容</h2><p>您的设置（语言、孩子年龄、筛选条件，以及您输入或在地图上拖动的出发点）仅保存在浏览器的本地存储中，方便下次访问时沿用，绝不会发送给我们。您可以随时在浏览器中清除本网站的数据来删除它们。页面还会在您的浏览器中保存自身文件的离线副本。</p>
 <h2>您的浏览器会向哪些其他服务请求数据</h2><ul>
 <li><b>托管：</b>页面、地图图块、字体和道路数据由 GitHub Pages 提供。与任何网站托管商一样，它会收到您的 IP 地址，并可能保留技术日志。</li>
