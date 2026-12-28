@@ -158,8 +158,8 @@ def main():
     load = lambda n: json.load(open(os.path.join(o.site, 'data', n + '.json'), encoding='utf-8'))
     items, cover, extra, small = load('listings'), load('photos'), load('more-photos')['photos'], load('small-photos')
     photos = lambda x: [u for u in [cover.get(x['id'])] + (x.get('photos') or []) + extra.get(x['id'], []) if u]
-    vlux = visitlux(items, photos, small)
-    if o.check and vlux:
+    vlux = visitlux(items, photos, small) if o.check else {}    # on pull requests only, not at every deploy
+    if vlux:
         print('To add to small-photos.json:', json.dumps(vlux, ensure_ascii=False, separators=(',', ':')))
     small.update(vlux)
     if o.check:
