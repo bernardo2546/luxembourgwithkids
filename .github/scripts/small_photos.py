@@ -14,7 +14,7 @@ from PIL import Image
 
 HEAVY = 200_000     # bytes; lighter photos are left alone
 HUGE = 3_000_000    # reported, so someone can pick another photo
-RESIZED = re.compile(r'https://(medias\.supermiro\.com|upload\.wikimedia\.org|images\.squarespace-cdn\.com|'
+RESIZED = re.compile(r'https://(medias\.supermiro\.com|upload\.wikimedia\.org|images\.squarespace-cdn\.com|static\.wixstatic\.com|'
                      r'www\.visitluxembourg\.com/images|imxplatform-cust-lux[^/]*|assets\.app\.luxembourg-city\.com)/')
 
 
@@ -102,7 +102,7 @@ def candidates(u, w, h):
     if u.startswith('https://storage.googleapis.com/lu-echo-prod-experiences/'):
         folder, _, name = u.rpartition('/')
         name = re.sub(r'^(share|media|detail|featured)_', '', name)
-        for p in ('share_', 'featured_', 'detail_'):
+        for p in ('share_', 'featured_', 'detail_', 'card_'):
             yield folder + '/' + p + name
 
 
@@ -122,7 +122,8 @@ def measure(u):
                 sw, sh = Image.open(io.BytesIO(d)).size
             except Exception:
                 continue
-            if len(d) < len(b) * .7 and abs(sw / sh / (w / h) - 1) < .05 and sw >= 500:
+            # ECHO's smallest cut (355 px wide) only stands in for really heavy photos.
+            if len(d) < len(b) * .7 and abs(sw / sh / (w / h) - 1) < .2 and sw >= (350 if len(b) > 700_000 else 500):
                 return [len(b), c, len(d)]
     return [len(b), None, 0]
 

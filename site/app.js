@@ -212,6 +212,7 @@ function sm(u,pin){
  if(/^https:\/\/medias\.supermiro\.com\/images\//.test(u)&&(pin||!/\/(sq_ins_|events\/s\/)/.test(u)))return u.replace('.com/images/','.com/cdn-cgi/image/width='+(pin?96:640)+',quality=95,format=auto,anim=true/images/');
  if(u.startsWith('https://upload.wikimedia.org/'))return u.replace(/\/\d+px-(?=[^\/]+$)/,pin?'/120px-':'/500px-');
  if(pin&&u.startsWith('https://storage.googleapis.com/lu-echo-prod-experiences/'))return u.replace(/\/share_(?=[^\/]+$)/,'/card_');
+ if(u.startsWith('https://static.wixstatic.com/media/')){const w=pin?120:600;return u.split('/v1/')[0]+'/v1/fit/w_'+w+',h_'+w+',q_85/photo.jpg'}
  if(u.startsWith('https://images.squarespace-cdn.com/'))return u.split('?')[0]+'?format='+(pin?100:500)+'w';
  return u}
 // A smaller version that fails gives way to the original (data-o) before the photo counts as broken.
