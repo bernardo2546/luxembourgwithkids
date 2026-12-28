@@ -6,9 +6,9 @@ import WebKit
 /// otherwise from the last copy it downloaded, or the copy inside the app. Map tiles, fonts and libraries always come
 /// from the app itself, so the map opens fast and works offline.
 final class SiteFiles: NSObject, WKURLSchemeHandler {
-    static let scheme = "lwk"
-    static let start = URL(string: "lwk://app/index.html")!
-    static let live = URL(string: "https://luxembourgwithkids.lu/")!
+    nonisolated static let scheme = "lwk"
+    nonisolated static let start = URL(string: "lwk://app/index.html")!
+    nonisolated static let live = URL(string: "https://luxembourgwithkids.lu/")!
 
     /// Tests start the app with "-offline YES" to check that it works without the internet.
     private let offline = UserDefaults.standard.bool(forKey: "offline")

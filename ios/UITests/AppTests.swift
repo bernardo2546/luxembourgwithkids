@@ -21,7 +21,8 @@ final class AppTests: XCTestCase {
     func test1HomeCardAndCalendar() {
         start()
         shot("1-home")
-        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.84))
+        let from = app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS 'activities found'")).firstMatch
+            .coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)))
         sleep(2)
         shot("2-list")

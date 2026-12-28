@@ -28,9 +28,8 @@
   const wait = setInterval(() => {
     if (!document.querySelector('#cards .card')) return;
     clearInterval(wait);
-    // iOS can report the notch and home bar a moment late: let the page place its list again.
-    const place = () => window.dispatchEvent(new Event('resize'));
-    place(); setTimeout(place, 1000);
+    // iOS can report the notch and home bar late, which changes the list's height: let the page place it again.
+    new ResizeObserver(() => window.dispatchEvent(new Event('resize'))).observe(document.getElementById('res'));
     requestAnimationFrame(() => requestAnimationFrame(() => send('ready')));
   }, 100);
 
