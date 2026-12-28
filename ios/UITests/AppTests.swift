@@ -1,0 +1,56 @@
+import XCTest
+
+final class AppTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    override func setUp() { continueAfterFailure = false }
+
+    private func shot(_ name: String) {
+        let folder = ProcessInfo.processInfo.environment["SHOTS"] ?? NSTemporaryDirectory()
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: folder + "/" + name + ".png"))
+    }
+
+    private func start(_ arguments: [String] = []) {
+        app.launchArguments = arguments
+        app.launch()
+        let count = app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS 'activities found'")).firstMatch
+        XCTAssertTrue(count.waitForExistence(timeout: 60), app.debugDescription)
+        sleep(6)  // the map and the reach area are drawn after the list
+    }
+
+    func test1HomeCardAndCalendar() {
+        start()
+        shot("1-home")
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.84))
+        from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)))
+        sleep(2)
+        shot("2-list")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.62, dy: 0.55)).tap()
+        let calendar = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'calendar'")).firstMatch
+        XCTAssertTrue(calendar.waitForExistence(timeout: 10), app.debugDescription)
+        sleep(2)
+        shot("3-card")
+        calendar.tap()
+        let iphone = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'iPhone'")).firstMatch
+        XCTAssertTrue(iphone.waitForExistence(timeout: 5), app.debugDescription)
+        iphone.tap()
+        sleep(5)
+        shot("4-calendar")
+    }
+
+    func test2Location() {
+        start()
+        let locate = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'location' OR label CONTAINS[c] 'near me' OR label CONTAINS[c] 'where I am'")).firstMatch
+        XCTAssertTrue(locate.waitForExistence(timeout: 5), app.debugDescription)
+        locate.tap()
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 5) { shot("5-permission"); allow.tap() }
+        sleep(8)
+        shot("6-located")
+    }
+
+    func test3Offline() {
+        start(["-offline", "YES"])
+        shot("7-offline")
+    }
+}
