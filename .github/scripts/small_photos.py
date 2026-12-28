@@ -81,6 +81,27 @@ def visitlux(items, photos, small):
     return found
 
 
+def check(small):
+    """Fetch every address in small-photos.json the way app.js builds it, and report the ones that fail."""
+    def size(e):
+        u, v = e
+        end = '/' + base64.urlsafe_b64encode(u.encode()).decode().rstrip('=')
+        try:
+            return [len(get(p if p.startswith('https://') else VLUX + '/images/' + p + end)) for p in v]
+        except Exception as x:
+            return f'{type(x).__name__} {x}'
+    with ThreadPoolExecutor(6) as t:
+        res = dict(zip(small, t.map(size, small.items())))
+    ok = [r for r in res.values() if isinstance(r, list)]
+    for i, n in enumerate(('card', 'pin')):
+        b = sorted(r[i] for r in ok if len(r) > i)
+        if b:
+            print(f'small-photos.json, {n} size: {len(b)} load, middle {b[len(b) // 2] // 1000} KB, largest {b[-1] // 1000} KB')
+    for u, r in res.items():
+        if not isinstance(r, list):
+            print(f'  fails: {r}  {u}')
+
+
 def get(u):
     q = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (photo check)'})
     with urllib.request.urlopen(q, timeout=20) as r:
@@ -141,6 +162,8 @@ def main():
     if o.check and vlux:
         print('To add to small-photos.json:', json.dumps(vlux, ensure_ascii=False, separators=(',', ':')))
     small.update(vlux)
+    if o.check:
+        check(small)
     urls = {u for x in items for u in photos(x)}
     todo = sorted(u for u in urls if u.startswith('https://') and u not in small and not RESIZED.match(u))
     seen = json.load(open(o.cache)) if o.cache and os.path.exists(o.cache) else {}
