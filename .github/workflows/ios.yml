@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15]  # the newest and the oldest Xcode generation the project supports
+        os: [xcode-27, macos-26, macos-15]  # from the newest to the oldest Xcode generation the project supports
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:

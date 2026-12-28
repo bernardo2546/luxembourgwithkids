@@ -49,6 +49,14 @@ final class AppTests: XCTestCase {
         shot("6-located")
     }
 
+    func test4OpensEveryTime() {
+        for n in 1...5 {
+            start()
+            shot("8-open-\(n)")
+            app.terminate()
+        }
+    }
+
     func test3Offline() {
         start(["-offline", "YES"])
         shot("7-offline")

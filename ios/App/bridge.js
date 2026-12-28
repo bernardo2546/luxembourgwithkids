@@ -24,6 +24,13 @@
     if (e.target.closest('.svk, .psv')) send('tap');
   }, true);
 
+  // The opening picture stays until the first activities are drawn.
+  const wait = setInterval(() => {
+    if (!document.querySelector('#cards .card')) return;
+    clearInterval(wait);
+    requestAnimationFrame(() => requestAnimationFrame(() => send('ready')));
+  }, 100);
+
   // An app does not zoom its whole page; the map still zooms.
   document.addEventListener('DOMContentLoaded', () => {
     const v = document.querySelector('meta[name=viewport]');

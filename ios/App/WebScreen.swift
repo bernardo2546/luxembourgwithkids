@@ -72,7 +72,10 @@ final class WebController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         // Only now is the screen its final size; the page places its list by that size once, when it starts.
-        if web.url == nil { web.load(URLRequest(url: SiteFiles.start)) }
+        guard web.url == nil else { return }
+        web.load(URLRequest(url: SiteFiles.start))
+        // The page says when its first activities are on screen; never keep the opening picture longer than this.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 12) { [weak self] in self?.onReady() }
     }
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .darkContent }
@@ -82,6 +85,7 @@ final class WebController: UIViewController {
         switch what {
         case "locate": if let id = message["data"] as? Int { locate(id) }
         case "calendar": if let text = message["data"] as? String { addToCalendar(text) }
+        case "ready": onReady()
         case "tap": UIImpactFeedbackGenerator(style: .light).impactOccurred()
         default: break
         }
@@ -110,7 +114,6 @@ private final class Messages: NSObject, WKScriptMessageHandler {
 }
 
 extension WebController: WKNavigationDelegate, WKUIDelegate {
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { onReady() }
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { onReady() }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { onReady() }
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.load(URLRequest(url: SiteFiles.start)) }
