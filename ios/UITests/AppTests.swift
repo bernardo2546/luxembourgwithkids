@@ -2,6 +2,7 @@ import XCTest
 
 final class AppTests: XCTestCase {
     private let app = XCUIApplication()
+    private var opened = false
 
     override func setUp() { continueAfterFailure = false }
 
@@ -15,6 +16,10 @@ final class AppTests: XCTestCase {
         app.launch()
         let count = app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS 'activities found'")).firstMatch
         XCTAssertTrue(count.waitForExistence(timeout: 60), app.debugDescription)
+        let began = Date()
+        XCTAssertTrue(app.images["opening"].waitForNonExistence(timeout: 40), app.debugDescription)
+        print("Opening picture gone \(Int(Date().timeIntervalSince(began))) s after the list was ready")
+        if !opened { opened = true; sleep(1); shot("0-first-sight-" + name.filter { $0.isNumber }) }
         sleep(6)  // the map and the reach area are drawn after the list
     }
 

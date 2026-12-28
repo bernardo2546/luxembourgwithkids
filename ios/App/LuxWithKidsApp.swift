@@ -13,7 +13,7 @@ struct LuxWithKidsApp: App {
                     // Same picture as the launch screen, so there is no white flash while the map starts.
                     ZStack {
                         Color("LaunchBackground")
-                        Image("LaunchLogo")
+                        Image("LaunchLogo").accessibilityIdentifier("opening")
                     }
                     .ignoresSafeArea()
                     .transition(.opacity)

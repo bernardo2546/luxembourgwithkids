@@ -75,7 +75,7 @@ final class WebController: UIViewController {
         guard web.url == nil else { return }
         web.load(URLRequest(url: SiteFiles.start))
         // The page says when its first activities are on screen; never keep the opening picture longer than this.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 12) { [weak self] in self?.onReady() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) { [weak self] in self?.onReady() }
     }
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .darkContent }
@@ -85,10 +85,18 @@ final class WebController: UIViewController {
         switch what {
         case "locate": if let id = message["data"] as? Int { locate(id) }
         case "calendar": if let text = message["data"] as? String { addToCalendar(text) }
-        case "ready": onReady()
+        case "ready": showWhenDrawn()
         case "tap": UIImpactFeedbackGenerator(style: .light).impactOccurred()
         default: break
         }
+    }
+
+    /// The page can be complete before anything of it is on screen, above all on the first start, while the map prepares
+    /// its drawing. A snapshot only comes back once the page is really drawn.
+    private func showWhenDrawn() {
+        let small = WKSnapshotConfiguration()
+        small.snapshotWidth = 40
+        web.takeSnapshot(with: small) { [weak self] _, _ in self?.onReady() }
     }
 
     private func open(_ url: URL) {
