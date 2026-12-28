@@ -35,7 +35,9 @@ jobs:
       - name: Restore photo fingerprints
         uses: actions/cache@v4
         with:
-          path: /tmp/photo-fp.json
+          path: |
+            /tmp/photo-fp.json
+            /tmp/photo-size.json
           key: photo-fp-${{ github.run_id }}
           restore-keys: photo-fp-
       - name: Drop repeated photos, so no listing shows the same picture twice
@@ -44,6 +46,10 @@ jobs:
         run: |
           python3 -m pip install -q --break-system-packages pillow
           python3 .github/scripts/dedupe_photos.py site --cache /tmp/photo-fp.json
+      - name: Find smaller versions of heavy photos on their own sites, so cards load fast
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python3 .github/scripts/small_photos.py site --cache /tmp/photo-size.json
       - name: Save the live sitemap (to tell search engines only about new pages after deploy)
         continue-on-error: true
         run: curl -fsSL --max-time 30 -o /tmp/old-sitemap.xml "https://$(cat site/CNAME)/sitemap.xml" || true
