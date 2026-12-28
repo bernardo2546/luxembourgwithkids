@@ -666,15 +666,15 @@ const CI={clock:CSV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),in
    chosen dates), price, trip time for the chosen transport, then Google Maps and the official page. Pins that hold
    several activities show a short list first; tapping one opens its card in place. */
 const PW={
- en:{calA:'Add to calendar',calS:'Calendar',calDay:'Which day?',calTime:'What time?',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'All day',calFrom:'from ',hrs:'Opening hours',whn:'When',byCar:'By car',byPt:'By public transport',abt:'about ',shut:'Closed',allH:'All opening hours',last:'Last entry ',book:'Booking needed',hol:d=>d+' is a public holiday: hours may differ',moreD:n=>'+ '+n+' more dates',here:n=>n+' activities here',gm:'Google Maps',nt:'(opens in a new tab)'},
- fr:{calA:'Ajouter au calendrier',calS:'Agenda',calDay:'Quel jour ?',calTime:'À quelle heure ?',calG:'Google Agenda',calI:'iPhone / Outlook',calAll:'Toute la journée',calFrom:'dès ',hrs:'Horaires',whn:'Quand',byCar:'En voiture',byPt:'En transports en commun',abt:'environ ',shut:'Fermé',allH:'Tous les horaires',last:'Dernière entrée ',book:'Réservation nécessaire',hol:d=>d+' : jour férié, horaires à vérifier',moreD:n=>'+ '+n+' autres dates',here:n=>n+' activités ici',gm:'Google Maps',nt:'(nouvel onglet)'},
- de:{calA:'Zum Kalender hinzufügen',calS:'Kalender',calDay:'Welcher Tag?',calTime:'Um wie viel Uhr?',calG:'Google Kalender',calI:'iPhone / Outlook',calAll:'Ganztägig',calFrom:'ab ',hrs:'Öffnungszeiten',whn:'Wann',byCar:'Mit dem Auto',byPt:'Mit Bus & Bahn',abt:'ca. ',shut:'Geschlossen',allH:'Alle Öffnungszeiten',last:'Letzter Einlass ',book:'Reservierung nötig',hol:d=>d+' ist Feiertag: Zeiten können abweichen',moreD:n=>'+ '+n+' weitere Termine',here:n=>n+' Aktivitäten hier',gm:'Google Maps',nt:'(neuer Tab)'},
- lb:{calA:'An de Kalenner setzen',calS:'Kalenner',calDay:'Wéieen Dag?',calTime:'Ëm wéi vill Auer?',calG:'Google Kalenner',calI:'iPhone / Outlook',calAll:'De ganzen Dag',calFrom:'vun ',hrs:'Ëffnungszäiten',whn:'Wéini',byCar:'Mam Auto',byPt:'Mam ëffentlechen Transport',abt:'ongeféier ',shut:'Zou',allH:'All Ëffnungszäiten',last:'Leschten Entrée ',book:'Reservatioun néideg',hol:d=>d+' ass Feierdag: Zäite kënnen anescht sinn',moreD:n=>'+ '+n+' weider Datumer',here:n=>n+' Aktivitéiten hei',gm:'Google Maps',nt:'(neien Tab)'},
- pt:{calA:'Adicionar ao calendário',calS:'Calendário',calDay:'Que dia?',calTime:'A que horas?',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Todo o dia',calFrom:'a partir das ',hrs:'Horário',whn:'Quando',byCar:'De carro',byPt:'De transportes públicos',abt:'cerca de ',shut:'Fechado',allH:'Horário completo',last:'Última entrada ',book:'Reserva necessária',hol:d=>d+' é feriado: o horário pode mudar',moreD:n=>'+ '+n+' outras datas',here:n=>n+' atividades aqui',gm:'Google Maps',nt:'(novo separador)'},
- es:{calA:'Añadir al calendario',calS:'Calendario',calDay:'¿Qué día?',calTime:'¿A qué hora?',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Todo el día',calFrom:'desde las ',hrs:'Horario',whn:'Cuándo',byCar:'En coche',byPt:'En transporte público',abt:'unos ',shut:'Cerrado',allH:'Horario completo',last:'Última entrada ',book:'Reserva necesaria',hol:d=>d+' es festivo: el horario puede cambiar',moreD:n=>'+ '+n+' fechas más',here:n=>n+' actividades aquí',gm:'Google Maps',nt:'(se abre en otra pestaña)'},
- it:{calA:'Aggiungi al calendario',calS:'Calendario',calDay:'Quale giorno?',calTime:'A che ora?',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Tutto il giorno',calFrom:'dalle ',hrs:'Orari',whn:'Quando',byCar:'In auto',byPt:'Con i mezzi pubblici',abt:'circa ',shut:'Chiuso',allH:'Tutti gli orari',last:'Ultimo ingresso ',book:'Prenotazione necessaria',hol:d=>d+' è festivo: gli orari possono cambiare',moreD:n=>'+ '+n+' altre date',here:n=>n+' attività qui',gm:'Google Maps',nt:'(si apre in una nuova scheda)'},
- ru:{calA:'Добавить в календарь',calS:'Календарь',calDay:'Какой день?',calTime:'Во сколько?',calG:'Google Календарь',calI:'iPhone / Outlook',calAll:'Весь день',calFrom:'с ',hrs:'Часы работы',whn:'Когда',byCar:'На машине',byPt:'На общественном транспорте',abt:'около ',shut:'Закрыто',allH:'Все часы работы',last:'Последний вход ',book:'Нужна запись',hol:d=>d+' — праздничный день: часы могут отличаться',moreD:n=>'+ ещё '+n+' '+ruN(n,'дата','даты','дат'),here:n=>'Здесь '+n+' '+ruN(n,'идея','идеи','идей'),gm:'Google Карты',nt:'(в новой вкладке)'},
- zh:{calA:'添加到日历',calS:'日历',calDay:'哪一天？',calTime:'几点？',calG:'Google 日历',calI:'iPhone / Outlook',calAll:'全天',calFrom:'从 ',hrs:'开放时间',whn:'时间',byCar:'开车',byPt:'公共交通',abt:'约',shut:'关闭',allH:'全部开放时间',last:'最后入场 ',book:'需要预约',hol:d=>d+'是公共假日：时间可能不同',moreD:n=>'另有 '+n+' 个日期',here:n=>'此处有 '+n+' 项活动',gm:'Google 地图',nt:'（新标签页）'}};
+ en:{calA:'Add to calendar',calS:'Calendar',calDay:'Which day?',calB:'Start',calE:'End',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'All day',calFrom:'from ',hrs:'Opening hours',whn:'When',byCar:'By car',byPt:'By public transport',abt:'about ',shut:'Closed',allH:'All opening hours',last:'Last entry ',book:'Booking needed',hol:d=>d+' is a public holiday: hours may differ',moreD:n=>'+ '+n+' more dates',here:n=>n+' activities here',gm:'Google Maps',nt:'(opens in a new tab)'},
+ fr:{calA:'Ajouter au calendrier',calS:'Agenda',calDay:'Quel jour ?',calB:'Début',calE:'Fin',calG:'Google Agenda',calI:'iPhone / Outlook',calAll:'Toute la journée',calFrom:'dès ',hrs:'Horaires',whn:'Quand',byCar:'En voiture',byPt:'En transports en commun',abt:'environ ',shut:'Fermé',allH:'Tous les horaires',last:'Dernière entrée ',book:'Réservation nécessaire',hol:d=>d+' : jour férié, horaires à vérifier',moreD:n=>'+ '+n+' autres dates',here:n=>n+' activités ici',gm:'Google Maps',nt:'(nouvel onglet)'},
+ de:{calA:'Zum Kalender hinzufügen',calS:'Kalender',calDay:'Welcher Tag?',calB:'Beginn',calE:'Ende',calG:'Google Kalender',calI:'iPhone / Outlook',calAll:'Ganztägig',calFrom:'ab ',hrs:'Öffnungszeiten',whn:'Wann',byCar:'Mit dem Auto',byPt:'Mit Bus & Bahn',abt:'ca. ',shut:'Geschlossen',allH:'Alle Öffnungszeiten',last:'Letzter Einlass ',book:'Reservierung nötig',hol:d=>d+' ist Feiertag: Zeiten können abweichen',moreD:n=>'+ '+n+' weitere Termine',here:n=>n+' Aktivitäten hier',gm:'Google Maps',nt:'(neuer Tab)'},
+ lb:{calA:'An de Kalenner setzen',calS:'Kalenner',calDay:'Wéieen Dag?',calB:'Ufank',calE:'Enn',calG:'Google Kalenner',calI:'iPhone / Outlook',calAll:'De ganzen Dag',calFrom:'vun ',hrs:'Ëffnungszäiten',whn:'Wéini',byCar:'Mam Auto',byPt:'Mam ëffentlechen Transport',abt:'ongeféier ',shut:'Zou',allH:'All Ëffnungszäiten',last:'Leschten Entrée ',book:'Reservatioun néideg',hol:d=>d+' ass Feierdag: Zäite kënnen anescht sinn',moreD:n=>'+ '+n+' weider Datumer',here:n=>n+' Aktivitéiten hei',gm:'Google Maps',nt:'(neien Tab)'},
+ pt:{calA:'Adicionar ao calendário',calS:'Calendário',calDay:'Que dia?',calB:'Início',calE:'Fim',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Todo o dia',calFrom:'a partir das ',hrs:'Horário',whn:'Quando',byCar:'De carro',byPt:'De transportes públicos',abt:'cerca de ',shut:'Fechado',allH:'Horário completo',last:'Última entrada ',book:'Reserva necessária',hol:d=>d+' é feriado: o horário pode mudar',moreD:n=>'+ '+n+' outras datas',here:n=>n+' atividades aqui',gm:'Google Maps',nt:'(novo separador)'},
+ es:{calA:'Añadir al calendario',calS:'Calendario',calDay:'¿Qué día?',calB:'Inicio',calE:'Fin',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Todo el día',calFrom:'desde las ',hrs:'Horario',whn:'Cuándo',byCar:'En coche',byPt:'En transporte público',abt:'unos ',shut:'Cerrado',allH:'Horario completo',last:'Última entrada ',book:'Reserva necesaria',hol:d=>d+' es festivo: el horario puede cambiar',moreD:n=>'+ '+n+' fechas más',here:n=>n+' actividades aquí',gm:'Google Maps',nt:'(se abre en otra pestaña)'},
+ it:{calA:'Aggiungi al calendario',calS:'Calendario',calDay:'Quale giorno?',calB:'Inizio',calE:'Fine',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Tutto il giorno',calFrom:'dalle ',hrs:'Orari',whn:'Quando',byCar:'In auto',byPt:'Con i mezzi pubblici',abt:'circa ',shut:'Chiuso',allH:'Tutti gli orari',last:'Ultimo ingresso ',book:'Prenotazione necessaria',hol:d=>d+' è festivo: gli orari possono cambiare',moreD:n=>'+ '+n+' altre date',here:n=>n+' attività qui',gm:'Google Maps',nt:'(si apre in una nuova scheda)'},
+ ru:{calA:'Добавить в календарь',calS:'Календарь',calDay:'Какой день?',calB:'Начало',calE:'Конец',calG:'Google Календарь',calI:'iPhone / Outlook',calAll:'Весь день',calFrom:'с ',hrs:'Часы работы',whn:'Когда',byCar:'На машине',byPt:'На общественном транспорте',abt:'около ',shut:'Закрыто',allH:'Все часы работы',last:'Последний вход ',book:'Нужна запись',hol:d=>d+' — праздничный день: часы могут отличаться',moreD:n=>'+ ещё '+n+' '+ruN(n,'дата','даты','дат'),here:n=>'Здесь '+n+' '+ruN(n,'идея','идеи','идей'),gm:'Google Карты',nt:'(в новой вкладке)'},
+ zh:{calA:'添加到日历',calS:'日历',calDay:'哪一天？',calB:'开始',calE:'结束',calG:'Google 日历',calI:'iPhone / Outlook',calAll:'全天',calFrom:'从 ',hrs:'开放时间',whn:'时间',byCar:'开车',byPt:'公共交通',abt:'约',shut:'关闭',allH:'全部开放时间',last:'最后入场 ',book:'需要预约',hol:d=>d+'是公共假日：时间可能不同',moreD:n=>'另有 '+n+' 个日期',here:n=>'此处有 '+n+' 项活动',gm:'Google 地图',nt:'（新标签页）'}};
 const pw=k=>(PW[st.lang]||PW.en)[k];
 // Strict reader for hours texts ("Tue to Fri 10:00 to 19:00, Sat 10:00 to 18:00; closed 25 Dec"), so the card can show just
 // the chosen days. It must understand every word: anything it does not know returns null and the full text is shown instead.
@@ -755,10 +755,11 @@ const PINI=CSV('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21
 const CALI=CSV('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.7v5M9.5 15.2h5"/>'),GLOBI=CSV('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.7 4 5.7 4 9s-1.3 6.3-4 9c-2.7-2.7-4-5.7-4-9s1.3-6.3 4-9z"/>');
 const lnk=(cls,u,ic,txt,full)=>'<a class="'+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="'+esc((full||txt)+' '+pw('nt'))+'">'+ic+'<span>'+esc(txt)+'</span></a>';
 const tripTxt=x=>{const m=st.mode==='car'?x.tt.car:x.tt.pt;return(st.mode==='car'?'':pw('abt'))+m+' '+t('min')};
-/* Add to calendar (27 Dec, Bernardo; design C6 + C2): the pin card shows the next dates. An event's time comes
-   from the listing, so one tap on Google or iPhone adds it; a place asks for a time inside its opening hours.
+/* Add to calendar (27 Dec, Bernardo; design C6 + C2): the pin card shows the next dates. Start and end
+   time are two menus (28 Dec, Bernardo), filled in from the listing (a place: 2 hours from opening), so one tap on
+   Google or iPhone still adds it, and any other time of the day can be chosen.
    Google gets a pre-filled link, iPhone/Outlook a .ics file. Times are Luxembourg time, sent as UTC. */
-let CAL=null;  // {id, d: date key, m: start minute or null} while the calendar panel is open
+let CAL=null;  // {id, d: date key, a, b: start and end minute, own: true once the visitor chose a time} while the calendar panel is open
 function calDays(x){const o=[];for(let i=0,d=TODAY;i<60&&o.length<(x.kind==='place'?7:6);i++,d=addD(d,1)){const r=nextOcc(x,d,d,false);
   if(r)o.push({d,w:calWin(r.time,d)});else if(x.kind==='place'&&o.length)o.push({d,shut:1})}
  return o}
@@ -768,28 +769,37 @@ function luxUTC(d,m){  // Luxembourg wall clock (CET, CEST from the last Sunday 
  const y=d.getFullYear(),ls=mo=>{const e=new Date(Date.UTC(y,mo+1,0));return e.getUTCDate()-e.getUTCDay()},
   u=Date.UTC(y,d.getMonth(),d.getDate(),0,m),s=Date.UTC(y,2,ls(2),1),e=Date.UTC(y,9,ls(9),1);return new Date(u-((u-60*60e3>=s&&u-120*60e3<e)?2:1)*3600e3)}
 const calZ=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),calD=d=>key(d).replace(/-/g,'');
-function calEvt(x,day,m){const w=day.w,fixed=x.kind==='event'&&w&&w[1]-w[0]<=240,a=fixed?w[0]:m;
- const b=a==null?null:fixed?w[1]:Math.min(a+120,w&&w[1]>a?w[1]:a+120);
+function calEvt(x,day,a,b){
  const det=[L(x.price),x.a[0]>0||x.a[1]<144?ageRange(x.a):'',x.url||'','luxembourgwithkids.lu'].filter(Boolean).join('\n');
  return{t:L(x.t),loc:[x.venue,x.address||x.town].filter(Boolean).join(', '),det,d:day.d,a,b}}
-function calLinks(e){const s=e.a==null?calD(e.d):calZ(luxUTC(e.d,e.a)),f=e.a==null?calD(addD(e.d,1)):calZ(luxUTC(e.d,e.b));
+function calLinks(e){const s=calZ(luxUTC(e.d,e.a)),f=calZ(luxUTC(e.d,e.b));
  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.t)+'&dates='+s+'/'+f+'&details='+encodeURIComponent(e.det)+'&location='+encodeURIComponent(e.loc);
  const q=v=>String(v).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//luxembourgwithkids//EN','BEGIN:VEVENT','UID:'+s+'-'+Math.random().toString(36).slice(2)+'@luxembourgwithkids.lu','DTSTAMP:'+calZ(new Date()),
-  e.a==null?'DTSTART;VALUE=DATE:'+s:'DTSTART:'+s,e.a==null?'DTEND;VALUE=DATE:'+f:'DTEND:'+f,'SUMMARY:'+q(e.t),'LOCATION:'+q(e.loc),'DESCRIPTION:'+q(e.det),
+  'DTSTART:'+s,'DTEND:'+f,'SUMMARY:'+q(e.t),'LOCATION:'+q(e.loc),'DESCRIPTION:'+q(e.det),
   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(e.t),'TRIGGER:-PT1H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  return{g,ics:'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}}
 const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const calHm=m=>hm(m%1440);
+// every quarter of an hour from lo to hi, plus the current value when the listing has an odd time such as 10:20
+const calOpts=(lo,hi,v)=>{const o=[];for(let m=Math.ceil(lo/15)*15;m<=hi;m+=15)o.push(m);if(!o.includes(v))o.push(v);return o.sort((p,q)=>p-q).map(m=>'<option value="'+m+'"'+(m===v?' selected':'')+'>'+calHm(m)+'</option>').join('')};
+const calEnds=()=>calOpts(CAL.a+15,Math.max(1440,CAL.b),CAL.b);
+function calDay(x){  // the chosen day, with a start and end time set in CAL
+ const D=calDays(x),day=D.find(o=>!o.shut&&key(o.d)===CAL.d)||D.find(o=>!o.shut);if(!day)return null;CAL.d=key(day.d);
+ const w=day.w;if(CAL.own&&(!w||CAL.a>=w[0]&&CAL.b<=w[1]))return{D,day};  // own times stay when they also fit the new day
+ if(CAL.a==null||CAL.d!==CAL.for){CAL.a=w?w[0]:600;CAL.b=w&&w[1]>w[0]?x.kind==='event'&&w[1]-w[0]<=240?w[1]:Math.min(CAL.a+120,w[1]):CAL.a+120;CAL.own=false}
+ CAL.for=CAL.d;return{D,day}}
 function calPanel(x){if(!CAL||CAL.id!==x.id)return '';
- const D=calDays(x);if(!D.length)return '';
- let day=D.find(o=>!o.shut&&key(o.d)===CAL.d)||D.find(o=>!o.shut);CAL.d=key(day.d);
- const w=day.w,fixed=x.kind==='event'&&w&&w[1]-w[0]<=240;let T=[];
- if(!fixed){if(w){for(let m=w[0];m<=w[1]-60&&T.length<5;m+=m===w[0]&&m%60?60-m%60:120)T.push(m)}else T=[600,840,960]}
- if(!fixed&&!T.includes(CAL.m))CAL.m=T.length?T[0]:null;
- const e=calEvt(x,day,fixed?null:CAL.m),k=calLinks(e),dn=fmt(day.d,{weekday:'short',day:'numeric',month:'short'});
- return '<div class="pcal"><small>'+esc(pw('calDay'))+'</small><div class="pchs">'+D.map(o=>'<button type="button" class="pch'+(o===day?' on':'')+'" data-cd="'+key(o.d)+'"'+(o.shut?' disabled':'')+'>'+esc(fmt(o.d,{weekday:'short',day:'numeric'}))+'</button>').join('')+'</div>'+
-  (fixed?'<p class="pcw">'+esc(dn+', '+hm(w[0])+'–'+hm(w[1]))+'</p>':'<small>'+esc(pw('calTime'))+'</small><div class="pchs">'+T.map(m=>'<button type="button" class="pch'+(m===CAL.m?' on':'')+'" data-cm="'+m+'">'+hm(m)+'</button>').join('')+'</div>')+
+ const c=calDay(x);if(!c)return '';
+ const k=calLinks(calEvt(x,c.day,CAL.a,CAL.b)),sel=(n,l,o)=>'<label><small>'+esc(pw(l))+'</small><select data-ct="'+n+'">'+o+'</select></label>';
+ return '<div class="pcal"><small>'+esc(pw('calDay'))+'</small><div class="pchs">'+c.D.map(o=>'<button type="button" class="pch'+(o===c.day?' on':'')+'" data-cd="'+key(o.d)+'"'+(o.shut?' disabled':'')+'>'+esc(fmt(o.d,{weekday:'short',day:'numeric'}))+'</button>').join('')+'</div>'+
+  '<div class="pct">'+sel('a','calB',calOpts(0,1425,CAL.a))+sel('b','calE',calEnds())+'</div>'+
   '<div class="pcb"><a class="pcg" href="'+esc(k.g)+'" target="_blank" rel="noopener" data-cal="g">'+esc(pw('calG'))+'</a><a class="pci" href="'+k.ics+'" download="'+esc((L(x.t)||'activity').replace(/[^\w\- ]+/g,'').trim().slice(0,40)||'activity')+'.ics" data-cal="i">'+esc(pw('calI'))+'</a></div></div>'}
+// a new start moves the end along (same length); only the end menu and the two links change, so the menu keeps its focus
+document.addEventListener('change',e=>{const s=e.target.closest('.pcal [data-ct]');if(!s||!CAL)return;
+ const x=(st.sv?SVL:LAST).find(i=>i.id===CAL.id),p=s.closest('.pcal'),v=+s.value;if(!x)return;
+ if(s.dataset.ct==='a'){CAL.b=Math.max(v+15,Math.min(v+CAL.b-CAL.a,1440));CAL.a=v;p.querySelector('[data-ct="b"]').innerHTML=calEnds()}else CAL.b=v;
+ CAL.own=true;CAL.for=CAL.d;const k=calLinks(calEvt(x,{d:pd(CAL.d)},CAL.a,CAL.b));p.querySelector('.pcg').href=k.g;p.querySelector('.pci').href=k.ics});
 function popOne(x,n){
  const car=st.mode==='car',W=whenRows(x),row=(ic,l,v,c)=>'<div class="pr'+(c||'')+'">'+ic+'<div><small>'+esc(l)+'</small>'+v+'</div></div>',where=[x.venue,x.town].filter((p,i,a)=>p&&p!==L(x.t)&&p!==x.t&&a.indexOf(p)===i).join(', ');
  return '<div class="pp" style="--c:'+COL[x.cat]+'">'+gallery([x])+(n>1?'<button type="button" class="pbk">‹ '+esc(pw('here')(n))+'</button>':'')+
@@ -825,7 +835,7 @@ function openPop(k,below,id){const m=markers[k];if(!m)return;popup._key=k;popup.
 document.addEventListener('click',e=>{const pp=e.target.closest('.pp');if(pp){const x=(st.sv?SVL:LAST).find(i=>i.id===(popup._id||(markers[popup._key]&&markers[popup._key]._items[0].id)));
   const sv=e.target.closest('.svc');if(sv){toggleSave(sv.dataset.sv);return}
   if(x&&e.target.closest('.pcal0')){CAL=CAL&&CAL.id===x.id?null:{id:x.id};popShow(popup._id);if(CAL)gc('calendar-open/'+x.id);return}
-  const c=e.target.closest('[data-cd],[data-cm]');if(c&&CAL){if(c.dataset.cd)CAL.d=c.dataset.cd;else CAL.m=+c.dataset.cm;popShow(popup._id);return}
+  const c=e.target.closest('[data-cd]');if(c&&CAL){CAL.d=c.dataset.cd;popShow(popup._id);return}
   const l=e.target.closest('[data-cal]');if(l&&x)gc('calendar-'+l.dataset.cal+'/'+x.id,'Add to calendar: '+L(x.t))}});
 document.addEventListener('click',e=>{if(e.target.closest('.pp .pbk')){popShow(null);return}
  {const d=e.target.closest('.pp .pd');if(d){d.classList.toggle('x');return}}  // short screens cut the description: a tap shows it all
