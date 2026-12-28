@@ -2,7 +2,7 @@ name: Check for repeated photos
 
 on:
   pull_request:
-    paths: ['site/data/listings.json', 'site/data/photos.json', 'site/data/more-photos.json', '.github/scripts/dedupe_photos.py']
+    paths: ['site/data/listings.json', 'site/data/photos.json', 'site/data/more-photos.json', 'site/data/small-photos.json', '.github/scripts/dedupe_photos.py', '.github/scripts/small_photos.py']
 
 permissions:
   contents: read
@@ -17,3 +17,4 @@ jobs:
       - run: |
           python3 -m pip install -q --break-system-packages pillow
           python3 .github/scripts/dedupe_photos.py site --check || true
+          python3 .github/scripts/small_photos.py site --check || true

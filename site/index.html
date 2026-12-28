@@ -22,6 +22,8 @@
 <meta property="og:description" content="Playgroups, swimming pools, indoor play, museums, farms and family events in Luxembourg, filtered by your child's age and travel time from home.">
 <meta property="og:url" content="https://luxembourgwithkids.lu/"><meta property="og:image" content="https://luxembourgwithkids.lu/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Luxembourg with kids","alternateName":"LuxembourgWithKids","url":"https://luxembourgwithkids.lu/","inLanguage":["en","fr","de","lb","pt-PT","es","it","ru"]},{"@type":"WebApplication","name":"Luxembourg with kids","url":"https://luxembourgwithkids.lu/","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"description":"Map of things to do with babies, toddlers and children in Luxembourg, filtered by age, date and travel time from home."}]}</script>
+<!-- The sites most photos come from: connect early, so the first photos start sooner -->
+<link rel="preconnect" href="https://www.visitluxembourg.com"><link rel="preconnect" href="https://medias.supermiro.com"><link rel="preconnect" href="https://api.eltereforum.lu">
 <link rel="stylesheet" href="fonts/nunito/nunito.css">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
@@ -553,7 +555,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .sl{position:relative;overflow:hidden;background:var(--soft)}
 .slt{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .slt::-webkit-scrollbar{display:none}
-.slt img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
+.slt img{color:transparent;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
 .sla{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:0;padding:0 0 3px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#222;font:700 25px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25);opacity:.9;z-index:1}
 .sla::after{content:'';position:absolute;inset:-6px;border-radius:50%}  /* bigger touch area than the visible circle (about 46-48 px) */
 .sla:hover{opacity:1}.slp{left:6px}.sln{right:6px}
@@ -843,8 +845,8 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 window.LWK_V='__V__';
 // The saved language's listing translations load alongside the data, so cards appear translated at once.
 let lwkLg='en';try{lwkLg=JSON.parse(localStorage.getItem('lwk4')||'{}').lang||'en'}catch(e){}
-Promise.all(['listings','logos','photos','more-photos'].concat(['fr','de','lb','zh','pt','es','it','ru'].includes(lwkLg)?['i18n/'+lwkLg]:[]).map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
- .then(([d,l,p,mp,tr])=>{window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};window.LWK_MOREPH=mp||{};if(tr){window.LWK_I18N={};window.LWK_I18N[lwkLg]=tr};const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
+Promise.all(['listings','logos','photos','more-photos','small-photos'].concat(['fr','de','lb','zh','pt','es','it','ru'].includes(lwkLg)?['i18n/'+lwkLg]:[]).map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
+ .then(([d,l,p,mp,sp,tr])=>{window.LWK_SMALL=sp||{};window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};window.LWK_MOREPH=mp||{};if(tr){window.LWK_I18N={};window.LWK_I18N[lwkLg]=tr};const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
 </script>
 <!-- Cookieless visitor counts (GoatCounter + Umami) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="4ceccd8c-327b-4453-84e9-713bbf9d0961"></script>

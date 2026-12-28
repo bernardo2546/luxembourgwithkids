@@ -200,10 +200,27 @@ const bracket=p=>{if(isFree(p))return 0;const n=(p.match(/€\s?\d+(?:[.,]\d+)?/
 const priceTag=p=>{const b=bracket(p);return '<span class="price b'+b+'" title="'+esc(L(p))+'">'+BR[st.lang][b]+'</span>'};
 const PHOTOS=window.LWK_PHOTOS||{},MOREPH=(window.LWK_MOREPH||{}).photos||{},PHCR=(window.LWK_MOREPH||{}).credits||{};  // extra photos per listing id, and the credit some licences ask for (photo URL -> [author, licence, page])
 const photo=x=>{const p=PHOTOS[x.id]||(/^ef\d/.test(x.id)&&PHOTOS.ef);return p?'<div class="ph"><img alt="'+esc(L(x.t))+'" onerror="this.remove()" loading="lazy" src="'+p+'">'+badge(x,'lg')+'</div>':'<div class="ph none" style="--c:'+COL[x.cat]+'">'+badge(x,'lg')+'</div>'};
+// Smaller versions of linked photos, made by the photo's own site, so a card doesn't fetch a print-size original.
+// Card size by default, pin size with pin=1. Sites with a fixed address pattern are handled here; data/small-photos.json
+// lists the rest: {photo: [card size, pin size]}, where a value without https:// is a visitluxembourg.com resize path.
+const SMALL=window.LWK_SMALL||{},VLUX='https://www.visitluxembourg.com/images/';
+function sm(u,pin){
+ let k=u;
+ if(u.startsWith(VLUX))try{k=atob(u.split('/').pop().replace(/-/g,'+').replace(/_/g,'/'))}catch(e){}
+ const v=SMALL[k];
+ if(v){const p=v[pin&&v[1]?1:0];return p.startsWith('https://')?p:VLUX+p+'/'+btoa(k).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+ if(/^https:\/\/medias\.supermiro\.com\/images\//.test(u)&&(pin||!/\/(sq_ins_|events\/s\/)/.test(u)))return u.replace('.com/images/','.com/cdn-cgi/image/width='+(pin?96:640)+',quality=95,format=auto,anim=true/images/');
+ if(u.startsWith('https://upload.wikimedia.org/'))return u.replace(/\/\d+px-(?=[^\/]+$)/,pin?'/120px-':'/500px-');
+ if(pin&&u.startsWith('https://storage.googleapis.com/lu-echo-prod-experiences/'))return u.replace(/\/share_(?=[^\/]+$)/,'/card_');
+ if(u.startsWith('https://static.wixstatic.com/media/')){const w=pin?120:600;return u.split('/v1/')[0]+'/v1/fit/w_'+w+',h_'+w+',q_85/photo.jpg'}
+ if(u.startsWith('https://images.squarespace-cdn.com/'))return u.split('?')[0]+'?format='+(pin?100:500)+'w';
+ return u}
+// A smaller version that fails gives way to the original (data-o) before the photo counts as broken.
+window.smErr=img=>{const o=img.dataset.o;if(!o||img.getAttribute('src')===o)return false;img.src=o;return true};
 // Listing sites (aggregators) are where we found an item, not who runs it, so their logo never stands for a place:
 // pins show the place's own photo instead, and cards fall back to initials.
 const AGG=new Set(['supermiro.lu','luxembourg-city.com','visitluxembourg.com','echo.lu','sitraka.lu']);
-const badge=(x,cls)=>{const c=COL[x.cat],own=x.logo&&!AGG.has(x.logo)&&LOGOS[x.logo],pf=!own&&cls==='bd'&&PHOTOS[x.id],l=own||pf;return '<span class="'+cls+(l?'':' tx')+(pf?' pf':'')+'" style="--c:'+c+'">'+(l?'<img alt="'+esc(pf?L(x.t):x.organiser||x.venue)+'" onerror="this.remove()" src="'+l+'">':esc(x.venue.replace(/^(Eltereforum|Kulturhaus|Centre|Salle des|Festsall|Al) /,'').replace(/[^A-Za-zÀ-ÿ ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()))+'</span>'};
+const badge=(x,cls)=>{const c=COL[x.cat],own=x.logo&&!AGG.has(x.logo)&&LOGOS[x.logo],pf=!own&&cls==='bd'&&PHOTOS[x.id],l=own||pf;return '<span class="'+cls+(l?'':' tx')+(pf?' pf':'')+'" style="--c:'+c+'">'+(l?'<img alt="'+esc(pf?L(x.t):x.organiser||x.venue)+'" decoding="async" loading="lazy"'+(pf?' data-o="'+esc(l)+'"':'')+' onerror="smErr(this)||this.remove()" src="'+esc(pf?sm(l,1):l)+'">':esc(x.venue.replace(/^(Eltereforum|Kulturhaus|Centre|Salle des|Festsall|Al) /,'').replace(/[^A-Za-zÀ-ÿ ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()))+'</span>'};
 
 /* nap: parse "HH:MM", "HH:MM to HH:MM", "10:30, 14:30 or 16:30", "From 09:30" */
 const mm=s=>{const m=s.match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
@@ -597,7 +614,8 @@ function drawMap(R){
   if(!m){const el=document.createElement('div');m=markers[k]=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([x.lon,x.lat]);
    el.addEventListener('click',ev=>{ev.stopPropagation();openPop(k)})}
   const el=m.getElement();
-  el.innerHTML=badge(x,'bd')+'<i class="tp" style="border-top-color:'+COL[x.cat]+'"></i>'+(g.length>1?'<b>'+g.length+'</b>':'');
+  const h=badge(x,'bd')+'<i class="tp" style="border-top-color:'+COL[x.cat]+'"></i>'+(g.length>1?'<b>'+g.length+'</b>':'');
+  if(m._h!==h){el.innerHTML=h;m._h=h}  // unchanged pins keep their photo
   el.classList.add('pin');el.classList.toggle('far',!near);el.classList.toggle('on',g.some(i=>i.id===st.sel));
   el.title=g.map(i=>L(i.t)).join(', ');
   m._items=g;
@@ -615,14 +633,29 @@ function phs(x){const a=[];[PHOTOS[x.id],...(x.photos||[]),...(MOREPH[x.id]||[])
 function slider(ps,cls,alt){  // alt: what the photos show (the activity or place name), read out by screen readers
  if(!ps.length)return'';
  const many=ps.length>1;
- return '<div class="sl '+cls+'"><div class="slt">'+ps.map((p,i)=>'<img alt="'+esc(alt?(i?alt+' · '+t('phA')+' '+(i+1):alt):'')+'" draggable="false" decoding="async" loading="lazy" onerror="slErr(this)" src="'+esc(p)+'">').join('')+'</div>'+
+ return '<div class="sl '+cls+'"><div class="slt">'+ps.map((p,i)=>{const u=sm(p);return '<img alt="'+esc(alt?(i?alt+' · '+t('phA')+' '+(i+1):alt):'')+'" draggable="false" decoding="async" onerror="slErr(this)" onload="slOk(this)" data-o="'+esc(p)+'" '+(PHOK.has(u)||!i&&cls==='slp0'?'':'data-')+'src="'+esc(u)+'">'}).join('')+'</div>'+
  (many?'<button type="button" class="sla slp" aria-label="'+esc(t('phP'))+'">‹</button><button type="button" class="sla sln" aria-label="'+esc(t('phN'))+'">›</button><div class="sld" aria-hidden="true">'+ps.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+slCr(ps[0])+'</div>';
 }
+// Photos load when needed: the first one of a card shortly before it scrolls into view, the others when the visitor
+// touches, points at or swipes the slider. Photos already fetched on this visit show at once when the list is redrawn.
+const PHOK=new Set();
+const phLoad=im=>{if(im&&im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}};
+window.slOk=img=>{PHOK.add(img.getAttribute('src'));if(img.closest('.pg'))phLoad(img.nextElementSibling)};  // pin card: the next photo follows
+const phAll=e=>{const s=e.target.closest&&e.target.closest('.sl');if(s&&!s._all){s._all=1;s.querySelectorAll('img[data-src]').forEach(phLoad)}};
+['pointerover','pointerdown','touchstart','focusin'].forEach(n=>document.addEventListener(n,phAll,{capture:true,passive:true}));
+let phIO=null,phRaf=0;
+function phWatch(){cancelAnimationFrame(phRaf);phRaf=requestAnimationFrame(phWatch0)}  // once the list is in place
+function phWatch0(){
+ if(phIO)phIO.disconnect();
+ let r=$('cards');while(r&&r!==document.body&&!(/auto|scroll/.test(getComputedStyle(r).overflowY)&&r.scrollHeight>r.clientHeight+1))r=r.parentElement;  // the list scrolls inside the panel
+ phIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){phIO.unobserve(e.target);phLoad(e.target.querySelector('img'))}}),{root:r&&r!==document.body?r:null,rootMargin:'700px 0px'});
+ document.querySelectorAll('#cards .sl').forEach(s=>phIO.observe(s))}
+matchMedia('(max-width:760px)').addEventListener('change',()=>phWatch());
 // Photographer credit for the photo on show, linking to its page (author, licence).
 function slCr(u){const c=PHCR[u];return c?'<a class="slc0" target="_blank" rel="noopener" href="'+esc(c[2])+'">© '+esc(c[0])+(c[1]?' · '+esc(c[1]):'')+'</a>':''}
 const slDots=s=>{const tr=s.querySelector('.slt'),d=s.querySelector('.sld');if(!tr)return;const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(d)[...d.children].forEach((e,j)=>e.classList.toggle('on',j===i));
- const im=tr.children[i],h=im?slCr(im.getAttribute('src')):'',o=s.querySelector('.slc0');if(s._cr===h)return;s._cr=h;if(o)o.remove();if(h)s.insertAdjacentHTML('beforeend',h)};
-window.slErr=img=>{const s=img.closest('.sl');if(!s){img.remove();return}const tr=img.parentNode,i=[...tr.children].indexOf(img);img.remove();const d=s.querySelector('.sld');if(d&&d.children[i])d.children[i].remove();
+ const im=tr.children[i],h=im?slCr(im.dataset.o):'',o=s.querySelector('.slc0');if(s._cr===h)return;s._cr=h;if(o)o.remove();if(h)s.insertAdjacentHTML('beforeend',h)};
+window.slErr=img=>{if(smErr(img))return;const s=img.closest('.sl');if(!s){img.remove();return}const tr=img.parentNode,i=[...tr.children].indexOf(img);img.remove();const d=s.querySelector('.sld');if(d&&d.children[i])d.children[i].remove();
  const n=tr.children.length;if(n<2)s.querySelectorAll('.sla,.sld').forEach(e=>e.remove());if(!n)s.remove();else slDots(s)};
 document.addEventListener('click',e=>{const b=e.target.closest('.sla');if(!b)return;e.preventDefault();e.stopPropagation();
  const s=b.closest('.sl'),tr=s.querySelector('.slt'),w=tr.clientWidth,n=tr.children.length,i=Math.round(tr.scrollLeft/Math.max(1,w));
@@ -954,7 +987,7 @@ function savedList(){const o=st.off;st.off=[];const A=compute();st.off=o;const b
  return l.filter(x=>!x.ended).sort((p,q)=>p.occ.d-q.occ.d||p.mins-q.mins).concat(l.filter(x=>x.ended))}
 function renderSaved(){SVL=savedList();svSync();
  $('count').textContent=t('svList')+' ('+SVL.length+')';$('hidden').innerHTML='';
- $('cards').innerHTML=(SVL.length?SVL.map(card).join(''):'<div class="empty">'+esc(t('svEmpty'))+'</div>')+'<p class="svnote">'+esc(t('svNote'))+'</p>'}
+ $('cards').innerHTML=(SVL.length?SVL.map(card).join(''):'<div class="empty">'+esc(t('svEmpty'))+'</div>')+'<p class="svnote">'+esc(t('svNote'))+'</p>';phWatch()}
 function card(x){
  const B=bracket(x.price),car=st.mode==='car';
  return '<article class="card hc'+(x.id===st.sel?' sel':'')+(x.ok?'':' dim')+(x.ended?' ended':'')+'" data-id="'+x.id+'" tabindex="0" style="--c:'+COL[x.cat]+'">'+
@@ -1043,6 +1076,7 @@ function renderList(){
  $('hidden').innerHTML=(late?'<span class="late">🌙 '+esc(t('late'))+' · <button class="linkbtn" id="seeTm" type="button">'+esc(t('seeTm'))+'</button></span>':'');
  const extra=st.all?R.filter(x=>!x.ok&&x.occ).sort((p,q)=>p.mins-q.mins):[];
  $('cards').innerHTML=ok.length||extra.length?sections(ok,extra):'<div class="empty">'+t(st.la.length?'laNone':'nothing')+'</div>';
+ phWatch();
 }
 // Cyrillic letters of the site font: only fetched when the site is shown in Russian
 function ruFont(){if(st.lang!=='ru'||$('ruFont'))return;const l=document.createElement('link');l.id='ruFont';l.rel='stylesheet';l.href='fonts/nunito/nunito-ru.css';document.head.appendChild(l)}
