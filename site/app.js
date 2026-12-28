@@ -1251,14 +1251,15 @@ function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.sty
   if(Math.abs(dx)>10||Math.abs(dy)>10)tfar=true;
   if(!tdrag){
    if(tbar){
-    if(thz){if(Math.max(Math.abs(dx),Math.abs(dy))<4)return;if(Math.abs(dx)>Math.abs(dy)){ty=null;return}}
+    if(thz){if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;if(Math.abs(dx)>Math.abs(dy)){ty=null;return}}
     if(e.cancelable)e.preventDefault();if(Math.abs(dy)<4)return}
    else{
     // full list: scrolling up/away is native; a pull-down with the list at the top (scrollTop can be a fraction on iPhones)
     // is ours from 4 px, before iOS starts its own bounce (whose animation swallowed the next few swipes; see also overscroll-behavior)
     if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){ty=null;return}
-    if(dy<0||r.scrollTop>1){if(dy<0||Math.abs(dy)>6)ty=null;return}
-    if(dy<4)return}  // under 4 px iOS has not started its own pan yet, and a finger that wobbles down then up still scrolls the list
+    if(dy>-3&&dy<4)return;  // slow starts wobble: don't judge the direction on a px or two
+    if(dy<0||r.scrollTop>1){ty=null;return}
+   }
    tdrag=true;ty=p.clientY;tt0=Date.now();r.style.transition='none'}
   if(e.cancelable)e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],tbase+p.clientY-ty))+'px)'},{passive:false});
  const tend=e=>{if(ty==null){return}if(!tdrag){ty=null;if(e.type==='touchend'&&tgrab&&!tfar){tlast=Date.now();setSheet(sheetI===SFULL?0:sheetI+1)}return}
