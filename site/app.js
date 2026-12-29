@@ -1268,10 +1268,13 @@ const MOB=matchMedia('(max-width:760px)');
 const SHEET=[148,1];let sheetI=0;  // two heights on phones: peek or full (no half step, Bernardo 19 Dec)
 const SFULL=SHEET.length-1;
 function sheetPx(i){const H=$('res').offsetHeight||innerHeight;const v=SHEET[i];return v>1?v:Math.round(H*v)}
-function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.style.transition='';r.style.transform=MOB.matches?'translateY('+(r.offsetHeight-sheetPx(sheetI))+'px)':'';r.classList.toggle('full',sheetI===SFULL);if(sheetI<SFULL)r.scrollTop=0}
-(function(){const r=$('res');let y0=null,t0=0,base=0,moved=false,tgt=null;
- const down=e=>{if(!MOB.matches||e.target.closest('.fx'))return;y0=e.clientY;tgt=e.target;moved=false;base=r.offsetHeight-sheetPx(sheetI);t0=Date.now();r.style.transition='none'};
- const move=e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>6)moved=true;if(!moved)return;e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],base+dy))+'px)'};
+/* the sheet follows the finger at most once per frame: touchmove can fire 2x per frame on 120 Hz phones, and each write restyles the sheet */
+let sheetY=null,sheetRaf=0;
+function sheetMove(y){sheetY=y;if(!sheetRaf)sheetRaf=requestAnimationFrame(()=>{sheetRaf=0;if(sheetY!=null)$('res').style.transform='translateY('+sheetY+'px)'})}
+function setSheet(i){sheetY=null;sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.style.transition='';r.style.transform=MOB.matches?'translateY('+(r.offsetHeight-sheetPx(sheetI))+'px)':'';r.classList.toggle('full',sheetI===SFULL);if(sheetI<SFULL)r.scrollTop=0}
+(function(){const r=$('res');let rH=0,y0=null,t0=0,base=0,moved=false,tgt=null;
+ const down=e=>{if(!MOB.matches||e.target.closest('.fx'))return;y0=e.clientY;tgt=e.target;moved=false;rH=r.offsetHeight;base=rH-sheetPx(sheetI);t0=Date.now();r.style.transition='none'};
+ const move=e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>6)moved=true;if(!moved)return;e.preventDefault();sheetMove(Math.max(0,Math.min(rH-SHEET[0],base+dy)))};
  const up=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(!moved){if(tgt&&tgt.closest('.grab'))setSheet(sheetI===SFULL?0:sheetI+1);else setSheet(sheetI);return}
   snap(dy,base,t0)};
  /* after a drag: with only two heights, the direction decides. A drag of 30 px or more (or any quick flick) goes one step that way;
@@ -1286,7 +1289,7 @@ function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.sty
     to see which way the finger goes, and leave sideways swipes to them.
     Full height, in the list: the list scrolls, and pulling down once it is at the top drags the sheet down (as in Maps). */
  let ty=null,tx=0,tdrag=false,tt0=0,tbase=0,tlast=0,tbar=false,thz=false,tgrab=false,tfar=false,tid=null;
- const tstart=(p,g)=>{tid=p.identifier;ty=p.clientY;tx=p.clientX;tdrag=false;tfar=false;tt0=Date.now();tbase=r.offsetHeight-sheetPx(sheetI);
+ const tstart=(p,g)=>{tid=p.identifier;ty=p.clientY;tx=p.clientX;tdrag=false;tfar=false;tt0=Date.now();rH=r.offsetHeight;tbase=rH-sheetPx(sheetI);
   tgrab=!!g.closest('.grab');tbar=sheetI<SFULL||!!g.closest('.grab,.sum');thz=!!g.closest('.fx,.slt')};
  r.addEventListener('touchstart',e=>{if(!MOB.matches||e.touches.length>1){ty=null;tid=e.touches[0].identifier;return}tstart(e.touches[0],e.target)},{passive:true});
  r.addEventListener('touchmove',e=>{if(!MOB.matches)return;const p=e.touches[0];
@@ -1306,7 +1309,7 @@ function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.sty
     if(dy<0||r.scrollTop>1){ty=null;return}
    }
    tdrag=true;ty=p.clientY;tt0=Date.now();r.style.transition='none'}
-  if(e.cancelable)e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],tbase+p.clientY-ty))+'px)'},{passive:false});
+  if(e.cancelable)e.preventDefault();sheetMove(Math.max(0,Math.min(rH-SHEET[0],tbase+p.clientY-ty)))},{passive:false});
  const tend=e=>{if(ty==null){return}if(!tdrag){ty=null;if(e.type==='touchend'&&tgrab&&!tfar){tlast=Date.now();setSheet(sheetI===SFULL?0:sheetI+1)}return}
   const dy=e.changedTouches[0].clientY-ty;ty=null;tdrag=false;tlast=Date.now();snap(dy,tbase,tt0)};
  r.addEventListener('touchend',tend);r.addEventListener('touchcancel',tend);
