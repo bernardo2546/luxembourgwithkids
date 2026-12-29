@@ -295,14 +295,21 @@ const LAN={LU:'Lëtzebuergesch',FR:'Français',DE:'Deutsch',EN:'English',PT:'Por
 const langsOf=x=>{const l=x.lang||'';return l==='No words'?['0']:l.split(' ').filter(c=>/^[A-Z]{2}$/.test(c))};
 // a language not in LAN gets its own name from the browser ("Hrvatski"), or its code if the browser has none
 const lanName=c=>{if(c==='0')return t('laNo');if(!LAN[c]){let n=c;try{const l=c.toLowerCase();n=new Intl.DisplayNames([l],{type:'language'}).of(l)||c;n=n===l?c:n[0].toLocaleUpperCase(l)+n.slice(1)}catch(e){}LAN[c]=n}return LAN[c]};
-const LANGS=(()=>{const n={};ITEMS.forEach(x=>langsOf(x).forEach(c=>n[c]=(n[c]||0)+1));const o=Object.keys(LAN),i=c=>c==='0'?999:o.includes(c)?o.indexOf(c):99;return Object.keys(n).sort((a,b)=>i(a)-i(b))})();
+const LANH=['LU','FR','DE'];  // Luxembourg's own languages: always listed, first (29 Dec, Bernardo)
+const LANGS=(()=>{const n={};LANH.forEach(c=>n[c]=0);ITEMS.forEach(x=>langsOf(x).forEach(c=>n[c]=(n[c]||0)+1));const o=Object.keys(LAN),i=c=>c==='0'?999:o.includes(c)?o.indexOf(c):99;return Object.keys(n).sort((a,b)=>i(a)-i(b))})();
 st.la=(Array.isArray(st.la)?st.la:[]).filter(c=>LANGS.includes(c));
 const langOk=x=>{if(!st.la.length)return true;const l=langsOf(x);return l.length?l.includes('0')||l.some(c=>st.la.includes(c)):!!st.lu};
+/* What both language lists (chip and More filters) offer under the current filters: languages with no activity are left out
+   (27 Dec), except LANH, which stay but greyed out (29 Dec). A picked one always stays tappable so it can be unticked.
+   n = how many activities that language alone would show, wordless ones included; 0 when nothing is held in it. */
+function lanOpts(R){const base=R.filter(x=>x.okL&&fxPass(x)).map(langsOf);
+ return LANGS.map(c=>{const on=st.la.includes(c),has=base.some(l=>l.includes(c));
+  return{c,on,has,dis:!has&&!on,n:has?base.filter(l=>l.includes(c)||l.includes('0')).length:0}}).filter(o=>o.has||o.on||LANH.includes(o.c))}
 function renderLangs(){
  $('laL').textContent=t('laT');$('laAnyL').textContent=t('laAny');$('laAny').checked=!!st.lu;$('laAnyW').hidden=!st.la.length;
  const h='<button type="button" data-la="" aria-pressed="'+!st.la.length+'">'+esc(t('allc'))+'</button>'
-  +LANGS.map(c=>'<button type="button" data-la="'+c+'" aria-pressed="'+st.la.includes(c)+'"'+(c==='0'?'':' lang="'+(c==='LU'?'lb':c.toLowerCase())+'"')+'>'+esc(lanName(c))+'</button>').join('');
- if($('las').innerHTML!==h){const f=document.activeElement&&document.activeElement.dataset.la;$('las').innerHTML=h;if(f!=null)$('las').querySelector('[data-la="'+f+'"]').focus()}
+  +lanOpts(LAST).map(({c,on,dis})=>'<button type="button" data-la="'+c+'" aria-pressed="'+on+'"'+(dis?' disabled':'')+(c==='0'?'':' lang="'+(c==='LU'?'lb':c.toLowerCase())+'"')+'>'+esc(lanName(c))+'</button>').join('');
+ if($('las').innerHTML!==h){const f=document.activeElement&&document.activeElement.dataset.la;$('las').innerHTML=h;const b=f!=null&&$('las').querySelector('[data-la="'+f+'"]');if(b)b.focus()}
 }
 function compute(){
  if(st.mode==='car')crRequest();
@@ -355,15 +362,14 @@ function renderCatPop(){let p=$('catPop');if(!p){p=document.createElement('div')
   +CATS.map(g=>{const s=gState(g);return '<button type="button" class="cpr '+s+'" data-g="'+g+'" role="checkbox" aria-checked="'+(s==='on'?'true':s==='mixed'?'mixed':'false')+'"><i aria-hidden="true">'+(s==='on'?'✓':s==='mixed'?'–':'')+'</i><span aria-hidden="true">'+(GE[g]||'')+'</span> '+esc(cn(g))+' <small>'+(GCNT[g]||0)+'</small></button>'}).join('');
  popPlace('cat')}
 /* Language ▾ chip: the activity-language filter (same st.la / st.lu as under More filters). A number says how many activities that language alone would show.
-   27 Dec (Bernardo): languages with no activity under the current filters are left out; a picked one stays so it can be unticked. */
+   27 Dec (Bernardo): languages with no activity under the current filters are left out, except Luxembourg's own (see lanOpts). */
 function lanChip(){const o=$('lanPop')&&!$('lanPop').hidden,n=st.la.length,codes=n&&n<3&&!st.la.includes('0');
  return '<button type="button" class="fxc fxcat'+(n?' on':'')+'" id="lanB" aria-haspopup="true" aria-expanded="'+!!o+'" aria-controls="lanPop" aria-label="'+esc(t('laT')+(n?': '+st.la.map(lanName).join(', '):''))+'"><span aria-hidden="true">💬</span> '+esc(codes?st.la.join(', '):t('laCh'))+(n&&!codes?' <small>'+n+'</small>':'')+' <span class="car" aria-hidden="true">▾</span></button>'}
 function renderLanPop(R){R=R||LAST;let p=$('lanPop');if(!p){p=document.createElement('div');p.className='catpop';p.id='lanPop';p.hidden=true;p.setAttribute('role','group');document.body.appendChild(p);
   p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.any){st.lu=!st.lu;render()}else lanPick(b.dataset.la)})}
- const base=R.filter(x=>x.okL&&fxPass(x)).map(langsOf);
- const row=(d,on,txt,n)=>'<button type="button" class="cpr '+(on?'on':'off')+'" '+d+' role="checkbox" aria-checked="'+on+'"><i aria-hidden="true">'+(on?'✓':'')+'</i>'+esc(txt)+(n==null?'':' <small>'+n+'</small>')+'</button>';
+ const row=(d,on,txt,n,dis)=>'<button type="button" class="cpr '+(on?'on':'off')+'" '+d+(dis?' disabled':'')+' role="checkbox" aria-checked="'+on+'"><i aria-hidden="true">'+(on?'✓':'')+'</i>'+esc(txt)+(n==null?'':' <small>'+n+'</small>')+'</button>';
  p.setAttribute('aria-label',t('laT'));
- p.innerHTML=row('data-la=""',!st.la.length,t('allc'))+LANGS.filter(c=>st.la.includes(c)||base.some(l=>l.includes(c))).map(c=>row('data-la="'+c+'"',st.la.includes(c),lanName(c),base.filter(l=>l.includes(c)||l.includes('0')).length)).join('')
+ p.innerHTML=row('data-la=""',!st.la.length,t('allc'))+lanOpts(R).map(o=>row('data-la="'+o.c+'"',o.on,lanName(o.c),o.n,o.dis)).join('')
   +(st.la.length?'<hr>'+row('data-any="1"',!!st.lu,t('laAny')):'');
  popPlace('lan')}
 /* keep the chips on one row: drop the emoji, then the counts, then tighten, only as far as this width needs */
