@@ -630,20 +630,20 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None, image=None, 
 <meta name="description" content="{esc(clip(desc))}">
 <link rel="canonical" href="{canon}">{hl}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['brand'])}"><meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(clip(desc, 200))}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{esc(image or BASE + 'img/og.png')}">
+<meta property="og:description" content="{esc(clip(desc, 200))}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{esc(image or BASE + 'img/og.png?v=2')}">
 <meta property="og:locale" content="{OG_LOCALE[lang]}">{''.join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in alts if l != lang)}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff8f0">
 <meta name="color-scheme" content="only light">
-<link rel="icon" type="image/png" sizes="192x192" href="{rel(path, 'icons/icon-192.png')}">
-<link rel="apple-touch-icon" href="{rel(path, 'icons/apple-touch-icon.png')}">
+<link rel="icon" type="image/png" sizes="192x192" href="{rel(path, 'icons/icon-192.png?v=2')}">
+<link rel="apple-touch-icon" href="{rel(path, 'icons/apple-touch-icon.png?v=2')}">
 <link rel="stylesheet" href="{rel(path, 'fonts/nunito/nunito.css')}">{ru_font}
 <link rel="stylesheet" href="{rel(path, 'browse.css')}{v}">
 {lds}
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="logo" href="{rel(path, p_hub(lang))}"><img src="{rel(path, 'icons/icon-192.png')}" alt="" width="34" height="34">{esc(s['brand'])}</a>
+<header class="top"><a class="logo" href="{rel(path, p_hub(lang))}"><img src="{rel(path, 'icons/icon-192.png?v=2')}" alt="" width="34" height="34">{esc(s['brand'])}</a>
 <nav class="lang" aria-label="Language">{sw}</nav><a class="btn" href="{rel(path, '')}?lang={lang}">🗺️ {esc(s['openMap'])}</a></header>
 {cr}
 {body}
@@ -1077,7 +1077,7 @@ for x in LIVE:
 
 # ---------------------------------------------------------------- guides and About pages
 PERSON = {'@type': 'Person', 'name': 'Bernardo', 'image': BASE + 'img/bernardo.jpg', 'url': BASE + p_about('en')}
-ORG = {'@type': 'Organization', 'name': 'Luxembourg with kids', 'url': BASE, 'logo': BASE + 'icons/icon-512.png', 'email': EMAIL, 'founder': PERSON}
+ORG = {'@type': 'Organization', 'name': 'Luxembourg with kids', 'url': BASE, 'logo': BASE + 'icons/icon-512.png?v=2', 'email': EMAIL, 'founder': PERSON}
 for lang in LANGS:
     s, g = S[lang], GT[lang]
     dlong = fdate(UPD, lang, True, False)
