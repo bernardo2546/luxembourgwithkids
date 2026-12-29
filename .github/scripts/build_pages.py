@@ -975,10 +975,10 @@ def iso(d, t):
 def offer(x):
     p = x.get('price') or ''
     if is_free(p):
-        return {'@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR', 'url': x.get('url')}
+        return {'@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR', **({'url': x['url']} if x.get('url') else {})}
     m = re.fullmatch(r'€\s?(\d+(?:[.,]\d+)?)', p.strip())
     if m:
-        return {'@type': 'Offer', 'price': float(m.group(1).replace(',', '.')), 'priceCurrency': 'EUR', 'url': x.get('url')}
+        return {'@type': 'Offer', 'price': float(m.group(1).replace(',', '.')), 'priceCurrency': 'EUR', **({'url': x['url']} if x.get('url') else {})}
     return None
 PLACE_TYPE = {'museum': 'Museum', 'library': 'Library', 'shopping': 'ShoppingCenter', 'swim': 'PublicSwimmingPool'}
 def place_ld(x):
