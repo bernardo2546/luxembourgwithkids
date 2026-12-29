@@ -38,6 +38,13 @@ final class AppTests: XCTestCase {
         XCTAssertTrue(calendar.waitForExistence(timeout: 10), app.debugDescription)
         sleep(2)
         shot("3-card")
+        let maps = app.webViews.buttons["Maps"].firstMatch
+        XCTAssertTrue(maps.waitForExistence(timeout: 5), app.debugDescription)
+        maps.tap()
+        sleep(1)
+        shot("3-maps")
+        maps.tap()
+        sleep(1)
         calendar.tap()
         let iphone = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'iPhone'")).firstMatch
         XCTAssertTrue(iphone.waitForExistence(timeout: 5), app.debugDescription)

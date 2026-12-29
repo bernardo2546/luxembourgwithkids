@@ -18,7 +18,6 @@ final class WebController: UIViewController {
     private let location = CLLocationManager()
     private var asking: [Int] = []
     private var web: WKWebView!
-    private let topFade = CAGradientLayer()
 
     init(onReady: @escaping () -> Void) {
         self.onReady = onReady
@@ -41,32 +40,31 @@ final class WebController: UIViewController {
         web.uiDelegate = self
         web.isOpaque = false
         web.backgroundColor = UIColor(named: "LaunchBackground")
-        web.scrollView.contentInsetAdjustmentBehavior = .never  // the page keeps clear of the notch itself
+        web.scrollView.contentInsetAdjustmentBehavior = .never
         web.scrollView.bounces = false
         web.allowsLinkPreview = false
         #if DEBUG
         web.isInspectable = true
         #endif
-        view = web
+
+        // As in Safari: the page starts below the clock and battery, on a strip in the site's own colour, and runs down to the
+        // bottom edge. The sides only matter on the folding iPhone, which has its clock and camera there.
+        view = UIView()
+        view.backgroundColor = UIColor(named: "LaunchBackground")
+        view.addSubview(web)
+        web.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            web.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            web.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            web.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         location.delegate = self
         location.desiredAccuracy = kCLLocationAccuracyHundredMeters
-        // The map runs under the clock and battery: a soft light edge keeps them readable.
-        let light = UIColor(named: "LaunchBackground") ?? .white
-        topFade.colors = [light.withAlphaComponent(0.95).cgColor, light.withAlphaComponent(0.8).cgColor, light.withAlphaComponent(0).cgColor]
-        topFade.locations = [0, 0.6, 1]
-        web.layer.addSublayer(topFade)
-    }
-
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        topFade.frame = CGRect(x: 0, y: 0, width: view.bounds.width, height: view.safeAreaInsets.top + 8)
-        CATransaction.commit()
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -102,7 +100,7 @@ final class WebController: UIViewController {
     private func open(_ url: URL) {
         // Maps, calendar and mail links go to their own app when it is installed; other sites open on top, with a Done button.
         let host = url.host ?? ""
-        if ["http", "https"].contains(url.scheme ?? ""), !(host.hasSuffix("google.com")) {
+        if ["http", "https"].contains(url.scheme ?? ""), !["google.com", "waze.com", "maps.apple.com"].contains(where: { host == $0 || host.hasSuffix("." + $0) }) {
             let page = SFSafariViewController(url: url)
             page.preferredControlTintColor = UIColor(red: 0.12, green: 0.42, blue: 0.24, alpha: 1)
             present(page, animated: true)
