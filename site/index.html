@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6fbf4">
 <meta name="color-scheme" content="only light">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LuxKids">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Luxembourg with kids">
 <meta property="og:title" content="Luxembourg with kids: things to do with children today, on a map">
 <meta property="og:description" content="Playgroups, swimming pools, indoor play, museums, farms and family events in Luxembourg, filtered by your child's age and travel time from home.">
-<meta property="og:url" content="https://luxembourgwithkids.lu/"><meta property="og:image" content="https://luxembourgwithkids.lu/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://luxembourgwithkids.lu/"><meta property="og:image" content="https://luxembourgwithkids.lu/img/og.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Luxembourg with kids","alternateName":"LuxembourgWithKids","url":"https://luxembourgwithkids.lu/","inLanguage":["en","fr","de","lb","pt-PT","es","it","ru"]},{"@type":"WebApplication","name":"Luxembourg with kids","url":"https://luxembourgwithkids.lu/","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"description":"Map of things to do with babies, toddlers and children in Luxembourg, filtered by age, date and travel time from home."}]}</script>
 <!-- The sites most photos come from: connect early, so the first photos start sooner -->
 <link rel="preconnect" href="https://www.visitluxembourg.com"><link rel="preconnect" href="https://medias.supermiro.com"><link rel="preconnect" href="https://api.eltereforum.lu">
@@ -304,6 +304,7 @@ footer .browse{margin-bottom:8px;line-height:1.9}
  .res .sum{touch-action:none;padding-bottom:8px}
  .res .sum h2{font-size:20px}
  .card{grid-template-columns:48px minmax(0,1fr) 88px;padding:14px;border-radius:18px}
+ .res .card{content-visibility:auto;contain-intrinsic-size:auto 160px}  /* cards out of view skip style, layout and paint: lighter sheet drags on slow phones */
  .go{min-height:44px}
  footer{padding:20px 4px;font-size:12px}
  #dgPop{inset:64px 12px auto 12px;width:auto}
@@ -415,7 +416,13 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .vb:hover{border-color:var(--coral)}
 #vReset{color:var(--mute)}
 @media(min-width:761px){
- .lwpanel{display:block;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ .lwpanel{display:block;overflow:auto;overscroll-behavior:contain}
+ /* the bar runs only along the straight side, never into the 30px rounded corners (scrollbar-width would switch these rules off) */
+ .lwpanel::-webkit-scrollbar{width:10px}
+ .lwpanel::-webkit-scrollbar-track{background:none;margin:30px 0}
+ .lwpanel::-webkit-scrollbar-thumb{background:light-dark(rgba(34,50,40,.32),rgba(255,255,255,.3)) content-box;border:2px solid transparent;border-radius:5px;min-height:40px}
+ .lwpanel::-webkit-scrollbar-thumb:hover{background-color:light-dark(rgba(34,50,40,.55),rgba(255,255,255,.5))}
+ @supports not selector(::-webkit-scrollbar){.lwpanel{scrollbar-width:thin}}
  .lwpanel .res{overflow:visible!important;flex:none;padding-top:0}
  .lwpanel .top{padding:12px 18px 0}
  .lwpanel .hero{flex-wrap:nowrap;justify-content:space-between;align-items:center;padding:0 18px 6px;gap:12px}
@@ -491,7 +498,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .fxc{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;background:var(--card,#fff);border:1.5px solid var(--line);font-family:inherit;font-weight:800;font-size:14px;line-height:1;color:var(--ink);white-space:nowrap;cursor:pointer}
 .fxc small{font-weight:800;font-size:12px;color:var(--mute)}
 .fxc.on{background:var(--ink);border-color:var(--ink);color:#fff}.fxc.on small{color:#cfe3d3}
-.fxc:disabled{opacity:.45;cursor:default}
+.fxc:disabled,#las button:disabled,#lanPop button:disabled{opacity:.45;cursor:default}
 .fxc .car{font-size:11px;margin-left:-1px}
 .fx[data-fit="1"]>.fxc>span:first-child,.fx[data-fit="2"]>.fxc>span:first-child,.fx[data-fit="3"]>.fxc>span:first-child{display:none}
 .fx[data-fit="2"] small,.fx[data-fit="3"] small{display:none}
@@ -535,7 +542,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .pr details{font-size:12.5px;color:var(--mute);line-height:1.45}.pr summary{cursor:pointer;font-weight:700;padding:3px 0}
 .pbs{display:flex;gap:8px;margin:0 -14px -14px;padding:10px 14px 14px;position:sticky;bottom:-14px;background:var(--card)}  /* the links stay in view when the card scrolls */
 .pr:last-child{border-bottom:0}
-.pbs a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:4px 8px;border-radius:12px;font-size:13px;font-weight:800;line-height:1.15;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.pbs>*{cursor:pointer;font-family:inherit;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:4px 8px;border-radius:12px;font-size:13px;font-weight:800;line-height:1.15;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .pbs svg{flex:none;width:16px;height:16px}.pbs a.pwb{background:var(--coral);border-color:var(--coral);color:var(--coralink)}.pbs a:hover{filter:brightness(.97)}
 .pp .pbk{background:none;border:0;padding:0;min-height:34px;font-weight:800;font-size:13px;color:var(--coral);cursor:pointer}
 .pn{font-size:12px;font-weight:800;color:var(--mute);margin-top:8px}
@@ -749,6 +756,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .pct label{min-width:0}.pct select{width:100%;height:38px;padding:0 8px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:800 16px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer}  /* 16px: iPhones zoom in on smaller menus */
 .pcb{display:flex;gap:6px}
 .pcb a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;font-weight:900;font-size:13px;text-decoration:none;text-align:center;line-height:1.1;padding:0 6px}
+.pgo .pcb a{min-height:44px;background:#fff;color:var(--ink);border:1.5px solid var(--line)}.pgo .pcb a:hover{border-color:var(--ink)}
 .pcg{background:#1a56c7;color:#fff}.pci{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
 /* Desktop: small tab on the panel's edge that folds the panel away for a full map (27 Dec) */
 .ptab{display:none}
@@ -784,7 +792,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 <body>
 <div class="wrap">
  <header class="top">
-  <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f2604f"/><path d="M27.5 6.2c-1-1.4-3.2-1-3.2.8 0 1.5 1.8 2.6 3.2 3.6 1.4-1 3.2-2.1 3.2-3.6 0-1.8-2.2-2.2-3.2-.8z" fill="#ffc54d"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12.5 15v8.5M12.5 23.5l-2.6 6M12.5 23.5l2.6 6M12.5 16.5l-3.5 5M12.5 16.5l5.5 4.2h2.5l3.5-2"/><path d="M23.5 19.5v5M23.5 24.5l-1.8 4.6M23.5 24.5l1.8 4.6M23.5 20l2.6 3.5"/></g><circle cx="12.5" cy="10.6" r="3" fill="#fff"/><circle cx="23.5" cy="15.8" r="2.4" fill="#fff"/></svg><span class="lt">Luxembourg with kids</span></a>
+  <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#f2604f"/><path d="M187 109C190 98 185 88 187 74" fill="none" stroke="#ffc54d" stroke-width="3.5" stroke-linecap="round"/><path transform="translate(187 57) rotate(6) scale(.42)" fill="#ffc54d" d="M0 44C-10 36-50 12-50-17C-50-34-37-45-23-45C-13-45-5-40 0-31C5-40 13-45 23-45C37-45 50-34 50-17C50 12 10 36 0 44Z"/><g fill="#fff"><circle cx="86" cy="62" r="20"/><circle cx="161" cy="103" r="16.5"/></g><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="32" d="M86 106V134"/><path stroke-width="16" d="M78 130C78 150 73 170 69 189M94 130C94 150 99 170 103 189"/><path stroke-width="13" d="M79.3 99.3C68 110.6 59 122 55 139M92.7 99.3C104 110.6 107 134 126 138C138 140.5 149 139 156 132"/><path stroke-width="26" d="M161 137V152"/><path stroke-width="13" d="M154.5 148C154.5 164 150 178 147.5 190M167.5 148C167.5 164 172 178 174.5 190"/><path stroke-width="11" d="M166.3 142.3C175 133.6 184 123 187 111"/></g></svg><span class="lt">Luxembourg with kids</span></a>
   <button type="button" class="abtn" popovertarget="about"><svg class="abi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span data-t="abT"></span></button><select id="langSel" class="lsel" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="lb">LU</option><option value="pt">PT</option><option value="es">ES</option><option value="it">IT</option><option value="ru">RU</option><option value="zh">中文</option></select>
   <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="de">DE</button><button type="button" data-v="lb">LU</button><button type="button" data-v="pt" lang="pt-PT">PT</button><button type="button" data-v="es" lang="es">ES</button><button type="button" data-v="it" lang="it">IT</button><button type="button" data-v="ru" lang="ru">RU</button><button type="button" data-v="zh" lang="zh-CN">中文</button></div>
   <button type="button" class="mfil" id="mFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="filters"></span></button>

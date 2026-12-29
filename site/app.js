@@ -295,14 +295,21 @@ const LAN={LU:'Lëtzebuergesch',FR:'Français',DE:'Deutsch',EN:'English',PT:'Por
 const langsOf=x=>{const l=x.lang||'';return l==='No words'?['0']:l.split(' ').filter(c=>/^[A-Z]{2}$/.test(c))};
 // a language not in LAN gets its own name from the browser ("Hrvatski"), or its code if the browser has none
 const lanName=c=>{if(c==='0')return t('laNo');if(!LAN[c]){let n=c;try{const l=c.toLowerCase();n=new Intl.DisplayNames([l],{type:'language'}).of(l)||c;n=n===l?c:n[0].toLocaleUpperCase(l)+n.slice(1)}catch(e){}LAN[c]=n}return LAN[c]};
-const LANGS=(()=>{const n={};ITEMS.forEach(x=>langsOf(x).forEach(c=>n[c]=(n[c]||0)+1));const o=Object.keys(LAN),i=c=>c==='0'?999:o.includes(c)?o.indexOf(c):99;return Object.keys(n).sort((a,b)=>i(a)-i(b))})();
+const LANH=['LU','FR','DE'];  // Luxembourg's own languages: always listed, first (29 Dec, Bernardo)
+const LANGS=(()=>{const n={};LANH.forEach(c=>n[c]=0);ITEMS.forEach(x=>langsOf(x).forEach(c=>n[c]=(n[c]||0)+1));const o=Object.keys(LAN),i=c=>c==='0'?999:o.includes(c)?o.indexOf(c):99;return Object.keys(n).sort((a,b)=>i(a)-i(b))})();
 st.la=(Array.isArray(st.la)?st.la:[]).filter(c=>LANGS.includes(c));
 const langOk=x=>{if(!st.la.length)return true;const l=langsOf(x);return l.length?l.includes('0')||l.some(c=>st.la.includes(c)):!!st.lu};
+/* What both language lists (chip and More filters) offer under the current filters: languages with no activity are left out
+   (27 Dec), except LANH, which stay but greyed out (29 Dec). A picked one always stays tappable so it can be unticked.
+   n = how many activities that language alone would show, wordless ones included; 0 when nothing is held in it. */
+function lanOpts(R){const base=R.filter(x=>x.okL&&fxPass(x)).map(langsOf);
+ return LANGS.map(c=>{const on=st.la.includes(c),has=base.some(l=>l.includes(c));
+  return{c,on,has,dis:!has&&!on,n:has?base.filter(l=>l.includes(c)||l.includes('0')).length:0}}).filter(o=>o.has||o.on||LANH.includes(o.c))}
 function renderLangs(){
  $('laL').textContent=t('laT');$('laAnyL').textContent=t('laAny');$('laAny').checked=!!st.lu;$('laAnyW').hidden=!st.la.length;
  const h='<button type="button" data-la="" aria-pressed="'+!st.la.length+'">'+esc(t('allc'))+'</button>'
-  +LANGS.map(c=>'<button type="button" data-la="'+c+'" aria-pressed="'+st.la.includes(c)+'"'+(c==='0'?'':' lang="'+(c==='LU'?'lb':c.toLowerCase())+'"')+'>'+esc(lanName(c))+'</button>').join('');
- if($('las').innerHTML!==h){const f=document.activeElement&&document.activeElement.dataset.la;$('las').innerHTML=h;if(f!=null)$('las').querySelector('[data-la="'+f+'"]').focus()}
+  +lanOpts(LAST).map(({c,on,dis})=>'<button type="button" data-la="'+c+'" aria-pressed="'+on+'"'+(dis?' disabled':'')+(c==='0'?'':' lang="'+(c==='LU'?'lb':c.toLowerCase())+'"')+'>'+esc(lanName(c))+'</button>').join('');
+ if($('las').innerHTML!==h){const f=document.activeElement&&document.activeElement.dataset.la;$('las').innerHTML=h;const b=f!=null&&$('las').querySelector('[data-la="'+f+'"]');if(b)b.focus()}
 }
 function compute(){
  if(st.mode==='car')crRequest();
@@ -355,15 +362,14 @@ function renderCatPop(){let p=$('catPop');if(!p){p=document.createElement('div')
   +CATS.map(g=>{const s=gState(g);return '<button type="button" class="cpr '+s+'" data-g="'+g+'" role="checkbox" aria-checked="'+(s==='on'?'true':s==='mixed'?'mixed':'false')+'"><i aria-hidden="true">'+(s==='on'?'✓':s==='mixed'?'–':'')+'</i><span aria-hidden="true">'+(GE[g]||'')+'</span> '+esc(cn(g))+' <small>'+(GCNT[g]||0)+'</small></button>'}).join('');
  popPlace('cat')}
 /* Language ▾ chip: the activity-language filter (same st.la / st.lu as under More filters). A number says how many activities that language alone would show.
-   27 Dec (Bernardo): languages with no activity under the current filters are left out; a picked one stays so it can be unticked. */
+   27 Dec (Bernardo): languages with no activity under the current filters are left out, except Luxembourg's own (see lanOpts). */
 function lanChip(){const o=$('lanPop')&&!$('lanPop').hidden,n=st.la.length,codes=n&&n<3&&!st.la.includes('0');
  return '<button type="button" class="fxc fxcat'+(n?' on':'')+'" id="lanB" aria-haspopup="true" aria-expanded="'+!!o+'" aria-controls="lanPop" aria-label="'+esc(t('laT')+(n?': '+st.la.map(lanName).join(', '):''))+'"><span aria-hidden="true">💬</span> '+esc(codes?st.la.join(', '):t('laCh'))+(n&&!codes?' <small>'+n+'</small>':'')+' <span class="car" aria-hidden="true">▾</span></button>'}
 function renderLanPop(R){R=R||LAST;let p=$('lanPop');if(!p){p=document.createElement('div');p.className='catpop';p.id='lanPop';p.hidden=true;p.setAttribute('role','group');document.body.appendChild(p);
   p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.any){st.lu=!st.lu;render()}else lanPick(b.dataset.la)})}
- const base=R.filter(x=>x.okL&&fxPass(x)).map(langsOf);
- const row=(d,on,txt,n)=>'<button type="button" class="cpr '+(on?'on':'off')+'" '+d+' role="checkbox" aria-checked="'+on+'"><i aria-hidden="true">'+(on?'✓':'')+'</i>'+esc(txt)+(n==null?'':' <small>'+n+'</small>')+'</button>';
+ const row=(d,on,txt,n,dis)=>'<button type="button" class="cpr '+(on?'on':'off')+'" '+d+(dis?' disabled':'')+' role="checkbox" aria-checked="'+on+'"><i aria-hidden="true">'+(on?'✓':'')+'</i>'+esc(txt)+(n==null?'':' <small>'+n+'</small>')+'</button>';
  p.setAttribute('aria-label',t('laT'));
- p.innerHTML=row('data-la=""',!st.la.length,t('allc'))+LANGS.filter(c=>st.la.includes(c)||base.some(l=>l.includes(c))).map(c=>row('data-la="'+c+'"',st.la.includes(c),lanName(c),base.filter(l=>l.includes(c)||l.includes('0')).length)).join('')
+ p.innerHTML=row('data-la=""',!st.la.length,t('allc'))+lanOpts(R).map(o=>row('data-la="'+o.c+'"',o.on,lanName(o.c),o.n,o.dis)).join('')
   +(st.la.length?'<hr>'+row('data-any="1"',!!st.lu,t('laAny')):'');
  popPlace('lan')}
 /* keep the chips on one row: drop the emoji, then the counts, then tighten, only as far as this width needs */
@@ -577,7 +583,7 @@ function pgControl(){
  pgSet=v=>{if(!!st.pg!==v)b.onclick()};sync();  // shown as the Playgrounds chip under More filters (off by default), not as a map button
  const pp=new maplibregl.Popup({offset:10,maxWidth:'240px'});
  map.on('click','pg',e=>{const f=e.features[0],p=f.properties,c=f.geometry.coordinates;
-  pp.setLngLat(c).setHTML('<div class="pp"><h4>'+esc(p.n||pgt(2))+'</h4><div class="tn">'+esc(p.t||'')+'</div><p>'+esc(pgt(3))+'</p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+c[1]+'&mlon='+c[0]+'#map=19/'+c[1]+'/'+c[0]+'">OpenStreetMap</a><div class="pbs">'+lnk('pgm',gmUrl(c[1]+','+c[0]),PINI,pw('gm'))+'</div></div>').addTo(map)});
+  pp.setLngLat(c).setHTML('<div class="pp"><h4>'+esc(p.n||pgt(2))+'</h4><div class="tn">'+esc(p.t||'')+'</div><p>'+esc(pgt(3))+'</p>'+goPanel({id:'playground',lat:c[1],lon:c[0],venue:p.n||pgt(2)},1)+'</div>').addTo(map)});
  map.on('mouseenter','pg',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','pg',()=>map.getCanvas().style.cursor='');
 }
 // desktop: keep the map's focus clear of the floating panel on the left
@@ -703,15 +709,15 @@ const CI={clock:CSV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),in
    chosen dates), price, trip time for the chosen transport, then Google Maps and the official page. Pins that hold
    several activities show a short list first; tapping one opens its card in place. */
 const PW={
- en:{calA:'Add to calendar',calS:'Calendar',calDay:'Which day?',calB:'Start',calE:'End',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'All day',calFrom:'from ',hrs:'Opening hours',whn:'When',byCar:'By car',byPt:'By public transport',abt:'about ',shut:'Closed',allH:'All opening hours',last:'Last entry ',book:'Booking needed',hol:d=>d+' is a public holiday: hours may differ',moreD:n=>'+ '+n+' more dates',here:n=>n+' activities here',gm:'Google Maps',nt:'(opens in a new tab)'},
- fr:{calA:'Ajouter au calendrier',calS:'Agenda',calDay:'Quel jour ?',calB:'Début',calE:'Fin',calG:'Google Agenda',calI:'iPhone / Outlook',calAll:'Toute la journée',calFrom:'dès ',hrs:'Horaires',whn:'Quand',byCar:'En voiture',byPt:'En transports en commun',abt:'environ ',shut:'Fermé',allH:'Tous les horaires',last:'Dernière entrée ',book:'Réservation nécessaire',hol:d=>d+' : jour férié, horaires à vérifier',moreD:n=>'+ '+n+' autres dates',here:n=>n+' activités ici',gm:'Google Maps',nt:'(nouvel onglet)'},
- de:{calA:'Zum Kalender hinzufügen',calS:'Kalender',calDay:'Welcher Tag?',calB:'Beginn',calE:'Ende',calG:'Google Kalender',calI:'iPhone / Outlook',calAll:'Ganztägig',calFrom:'ab ',hrs:'Öffnungszeiten',whn:'Wann',byCar:'Mit dem Auto',byPt:'Mit Bus & Bahn',abt:'ca. ',shut:'Geschlossen',allH:'Alle Öffnungszeiten',last:'Letzter Einlass ',book:'Reservierung nötig',hol:d=>d+' ist Feiertag: Zeiten können abweichen',moreD:n=>'+ '+n+' weitere Termine',here:n=>n+' Aktivitäten hier',gm:'Google Maps',nt:'(neuer Tab)'},
- lb:{calA:'An de Kalenner setzen',calS:'Kalenner',calDay:'Wéieen Dag?',calB:'Ufank',calE:'Enn',calG:'Google Kalenner',calI:'iPhone / Outlook',calAll:'De ganzen Dag',calFrom:'vun ',hrs:'Ëffnungszäiten',whn:'Wéini',byCar:'Mam Auto',byPt:'Mam ëffentlechen Transport',abt:'ongeféier ',shut:'Zou',allH:'All Ëffnungszäiten',last:'Leschten Entrée ',book:'Reservatioun néideg',hol:d=>d+' ass Feierdag: Zäite kënnen anescht sinn',moreD:n=>'+ '+n+' weider Datumer',here:n=>n+' Aktivitéiten hei',gm:'Google Maps',nt:'(neien Tab)'},
- pt:{calA:'Adicionar ao calendário',calS:'Calendário',calDay:'Que dia?',calB:'Início',calE:'Fim',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Todo o dia',calFrom:'a partir das ',hrs:'Horário',whn:'Quando',byCar:'De carro',byPt:'De transportes públicos',abt:'cerca de ',shut:'Fechado',allH:'Horário completo',last:'Última entrada ',book:'Reserva necessária',hol:d=>d+' é feriado: o horário pode mudar',moreD:n=>'+ '+n+' outras datas',here:n=>n+' atividades aqui',gm:'Google Maps',nt:'(novo separador)'},
- es:{calA:'Añadir al calendario',calS:'Calendario',calDay:'¿Qué día?',calB:'Inicio',calE:'Fin',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Todo el día',calFrom:'desde las ',hrs:'Horario',whn:'Cuándo',byCar:'En coche',byPt:'En transporte público',abt:'unos ',shut:'Cerrado',allH:'Horario completo',last:'Última entrada ',book:'Reserva necesaria',hol:d=>d+' es festivo: el horario puede cambiar',moreD:n=>'+ '+n+' fechas más',here:n=>n+' actividades aquí',gm:'Google Maps',nt:'(se abre en otra pestaña)'},
- it:{calA:'Aggiungi al calendario',calS:'Calendario',calDay:'Quale giorno?',calB:'Inizio',calE:'Fine',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Tutto il giorno',calFrom:'dalle ',hrs:'Orari',whn:'Quando',byCar:'In auto',byPt:'Con i mezzi pubblici',abt:'circa ',shut:'Chiuso',allH:'Tutti gli orari',last:'Ultimo ingresso ',book:'Prenotazione necessaria',hol:d=>d+' è festivo: gli orari possono cambiare',moreD:n=>'+ '+n+' altre date',here:n=>n+' attività qui',gm:'Google Maps',nt:'(si apre in una nuova scheda)'},
- ru:{calA:'Добавить в календарь',calS:'Календарь',calDay:'Какой день?',calB:'Начало',calE:'Конец',calG:'Google Календарь',calI:'iPhone / Outlook',calAll:'Весь день',calFrom:'с ',hrs:'Часы работы',whn:'Когда',byCar:'На машине',byPt:'На общественном транспорте',abt:'около ',shut:'Закрыто',allH:'Все часы работы',last:'Последний вход ',book:'Нужна запись',hol:d=>d+' — праздничный день: часы могут отличаться',moreD:n=>'+ ещё '+n+' '+ruN(n,'дата','даты','дат'),here:n=>'Здесь '+n+' '+ruN(n,'идея','идеи','идей'),gm:'Google Карты',nt:'(в новой вкладке)'},
- zh:{calA:'添加到日历',calS:'日历',calDay:'哪一天？',calB:'开始',calE:'结束',calG:'Google 日历',calI:'iPhone / Outlook',calAll:'全天',calFrom:'从 ',hrs:'开放时间',whn:'时间',byCar:'开车',byPt:'公共交通',abt:'约',shut:'关闭',allH:'全部开放时间',last:'最后入场 ',book:'需要预约',hol:d=>d+'是公共假日：时间可能不同',moreD:n=>'另有 '+n+' 个日期',here:n=>'此处有 '+n+' 项活动',gm:'Google 地图',nt:'（新标签页）'}};
+ en:{calA:'Add to calendar',calS:'Calendar',calDay:'Which day?',calB:'Start',calE:'End',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'All day',calFrom:'from ',hrs:'Opening hours',whn:'When',byCar:'By car',byPt:'By public transport',abt:'about ',shut:'Closed',allH:'All opening hours',last:'Last entry ',book:'Booking needed',hol:d=>d+' is a public holiday: hours may differ',moreD:n=>'+ '+n+' more dates',here:n=>n+' activities here',gm:'Google Maps',goT:'Open in',am:'Apple Maps',nt:'(opens in a new tab)'},
+ fr:{calA:'Ajouter au calendrier',calS:'Agenda',calDay:'Quel jour ?',calB:'Début',calE:'Fin',calG:'Google Agenda',calI:'iPhone / Outlook',calAll:'Toute la journée',calFrom:'dès ',hrs:'Horaires',whn:'Quand',byCar:'En voiture',byPt:'En transports en commun',abt:'environ ',shut:'Fermé',allH:'Tous les horaires',last:'Dernière entrée ',book:'Réservation nécessaire',hol:d=>d+' : jour férié, horaires à vérifier',moreD:n=>'+ '+n+' autres dates',here:n=>n+' activités ici',gm:'Google Maps',goT:'Ouvrir avec',am:'Apple Maps',nt:'(nouvel onglet)'},
+ de:{calA:'Zum Kalender hinzufügen',calS:'Kalender',calDay:'Welcher Tag?',calB:'Beginn',calE:'Ende',calG:'Google Kalender',calI:'iPhone / Outlook',calAll:'Ganztägig',calFrom:'ab ',hrs:'Öffnungszeiten',whn:'Wann',byCar:'Mit dem Auto',byPt:'Mit Bus & Bahn',abt:'ca. ',shut:'Geschlossen',allH:'Alle Öffnungszeiten',last:'Letzter Einlass ',book:'Reservierung nötig',hol:d=>d+' ist Feiertag: Zeiten können abweichen',moreD:n=>'+ '+n+' weitere Termine',here:n=>n+' Aktivitäten hier',gm:'Google Maps',goT:'Öffnen mit',am:'Apple Maps',nt:'(neuer Tab)'},
+ lb:{calA:'An de Kalenner setzen',calS:'Kalenner',calDay:'Wéieen Dag?',calB:'Ufank',calE:'Enn',calG:'Google Kalenner',calI:'iPhone / Outlook',calAll:'De ganzen Dag',calFrom:'vun ',hrs:'Ëffnungszäiten',whn:'Wéini',byCar:'Mam Auto',byPt:'Mam ëffentlechen Transport',abt:'ongeféier ',shut:'Zou',allH:'All Ëffnungszäiten',last:'Leschten Entrée ',book:'Reservatioun néideg',hol:d=>d+' ass Feierdag: Zäite kënnen anescht sinn',moreD:n=>'+ '+n+' weider Datumer',here:n=>n+' Aktivitéiten hei',gm:'Google Maps',goT:'Opmaache mat',am:'Apple Maps',nt:'(neien Tab)'},
+ pt:{calA:'Adicionar ao calendário',calS:'Calendário',calDay:'Que dia?',calB:'Início',calE:'Fim',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Todo o dia',calFrom:'a partir das ',hrs:'Horário',whn:'Quando',byCar:'De carro',byPt:'De transportes públicos',abt:'cerca de ',shut:'Fechado',allH:'Horário completo',last:'Última entrada ',book:'Reserva necessária',hol:d=>d+' é feriado: o horário pode mudar',moreD:n=>'+ '+n+' outras datas',here:n=>n+' atividades aqui',gm:'Google Maps',goT:'Abrir com',am:'Apple Maps',nt:'(novo separador)'},
+ es:{calA:'Añadir al calendario',calS:'Calendario',calDay:'¿Qué día?',calB:'Inicio',calE:'Fin',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Todo el día',calFrom:'desde las ',hrs:'Horario',whn:'Cuándo',byCar:'En coche',byPt:'En transporte público',abt:'unos ',shut:'Cerrado',allH:'Horario completo',last:'Última entrada ',book:'Reserva necesaria',hol:d=>d+' es festivo: el horario puede cambiar',moreD:n=>'+ '+n+' fechas más',here:n=>n+' actividades aquí',gm:'Google Maps',goT:'Abrir con',am:'Apple Maps',nt:'(se abre en otra pestaña)'},
+ it:{calA:'Aggiungi al calendario',calS:'Calendario',calDay:'Quale giorno?',calB:'Inizio',calE:'Fine',calG:'Google Calendar',calI:'iPhone / Outlook',calAll:'Tutto il giorno',calFrom:'dalle ',hrs:'Orari',whn:'Quando',byCar:'In auto',byPt:'Con i mezzi pubblici',abt:'circa ',shut:'Chiuso',allH:'Tutti gli orari',last:'Ultimo ingresso ',book:'Prenotazione necessaria',hol:d=>d+' è festivo: gli orari possono cambiare',moreD:n=>'+ '+n+' altre date',here:n=>n+' attività qui',gm:'Google Maps',goT:'Apri con',am:'Apple Maps',nt:'(si apre in una nuova scheda)'},
+ ru:{calA:'Добавить в календарь',calS:'Календарь',calDay:'Какой день?',calB:'Начало',calE:'Конец',calG:'Google Календарь',calI:'iPhone / Outlook',calAll:'Весь день',calFrom:'с ',hrs:'Часы работы',whn:'Когда',byCar:'На машине',byPt:'На общественном транспорте',abt:'около ',shut:'Закрыто',allH:'Все часы работы',last:'Последний вход ',book:'Нужна запись',hol:d=>d+' — праздничный день: часы могут отличаться',moreD:n=>'+ ещё '+n+' '+ruN(n,'дата','даты','дат'),here:n=>'Здесь '+n+' '+ruN(n,'идея','идеи','идей'),gm:'Google Карты',goT:'Открыть в',am:'Apple Карты',nt:'(в новой вкладке)'},
+ zh:{calA:'添加到日历',calS:'日历',calDay:'哪一天？',calB:'开始',calE:'结束',calG:'Google 日历',calI:'iPhone / Outlook',calAll:'全天',calFrom:'从 ',hrs:'开放时间',whn:'时间',byCar:'开车',byPt:'公共交通',abt:'约',shut:'关闭',allH:'全部开放时间',last:'最后入场 ',book:'需要预约',hol:d=>d+'是公共假日：时间可能不同',moreD:n=>'另有 '+n+' 个日期',here:n=>'此处有 '+n+' 项活动',gm:'Google 地图',goT:'打开方式',am:'Apple 地图',nt:'（新标签页）'}};
 const pw=k=>(PW[st.lang]||PW.en)[k];
 // Strict reader for hours texts ("Tue to Fri 10:00 to 19:00, Sat 10:00 to 18:00; closed 25 Dec"), so the card can show just
 // the chosen days. It must understand every word: anything it does not know returns null and the full text is shown instead.
@@ -787,6 +793,12 @@ function whenRows(x){
 // Google Maps: by name and street address when the listing has one (opens the venue's own page there), else the exact spot
 const gmUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const gmFor=x=>gmUrl(/\d/.test((x.address||'').replace(/\b(L|F|D|B)-?\d{4,5}\b|\b\d{4,5}\b/g,''))?[x.venue,x.address,x.town,{LU:'Luxembourg',FR:'France',DE:'Germany',BE:'Belgium'}[x.country]].filter((p,i,a)=>p&&a.indexOf(p)===i).join(', '):x.lat+','+x.lon);
+// Maps button (29 Dec, visitor feedback: not everyone uses Google Maps): a tap offers three apps. Waze starts the drive to the
+// exact spot; Apple Maps shows a pin there with the venue's name (this older link form also works before iOS 18.4).
+let GO=null;  // id of the activity whose maps choice is open
+const goLinks=x=>{const ll=x.lat+','+x.lon;return[['google',pw('gm'),gmFor(x)],['waze','Waze','https://waze.com/ul?ll='+encodeURIComponent(ll)+'&navigate=yes'],['apple',pw('am'),'https://maps.apple.com/?q='+encodeURIComponent(x.venue||L(x.t))+'&ll='+encodeURIComponent(ll)]]};
+const goBtn=x=>'<button type="button" class="pgm'+(GO===x.id?' on':'')+'" aria-expanded="'+(GO===x.id)+'">'+PINI+'<span>'+(st.lang==='zh'?'地图':'Maps')+'</span></button>';
+const goPanel=(x,open)=>GO!==x.id&&!open?'':'<div class="pcal pgo"><small>'+esc(pw('goT'))+'</small><div class="pcb">'+goLinks(x).map(([k,n,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener" data-go="'+k+'" aria-label="'+esc(n+' '+pw('nt'))+'">'+esc(n)+'</a>').join('')+'</div></div>';
 const PINI=CSV('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),EURI=CSV('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M7 11h6M7 13.5h6"/>');
 // icon row at the foot of the pin card (27 Dec, Bernardo picked design A): one symbol and one short word per action
 const CALI=CSV('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.7v5M9.5 15.2h5"/>'),GLOBI=CSV('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.7 4 5.7 4 9s-1.3 6.3-4 9c-2.7-2.7-4-5.7-4-9s1.3-6.3 4-9z"/>');
@@ -846,15 +858,15 @@ function popOne(x,n){
    W.rows.map(([d,v])=>'<div class="pwh'+(v?'':' shut')+'">'+(d?'<span>'+esc(d)+'</span>':'')+'<b>'+esc(v||pw('shut'))+'</b></div>').join('')+(W.notes.length?'<em>'+esc(W.notes.join(' · '))+'</em>':'')+
    (W.full.length?'<details><summary>'+esc(pw('allH'))+'</summary>'+W.full.map(s=>esc(L(s))).join('<br>')+'</details>':''))+
   row(EURI,t('priceL'),'<b>'+esc(L(x.price))+'</b>',' one')+row(CI[car?'car':'bus'],pw(car?'byCar':'byPt'),'<b>'+esc(tripTxt(x))+'</b>',' one')+'</div>'+
- calPanel(x)+'<div class="pir">'+saveBtn(x.id,1)+(calDays(x).length?'<button type="button" class="pcal0'+(CAL&&CAL.id===x.id?' on':'')+'" aria-expanded="'+!!(CAL&&CAL.id===x.id)+'" title="'+esc(pw('calA'))+'" aria-label="'+esc(pw('calA'))+'">'+CALI+'<span>'+esc(pw('calS'))+'</span></button>':'')+
-  lnk('pgm',gmFor(x),PINI,st.lang==='zh'?'地图':'Maps',pw('gm'))+(x.url?lnk('pwb',x.url,GLOBI,t('site'),t(x.kind==='place'?'site':'page')):'')+'</div>'+repLink(x,'prep',1)+'</div>'}
+ calPanel(x)+goPanel(x)+'<div class="pir">'+saveBtn(x.id,1)+(calDays(x).length?'<button type="button" class="pcal0'+(CAL&&CAL.id===x.id?' on':'')+'" aria-expanded="'+!!(CAL&&CAL.id===x.id)+'" title="'+esc(pw('calA'))+'" aria-label="'+esc(pw('calA'))+'">'+CALI+'<span>'+esc(pw('calS'))+'</span></button>':'')+
+  goBtn(x)+(x.url?lnk('pwb',x.url,GLOBI,t('site'),t(x.kind==='place'?'site':'page')):'')+'</div>'+repLink(x,'prep',1)+'</div>'}
 function popHtml(g){
  const one=g.length===1?g[0]:g.find(i=>i.id===popup._id);if(one)return popOne(one,g.length);
  const x=g[0];
  return '<div class="pp">'+gallery(g)+'<h4>'+esc(x.venue)+'</h4><div class="tn">'+esc(x.town)+' · '+CI[st.mode==='car'?'car':'bus']+' '+esc(tripTxt(x))+'</div>'+
  '<div class="pn">'+esc(pw('here')(g.length))+'</div>'+
  g.map(i=>{const r=whenRows(i).rows.find(r=>r[1])||['',''];return '<button class="it" type="button" data-id="'+esc(i.id)+'"><b>'+esc(L(i.t))+'</b><span class="iw">'+esc([r[0],r[1]].filter(Boolean).join(', '))+'</span><span class="iw">'+esc(L(i.price))+'</span><i aria-hidden="true">›</i></button>'}).join('')+
- '<div class="pbs">'+lnk('pgm',gmFor(x),PINI,pw('gm'))+'</div></div>';
+ goPanel(x)+'<div class="pbs">'+goBtn(x)+'</div></div>';
 }
 // keep the whole card in view: nudge the map when it would run past an edge (or under the desktop panel)
 function popFit(){if(!popup.isOpen())return;const e=popup.getElement(),c=e&&e.querySelector('.maplibregl-popup-content');if(!c)return;
@@ -867,16 +879,19 @@ function popFit(){if(!popup.isOpen())return;const e=popup.getElement(),c=e&&e.qu
 function popShow(id){const m=markers[popup._key];if(!m)return;popup._id=id;popup.setHTML(popHtml(m._items));
  const c=popup.getElement().querySelector('.maplibregl-popup-content');const q=c&&c.querySelector('.pcal');if(c)c.scrollTop=q?c.scrollHeight:0;popFit()}
 const mapLeft=()=>Math.max(0,$('res').getBoundingClientRect().right-map.getContainer().getBoundingClientRect().left);  // desktop: where the panel ends and the free map begins
-function openPop(k,below,id){const m=markers[k];if(!m)return;popup._key=k;popup._id=id||null;
+function openPop(k,below,id){const m=markers[k];if(!m)return;popup._key=k;popup._id=id||null;GO=null;
  const g=map.project(m.getLngLat()),w=map.getContainer().clientWidth;let an;
  if(MOB.matches)an=below||g.y<map.getContainer().clientHeight*.45?'top':undefined;  // phones: below the pin when it is in the top half (it fits above the list there), else above it
  else{const x0=mapLeft();  // desktop: beside the pin, on the right unless only the left has room
   if(w-x0>=420)an=!below&&g.x+350>w&&g.x-350>x0?'right':'left';else if(below)an='top'}
  popup.options.anchor=an;popup.setOffset(POFF);
  popup.setLngLat(m.getLngLat()).setHTML(popHtml(m._items)).addTo(map);pinOpen();if(!below)popFit()}
-document.addEventListener('click',e=>{const pp=e.target.closest('.pp');if(pp){const x=(st.sv?SVL:LAST).find(i=>i.id===(popup._id||(markers[popup._key]&&markers[popup._key]._items[0].id)));
+document.addEventListener('click',e=>{const pp=e.target.closest('.pp');if(pp){const own=popup.isOpen()&&popup.getElement().contains(pp);  // false in the small playground pop-up, which has no activity
+  const x=own&&(st.sv?SVL:LAST).find(i=>i.id===(popup._id||(markers[popup._key]&&markers[popup._key]._items[0].id)));
   const sv=e.target.closest('.svc');if(sv){toggleSave(sv.dataset.sv);return}
-  if(x&&e.target.closest('.pcal0')){CAL=CAL&&CAL.id===x.id?null:{id:x.id};popShow(popup._id);if(CAL)gc('calendar-open/'+x.id);return}
+  if(x&&e.target.closest('.pcal0')){GO=null;CAL=CAL&&CAL.id===x.id?null:{id:x.id};popShow(popup._id);if(CAL)gc('calendar-open/'+x.id);return}
+  if(x&&e.target.closest('.pgm')){CAL=null;GO=GO===x.id?null:x.id;popShow(popup._id);const b=popup.getElement().querySelector('.pgm');if(b)b.focus({preventScroll:true});return}
+  const go=e.target.closest('[data-go]');if(go){gc('maps-'+go.dataset.go+'/'+(x?x.id:'playground'),'Maps: '+(x?L(x.t):'playground'));return}
   const c=e.target.closest('[data-cd]');if(c&&CAL){CAL.d=c.dataset.cd;popShow(popup._id);return}
   const l=e.target.closest('[data-cal]');if(l&&x)gc('calendar-'+l.dataset.cal+'/'+x.id,'Add to calendar: '+L(x.t))}});
 document.addEventListener('click',e=>{if(e.target.closest('.pp .pbk')){popShow(null);return}
@@ -1268,10 +1283,13 @@ const MOB=matchMedia('(max-width:760px)');
 const SHEET=[148,1];let sheetI=0;  // two heights on phones: peek or full (no half step, Bernardo 19 Dec)
 const SFULL=SHEET.length-1;
 function sheetPx(i){const H=$('res').offsetHeight||innerHeight;const v=SHEET[i];return v>1?v:Math.round(H*v)}
-function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.style.transition='';r.style.transform=MOB.matches?'translateY('+(r.offsetHeight-sheetPx(sheetI))+'px)':'';r.classList.toggle('full',sheetI===SFULL);if(sheetI<SFULL)r.scrollTop=0}
-(function(){const r=$('res');let y0=null,t0=0,base=0,moved=false,tgt=null;
- const down=e=>{if(!MOB.matches||e.target.closest('.fx'))return;y0=e.clientY;tgt=e.target;moved=false;base=r.offsetHeight-sheetPx(sheetI);t0=Date.now();r.style.transition='none'};
- const move=e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>6)moved=true;if(!moved)return;e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],base+dy))+'px)'};
+/* the sheet follows the finger at most once per frame: touchmove can fire 2x per frame on 120 Hz phones, and each write restyles the sheet */
+let sheetY=null,sheetRaf=0;
+function sheetMove(y){sheetY=y;if(!sheetRaf)sheetRaf=requestAnimationFrame(()=>{sheetRaf=0;if(sheetY!=null)$('res').style.transform='translateY('+sheetY+'px)'})}
+function setSheet(i){sheetY=null;sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.style.transition='';r.style.transform=MOB.matches?'translateY('+(r.offsetHeight-sheetPx(sheetI))+'px)':'';r.classList.toggle('full',sheetI===SFULL);if(sheetI<SFULL)r.scrollTop=0}
+(function(){const r=$('res');let rH=0,y0=null,t0=0,base=0,moved=false,tgt=null;
+ const down=e=>{if(!MOB.matches||e.target.closest('.fx'))return;y0=e.clientY;tgt=e.target;moved=false;rH=r.offsetHeight;base=rH-sheetPx(sheetI);t0=Date.now();r.style.transition='none'};
+ const move=e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>6)moved=true;if(!moved)return;e.preventDefault();sheetMove(Math.max(0,Math.min(rH-SHEET[0],base+dy)))};
  const up=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(!moved){if(tgt&&tgt.closest('.grab'))setSheet(sheetI===SFULL?0:sheetI+1);else setSheet(sheetI);return}
   snap(dy,base,t0)};
  /* after a drag: with only two heights, the direction decides. A drag of 30 px or more (or any quick flick) goes one step that way;
@@ -1286,7 +1304,7 @@ function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.sty
     to see which way the finger goes, and leave sideways swipes to them.
     Full height, in the list: the list scrolls, and pulling down once it is at the top drags the sheet down (as in Maps). */
  let ty=null,tx=0,tdrag=false,tt0=0,tbase=0,tlast=0,tbar=false,thz=false,tgrab=false,tfar=false,tid=null;
- const tstart=(p,g)=>{tid=p.identifier;ty=p.clientY;tx=p.clientX;tdrag=false;tfar=false;tt0=Date.now();tbase=r.offsetHeight-sheetPx(sheetI);
+ const tstart=(p,g)=>{tid=p.identifier;ty=p.clientY;tx=p.clientX;tdrag=false;tfar=false;tt0=Date.now();rH=r.offsetHeight;tbase=rH-sheetPx(sheetI);
   tgrab=!!g.closest('.grab');tbar=sheetI<SFULL||!!g.closest('.grab,.sum');thz=!!g.closest('.fx,.slt')};
  r.addEventListener('touchstart',e=>{if(!MOB.matches||e.touches.length>1){ty=null;tid=e.touches[0].identifier;return}tstart(e.touches[0],e.target)},{passive:true});
  r.addEventListener('touchmove',e=>{if(!MOB.matches)return;const p=e.touches[0];
@@ -1306,7 +1324,7 @@ function setSheet(i){sheetI=Math.max(0,Math.min(SFULL,i));const r=$('res');r.sty
     if(dy<0||r.scrollTop>1){ty=null;return}
    }
    tdrag=true;ty=p.clientY;tt0=Date.now();r.style.transition='none'}
-  if(e.cancelable)e.preventDefault();r.style.transform='translateY('+Math.max(0,Math.min(r.offsetHeight-SHEET[0],tbase+p.clientY-ty))+'px)'},{passive:false});
+  if(e.cancelable)e.preventDefault();sheetMove(Math.max(0,Math.min(rH-SHEET[0],tbase+p.clientY-ty)))},{passive:false});
  const tend=e=>{if(ty==null){return}if(!tdrag){ty=null;if(e.type==='touchend'&&tgrab&&!tfar){tlast=Date.now();setSheet(sheetI===SFULL?0:sheetI+1)}return}
   const dy=e.changedTouches[0].clientY-ty;ty=null;tdrag=false;tlast=Date.now();snap(dy,tbase,tt0)};
  r.addEventListener('touchend',tend);r.addEventListener('touchcancel',tend);
