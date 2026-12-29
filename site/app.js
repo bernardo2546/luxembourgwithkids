@@ -577,7 +577,7 @@ function pgControl(){
  pgSet=v=>{if(!!st.pg!==v)b.onclick()};sync();  // shown as the Playgrounds chip under More filters (off by default), not as a map button
  const pp=new maplibregl.Popup({offset:10,maxWidth:'240px'});
  map.on('click','pg',e=>{const f=e.features[0],p=f.properties,c=f.geometry.coordinates;
-  pp.setLngLat(c).setHTML('<div class="pp"><h4>'+esc(p.n||pgt(2))+'</h4><div class="tn">'+esc(p.t||'')+'</div><p>'+esc(pgt(3))+'</p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+c[1]+'&mlon='+c[0]+'#map=19/'+c[1]+'/'+c[0]+'">OpenStreetMap</a><div class="pbs">'+lnk('pgm',gmUrl(c[1]+','+c[0]),PINI,pw('gm'))+'</div></div>').addTo(map)});
+  pp.setLngLat(c).setHTML('<div class="pp"><h4>'+esc(p.n||pgt(2))+'</h4><div class="tn">'+esc(p.t||'')+'</div><p>'+esc(pgt(3))+'</p><div class="pbs">'+lnk('pgm',gmUrl(c[1]+','+c[0]),PINI,pw('gm'))+'</div></div>').addTo(map)});
  map.on('mouseenter','pg',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','pg',()=>map.getCanvas().style.cursor='');
 }
 // desktop: keep the map's focus clear of the floating panel on the left
