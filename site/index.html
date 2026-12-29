@@ -542,7 +542,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .pr details{font-size:12.5px;color:var(--mute);line-height:1.45}.pr summary{cursor:pointer;font-weight:700;padding:3px 0}
 .pbs{display:flex;gap:8px;margin:0 -14px -14px;padding:10px 14px 14px;position:sticky;bottom:-14px;background:var(--card)}  /* the links stay in view when the card scrolls */
 .pr:last-child{border-bottom:0}
-.pbs a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:4px 8px;border-radius:12px;font-size:13px;font-weight:800;line-height:1.15;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.pbs>*{cursor:pointer;font-family:inherit;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:4px 8px;border-radius:12px;font-size:13px;font-weight:800;line-height:1.15;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .pbs svg{flex:none;width:16px;height:16px}.pbs a.pwb{background:var(--coral);border-color:var(--coral);color:var(--coralink)}.pbs a:hover{filter:brightness(.97)}
 .pp .pbk{background:none;border:0;padding:0;min-height:34px;font-weight:800;font-size:13px;color:var(--coral);cursor:pointer}
 .pn{font-size:12px;font-weight:800;color:var(--mute);margin-top:8px}
@@ -756,6 +756,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .pct label{min-width:0}.pct select{width:100%;height:38px;padding:0 8px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:800 16px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer}  /* 16px: iPhones zoom in on smaller menus */
 .pcb{display:flex;gap:6px}
 .pcb a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;font-weight:900;font-size:13px;text-decoration:none;text-align:center;line-height:1.1;padding:0 6px}
+.pgo .pcb a{min-height:44px;background:#fff;color:var(--ink);border:1.5px solid var(--line)}.pgo .pcb a:hover{border-color:var(--ink)}
 .pcg{background:#1a56c7;color:#fff}.pci{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
 /* Desktop: small tab on the panel's edge that folds the panel away for a full map (27 Dec) */
 .ptab{display:none}
