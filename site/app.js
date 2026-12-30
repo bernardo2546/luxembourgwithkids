@@ -1,5 +1,5 @@
 {
-const ITEMS=window.LWK_DATA||[],LOGOS=window.LWK_LOGOS||{};
+const ITEMS=window.LWK_DATA||[];
 // Categories: 9 groups, each split into finer types. Every listing gets a group (x.cat) and a type (x.sc),
 // worked out from the listing's own category, sub-type and title (never guessed beyond that).
 const GROUPS=[
@@ -200,7 +200,6 @@ const BR={en:['Free','0-10 €','10-20 €','20+ €','Price on website'],fr:['G
 const bracket=p=>{if(isFree(p))return 0;const n=(p.match(/€\s?\d+(?:[.,]\d+)?/g)||[]).map(s=>parseFloat(s.replace(/[€\s]/g,'').replace(',','.')));if(!n.length)return 4;const v=Math.max(...n);return v<10?1:v<=20?2:3};
 const priceTag=p=>{const b=bracket(p);return '<span class="price b'+b+'" title="'+esc(L(p))+'">'+BR[st.lang][b]+'</span>'};
 const PHOTOS=window.LWK_PHOTOS||{},MOREPH=(window.LWK_MOREPH||{}).photos||{},PHCR=(window.LWK_MOREPH||{}).credits||{};  // extra photos per listing id, and the credit some licences ask for (photo URL -> [author, licence, page])
-const photo=x=>{const p=PHOTOS[x.id]||(/^ef\d/.test(x.id)&&PHOTOS.ef);return p?'<div class="ph"><img alt="'+esc(L(x.t))+'" onerror="this.remove()" loading="lazy" src="'+p+'">'+badge(x,'lg')+'</div>':'<div class="ph none" style="--c:'+COL[x.cat]+'">'+badge(x,'lg')+'</div>'};
 // Smaller versions of linked photos, made by the photo's own site, so a card doesn't fetch a print-size original.
 // Card size by default, pin size with pin=1. Sites with a fixed address pattern are handled here; data/small-photos.json
 // lists the rest: {photo: [card size, pin size]}, where a value without https:// is a visitluxembourg.com resize path.
@@ -218,10 +217,6 @@ function sm(u,pin){
  return u}
 // A smaller version that fails gives way to the original (data-o) before the photo counts as broken.
 window.smErr=img=>{const o=img.dataset.o;if(!o||img.getAttribute('src')===o)return false;img.src=o;return true};
-// Listing sites (aggregators) are where we found an item, not who runs it, so their logo never stands for a place:
-// pins show the place's own photo instead, and cards fall back to initials.
-const AGG=new Set(['supermiro.lu','luxembourg-city.com','visitluxembourg.com','echo.lu','sitraka.lu']);
-const badge=(x,cls)=>{const c=COL[x.cat],own=x.logo&&!AGG.has(x.logo)&&LOGOS[x.logo],pf=!own&&cls==='bd'&&PHOTOS[x.id],l=own||pf;return '<span class="'+cls+(l?'':' tx')+(pf?' pf':'')+'" style="--c:'+c+'">'+(l?'<img alt="'+esc(pf?L(x.t):x.organiser||x.venue)+'" decoding="async" loading="lazy"'+(pf?' data-o="'+esc(l)+'"':'')+' onerror="smErr(this)||this.remove()" src="'+esc(pf?sm(l,1):l)+'">':esc(x.venue.replace(/^(Eltereforum|Kulturhaus|Centre|Salle des|Festsall|Al) /,'').replace(/[^A-Za-zÀ-ÿ ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()))+'</span>'};
 
 /* nap: parse "HH:MM", "HH:MM to HH:MM", "10:30, 14:30 or 16:30", "From 09:30" */
 const mm=s=>{const m=s.match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
@@ -623,7 +618,7 @@ function drawMap(R){
   if(!m){const el=document.createElement('div');m=markers[k]=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([x.lon,x.lat]);
    el.addEventListener('click',ev=>{ev.stopPropagation();openPop(k)})}
   const el=m.getElement();
-  const h=badge(x,'bd')+'<i class="tp" style="border-top-color:'+COL[x.cat]+'"></i>'+(g.length>1?'<b>'+g.length+'</b>':'');
+  const h=pinPic(g)+'<i class="tp" style="border-top-color:'+COL[x.cat]+'"></i>'+(g.length>1?'<b>'+g.length+'</b>':'');
   if(m._h!==h){el.innerHTML=h;m._h=h}  // unchanged pins keep their photo
   el.classList.add('pin');el.classList.toggle('far',!near);el.classList.toggle('on',g.some(i=>i.id===st.sel));
   el.title=g.map(i=>L(i.t)).join(', ');
@@ -637,6 +632,14 @@ function drawMap(R){
 // Photos of one listing: the chosen card photo first, then the rest of its photos, then the extra ones (up to 5, deduped).
 const PHMAX=5;
 function phs(x){const a=[];[PHOTOS[x.id],...(x.photos||[]),...(MOREPH[x.id]||[])].forEach(p=>{if(p&&!a.includes(p))a.push(p)});if(!a.length&&/^ef\d/.test(x.id)&&PHOTOS.ef)a.push(PHOTOS.ef);return a.slice(0,PHMAX)}
+// Map pin: the main photo of the place, the same one its card opens with (Bernardo, 30 Dec: never the logo of the site the
+// information came from). Where several activities share a pin, the place's own listing goes first. A photo that fails gives
+// way to the next one (data-n), and with none left the category drawing behind it shows.
+function pinPic(g){
+ const x=g[0],ps=[...new Set([...g].sort((a,b)=>(b.kind==='place')-(a.kind==='place')).flatMap(phs))].slice(0,PHMAX);
+ return '<span class="bd fba a-'+artKey(x)+'" style="--c:'+COL[x.cat]+'">'+(ps.length?'<img alt="" decoding="async" loading="lazy" data-o="'+esc(ps[0])+'" data-n="'+esc(JSON.stringify(ps.slice(1)))+'" onerror="pinErr(this)" src="'+esc(sm(ps[0],1))+'">':'')+'</span>'}
+window.pinErr=img=>{if(smErr(img))return;const n=JSON.parse(img.dataset.n),p=n.shift();if(!p){img.remove();return}
+ img.dataset.n=JSON.stringify(n);img.dataset.o=p;img.src=sm(p,1)};
 // Photo slider used on cards and in the pin card: swipe on touch screens, arrows and dots to click through.
 // Broken photos drop out (with their dot); with none left the slider goes and the fallback behind it shows.
 function slider(ps,cls,alt){  // alt: what the photos show (the activity or place name), read out by screen readers
@@ -671,12 +674,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sla');if(!b)ret
  const j=(i+(b.classList.contains('sln')?1:-1)+n)%n;  // wraps round at both ends
  tr.scrollTo({left:j*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},true);
 document.addEventListener('scroll',e=>{const tr=e.target;if(tr.classList&&tr.classList.contains('slt'))slDots(tr.parentNode)},true);
-// Pin card photos: up to 5 of this place/event (the venue's items first, deduped); the organiser logo shows when none load.
+// Pin card photos: up to 5 of this place/event (the venue's items first, deduped); the category drawing shows when none load.
 function gallery(g){
  const ps=[];
  g.forEach(i=>phs(i).forEach(p=>{if(!ps.includes(p)&&ps.length<PHMAX)ps.push(p)}));
- const x=g[0],c=COL[x.cat],l=x.logo&&LOGOS[x.logo];
- const fb='<div class="pg0" style="--c:'+c+'">'+(l?'<img alt="'+esc(x.organiser||x.venue)+'" onerror="this.remove()" src="'+l+'">':'<b>'+esc(x.venue.slice(0,1))+'</b>')+'</div>';
+ const x=g[0];
+ const fb='<div class="pg0 fba a-'+artKey(x)+'" aria-hidden="true"></div>';
  return '<div class="pg">'+slider(ps,'slp0',x.venue)+fb+'</div>';
 }
 const EXT='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';  // external-link icon: opens the official page
