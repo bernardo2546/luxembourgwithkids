@@ -1,7 +1,7 @@
 {
   "name": "Luxembourg with kids",
   "short_name": "LuxKids",
-  "description": "Things to do with babies and young children near you in Luxembourg.",
+  "description": "Things to do with babies, children and teens near you in Luxembourg.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
