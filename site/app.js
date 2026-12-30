@@ -205,6 +205,9 @@ const AGEMAX=192;  // the age slider ends at 16 years (Bernardo, 30 Dec)
 // Upper age of a listing: 144 and 192 or more = the organiser gives no upper limit; a real "up to 12" is stored as 155 (through age 12).
 const ageOpen=a=>a[1]===144||a[1]>=AGEMAX;
 const ageFits=(a,lo,hi)=>a[0]<=hi&&(ageOpen(a)||a[1]>=lo);
+// Teens (youngest child 13 or older): baby and parent meet-ups that state no upper age are left out. Ones meant for teens or their parents are
+// stored with an upper age of 192 or more and stay. Only the list is filtered; the card still says what the organiser states.
+const TEEN=156,notForTeens=x=>x.cat==='parents'&&x.a[1]===144;
 const ageRange=a=>{const y=m=>Math.floor(m/12),lo=a[0]<24;
  if(ageOpen(a))return a[0]===0?t('allAges'):lo?a[0]+'+ '+t('mos'):y(a[0])+'+ '+t('yrs');  // "4+ years"
  return(lo?a[0]+' '+t('mos'):y(a[0]))+' '+t('to')+' '+(a[1]<24?a[1]+' '+t('mos'):y(a[1])+' '+yrsW(y(a[1])))};
@@ -330,7 +333,7 @@ function compute(){
   const k=km(h.lat,h.lon,it.lat,it.lon),tt=trip(k),occ=nextOcc(it,a,b,true),any=occ||nextOcc(it,a,b,false);
   let mins=tt[st.mode];
   if(crReady()){let m=crAt(it.lat,it.lon);if(m!=null&&m>=900)m=null;tt.car=m==null?'90+':Math.round(m);if(st.mode==='car')mins=m==null?999:m}  // real driving time from the road network
-  const ageOk=ageFits(it.a,st.age,st.age2!=null?st.age2:st.age),near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io,laOk=langOk(it);
+  const ageOk=ageFits(it.a,st.age,st.age2!=null?st.age2:st.age)&&!(st.age>=TEEN&&notForTeens(it)),near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io,laOk=langOk(it);
   const okI=!!occ&&ageOk&&near&&laOk,ok=okI&&ioOk,okL=!!occ&&ageOk&&near&&ioOk;if(ok)CNT[it.sc]=(CNT[it.sc]||0)+1;
   return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok,okI,okL};
  }).map(x=>{if(x.ok&&fxPass(x))GCNT[x.cat]=(GCNT[x.cat]||0)+1;return x}).filter(it=>!st.off.includes(it.sc)).map(x=>{x.ok0=x.ok;x.ok=x.ok&&fxPass(x);return x});
