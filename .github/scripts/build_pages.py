@@ -51,7 +51,7 @@ for l in LANGS[1:]:
 
 # ---------------------------------------------------------------- words
 CAT = {  # data category -> colour, slug and name per language
- 'parents': ('#e5508f', {'en': ('playgroups-baby-classes', 'Playgroups, baby classes and parent meetups'),
+ 'parents': ('#c9557f', {'en': ('playgroups-baby-classes', 'Playgroups, baby classes and parent meetups'),
                          'fr': ('groupes-de-jeu-cours-bebe', 'Groupes de jeu, cours bébé et rencontres de parents'),
                          'de': ('spielgruppen-babykurse', 'Spielgruppen, Babykurse und Elterntreffs'),
                          'lb': ('spillgruppen-bebeecoursen', 'Spillgruppen, Bëbeecoursen an Elterentreffen'),
@@ -59,7 +59,7 @@ CAT = {  # data category -> colour, slug and name per language
                          'es': ('grupos-de-juego-clases-bebe', 'Grupos de juego, clases para bebés y encuentros de padres'),
                          'it': ('gruppi-di-gioco-corsi-bebe', 'Gruppi di gioco, corsi per bebè e incontri per genitori'),
                          'ru': ('igrovye-gruppy-zanyatiya', 'Игровые группы, занятия для малышей и встречи родителей')}),
- 'play': ('#f08a24', {'en': ('indoor-play', 'Indoor play centres and trampoline parks'),
+ 'play': ('#dd8420', {'en': ('indoor-play', 'Indoor play centres and trampoline parks'),
                       'fr': ('aires-de-jeux-couvertes', 'Aires de jeux couvertes et trampolines'),
                       'de': ('indoor-spielplaetze', 'Indoor-Spielplätze und Trampolinparks'),
                       'lb': ('indoor-spillplazen', 'Indoor-Spillplazen an Trampolinsparken'),
@@ -67,7 +67,7 @@ CAT = {  # data category -> colour, slug and name per language
                       'es': ('parques-infantiles-cubiertos', 'Parques infantiles cubiertos y camas elásticas'),
                       'it': ('parchi-gioco-al-coperto', 'Parchi gioco al coperto e trampolini'),
                       'ru': ('krytye-igrovye-ploshchadki', 'Крытые игровые площадки и батутные парки')}),
- 'animals': ('#2f8a50', {'en': ('parks-playgrounds-farms', 'Parks, playgrounds, farms and nature'),
+ 'animals': ('#3f7d4e', {'en': ('parks-playgrounds-farms', 'Parks, playgrounds, farms and nature'),
                          'fr': ('parcs-aires-de-jeux-fermes', 'Parcs, aires de jeux, fermes et nature'),
                          'de': ('parks-spielplaetze-bauernhoefe', 'Parks, Spielplätze, Bauernhöfe und Natur'),
                          'lb': ('parken-spillplazen-bauerenhaff', 'Parken, Spillplazen, Bauerenhäff an Natur'),
@@ -75,7 +75,7 @@ CAT = {  # data category -> colour, slug and name per language
                          'es': ('parques-granjas-naturaleza', 'Parques, zonas de juego, granjas y naturaleza'),
                          'it': ('parchi-fattorie-natura', 'Parchi, aree gioco, fattorie e natura'),
                          'ru': ('parki-ploshchadki-fermy', 'Парки, детские площадки, фермы и природа')}),
- 'museum': ('#7b61e0', {'en': ('museums', 'Museums and workshops for kids'),
+ 'museum': ('#5b559f', {'en': ('museums', 'Museums and workshops for kids'),
                         'fr': ('musees', 'Musées et ateliers pour enfants'),
                         'de': ('museen', 'Museen und Workshops für Kinder'),
                         'lb': ('museeen', 'Muséeën an Atelieren fir Kanner'),
@@ -83,7 +83,7 @@ CAT = {  # data category -> colour, slug and name per language
                         'es': ('museos', 'Museos y talleres para niños'),
                         'it': ('musei', 'Musei e laboratori per bambini'),
                         'ru': ('muzei', 'Музеи и мастер-классы для детей')}),
- 'music': ('#7b61e0', {'en': ('shows-concerts', 'Shows, concerts and cinema for kids'),
+ 'music': ('#5b559f', {'en': ('shows-concerts', 'Shows, concerts and cinema for kids'),
                        'fr': ('spectacles-concerts', 'Spectacles, concerts et cinéma pour enfants'),
                        'de': ('theater-konzerte', 'Theater, Konzerte und Kino für Kinder'),
                        'lb': ('spektakelen-concerten', 'Spektakelen, Concerten a Kino fir Kanner'),
@@ -91,7 +91,7 @@ CAT = {  # data category -> colour, slug and name per language
                        'es': ('espectaculos-conciertos', 'Espectáculos, conciertos y cine para niños'),
                        'it': ('spettacoli-concerti', 'Spettacoli, concerti e cinema per bambini'),
                        'ru': ('spektakli-kontserty', 'Спектакли, концерты и кино для детей')}),
- 'library': ('#7b61e0', {'en': ('libraries-story-time', 'Libraries and story time'),
+ 'library': ('#5b559f', {'en': ('libraries-story-time', 'Libraries and story time'),
                          'fr': ('bibliotheques', 'Bibliothèques et heures du conte'),
                          'de': ('bibliotheken', 'Bibliotheken und Vorlesestunden'),
                          'lb': ('bibliothéiken', 'Bibliothéiken a Geschichtestonnen'),
@@ -99,7 +99,7 @@ CAT = {  # data category -> colour, slug and name per language
                          'es': ('bibliotecas', 'Bibliotecas y cuentacuentos'),
                          'it': ('biblioteche', 'Biblioteche e letture animate'),
                          'ru': ('biblioteki', 'Библиотеки и чтение сказок')}),
- 'xmas': ('#7b61e0', {'en': ('christmas-markets', 'Christmas markets and winter fun'),
+ 'xmas': ('#5b559f', {'en': ('christmas-markets', 'Christmas markets and winter fun'),
                       'fr': ('marches-de-noel', 'Marchés de Noël et animations d’hiver'),
                       'de': ('weihnachtsmaerkte', 'Weihnachtsmärkte und Winterspaß'),
                       'lb': ('chreschtmaert', 'Chrëschtmäert a Wanterspaass'),
@@ -107,7 +107,7 @@ CAT = {  # data category -> colour, slug and name per language
                       'es': ('mercados-de-navidad', 'Mercados de Navidad y diversión de invierno'),
                       'it': ('mercatini-di-natale', 'Mercatini di Natale e divertimento invernale'),
                       'ru': ('rozhdestvenskie-yarmarki', 'Рождественские ярмарки и зимние развлечения')}),
- 'party': ('#7b61e0', {'en': ('carnival-festivals', 'Carnival and family festivals'),
+ 'party': ('#5b559f', {'en': ('carnival-festivals', 'Carnival and family festivals'),
                        'fr': ('carnaval-fetes', 'Carnaval et fêtes familiales'),
                        'de': ('karneval-feste', 'Karneval und Familienfeste'),
                        'lb': ('fuesent-fester', 'Fuesent a Familljefester'),
@@ -115,7 +115,7 @@ CAT = {  # data category -> colour, slug and name per language
                        'es': ('carnaval-fiestas', 'Carnaval y fiestas en familia'),
                        'it': ('carnevale-feste', 'Carnevale e feste per famiglie'),
                        'ru': ('karnaval-prazdniki', 'Карнавал и семейные праздники')}),
- 'fair': ('#7b61e0', {'en': ('fairs-flea-markets', 'Fairs and flea markets'),
+ 'fair': ('#5b559f', {'en': ('fairs-flea-markets', 'Fairs and flea markets'),
                       'fr': ('foires-brocantes', 'Foires et brocantes'),
                       'de': ('messen-floh-maerkte', 'Messen und Flohmärkte'),
                       'lb': ('foiren-flomaert', 'Foiren a Flomaarten'),
@@ -123,7 +123,7 @@ CAT = {  # data category -> colour, slug and name per language
                       'es': ('ferias-mercadillos', 'Ferias y mercadillos'),
                       'it': ('fiere-mercatini', 'Fiere e mercatini delle pulci'),
                       'ru': ('yarmarki-bloshinye-rynki', 'Ярмарки и блошиные рынки')}),
- 'swim': ('#0a96d6', {'en': ('swimming-pools', 'Swimming pools and baby swimming'),
+ 'swim': ('#1c8ac6', {'en': ('swimming-pools', 'Swimming pools and baby swimming'),
                       'fr': ('piscines', 'Piscines et bébés nageurs'),
                       'de': ('schwimmbaeder', 'Schwimmbäder und Babyschwimmen'),
                       'lb': ('schwemmen', 'Schwämme a Bëbeeschwammen'),
@@ -131,7 +131,7 @@ CAT = {  # data category -> colour, slug and name per language
                       'es': ('piscinas', 'Piscinas y natación para bebés'),
                       'it': ('piscine', 'Piscine e nuoto per bebè'),
                       'ru': ('basseyny', 'Бассейны и плавание для малышей')}),
- 'sport': ('#0a96d6', {'en': ('climbing-sport', 'Climbing, ice rinks and sport'),
+ 'sport': ('#1c8ac6', {'en': ('climbing-sport', 'Climbing, ice rinks and sport'),
                        'fr': ('escalade-sport', 'Escalade, patinoires et sport'),
                        'de': ('klettern-sport', 'Klettern, Eislaufen und Sport'),
                        'lb': ('kloteren-sport', 'Kloteren, Äispisten a Sport'),
@@ -139,7 +139,7 @@ CAT = {  # data category -> colour, slug and name per language
                        'es': ('escalada-deporte', 'Escalada, pistas de hielo y deporte'),
                        'it': ('arrampicata-sport', 'Arrampicata, piste di pattinaggio e sport'),
                        'ru': ('skalolazanie-sport', 'Скалолазание, катки и спорт')}),
- 'shopping': ('#5c6b7a', {'en': ('shopping-centres', 'Shopping centres'),
+ 'shopping': ('#6c7680', {'en': ('shopping-centres', 'Shopping centres'),
                           'fr': ('centres-commerciaux', 'Centres commerciaux'),
                           'de': ('einkaufszentren', 'Einkaufszentren'),
                           'lb': ('akafszentren', 'Akafszentren'),
@@ -571,7 +571,7 @@ def price_tag(x, lang):
     return f'<span class="tag{" free" if is_free(p) else ""}">{esc(L(lang, p))}</span>' if p else ''
 PH_ERR = "this.replaceWith(Object.assign(document.createElement('span'),{className:'ph'}))"  # broken photo: keep the coloured tile
 def card(here, x, lang, frm=None):
-    c = CAT.get(x.get('cat'), ('#f2604f',))[0]
+    c = CAT.get(x.get('cat'), ('#b35c14',))[0]
     th = thumb(x)
     img = f'<img class="ph" src="{esc(img_src(here, th))}" alt="" loading="lazy" width="96" height="72" onerror="{PH_ERR}">' if th else '<span class="ph"></span>'
     where = esc(x.get('venue') or '') + (', ' if x.get('venue') else '') + esc(town_name(x['_town'], lang))
@@ -637,20 +637,20 @@ def page(lang, path, title, desc, body, alts, ld=None, crumbs=None, image=None, 
 <meta name="description" content="{esc(clip(desc))}">
 <link rel="canonical" href="{canon}">{hl}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['brand'])}"><meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(clip(desc, 200))}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{esc(image or BASE + 'img/og.png?v=2')}">
+<meta property="og:description" content="{esc(clip(desc, 200))}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{esc(image or BASE + 'img/og.png?v=3')}">
 <meta property="og:locale" content="{OG_LOCALE[lang]}">{''.join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in alts if l != lang)}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fff8f0">
+<meta name="theme-color" content="#f4f3f0">
 <meta name="color-scheme" content="only light">
-<link rel="icon" type="image/png" sizes="192x192" href="{rel(path, 'icons/icon-192.png?v=2')}">
-<link rel="apple-touch-icon" href="{rel(path, 'icons/apple-touch-icon.png?v=2')}">
+<link rel="icon" type="image/png" sizes="192x192" href="{rel(path, 'icons/icon-192.png?v=3')}">
+<link rel="apple-touch-icon" href="{rel(path, 'icons/apple-touch-icon.png?v=3')}">
 <link rel="stylesheet" href="{rel(path, 'fonts/nunito/nunito.css')}">{ru_font}
 <link rel="stylesheet" href="{rel(path, 'browse.css')}{v}">
 {lds}
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="logo" href="{rel(path, p_hub(lang))}"><img src="{rel(path, 'icons/icon-192.png?v=2')}" alt="" width="34" height="34">{esc(s['brand'])}</a>
+<header class="top"><a class="logo" href="{rel(path, p_hub(lang))}"><img src="{rel(path, 'icons/icon-192.png?v=3')}" alt="" width="34" height="34">{esc(s['brand'])}</a>
 <nav class="lang" aria-label="Language">{sw}</nav><a class="btn" href="{rel(path, '')}?lang={lang}">🗺️ {esc(s['openMap'])}</a></header>
 {cr}
 {body}
@@ -1084,7 +1084,7 @@ for x in LIVE:
 
 # ---------------------------------------------------------------- guides and About pages
 PERSON = {'@type': 'Person', 'name': 'Bernardo', 'image': BASE + 'img/bernardo.jpg', 'url': BASE + p_about('en')}
-ORG = {'@type': 'Organization', 'name': 'Luxembourg with kids', 'url': BASE, 'logo': BASE + 'icons/icon-512.png?v=2', 'email': EMAIL, 'founder': PERSON}
+ORG = {'@type': 'Organization', 'name': 'Luxembourg with kids', 'url': BASE, 'logo': BASE + 'icons/icon-512.png?v=3', 'email': EMAIL, 'founder': PERSON}
 for lang in LANGS:
     s, g = S[lang], GT[lang]
     dlong = fdate(UPD, lang, True, False)
