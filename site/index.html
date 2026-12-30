@@ -111,6 +111,8 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .home span{position:absolute;left:50%;top:62px;transform:translateX(-50%);font-weight:900;font-size:13px;color:#fff;background:var(--coral);border-radius:999px;padding:1px 9px;white-space:nowrap}
 .maplibregl-popup-content{background:var(--card);color:var(--ink);border-radius:18px;padding:14px;box-shadow:var(--shadow);font:14px/1.45 inherit;max-width:300px}
 .maplibregl-popup-tip{border-top-color:var(--card)!important;border-bottom-color:var(--card)!important}
+.maplibregl-popup-anchor-left .maplibregl-popup-tip,.maplibregl-popup-anchor-right .maplibregl-popup-tip{flex:none;border:0;width:12px;height:22px;margin:0 -1px;background:var(--card);clip-path:path('M12 0V22L1.6 12.4Q0 11 1.6 9.6Z')}  /* card beside the pin (desktop): small arrow towards it */
+.maplibregl-popup-anchor-right .maplibregl-popup-tip{transform:scaleX(-1)}
 .maplibregl-popup-close-button{font-size:22px;width:30px;height:30px;color:var(--ink);background:rgba(255,255,255,.92);border-radius:50%;top:14px;right:14px;z-index:2;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .pp h4{margin:0;font-size:16px;padding-right:24px}
 .pg{margin:-4px -4px 10px;border-radius:12px;overflow:hidden}
