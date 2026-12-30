@@ -1,6 +1,6 @@
 {
 const ITEMS=window.LWK_DATA||[],LOGOS=window.LWK_LOGOS||{};
-// Categories: 9 groups, each split into finer types. Every listing gets a group (x.cat) and a type (x.sc),
+// Categories: 10 groups, each split into finer types. Every listing gets a group (x.cat) and a type (x.sc),
 // worked out from the listing's own category, sub-type and title (never guessed beyond that).
 const GROUPS=[
  ['parents',[['playsess','🧸'],['meet','☕'],['classes','🤸'],['talks','💬']]],
@@ -9,40 +9,48 @@ const GROUPS=[
  ['animals',[['farm','🐐']]],  // 30 Dec (Bernardo): split off from "Outdoors & animals"
  ['water',[['pool','🏊'],['babyswim','👶'],['waterplay','💦']]],
  ['sport',[['climb','🧗'],['ice','⛸️'],['smore','⚽']]],
- ['culture',[['museum','🏛️'],['workshop','🎨'],['books','📚'],['shows','🎭'],['cinema','🎬']]],
+ ['culture',[['museum','🏛️'],['workshop','🎓'],['books','📚'],['shows','🎭'],['cinema','🎬']]],
+ ['create',[['craft','🎨']]],  // 30 Dec (Bernardo): art, craft, photo and making workshops; circus, coding, language, theatre and music ones stay in culture
  ['season',[['xmas','🎄'],['carnival','🎉'],['markets','🎪']]],
  ['shopping',[['mall','🏬']]]];
 // names: group names, then type names, per language (missing ones fall back to English)
 const CATN={
- en:{parents:'Baby & parent meetups',play:'Indoor play',out:'Outdoor play',animals:'Animals & Farms',water:'Water & swimming',sport:'Sport',culture:'Culture & shows',season:'Festivals & seasonal',shopping:'Shopping centres',
+ en:{parents:'Baby & parent meetups',play:'Indoor play',out:'Outdoor play',animals:'Animals & Farms',water:'Water & swimming',sport:'Sport',culture:'Culture & shows',create:'Creative workshops',craft:'Creative workshops',season:'Festivals & seasonal',shopping:'Shopping centres',
   playsess:'Play sessions',meet:'Parents’ meet-ups',classes:'Baby & toddler classes',talks:'Talks for parents',indoor:'Indoor playgrounds',jump:'Trampolines & adventure',games:'Bowling & games',plmore:'Workshops & more',playg:'Playgrounds & parks',nature:'Nature & walks',farm:'Animals & Farms',pool:'Swimming pools',babyswim:'Baby swimming',waterplay:'Lakes & water play',climb:'Climbing',ice:'Ice skating',smore:'More sports',museum:'Museums & castles',workshop:'Kids’ workshops',books:'Libraries & stories',shows:'Shows & concerts',cinema:'Cinema',xmas:'Christmas',carnival:'Carnival',markets:'Markets & traditions',mall:'Shopping centres',
   qp:'Quick pick',qpH:'tap one to see just that, busiest first',map:'map'},
- fr:{parents:'Rencontres bébés & parents',play:'Jeux en intérieur',out:'Jeux en plein air',animals:'Animaux & fermes',water:'Eau & natation',sport:'Sport',culture:'Culture & spectacles',season:'Fêtes & saisons',shopping:'Centres commerciaux',
+ fr:{parents:'Rencontres bébés & parents',play:'Jeux en intérieur',out:'Jeux en plein air',animals:'Animaux & fermes',water:'Eau & natation',sport:'Sport',culture:'Culture & spectacles',create:'Ateliers créatifs',craft:'Ateliers créatifs',season:'Fêtes & saisons',shopping:'Centres commerciaux',
   playsess:'Séances de jeu',meet:'Rencontres de parents',classes:'Cours bébés & tout-petits',talks:'Conférences pour parents',indoor:'Aires de jeux couvertes',jump:'Trampolines & aventure',games:'Bowling & jeux',plmore:'Ateliers & plus',playg:'Aires de jeux & parcs',nature:'Nature & balades',farm:'Animaux & fermes',pool:'Piscines',babyswim:'Bébés nageurs',waterplay:'Lacs & jeux d’eau',climb:'Escalade',ice:'Patinage',smore:'Autres sports',museum:'Musées & châteaux',workshop:'Ateliers enfants',books:'Bibliothèques & contes',shows:'Spectacles & concerts',cinema:'Cinéma',xmas:'Noël',carnival:'Carnaval',markets:'Marchés & traditions',mall:'Centres commerciaux',
   qp:'Choix rapide',qpH:'touchez-en un pour ne voir que celui-ci, les plus fournis d’abord',map:'carte'},
- de:{parents:'Baby- & Elterntreffs',play:'Indoor-Spielen',out:'Draußen spielen',animals:'Tiere & Bauernhöfe',water:'Wasser & Schwimmen',sport:'Sport',culture:'Kultur & Bühne',season:'Feste & Saison',shopping:'Einkaufszentren',
+ de:{parents:'Baby- & Elterntreffs',play:'Indoor-Spielen',out:'Draußen spielen',animals:'Tiere & Bauernhöfe',water:'Wasser & Schwimmen',sport:'Sport',culture:'Kultur & Bühne',create:'Kreativ-Workshops',craft:'Kreativ-Workshops',season:'Feste & Saison',shopping:'Einkaufszentren',
   playsess:'Spielgruppen',meet:'Elterntreffs',classes:'Baby- & Kleinkindkurse',talks:'Vorträge für Eltern',indoor:'Indoor-Spielplätze',jump:'Trampolin & Abenteuer',games:'Bowling & Spiele',plmore:'Workshops & mehr',playg:'Spielplätze & Parks',nature:'Natur & Spaziergänge',farm:'Tiere & Bauernhöfe',pool:'Schwimmbäder',babyswim:'Babyschwimmen',waterplay:'Seen & Wasserspiel',climb:'Klettern',ice:'Eislaufen',smore:'Weitere Sportarten',museum:'Museen & Burgen',workshop:'Kinder-Workshops',books:'Bibliotheken & Geschichten',shows:'Shows & Konzerte',cinema:'Kino',xmas:'Weihnachten',carnival:'Fasching',markets:'Märkte & Traditionen',mall:'Einkaufszentren',
   qp:'Schnellauswahl',qpH:'antippen, um nur das zu sehen, die meisten zuerst',map:'Karte'},
- lb:{parents:'Treffen fir Puppelcher & Elteren',play:'Indoor-Spillen',out:'Dobausse spillen',animals:'Déieren & Bauerenhaff',water:'Waasser & Schwammen',sport:'Sport',culture:'Kultur & Bühn',season:'Fester & Saison',shopping:'Akafszentren',
+ lb:{parents:'Treffen fir Puppelcher & Elteren',play:'Indoor-Spillen',out:'Dobausse spillen',animals:'Déieren & Bauerenhaff',water:'Waasser & Schwammen',sport:'Sport',culture:'Kultur & Bühn',create:'Kreativ Workshops',craft:'Kreativ Workshops',season:'Fester & Saison',shopping:'Akafszentren',
   playsess:'Spillgruppen',meet:'Elterentreffen',classes:'Coursen fir Puppelcher & Kleng',talks:'Virträg fir Elteren',indoor:'Indoor-Spillplazen',jump:'Trampolin & Aventure',games:'Bowling & Spiller',plmore:'Workshops & méi',playg:'Spillplazen & Parken',nature:'Natur & Spadséiergäng',farm:'Déieren & Bauerenhaff',pool:'Schwämmen',babyswim:'Puppelchersschwammen',waterplay:'Weieren & Waasserspill',climb:'Klammen',ice:'Schlittschong',smore:'Aner Sportaarten',museum:'Muséeën & Schlässer',workshop:'Kanner-Workshops',books:'Bibliothéiken & Geschichten',shows:'Shows & Concerten',cinema:'Kino',xmas:'Chrëschtdag',carnival:'Fuesend',markets:'Mäert & Traditiounen',mall:'Akafszentren',
   qp:'Séier wielen',qpH:'dréck drop fir nëmmen dat ze gesinn, déi meeschten als éischt',map:'Kaart'},
- pt:{parents:'Encontros de bebés e pais',play:'Brincar em espaços cobertos',out:'Brincar ao ar livre',animals:'Animais e quintas',water:'Água e natação',sport:'Desporto',culture:'Cultura e espetáculos',season:'Festas e épocas do ano',shopping:'Centros comerciais',
+ pt:{parents:'Encontros de bebés e pais',play:'Brincar em espaços cobertos',out:'Brincar ao ar livre',animals:'Animais e quintas',water:'Água e natação',sport:'Desporto',culture:'Cultura e espetáculos',create:'Oficinas criativas',craft:'Oficinas criativas',season:'Festas e épocas do ano',shopping:'Centros comerciais',
   playsess:'Sessões de brincadeira',meet:'Encontros de pais',classes:'Aulas para bebés e crianças pequenas',talks:'Palestras para pais',indoor:'Parques infantis cobertos',jump:'Trampolins e aventura',games:'Bowling e jogos',plmore:'Oficinas e mais',playg:'Parques infantis e jardins',nature:'Natureza e passeios',farm:'Animais e quintas',pool:'Piscinas',babyswim:'Natação para bebés',waterplay:'Lagos e jogos de água',climb:'Escalada',ice:'Patinagem no gelo',smore:'Outros desportos',museum:'Museus e castelos',workshop:'Oficinas para crianças',books:'Bibliotecas e histórias',shows:'Espetáculos e concertos',cinema:'Cinema',xmas:'Natal',carnival:'Carnaval',markets:'Mercados e tradições',mall:'Centros comerciais',
   qp:'Escolha rápida',qpH:'toca numa para ver só essa, as mais cheias primeiro',map:'mapa'},
- es:{parents:'Encuentros de bebés y padres',play:'Juego en interior',out:'Juego al aire libre',animals:'Animales y granjas',water:'Agua y natación',sport:'Deporte',culture:'Cultura y espectáculos',season:'Fiestas y temporada',shopping:'Centros comerciales',
+ es:{parents:'Encuentros de bebés y padres',play:'Juego en interior',out:'Juego al aire libre',animals:'Animales y granjas',water:'Agua y natación',sport:'Deporte',culture:'Cultura y espectáculos',create:'Talleres creativos',craft:'Talleres creativos',season:'Fiestas y temporada',shopping:'Centros comerciales',
   playsess:'Sesiones de juego',meet:'Encuentros de padres',classes:'Clases para bebés y peques',talks:'Charlas para padres',indoor:'Parques infantiles cubiertos',jump:'Camas elásticas y aventura',games:'Bolos y juegos',plmore:'Talleres y más',playg:'Parques infantiles y jardines',nature:'Naturaleza y paseos',farm:'Animales y granjas',pool:'Piscinas',babyswim:'Natación para bebés',waterplay:'Lagos y juegos de agua',climb:'Escalada',ice:'Patinaje sobre hielo',smore:'Otros deportes',museum:'Museos y castillos',workshop:'Talleres infantiles',books:'Bibliotecas y cuentos',shows:'Espectáculos y conciertos',cinema:'Cine',xmas:'Navidad',carnival:'Carnaval',markets:'Mercados y tradiciones',mall:'Centros comerciales',
   qp:'Selección rápida',qpH:'toca una para ver solo esa, las que tienen más primero',map:'mapa'},
- it:{parents:'Incontri per bebè e genitori',play:'Giochi al coperto',out:'Giochi all’aperto',animals:'Animali e fattorie',water:'Acqua e nuoto',sport:'Sport',culture:'Cultura e spettacoli',season:'Feste e stagioni',shopping:'Centri commerciali',
+ it:{parents:'Incontri per bebè e genitori',play:'Giochi al coperto',out:'Giochi all’aperto',animals:'Animali e fattorie',water:'Acqua e nuoto',sport:'Sport',culture:'Cultura e spettacoli',create:'Laboratori creativi',craft:'Laboratori creativi',season:'Feste e stagioni',shopping:'Centri commerciali',
   playsess:'Gruppi di gioco',meet:'Incontri per genitori',classes:'Corsi per bebè e bimbi piccoli',talks:'Conferenze per genitori',indoor:'Parchi gioco al coperto',jump:'Trampolini e avventura',games:'Bowling e giochi',plmore:'Laboratori e altro',playg:'Parchi gioco e giardini',nature:'Natura e passeggiate',farm:'Animali e fattorie',pool:'Piscine',babyswim:'Nuoto per bebè',waterplay:'Laghi e giochi d’acqua',climb:'Arrampicata',ice:'Pattinaggio su ghiaccio',smore:'Altri sport',museum:'Musei e castelli',workshop:'Laboratori per bambini',books:'Biblioteche e storie',shows:'Spettacoli e concerti',cinema:'Cinema',xmas:'Natale',carnival:'Carnevale',markets:'Mercati e tradizioni',mall:'Centri commerciali',
   qp:'Scelta rapida',qpH:'toccane una per vedere solo quella, le più ricche per prime',map:'mappa'},
- ru:{parents:'Встречи для малышей и родителей',play:'Игры в помещении',out:'Игры на улице',animals:'Животные и фермы',water:'Вода и плавание',sport:'Спорт',culture:'Культура и спектакли',season:'Праздники и сезонное',shopping:'Торговые центры',
+ ru:{parents:'Встречи для малышей и родителей',play:'Игры в помещении',out:'Игры на улице',animals:'Животные и фермы',water:'Вода и плавание',sport:'Спорт',culture:'Культура и спектакли',create:'Творческие мастерские',craft:'Творческие мастерские',season:'Праздники и сезонное',shopping:'Торговые центры',
   playsess:'Игровые группы',meet:'Встречи родителей',classes:'Занятия для малышей',talks:'Лекции для родителей',indoor:'Крытые игровые площадки',jump:'Батуты и приключения',games:'Боулинг и игры',plmore:'Мастерские и другое',playg:'Детские площадки и парки',nature:'Природа и прогулки',farm:'Животные и фермы',pool:'Бассейны',babyswim:'Плавание для малышей',waterplay:'Озёра и водные игры',climb:'Скалолазание',ice:'Катание на коньках',smore:'Другой спорт',museum:'Музеи и замки',workshop:'Детские мастер-классы',books:'Библиотеки и сказки',shows:'Спектакли и концерты',cinema:'Кино',xmas:'Рождество',carnival:'Карнавал',markets:'Ярмарки и традиции',mall:'Торговые центры',
   qp:'Быстрый выбор',qpH:'нажмите, чтобы видеть только это; сначала самые популярные',map:'карта'},
- zh:{parents:'婴儿与家长聚会',play:'室内游乐',out:'户外玩耍',animals:'动物与农场',water:'玩水与游泳',sport:'运动',culture:'文化与演出',season:'节日与季节活动',shopping:'购物中心',
+ zh:{parents:'婴儿与家长聚会',play:'室内游乐',out:'户外玩耍',animals:'动物与农场',water:'玩水与游泳',sport:'运动',culture:'文化与演出',create:'创意工作坊',craft:'创意工作坊',season:'节日与季节活动',shopping:'购物中心',
   playsess:'亲子游戏',meet:'家长聚会',classes:'婴幼儿课程',talks:'家长讲座',indoor:'室内游乐场',jump:'蹦床与探险',games:'保龄球与游戏',plmore:'工作坊等',playg:'游乐场与公园',nature:'自然与散步',farm:'动物与农场',pool:'游泳池',babyswim:'婴儿游泳',waterplay:'湖泊与戏水',climb:'攀岩',ice:'滑冰',smore:'其他运动',museum:'博物馆与城堡',workshop:'儿童工作坊',books:'图书馆与故事',shows:'演出与音乐会',cinema:'电影',xmas:'圣诞',carnival:'狂欢节',markets:'市集与传统',mall:'购物中心',
   qp:'快速选择',qpH:'点一个只看这一类，数量多的在前',map:'地图'}};
 const SUBG={},SUBI={};GROUPS.forEach(([g,ss])=>ss.forEach(([k,i])=>{SUBG[k]=g;SUBI[k]=i}));
+// a hands-on workshop where children make something (art, craft, photo, printing); circus, dance, theatre, coding, games ... are left out
+const MAKE=/\b(paint\w*|watercolou?r|draw(ing)?|crafts?|ceramics?|clay|mosaic|piñata|embroider\w*|sew\w*|textiles?|sculpt\w*|prints?|printing|printmaking|legoprint|cyanotype|photo\w*|polaroid|film workshop|animation|mandala|paper|recycled|decorations?|creative|writing workshop|art (workshop|therapy)|(kids|children|you) create|create your|make (a|your( own)?|natural|live|stickers)|turn a|build strange|picture book|3d printers|symbolism of candles)\b/;
+const NOMAKE=/\b(circus|cirque|juggl\w*|theatre|theaterlabos|danc\w*|coding|coder\w*|science labs|percussion|escape game|concert|board games|toys)\b/;
 function classify(x){
+ const k=classify0(x),s=(x.sub||'').toLowerCase(),a=((x.t||'')+' '+(x.d||'')).toLowerCase();
+ const cand=k==='workshop'||s==='creativity'||(x.kind==='event'&&['museum','nature','xmas','classes','plmore'].includes(k)&&/workshop|atelier|\bpaint/.test(s+' '+a));
+ return cand&&(MAKE.test(a)&&!NOMAKE.test(a)||s==='art centre')?'craft':k}
+function classify0(x){
  const c=x.c0,s=(x.sub||'').toLowerCase(),tt=(x.t||'').toLowerCase(),d=(x.d||'').toLowerCase(),has=r=>r.test(tt);
  if(c==='swim')return s==='baby swimming'?'babyswim':'pool';
  if(has(/water play|waasserspill/)||(c==='animals'&&s==='lake'&&/\bswimming\b/.test(d)))return 'waterplay';
@@ -71,7 +79,7 @@ const subsOf=g=>SUBS.filter(k=>SUBG[k]===g);
 let CNT={},GCNT={};  // how many listings of each type match the other filters (shown next to each type)
 const TODAY=(()=>{const n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate());const min=new Date(2026,11,14);return t<min?min:t})();
 const ORIGINS=[['Luxembourg-Gare',49.6000,6.1340],['Kirchberg',49.6278,6.1597],['Strassen',49.6197,6.0721],['Bertrange',49.6106,6.0502],['Hesperange',49.5730,6.1616],['Bettembourg',49.5169,6.1055],['Esch-sur-Alzette',49.4960,5.9850],['Differdange',49.5208,5.8892],['Mersch',49.7490,6.1060],['Ettelbruck',49.8470,6.0985],['Wiltz',49.9667,5.9321]];
-const COL={parents:'#e5508f',play:'#f08a24',out:'#2f8a50',animals:'#96612b',water:'#0a96d6',sport:'#14a38b',culture:'#7b61e0',season:'#d6453d',shopping:'#5c6b7a'};
+const COL={parents:'#e5508f',play:'#f08a24',out:'#2f8a50',animals:'#96612b',water:'#0a96d6',sport:'#14a38b',culture:'#7b61e0',create:'#c026d3',season:'#d6453d',shopping:'#5c6b7a'};
 const WX=[[6,2,'rain',80],[5,1,'cloud',30],[1,-2,'snow',40],[4,0,'cloud',20],[7,3,'rain',70],[5,1,'sun',10],[3,-2,'sun',0]];
 const ICON={sun:'<svg viewBox="0 0 30 30" aria-hidden="true"><g stroke="#ffaa1d" stroke-width="2.2" stroke-linecap="round"><path d="M15 3.5v2.4M15 24.1v2.4M3.5 15h2.4M24.1 15h2.4M6.9 6.9l1.7 1.7M21.4 21.4l1.7 1.7M6.9 23.1l1.7-1.7M21.4 8.6l1.7-1.7"/></g><circle cx="15" cy="15" r="6" fill="#ffbd2e"/></svg>',
  part:'<svg viewBox="0 0 30 30" aria-hidden="true"><g stroke="#ffaa1d" stroke-width="2" stroke-linecap="round"><path d="M11 2.8v2.2M2.8 11H5M5.2 5.2l1.5 1.5M16.8 5.2l-1.5 1.5"/></g><circle cx="11" cy="11" r="5" fill="#ffbd2e"/><path d="M11 25h12a4 4 0 0 0 .4-8 6.2 6.2 0 0 0-12-1.4A4.7 4.7 0 0 0 11 25z" fill="#c3cfd9" stroke="#fff" stroke-width="1.5"/></svg>',
@@ -159,7 +167,7 @@ if(st.v<5){st.off=[];st.tr=[9,24];st.trAuto=true;st.v=5}  // 15 Dec night (user 
 if(st.v<6){if(st.tr[1]===21)st.tr=[st.tr[0],24];st.v=6}
 if((st.fx||[]).includes('in')){st.io='in';st.fx=st.fx.filter(k=>k!=='in')}  // 27 Dec: the Indoors chip and Inside or out are one setting, st.io
 if(st.when==='30')st.when='120';  // 27 Dec (Bernardo): "Next 30 days" removed, a saved one becomes "Any time"
-if(st.v<7)st.v=7;  // 18 Dec (Bernardo): time window ends at midnight by default
+if(st.v<8){if(st.off.includes('workshop')&&SUBS.includes('craft'))st.off.push('craft');st.v=8}  // 30 Dec: creative workshops split off; whoever hid workshops keeps them hidden
 const t=k=>T[st.lang][k]??T.en[k];
 // label above the Car / Public transport toggle (under More filters)
 Object.entries({en:'Getting there',fr:'Se déplacer en',de:'Unterwegs mit',lb:'Ënnerwee mat',zh:'出行方式',pt:'Como ir',es:'Cómo ir',it:'Come arrivare',ru:'Как добираться'}).forEach(([l,v])=>{if(T[l])T[l].by=v});
@@ -349,7 +357,7 @@ function renderFx(R){
  fxFit();
  if($('catPop')&&!$('catPop').hidden)renderCatPop();if($('bkPop')&&!$('bkPop').hidden)renderBkPop(R);
 }
-/* 20 Dec (Bernardo): a Categories ▾ chip in the quick row opens a small checklist of the 9 categories (same st.off as
+/* 20 Dec (Bernardo): a Categories ▾ chip in the quick row opens a small checklist of the 10 categories (same st.off as
    the category chips under More filters), so parents can adjust categories without opening the filters.
    30 Dec (Bernardo): each tick box has the colour of that category's pins on the map (COL), so the list doubles as the map key. */
 const catsOn=()=>CATS.filter(g=>gState(g)!=='off');
@@ -699,7 +707,7 @@ function whenTxt(x){
  return w}
 // Activity card ("H, listing style", picked by visitors' vote 17 Dec): photo on the left; category, title, venue;
 // then one icon line each for when, indoor/outdoor, age and trip; the price large at the bottom with the link.
-const GE={parents:'🧸',play:'🤸',out:'🌳',animals:'🐐',water:'🏊',sport:'⚽',culture:'🎭',season:'🎄',shopping:'🛍️'};  // one emoji per category, shown on cards and filter chips
+const GE={parents:'🧸',play:'🤸',out:'🌳',animals:'🐐',water:'🏊',sport:'⚽',culture:'🎭',create:'🎨',season:'🎄',shopping:'🛍️'};  // one emoji per category, shown on cards and filter chips
 const SUBE={};GROUPS.forEach(([g,ss])=>ss.forEach(([k,e])=>SUBE[k]=e));
 const CSV=p=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 // calendar drawing for the phone When chip (the 📅 emoji shows a fixed "July 17" on iPhones, which read oddly next to Today)
@@ -962,6 +970,10 @@ const ART={  // one per category group, plus a few types where the group picture
   '<path d="M10 0v100M22 0v100M34 0c-2 30 0 70 6 100" stroke="#5e46c2" stroke-width="3" fill="none"/><path d="M110 0v100M98 0v100M86 0c2 30 0 70-6 100" stroke="#5e46c2" stroke-width="3" fill="none"/>'+
   '<path d="M0 0h120v12c-20 6-40 6-60 0S20 18 0 12z" fill="#d6453d"/>'+
   '<g fill="#ffd166"><path d="M60 52l3 6 6.5 1-4.7 4.5 1.1 6.5-5.9-3.1-5.9 3.1 1.1-6.5-4.7-4.5 6.5-1z"/><circle cx="48" cy="40" r="1.5"/><circle cx="74" cy="44" r="1.5"/><circle cx="66" cy="34" r="1"/></g>','#8a6a3a','<rect width="120" height="22" fill="#d6453d"/>'),
+ create:S('#fae3fc',
+  '<rect y="92" width="120" height="28" fill="#e9bdf0"/><path d="M58 24c-26 0-44 16-44 35s16 33 38 33c9 0 9-6 7-11s1-10 9-10h14c12 0 20-7 20-17 0-18-20-30-44-30z" fill="#e2b98a"/>'+
+  [[34,50,'#d6453d'],[50,38,'#ffd166'],[70,38,'#2f8a50'],[86,50,'#0a96d6'],[32,68,'#7b61e0']].map(([x,y,c])=>'<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="'+c+'"/>').join('')+
+  '<g transform="rotate(32 92 84)"><rect x="89" y="58" width="6" height="42" rx="3" fill="#8a5a2b"/><rect x="88" y="50" width="8" height="10" fill="#c9d1d8"/><path d="M88 50q-1-10 4-16 5 6 4 16z" fill="#c026d3"/></g>','#e9bdf0'),
  museum:S('#ece8fb',
   '<rect y="100" width="120" height="20" fill="#d4cdf1"/><path d="M18 42L60 18l42 24z" fill="#7b61e0"/><rect x="16" y="42" width="88" height="7" fill="#9b86ec"/>'+
   [26,42,58,74,90].map(x=>'<rect x="'+x+'" y="49" width="6" height="40" fill="#fff"/>').join('')+'<rect x="16" y="89" width="88" height="6" fill="#9b86ec"/><rect x="10" y="95" width="100" height="6" fill="#7b61e0"/><circle cx="60" cy="32" r="4" fill="#ffd166"/>','#d4cdf1'),
