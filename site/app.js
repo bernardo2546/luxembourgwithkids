@@ -347,7 +347,7 @@ function renderFx(R){
  const on=fxOn(),base=R.filter(x=>x.ok0),baseI=R.filter(x=>x.okI);  // Indoors replaces an Outdoors pick, so its count ignores st.io
  el.innerHTML=catChip()+FX.filter(f=>!f[4]||f[4]()).map(f=>{const a=fxHas(f[0]);
    const n=a?0:(f[0]==='in'?baseI:base).filter(x=>on.filter(o=>!(f[0]==='ev'&&o[0]==='pl'||f[0]==='pl'&&o[0]==='ev')).every(o=>o[3](x))&&f[3](x)).length;
-   return '<button type="button" class="fxc'+(a?' on':'')+'" data-fx="'+f[0]+'" aria-pressed="'+a+'"'+(!a&&!n?' disabled':'')+'><span aria-hidden="true">'+f[1]+'</span> '+(f[5]?'<span class="lg">'+esc(f[2]())+'</span><span class="sh">'+esc(f[5]())+'</span>':esc(t(f[2])))+' <small>'+(a?'✓':n)+'</small></button>'}).join('')+
+   return '<button type="button" class="fxc'+(a?' on':'')+'" data-fx="'+f[0]+'" aria-pressed="'+a+'"'+(!a&&!n?' disabled':'')+'><span aria-hidden="true">'+f[1]+'</span> '+(f[5]?'<span class="fxl">'+esc(f[2]())+'</span><span class="fxs">'+esc(f[5]())+'</span>':esc(t(f[2])))+' <small>'+(a?'✓':n)+'</small></button>'}).join('')+
   svChip();
  el.setAttribute('aria-label',t('fxL'));
  fxFit();
