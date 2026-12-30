@@ -1028,7 +1028,7 @@ function card(x){
  return '<article class="card hc'+(x.id===st.sel?' sel':'')+(x.ok?'':' dim')+(x.ended?' ended':'')+'" data-id="'+x.id+'" tabindex="0" style="--c:'+COL[x.cat]+'">'+
  '<div class="hph"><div class="fba a-'+artKey(x)+'" aria-hidden="true"></div>'+slider(phs(x),'slc',L(x.t))+'</div>'+saveBtn(x.id)+
  repLink(x,'hrep')+'<div class="hb"><div class="hcat">'+(GE[x.cat]||'')+' '+esc(cn(x.cat))+'</div><h3>'+esc(L(x.t))+'</h3>'+
- '<div class="hl" title="'+esc(x.venue+', '+x.town)+'">'+esc(x.venue)+', '+esc(x.town)+'</div>'+
+ '<div class="hl" title="'+esc(x.venue+', '+x.town)+'">'+(x.kind==='place'?'':esc(x.venue)+', ')+esc(x.town)+'</div>'+  // places: town only, the title already names the venue (30 Dec); the pin card shows both
  '<div class="hl hwh" title="'+esc(whenTxt(x))+'">'+CI.clock+'<span>'+esc(x.ended?t('svEnded'):whenTxt(x))+'</span></div>'+
  // one fact line: trip time · inside/out · ages · price, then a small link to the official page
  '<div class="hf"><span class="'+(x.near?'':'over')+'" title="'+t(car?'car':'bus')+'">'+CI[car?'car':'bus']+(car?x.tt.car:x.tt.pt)+' '+t('min')+'</span>'+
