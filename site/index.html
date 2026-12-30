@@ -717,6 +717,9 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .maplibregl-ctrl-top-right{top:calc(122px + var(--qph,0px) + env(safe-area-inset-top))!important}
  .mhead{gap:8px}.mhead b{flex:1}.mhead .abtn{box-shadow:none;background:var(--soft);min-height:40px;font-size:13px;padding:0 12px 0 8px;width:auto;border-radius:999px}.mhead .lsel{box-shadow:none;background:var(--soft);height:40px}
 }
+/* the time chip's width comes from the hidden usual text, never from the chosen range */
+.qk #qkR{position:relative;overflow:visible}.qk #qkR::before{content:attr(data-w);visibility:hidden}
+.qk #qkR b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:inherit;white-space:nowrap}.qk #qkR b.rg{display:flex;align-items:center;gap:4px}.qk #qkR b.rg span{font-size:12px;line-height:1.1;text-align:left}
 @media(max-width:380px){.qk{gap:4px;padding:0 8px}.qk button{padding:0 6px;font-size:12.5px;gap:2px}}
 .toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:90px;width:min(440px,calc(100vw - 20px));background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}.toast[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.aloc.busy svg{animation:none}}

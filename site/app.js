@@ -1419,7 +1419,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qpOpen){const b=QK.
 document.addEventListener('pointerdown',e=>{if(qpOpen&&!e.target.closest('.qp,.qk')){qpOpen=null;qpSync()}});
 function qkSync(){const w=$('when'),o=w.options[w.selectedIndex];
  let wt=o?o.text:'';if(st.when==='cu'){const[a,b]=win(),f=d=>fmt(d,{day:'numeric',month:'short'});wt=f(a)===f(b)?f(a):f(a)+' – '+f(b)}  // picked dates show on the chip
- $('qkW').innerHTML=QCAL+esc(wt);{const y=m=>Math.floor(m/12);$('qkA').textContent='👶 '+(st.age2!=null?(st.age>=24&&st.age2>=24?y(st.age)+'–'+y(st.age2)+' '+yrsW(y(st.age2)):kidsTxt(st.age,st.age2)):st.age<24?ageTxt(st.age):y(st.age)+' '+yrsW(y(st.age)))}/* compact on the chip so all four chips fit */$('qkT').textContent=(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent;$('qkR').textContent='🕘 '+$('trV').textContent.replace(/–24:00$/,'');
+ $('qkW').innerHTML=QCAL+esc(wt);{const y=m=>Math.floor(m/12);$('qkA').textContent='👶 '+(st.age2!=null?(st.age>=24&&st.age2>=24?y(st.age)+'–'+y(st.age2)+' '+yrsW(y(st.age2)):kidsTxt(st.age,st.age2)):st.age<24?ageTxt(st.age):y(st.age)+' '+yrsW(y(st.age)))}/* compact on the chip so all four chips fit */$('qkT').textContent=(st.mode==='car'?'🚗 ':'🚌 ')+$('maxV').textContent;
+ /* 30 Dec (Bernardo): the time chip keeps one size. data-w is the day's usual text and sets the width; the real text sits on top, and a from-to range stacks its two times beside the clock */
+ {const all=trStart()<=0&&st.tr[1]>=24,td=st.when==='0',v=$('trV').textContent.replace(/–24:00$/,''),r=$('qkR'),rg=!all&&v.includes('–');
+  r.dataset.w='🕘 '+(td?'00:00':t('anyT'));r.innerHTML='<b'+(rg?' class="rg"':'')+'>🕘 '+(rg?'<span>'+esc(v).replace('–','–<br>')+'</span>':esc(all&&td?'24 h':v))+'</b>'}
  MFIL.classList.toggle('dot',st.io!==DEF.io||!!st.nap.on||st.off.length>0||st.la.length>0);}  // a dot when a filter behind the button is in use
 {const mo=new MutationObserver(qkSync),o={subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']};mo.observe($('ctl'),o);mo.observe(QP,o)}
 function layout(){panelize();qkSync();qpSync();const f=document.querySelector('footer');if(f&&f.parentNode!==$('res'))$('res').appendChild(f);  // footer (credits, legal links) always ends the results list
