@@ -201,7 +201,13 @@ const kmFor=(min,m)=>m==='car'?Math.max(0,(min-4)*45/60/1.3):Math.max(0,(min-9)*
 const yrsW=n=>st.lang==='ru'?ruN(n,'год','года','лет'):t('yrs');  // "years" after the number n
 const ageTxt=(m,long)=>m<24?m+' '+(long?t('mo'):t('mos')):Math.floor(m/12)+' '+(long?t('yr'):yrsW(Math.floor(m/12)))+(m%12?' '+m%12+' '+(long?t('mo'):t('mos')):'');  // 30 -> "2 years 6 months" (exact ages can be typed)
 const kidsTxt=(a,b)=>a>=12&&b>=24&&a%12===0&&b%12===0?(a===b?ageTxt(a):a/12+'–'+b/12+' '+yrsW(b/12)):ageTxt(a)+' – '+ageTxt(b);  // several kids: "2–6 years", "8 months – 3 years"
-const ageRange=a=>a[1]>=144&&a[0]===0?t('allAges'):(a[0]<24?a[0]+' '+t('mos'):Math.floor(a[0]/12))+' '+t('to')+' '+(a[1]>=144?'12+':a[1]<24?a[1]+' '+t('mos'):Math.floor(a[1]/12))+(a[1]>=24?' '+yrsW(Math.floor(Math.min(a[1],144)/12)):'');
+const AGEMAX=192;  // the age slider ends at 16 years (Bernardo, 30 Dec)
+// Upper age of a listing: 144 and 192 or more = the organiser gives no upper limit; a real "up to 12" is stored as 155 (through age 12).
+const ageOpen=a=>a[1]===144||a[1]>=AGEMAX;
+const ageFits=(a,lo,hi)=>a[0]<=hi&&(ageOpen(a)||a[1]>=lo);
+const ageRange=a=>{const y=m=>Math.floor(m/12),lo=a[0]<24;
+ if(ageOpen(a))return a[0]===0?t('allAges'):lo?a[0]+'+ '+t('mos'):y(a[0])+'+ '+t('yrs');  // "4+ years"
+ return(lo?a[0]+' '+t('mos'):y(a[0]))+' '+t('to')+' '+(a[1]<24?a[1]+' '+t('mos'):y(a[1])+' '+yrsW(y(a[1])))};
 st.from=0;  // the start-point list is gone: without a typed/dragged point, start from Luxembourg-Gare
 const home=()=>st.home||{name:ORIGINS[st.from][0],lat:ORIGINS[st.from][1],lon:ORIGINS[st.from][2]};
 const isFree=p=>/^free/i.test(p);
@@ -324,7 +330,7 @@ function compute(){
   const k=km(h.lat,h.lon,it.lat,it.lon),tt=trip(k),occ=nextOcc(it,a,b,true),any=occ||nextOcc(it,a,b,false);
   let mins=tt[st.mode];
   if(crReady()){let m=crAt(it.lat,it.lon);if(m!=null&&m>=900)m=null;tt.car=m==null?'90+':Math.round(m);if(st.mode==='car')mins=m==null?999:m}  // real driving time from the road network
-  const ageOk=st.age2!=null?it.a[0]<=st.age2&&it.a[1]>=st.age:st.age>=it.a[0]&&st.age<=it.a[1],near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io,laOk=langOk(it);
+  const ageOk=ageFits(it.a,st.age,st.age2!=null?st.age2:st.age),near=mins<=st.max,ioOk=st.io==='auto'||st.io===it.io,laOk=langOk(it);
   const okI=!!occ&&ageOk&&near&&laOk,ok=okI&&ioOk,okL=!!occ&&ageOk&&near&&ioOk;if(ok)CNT[it.sc]=(CNT[it.sc]||0)+1;
   return{...it,k,tt,mins,occ:occ||any,napHit:!occ&&!!any,ageOk,near,ioOk,ok,okI,okL};
  }).map(x=>{if(x.ok&&fxPass(x))GCNT[x.cat]=(GCNT[x.cat]||0)+1;return x}).filter(it=>!st.off.includes(it.sc)).map(x=>{x.ok0=x.ok;x.ok=x.ok&&fxPass(x);return x});
@@ -834,7 +840,7 @@ function luxUTC(d,m){  // Luxembourg wall clock (CET, CEST from the last Sunday 
   u=Date.UTC(y,d.getMonth(),d.getDate(),0,m),s=Date.UTC(y,2,ls(2),1),e=Date.UTC(y,9,ls(9),1);return new Date(u-((u-60*60e3>=s&&u-120*60e3<e)?2:1)*3600e3)}
 const calZ=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),calD=d=>key(d).replace(/-/g,'');
 function calEvt(x,day,a,b){
- const det=[L(x.price),x.a[0]>0||x.a[1]<144?ageRange(x.a):'',x.url||'','luxembourgwithkids.lu'].filter(Boolean).join('\n');
+ const det=[L(x.price),x.a[0]>0||!ageOpen(x.a)?ageRange(x.a):'',x.url||'','luxembourgwithkids.lu'].filter(Boolean).join('\n');
  return{t:L(x.t),loc:[x.venue,x.address||x.town].filter(Boolean).join(', '),det,d:day.d,a,b}}
 function calLinks(e){const s=calZ(luxUTC(e.d,e.a)),f=calZ(luxUTC(e.d,e.b));
  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.t)+'&dates='+s+'/'+f+'&details='+encodeURIComponent(e.det)+'&location='+encodeURIComponent(e.loc);
@@ -1169,7 +1175,7 @@ function words(){
 function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
  words();
  {const R2=st.age2!=null;$('ageV').textContent=R2?kidsTxt(st.age,st.age2):ageTxt(st.age);$('ageL').textContent=t(R2?'kidsAges':'age');$('kids').textContent=t(R2?'kidOne':'kidAdd');$('age').hidden=R2;$('ageR').hidden=!R2;$('ageV').classList.toggle('ev',!R2);$('ageV').tabIndex=R2?-1:0;if(R2)$('ageV').removeAttribute('role');else $('ageV').setAttribute('role','button');
-  if(R2){$('agA').value=st.age;$('agB').value=st.age2;$('agFill').style.cssText='left:'+(st.age/144*100)+'%;right:'+(100-st.age2/144*100)+'%'}}$('maxV').textContent=st.max+' '+t('min');
+  if(R2){$('agA').value=st.age;$('agB').value=st.age2;$('agFill').style.cssText='left:'+(st.age/AGEMAX*100)+'%;right:'+(100-st.age2/AGEMAX*100)+'%'}}$('maxV').textContent=st.max+' '+t('min');
  $('age').value=st.age;$('max').value=st.max;$('when').value=st.when;{const cu=st.when==='cu';$('cdates').hidden=!cu;$('cdA').setAttribute('aria-label',t('cdA'));$('cdB').setAttribute('aria-label',t('cdB'));if(cu){const[s,e]=win();$('cdA').value=key(s);$('cdB').value=key(e);$('cdA').min=key(TODAY);$('cdB').min=key(s)}}{const f=document.activeElement,k=f&&f.closest&&f.closest('#whenB')?f.dataset.v:null;$('whenB').innerHTML=[...$('when').options].map(o=>'<button type="button" data-v="'+o.value+'" aria-pressed="'+(o.value===st.when)+'">'+(o.value==='cu'?QCAL:'')+esc(o.text)+'</button>').join('');if(k){const b=$('whenB').querySelector('[data-v="'+k+'"]');if(b)b.focus()}}  // keep keyboard focus on the button just used
  if($('from'))$('from').value=st.home?'':st.from;
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
@@ -1206,24 +1212,24 @@ $('whenB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 for(const id of['cdA','cdB'])$(id).addEventListener('change',()=>{st.cd=[$('cdA').value,$('cdB').value];if(st.cd[1]&&st.cd[0]>st.cd[1])st.cd[1]=st.cd[0];render()});
 $('age').addEventListener('input',e=>{st.age=+e.target.value;render()});
 /* Several kids: "+ Another child" turns the age slider into a youngest-to-oldest range; activities that suit at least one of the kids show */
-$('kids').addEventListener('click',()=>{if(st.age2!=null){st.age2=null}else{st.age=Math.min(st.age,108);st.age2=st.age+36}render()});
+$('kids').addEventListener('click',()=>{if(st.age2!=null){st.age2=null}else{st.age=Math.min(st.age,AGEMAX-36);st.age2=st.age+36}render()});
 for(const id of['agA','agB'])$(id).addEventListener('input',e=>{let v=+e.target.value;if(id==='agA'){v=Math.min(v,st.age2);st.age=v}else{v=Math.max(v,st.age);st.age2=v}e.target.value=v;render()});
 $('max').addEventListener('input',e=>{st.max=+e.target.value;render()});
 $('max').addEventListener('change',refit);
 /* exact numbers: tap the value next to Child's age / Max trip, type, Enter (or click away) applies; kept within the slider's range */
 function edOpen(k){const v=$(k+'V'),e=$(k+'E'),n=$(k+'N');if(k==='age'&&st.age2!=null)return;
- if(k==='age'){const y=st.age>=24&&st.age%12===0;$('ageU').options[0].text=t('mos');$('ageU').options[1].text=t('yrs');$('ageU').value=y?'y':'m';n.value=y?st.age/12:st.age;n.max=y?12:144}
+ if(k==='age'){const y=st.age>=24&&st.age%12===0;$('ageU').options[0].text=t('mos');$('ageU').options[1].text=t('yrs');$('ageU').value=y?'y':'m';n.value=y?st.age/12:st.age;n.max=y?AGEMAX/12:AGEMAX}
  else{n.value=st.max;$('maxU').textContent=t('min')}
  v.hidden=true;e.hidden=false;n.focus();n.select()}
 function edDone(k,apply){const v=$(k+'V'),e=$(k+'E'),n=$(k+'N');if(e.hidden)return;
  if(apply&&n.value!==''){const x=Math.round(+n.value);if(isFinite(x)){
-  if(k==='age')st.age=Math.max(0,Math.min(144,$('ageU').value==='y'?x*12:x));else st.max=Math.max(10,Math.min(75,x))}}
+  if(k==='age')st.age=Math.max(0,Math.min(AGEMAX,$('ageU').value==='y'?x*12:x));else st.max=Math.max(10,Math.min(75,x))}}
  e.hidden=true;v.hidden=false;render();if(k==='max')refit()}
 for(const k of['age','max']){const v=$(k+'V'),e=$(k+'E'),n=$(k+'N');
  v.addEventListener('click',ev=>{ev.preventDefault();edOpen(k)});v.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();edOpen(k)}});
  n.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();edDone(k,true)}if(ev.key==='Escape')edDone(k,false)});
  e.addEventListener('focusout',()=>setTimeout(()=>{if(!e.contains(document.activeElement))edDone(k,true)},0))}
-$('ageU').addEventListener('change',()=>{const n=$('ageN');n.max=$('ageU').value==='y'?12:144;n.focus()});
+$('ageU').addEventListener('change',()=>{const n=$('ageN');n.max=$('ageU').value==='y'?AGEMAX/12:AGEMAX;n.focus()});
 $('cards').addEventListener('click',e=>{if(!e.target.closest('.topall'))return;const open=e.target.getAttribute('aria-expanded')==='true';topAll=!open;if(open)st.sel=null;renderList();
  const b=document.querySelector('.topall');if(b){b.focus({preventScroll:true});if(open)b.scrollIntoView({block:'center'})}});
 $('napOn').addEventListener('change',e=>{st.nap.on=e.target.checked;render()});

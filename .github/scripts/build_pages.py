@@ -170,11 +170,11 @@ LISTS = {  # id -> slug and name per language
             'es': ('bebes-ninos-pequenos', 'Actividades para bebés y niños pequeños'),
             'it': ('bebe-bimbi-piccoli', 'Attività per bebè e bimbi piccoli'),
             'ru': ('dlya-malyshey', 'Занятия для младенцев и малышей')},
- 'older': {'en': ('older-kids', 'Things to do with older kids (6 to 12)'), 'fr': ('grands-enfants', 'Sorties pour les plus grands (6 à 12 ans)'),
-           'de': ('aeltere-kinder', 'Ausflüge mit älteren Kindern (6 bis 12)'), 'lb': ('mei-grouss-kanner', 'Fir méi grouss Kanner (6 bis 12 Joer)'), 'pt': ('criancas-mais-velhas', 'Atividades para crianças mais velhas (6 a 12 anos)'),
-           'es': ('ninos-mayores', 'Planes con niños mayores (6 a 12 años)'),
-           'it': ('bambini-piu-grandi', 'Attività per bambini più grandi (6-12 anni)'),
-           'ru': ('deti-postarshe', 'Для детей постарше (6–12 лет)')},
+ 'older': {'en': ('older-kids', 'Things to do with older kids (6 to 16)'), 'fr': ('grands-enfants', 'Sorties pour les plus grands (6 à 16 ans)'),
+           'de': ('aeltere-kinder', 'Ausflüge mit älteren Kindern (6 bis 16)'), 'lb': ('mei-grouss-kanner', 'Fir méi grouss Kanner (6 bis 16 Joer)'), 'pt': ('criancas-mais-velhas', 'Atividades para crianças mais velhas (6 a 16 anos)'),
+           'es': ('ninos-mayores', 'Planes con niños mayores (6 a 16 años)'),
+           'it': ('bambini-piu-grandi', 'Attività per bambini più grandi (6-16 anni)'),
+           'ru': ('deti-postarshe', 'Для детей постарше (6–16 лет)')},
  'outdoors': {'en': ('outdoors', 'Outdoor ideas with kids'), 'fr': ('plein-air', 'Idées en plein air avec les enfants'),
               'de': ('draussen', 'Draußen mit Kindern'), 'lb': ('dobaussen', 'Dobaussen mat Kanner'), 'pt': ('ao-ar-livre', 'Ideias ao ar livre com crianças'),
               'es': ('al-aire-libre', 'Ideas al aire libre con niños'),
@@ -214,7 +214,7 @@ MOL = {'en': 'January February March April May June July August September Octobe
        'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'}
 
 S = {
- 'en': dict(q6='What can older kids (6 to 12) do in Luxembourg?', a6='{n} places and events suit children aged 6 and over, for example {ex}. Bowling, minigolf, laser game, escape rooms, climbing walls and ice rinks are all on the list.', withKids='with kids in Luxembourg', olderL='Bowling, laser game, minigolf, escape rooms, climbing and skateparks, plus workshops, shows and events for children aged 6 and over in the next 30 days.', brand='Luxembourg with kids', home='Things to do with kids', hubT='Things to do with kids in Luxembourg',
+ 'en': dict(q6='What can older kids (6 to 16) do in Luxembourg?', a6='{n} places and events suit children aged 6 and over, for example {ex}. Bowling, minigolf, laser game, escape rooms, climbing walls and ice rinks are all on the list.', withKids='with kids in Luxembourg', olderL='Bowling, laser game, minigolf, escape rooms, climbing and skateparks, plus workshops, shows and events for children aged 6 and over in the next 30 days.', brand='Luxembourg with kids', home='Things to do with kids', hubT='Things to do with kids in Luxembourg',
    hubD='Family outings in Luxembourg for babies, toddlers and children: {p} places and {e} events in the next 30 days, from playgroups and swimming pools to museums, farms and Christmas markets. Updated {d}.',
    hubL='{p} places to go and {e} family events in the next 30 days, from playgroups and baby swimming to museums, farms and Christmas markets. Every listing links to its official page.',
    openMap='Open the map', onMap='Show on the map with travel time from home', upd='Updated {d}', updL='Listings updated {d}',
@@ -237,7 +237,7 @@ S = {
    q3='What is free for kids in Luxembourg?', a3='{n} free places and events are listed in the next 30 days, for example {ex}. Some need registration.',
    q4='What can I do with a baby or toddler in Luxembourg?', a4='{n} playgroups, baby classes and parent meetups are listed in the next 30 days, for example {ex}. Most parks, pools and museums welcome babies too.',
    q5='How up to date are these listings?', a5='The pages are rebuilt every day and past events drop off automatically. Listings were last updated on {d}. Always check the official page before you go.'),
- 'fr': dict(q6='Que faire avec des enfants plus grands (6 à 12 ans) au Luxembourg ?', a6='{n} lieux et événements conviennent aux enfants de 6 ans et plus, par exemple {ex}. Bowling, minigolf, laser game, escape games, murs d’escalade et patinoires figurent dans la liste.', withKids='avec enfants au Luxembourg', olderL='Bowling, laser game, minigolf, escape games, escalade et skateparks, ainsi que des ateliers, spectacles et événements pour les enfants de 6 ans et plus dans les 30 prochains jours.', brand='Luxembourg with kids', home='Sorties en famille', hubT='Que faire avec des enfants au Luxembourg',
+ 'fr': dict(q6='Que faire avec des enfants plus grands (6 à 16 ans) au Luxembourg ?', a6='{n} lieux et événements conviennent aux enfants de 6 ans et plus, par exemple {ex}. Bowling, minigolf, laser game, escape games, murs d’escalade et patinoires figurent dans la liste.', withKids='avec enfants au Luxembourg', olderL='Bowling, laser game, minigolf, escape games, escalade et skateparks, ainsi que des ateliers, spectacles et événements pour les enfants de 6 ans et plus dans les 30 prochains jours.', brand='Luxembourg with kids', home='Sorties en famille', hubT='Que faire avec des enfants au Luxembourg',
    hubD='Sorties en famille au Luxembourg pour bébés, tout-petits et enfants : {p} lieux et {e} événements dans les 30 prochains jours, des groupes de jeu et piscines aux musées, fermes et marchés de Noël. Mis à jour le {d}.',
    hubL='{p} lieux à visiter et {e} événements en famille dans les 30 prochains jours, des groupes de jeu et bébés nageurs aux musées, fermes et marchés de Noël. Chaque fiche renvoie à sa page officielle.',
    openMap='Ouvrir la carte', onMap='Voir sur la carte avec le temps de trajet', upd='Mis à jour le {d}', updL='Fiches mises à jour le {d}',
@@ -260,7 +260,7 @@ S = {
    q3='Que faire gratuitement avec des enfants au Luxembourg ?', a3='{n} lieux et événements gratuits sont annoncés dans les 30 prochains jours, par exemple {ex}. Certains demandent une inscription.',
    q4='Que faire avec un bébé ou un tout-petit au Luxembourg ?', a4='{n} groupes de jeu, cours bébé et rencontres de parents sont annoncés dans les 30 prochains jours, par exemple {ex}. La plupart des parcs, piscines et musées accueillent aussi les bébés.',
    q5='Ces informations sont-elles à jour ?', a5='Les pages sont régénérées chaque jour et les événements passés disparaissent automatiquement. Dernière mise à jour des fiches : {d}. Vérifiez toujours la page officielle avant de partir.'),
- 'de': dict(q6='Was können ältere Kinder (6 bis 12) in Luxemburg unternehmen?', a6='{n} Orte und Veranstaltungen passen für Kinder ab 6 Jahren, zum Beispiel {ex}. Bowling, Minigolf, Lasertag, Escape Rooms, Kletterwände und Eisbahnen sind dabei.', withKids='mit Kindern in Luxemburg', olderL='Bowling, Lasertag, Minigolf, Escape Rooms, Klettern und Skateparks, dazu Workshops, Shows und Veranstaltungen für Kinder ab 6 Jahren in den nächsten 30 Tagen.', brand='Luxembourg with kids', home='Ausflüge mit Kindern', hubT='Was mit Kindern in Luxemburg unternehmen',
+ 'de': dict(q6='Was können ältere Kinder (6 bis 16) in Luxemburg unternehmen?', a6='{n} Orte und Veranstaltungen passen für Kinder ab 6 Jahren, zum Beispiel {ex}. Bowling, Minigolf, Lasertag, Escape Rooms, Kletterwände und Eisbahnen sind dabei.', withKids='mit Kindern in Luxemburg', olderL='Bowling, Lasertag, Minigolf, Escape Rooms, Klettern und Skateparks, dazu Workshops, Shows und Veranstaltungen für Kinder ab 6 Jahren in den nächsten 30 Tagen.', brand='Luxembourg with kids', home='Ausflüge mit Kindern', hubT='Was mit Kindern in Luxemburg unternehmen',
    hubD='Familienausflüge in Luxemburg für Babys, Kleinkinder und Kinder: {p} Orte und {e} Veranstaltungen in den nächsten 30 Tagen, von Spielgruppen und Schwimmbädern bis zu Museen, Bauernhöfen und Weihnachtsmärkten. Aktualisiert am {d}.',
    hubL='{p} Ausflugsziele und {e} Familienveranstaltungen in den nächsten 30 Tagen, von Spielgruppen und Babyschwimmen bis zu Museen, Bauernhöfen und Weihnachtsmärkten. Jeder Eintrag verlinkt die offizielle Seite.',
    openMap='Karte öffnen', onMap='Auf der Karte zeigen, mit Fahrzeit ab Zuhause', upd='Aktualisiert am {d}', updL='Einträge aktualisiert am {d}',
@@ -283,7 +283,7 @@ S = {
    q3='Was ist für Kinder in Luxemburg kostenlos?', a3='{n} kostenlose Orte und Veranstaltungen sind in den nächsten 30 Tagen eingetragen, zum Beispiel {ex}. Manche brauchen eine Anmeldung.',
    q4='Was kann man mit Baby oder Kleinkind in Luxemburg machen?', a4='{n} Spielgruppen, Babykurse und Elterntreffs sind in den nächsten 30 Tagen eingetragen, zum Beispiel {ex}. Die meisten Parks, Schwimmbäder und Museen sind auch für Babys offen.',
    q5='Wie aktuell sind die Einträge?', a5='Die Seiten werden täglich neu erstellt, vergangene Veranstaltungen fallen automatisch weg. Letzte Aktualisierung der Einträge: {d}. Bitte vor dem Besuch immer die offizielle Seite prüfen.'),
- 'lb': dict(q6='Wat kënne méi grouss Kanner (6 bis 12) zu Lëtzebuerg maachen?', a6='{n} Plazen an Evenementer passe fir Kanner vu 6 Joer un, zum Beispill {ex}. Bowling, Minigolf, Laser Game, Escape Rooms, Klammmaueren an Äisbunne sinn op der Lëscht.', withKids='mat Kanner zu Lëtzebuerg', olderL='Bowling, Laser Game, Minigolf, Escape Rooms, Klammen a Skateparken, an och Atelieren, Spectacler an Evenementer fir Kanner vu 6 Joer un an den nächsten 30 Deeg.', brand='Luxembourg with kids', home='Mat Kanner ënnerwee', hubT='Wat mat Kanner zu Lëtzebuerg maachen',
+ 'lb': dict(q6='Wat kënne méi grouss Kanner (6 bis 16) zu Lëtzebuerg maachen?', a6='{n} Plazen an Evenementer passe fir Kanner vu 6 Joer un, zum Beispill {ex}. Bowling, Minigolf, Laser Game, Escape Rooms, Klammmaueren an Äisbunne sinn op der Lëscht.', withKids='mat Kanner zu Lëtzebuerg', olderL='Bowling, Laser Game, Minigolf, Escape Rooms, Klammen a Skateparken, an och Atelieren, Spectacler an Evenementer fir Kanner vu 6 Joer un an den nächsten 30 Deeg.', brand='Luxembourg with kids', home='Mat Kanner ënnerwee', hubT='Wat mat Kanner zu Lëtzebuerg maachen',
    hubD='Ausflich mat der Famill zu Lëtzebuerg fir Bëbeeën, kleng Kanner a Kanner: {p} Plazen an {e} Evenementer an den nächsten 30 Deeg, vu Spillgruppen a Schwämmen bis Muséeën, Bauerenhäff a Chrëschtmäert. Aktualiséiert den {d}.',
    hubL='{p} Plazen an {e} Familljenevenementer an den nächsten 30 Deeg, vu Spillgruppen a Bëbeeschwammen bis Muséeën, Bauerenhäff a Chrëschtmäert. All Agank verlinkt op seng offiziell Säit.',
    openMap='Kaart opmaachen', onMap='Op der Kaart weisen, mat der Reeszäit vun doheem', upd='Aktualiséiert den {d}', updL='Agäng aktualiséiert den {d}',
@@ -306,7 +306,7 @@ S = {
    q3='Wat ass fir Kanner zu Lëtzebuerg gratis?', a3='{n} gratis Plazen an Evenementer sinn an den nächsten 30 Deeg agedroen, zum Beispill {ex}. Verschiddener brauchen eng Umeldung.',
    q4='Wat kann ee mat engem Bëbee oder klenge Kand zu Lëtzebuerg maachen?', a4='{n} Spillgruppen, Bëbeecoursen an Elterentreffen sinn an den nächsten 30 Deeg agedroen, zum Beispill {ex}. Déi meescht Parken, Schwämmen a Muséeë sinn och fir Bëbeeën.',
    q5='Wéi aktuell sinn dës Agäng?', a5='D’Säite ginn all Dag nei gemaach, an eriwwer Evenementer falen automatesch ewech. Lescht Aktualiséierung vun den Agäng: {d}. Kuckt ëmmer op déi offiziell Säit, ier Dir lass gitt.'),
- 'pt': dict(q6='O que podem fazer crianças mais velhas (6 a 12 anos) no Luxemburgo?', a6='{n} locais e eventos são indicados para crianças a partir dos 6 anos, por exemplo {ex}. Bowling, minigolfe, laser game, escape rooms, paredes de escalada e pistas de gelo estão na lista.', withKids='com crianças no Luxemburgo', olderL='Bowling, laser game, minigolfe, escape rooms, escalada e skateparks, além de oficinas, espetáculos e eventos para crianças a partir dos 6 anos nos próximos 30 dias.', brand='Luxembourg with kids', home='Passeios com crianças', hubT='O que fazer com crianças no Luxemburgo',
+ 'pt': dict(q6='O que podem fazer crianças mais velhas (6 a 16 anos) no Luxemburgo?', a6='{n} locais e eventos são indicados para crianças a partir dos 6 anos, por exemplo {ex}. Bowling, minigolfe, laser game, escape rooms, paredes de escalada e pistas de gelo estão na lista.', withKids='com crianças no Luxemburgo', olderL='Bowling, laser game, minigolfe, escape rooms, escalada e skateparks, além de oficinas, espetáculos e eventos para crianças a partir dos 6 anos nos próximos 30 dias.', brand='Luxembourg with kids', home='Passeios com crianças', hubT='O que fazer com crianças no Luxemburgo',
    hubD='Passeios em família no Luxemburgo para bebés, crianças pequenas e crianças: {p} locais e {e} eventos nos próximos 30 dias, de grupos de brincadeira e piscinas a museus, quintas e mercados de Natal. Atualizado a {d}.',
    hubL='{p} locais a visitar e {e} eventos para famílias nos próximos 30 dias, de grupos de brincadeira e natação para bebés a museus, quintas e mercados de Natal. Cada atividade tem ligação para a sua página oficial.',
    openMap='Abrir o mapa', onMap='Ver no mapa com o tempo de viagem a partir de casa', upd='Atualizado a {d}', updL='Atividades atualizadas a {d}',
@@ -329,7 +329,7 @@ S = {
    q3='O que é gratuito para crianças no Luxemburgo?', a3='Há {n} locais e eventos gratuitos anunciados nos próximos 30 dias, por exemplo {ex}. Alguns exigem inscrição.',
    q4='O que posso fazer com um bebé ou uma criança pequena no Luxemburgo?', a4='Há {n} grupos de brincadeira, aulas para bebés e encontros de pais anunciados nos próximos 30 dias, por exemplo {ex}. A maioria dos parques, piscinas e museus também recebe bebés.',
    q5='Estas informações estão atualizadas?', a5='As páginas são refeitas todos os dias e os eventos passados desaparecem automaticamente. As atividades foram atualizadas pela última vez a {d}. Confirma sempre a página oficial antes de ir.'),
- 'es': dict(q6='¿Qué pueden hacer los niños mayores (6 a 12 años) en Luxemburgo?', a6='{n} lugares y eventos son adecuados para niños a partir de 6 años, por ejemplo {ex}. En la lista hay bolos, minigolf, laser game, escape rooms, rocódromos y pistas de hielo.', withKids='con niños en Luxemburgo', olderL='Bolos, laser game, minigolf, escape rooms, escalada y skateparks, además de talleres, espectáculos y eventos para niños a partir de 6 años en los próximos 30 días.', brand='Luxembourg with kids', home='Planes con niños', hubT='Qué hacer con niños en Luxemburgo',
+ 'es': dict(q6='¿Qué pueden hacer los niños mayores (6 a 16 años) en Luxemburgo?', a6='{n} lugares y eventos son adecuados para niños a partir de 6 años, por ejemplo {ex}. En la lista hay bolos, minigolf, laser game, escape rooms, rocódromos y pistas de hielo.', withKids='con niños en Luxemburgo', olderL='Bolos, laser game, minigolf, escape rooms, escalada y skateparks, además de talleres, espectáculos y eventos para niños a partir de 6 años en los próximos 30 días.', brand='Luxembourg with kids', home='Planes con niños', hubT='Qué hacer con niños en Luxemburgo',
    hubD='Salidas en familia en Luxemburgo para bebés, niños pequeños y mayores: {p} lugares y {e} eventos en los próximos 30 días, desde grupos de juego y piscinas hasta museos, granjas y mercados de Navidad. Actualizado el {d}.',
    hubL='{p} lugares para visitar y {e} eventos familiares en los próximos 30 días, desde grupos de juego y natación para bebés hasta museos, granjas y mercados de Navidad. Cada actividad enlaza a su página oficial.',
    openMap='Abrir el mapa', onMap='Ver en el mapa con el tiempo de trayecto desde casa', upd='Actualizado el {d}', updL='Actividades actualizadas el {d}',
@@ -352,7 +352,7 @@ S = {
    q3='¿Qué es gratis para los niños en Luxemburgo?', a3='Hay {n} lugares y eventos gratuitos en los próximos 30 días, por ejemplo {ex}. Algunos requieren inscripción.',
    q4='¿Qué puedo hacer con un bebé o un niño pequeño en Luxemburgo?', a4='Hay {n} grupos de juego, clases para bebés y encuentros de padres en los próximos 30 días, por ejemplo {ex}. La mayoría de parques, piscinas y museos también reciben a bebés.',
    q5='¿Está actualizada esta información?', a5='Las páginas se rehacen cada día y los eventos pasados desaparecen automáticamente. Las actividades se actualizaron por última vez el {d}. Consulta siempre la página oficial antes de ir.'),
- 'it': dict(q6='Cosa possono fare i bambini più grandi (6-12 anni) in Lussemburgo?', a6='{n} luoghi ed eventi sono adatti ai bambini dai 6 anni in su, per esempio {ex}. Nella lista ci sono bowling, minigolf, laser game, escape room, pareti di arrampicata e piste di pattinaggio.', withKids='con bambini in Lussemburgo', olderL='Bowling, laser game, minigolf, escape room, arrampicata e skatepark, più laboratori, spettacoli ed eventi per bambini dai 6 anni in su nei prossimi 30 giorni.', brand='Luxembourg with kids', home='Attività con i bambini', hubT='Cosa fare con i bambini in Lussemburgo',
+ 'it': dict(q6='Cosa possono fare i bambini più grandi (6-16 anni) in Lussemburgo?', a6='{n} luoghi ed eventi sono adatti ai bambini dai 6 anni in su, per esempio {ex}. Nella lista ci sono bowling, minigolf, laser game, escape room, pareti di arrampicata e piste di pattinaggio.', withKids='con bambini in Lussemburgo', olderL='Bowling, laser game, minigolf, escape room, arrampicata e skatepark, più laboratori, spettacoli ed eventi per bambini dai 6 anni in su nei prossimi 30 giorni.', brand='Luxembourg with kids', home='Attività con i bambini', hubT='Cosa fare con i bambini in Lussemburgo',
    hubD='Gite in famiglia in Lussemburgo per bebè, bimbi piccoli e bambini: {p} luoghi e {e} eventi nei prossimi 30 giorni, da gruppi di gioco e piscine a musei, fattorie e mercatini di Natale. Aggiornato il {d}.',
    hubL='{p} luoghi da visitare e {e} eventi per famiglie nei prossimi 30 giorni, da gruppi di gioco e nuoto per bebè a musei, fattorie e mercatini di Natale. Ogni attività rimanda alla sua pagina ufficiale.',
    openMap='Apri la mappa', onMap='Vedi sulla mappa con il tempo di viaggio da casa', upd='Aggiornato il {d}', updL='Attività aggiornate il {d}',
@@ -376,7 +376,7 @@ S = {
    q4='Cosa posso fare con un bebè o un bimbo piccolo in Lussemburgo?', a4='Ci sono {n} gruppi di gioco, corsi per bebè e incontri per genitori nei prossimi 30 giorni, per esempio {ex}. La maggior parte di parchi, piscine e musei accoglie anche i bebè.',
    q5='Quanto sono aggiornate queste informazioni?', a5='Le pagine vengono ricreate ogni giorno e gli eventi passati spariscono da soli. Le attività sono state aggiornate l’ultima volta il {d}. Controlla sempre la pagina ufficiale prima di partire.'),
  # Russian: town names keep their Latin spelling, so they follow a colon instead of taking a case ending; counts follow a colon too
- 'ru': dict(q6='Чем заняться в Люксембурге с детьми постарше (6–12 лет)?', a6='Мест и событий для детей от 6 лет: {n}, например {ex}. В списке есть боулинг, мини-гольф, лазертаг, квесты, скалодромы и катки.', withKids='с детьми в Люксембурге', olderL='Боулинг, лазертаг, мини-гольф, квесты, скалолазание и скейтпарки, а также мастер-классы, спектакли и события для детей от 6 лет в ближайшие 30 дней.', brand='Luxembourg with kids', home='Куда пойти с детьми', hubT='Куда пойти с детьми в Люксембурге',
+ 'ru': dict(q6='Чем заняться в Люксембурге с детьми постарше (6–16 лет)?', a6='Мест и событий для детей от 6 лет: {n}, например {ex}. В списке есть боулинг, мини-гольф, лазертаг, квесты, скалодромы и катки.', withKids='с детьми в Люксембурге', olderL='Боулинг, лазертаг, мини-гольф, квесты, скалолазание и скейтпарки, а также мастер-классы, спектакли и события для детей от 6 лет в ближайшие 30 дней.', brand='Luxembourg with kids', home='Куда пойти с детьми', hubT='Куда пойти с детьми в Люксембурге',
    hubD='Семейный досуг в Люксембурге для малышей и детей постарше. Мест: {p}, событий в ближайшие 30 дней: {e}. Игровые группы, бассейны, музеи, фермы и рождественские ярмарки. Обновлено {d}.',
    hubL='Мест, куда можно пойти: {p}. Семейных событий в ближайшие 30 дней: {e}. Игровые группы и плавание для малышей, музеи, фермы и рождественские ярмарки. В каждой карточке есть ссылка на официальную страницу.',
    openMap='Открыть карту', onMap='Показать на карте со временем в пути от дома', upd='Обновлено {d}', updL='Данные обновлены {d}',
@@ -478,13 +478,16 @@ def yrs_txt(n, lang):
         return f"{n} {S[lang]['yrs']}"
     few = n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14)  # 1 год, 2 года, 5 лет
     return f"{n} {'год' if n % 10 == 1 and n % 100 != 11 else 'года' if few else 'лет'}"
+def age_open(a):
+    """No upper age given: 144 or 192 and more. A real "up to 12" is stored as 155."""
+    return a[1] == 144 or a[1] >= 192
 def age_txt(a, lang):
     s = S[lang]
     lo, hi = a
-    if lo == 0 and hi >= 144:
+    if lo == 0 and age_open(a):
         return s['allAges']
     f = lambda m: f"{m} {s['mos']}" if m < 24 else yrs_txt(m // 12, lang)
-    if hi >= 144:
+    if age_open(a):
         return f"{f(lo)} {s['plus']}"
     return f"{f(lo) if lo >= 24 or hi < 24 else str(lo) + ' ' + s['mos']} {s['to']} {f(hi)}"
 
@@ -994,7 +997,7 @@ def place_ld(x):
     pl['address'] = adr
     return pl
 def age_ld(a):
-    return f'{a[0] // 12}-' if a[1] >= 144 else f'{a[0] // 12}-{-(-a[1] // 12)}'
+    return f'{a[0] // 12}-' if age_open(a) else f'{a[0] // 12}-{a[1] // 12 if a[1] >= 24 else -(-a[1] // 12)}'
 
 for x in LIVE:
     alts = {l: p_act(l, x) for l in LANGS}
