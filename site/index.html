@@ -492,13 +492,14 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .fxc small{font-weight:800;font-size:12px;color:var(--mute)}
 .fxc.on{background:var(--ink);border-color:var(--ink);color:#fff}.fxc.on small{color:#cfe3d3}
 .fxc:disabled,#las button:disabled{opacity:.45;cursor:default}
+.fxc .fxs,.fx[data-fit="3"] .fxl,.fx[data-fit="4"] .fxl,.fx[data-fit="5"] .fxl{display:none}.fx[data-fit="3"] .fxs,.fx[data-fit="4"] .fxs,.fx[data-fit="5"] .fxs{display:inline}  /* No booking required: shorter words when the row is tight */
 .fxc .car{font-size:11px;margin-left:-1px}
 .fx[data-fit="1"]>.fxc>span:first-child,.fx[data-fit="2"]>.fxc>span:first-child,.fx[data-fit="3"]>.fxc>span:first-child{display:none}
 .fx[data-fit="2"] small,.fx[data-fit="3"] small{display:none}
 .fx[data-fit="2"] .fxc{padding:0 10px}
 .fx[data-fit="2"] .fxc,.fx[data-fit="3"] .fxc{flex:1 0 auto;justify-content:center}
 .fx[data-fit="3"]{gap:4px}.fx[data-fit="3"] .fxc{padding:0 7px;font-size:12.5px;gap:3px}
-.catpop hr{width:auto;margin:4px 10px;border:0;border-top:1px solid var(--line)}#bkPop i{border-radius:50%}
+.catpop hr{width:auto;margin:4px 10px;border:0;border-top:1px solid var(--line)}
 .catpop{position:fixed;z-index:60;background:var(--card,#fff);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:240px;max-width:calc(100vw - 16px);overflow-y:auto;overscroll-behavior:contain}
 .catpop[hidden]{display:none}
 .catpop button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
@@ -621,11 +622,13 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .hf{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:12.5px;font-weight:700;margin-top:3px}
 .hf>span{display:inline-flex;align-items:center;gap:3px}.hf svg{width:15px;height:15px;color:var(--mute)}
 .hf .over{color:var(--coral)}
-.hf b{font-weight:900;color:light-dark(#8a5a00,#ffd98a)}.hf b.b0{color:var(--green)}.hf b.b4{color:var(--mute);font-weight:700}
-.bk{font-weight:900}.bk.yes{color:#a34a00}.bk.no{color:#1f7a45}.hf .bk{white-space:nowrap}.hf .bk svg{color:inherit}  /* booking note, beside the price */
+.hbt{display:flex;align-items:flex-end;gap:10px;font-size:12.5px;line-height:1.35;font-weight:700;margin-top:auto;padding-top:3px}  /* 30 Dec (Bernardo): price always bottom left, link bottom right */
+.hpr{flex:1;min-width:0;display:flex;flex-wrap:wrap-reverse;align-items:center;gap:2px 10px}
+.hpr b{font-weight:900;color:light-dark(#8a5a00,#ffd98a)}.hpr b.b0{color:var(--green)}.hpr b.b4{color:var(--mute);font-weight:700}
+.bk{font-weight:900}.bk.yes{color:#a34a00}.bk.no{color:#1f7a45}.hpr .bk{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.hpr .bk svg{width:15px;height:15px}  /* booking note, beside the price */
 .hgo{margin-left:auto;font-weight:900;font-size:12.5px;color:var(--coral);text-decoration:none;white-space:nowrap}
 .hgo:hover{text-decoration:underline}
-@media(max-width:640px){.card.hc{grid-template-columns:96px minmax(0,1fr)}.hgo{min-height:32px;display:inline-flex;align-items:center}}
+@media(max-width:640px){.card.hc{grid-template-columns:96px minmax(0,1fr)}.hgo{display:inline-flex;align-items:flex-end;min-height:32px;margin-top:-13px}}
 /* 27 Dec: two sections in the list, "Only for a short time" (tinted box) above "Always there"; the label on the photo says how long is left */
 .short{display:flex;flex-direction:column;gap:10px;background:#fff1ec;border-radius:24px;padding:12px 8px 10px;margin:0 -4px}
 .sech{display:flex;align-items:center;gap:10px;padding:0 6px}.sech.alw{margin-top:8px;padding:0 2px}
@@ -717,6 +720,9 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .maplibregl-ctrl-top-right{top:calc(122px + var(--qph,0px) + env(safe-area-inset-top))!important}
  .mhead{gap:8px}.mhead b{flex:1}.mhead .abtn{box-shadow:none;background:var(--soft);min-height:40px;font-size:13px;padding:0 12px 0 8px;width:auto;border-radius:999px}.mhead .lsel{box-shadow:none;background:var(--soft);height:40px}
 }
+/* the time chip's width comes from the hidden usual text, never from the chosen range */
+.qk #qkR{position:relative;overflow:visible}.qk #qkR::before{content:attr(data-w);visibility:hidden}
+.qk #qkR b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:inherit;white-space:nowrap}.qk #qkR b.rg{display:flex;align-items:center;gap:4px}.qk #qkR b.rg span{font-size:12px;line-height:1.1;text-align:left}
 @media(max-width:380px){.qk{gap:4px;padding:0 8px}.qk button{padding:0 6px;font-size:12.5px;gap:2px}}
 .toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:90px;width:min(440px,calc(100vw - 20px));background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}.toast[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.aloc.busy svg{animation:none}}
@@ -729,6 +735,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .svmode .sort,.svmode #fx,.svmode #hidden{display:none!important}
 .card.ended{opacity:.6}
 .svnote{text-align:center;color:var(--mute);font-size:12.5px;font-weight:700;margin:8px 0 20px}
+.sugg{margin-top:16px}.sugg a{color:inherit;display:inline-block;padding:6px 0}
 
 /* Pin card: Save and Add to calendar (27 Dec) */
 /* icon row at the foot of the pin card: Save, Calendar, Maps, Website */

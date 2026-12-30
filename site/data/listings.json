@@ -10371,8 +10371,8 @@
   "kind": "place",
   "venue": "Jeugdbibliotheek",
   "town": "Luxembourg City",
-  "lat": 49.61362,
-  "lon": 6.13612,
+  "lat": 49.61532,
+  "lon": 6.13366,
   "a": [
    0,
    144
@@ -10393,7 +10393,7 @@
   "logo": "jeugdbibliotheek.lu",
   "sub": "library",
   "organiser": "Nederlandstalige Jeugdbibliotheek",
-  "address": "Luxembourg",
+  "address": "23 rue Vauban, L-2663 Luxembourg",
   "country": "LU",
   "photos": []
  },
