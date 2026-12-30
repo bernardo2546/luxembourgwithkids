@@ -1374,8 +1374,8 @@ function getPos(ok,fail){const g=navigator.geolocation,hi={enableHighAccuracy:tr
  if(MOB.matches||IOS){g.getCurrentPosition(ok,fail,hi);return}
  g.getCurrentPosition(ok,e=>{if(e&&e.code===1)fail(e);else setTimeout(()=>g.getCurrentPosition(ok,fail,hi),700)},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
 function locate(){if(!navigator.geolocation||window.isSecureContext===false){toast(t('locFail'));return}locBusy(true);getPos(p=>{locBusy(false);locOn(true);const ll=[p.coords.longitude,p.coords.latitude];st.home={name:t('near'),lat:ll[1],lon:ll[0],gps:1};const a=$('addr');a.value='';$('addrL').hidden=true;render();if(map){if(!meMk){const el=document.createElement('div');el.className='me';el.setAttribute('aria-label',t('near'));meMk=new maplibregl.Marker({element:el})}meMk.setLngLat(ll).addTo(map);map.easeTo({center:ll,zoom:Math.max(map.getZoom(),12)})}},e=>{locBusy(false);locOn(false);const no=e&&e.code===1,how=MAC?t('locMac'):IOS&&no?t('locIos'):'';toast(t(no?'locErr':'locFail')+(how?' '+how:''),how?12000:7000)})}
-/* the map's locate button and the one inside the address field do the same thing; computers show only the one in the address field (index.html) */
-const LOCB=['mLoc','aLoc'].map($).filter(Boolean);
+/* the one locate button, inside the address field on phones and computers (30 Dec: the round one on the map is gone) */
+const LOCB=[$('aLoc')];
 function locOn(o){LOCB.forEach(b=>b.classList.toggle('on',o))}
 function locBusy(o){LOCB.forEach(b=>b.classList.toggle('busy',o))}
 LOCB.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();locate()}));
