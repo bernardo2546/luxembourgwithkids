@@ -1067,12 +1067,55 @@ function startMin(x){
  if(!live.length)return 1439;  // e.g. a place whose hours today are already over
  return Math.max(live[0][0],x.kind==='place'?lo:0,n)}
 const byTrip=(p,q)=>p.mins-q.mins;
-// List order (27 Dec, Bernardo): no sort option any more, always by relevance: date first, outdoor things pushed back on
-// rainy days, places after events, nearer first. The factors are to be refined later; they all live in this one function.
-const relevance=x=>(x.occ?x.occ.d.getTime():9e15)+(st.io==='auto'&&x.occ&&rainy(x.occ.d)&&x.io==='out'?432e5:0)+x.mins*6e4+(x.kind==='place'?432e5:0);
-const byRel=(p,q)=>relevance(p)-relevance(q);
+/* Order of "Always there" (30 Dec, Bernardo): the best fit for this family comes first, not simply the nearest. Every factor is counted in
+   minutes of driving and the lowest total wins; ties go to the nearer one. Days still come first, so today's options are above tomorrow's.
+   The short-time section has its own order (see sections). */
+// Hidden gems: niche, fun places most parents don't know. Picked by hand, never paid for; to add or drop one, edit this list of ids.
+const GEMS=new Set(`pl-tram vg-pfaffenthal-lift pk-kirchberg pk-kaltreis smp-bauerenhaff smp-maisonnature in-laborartorium vl-bei-de-minettsdaepp vl-schlammwiss-nature-reserve pl-iletait smp-giolabs vl-lankelz-miniature-trains vg-minieresbunn vg-train1900 vl-miniaturetrain-millebunn ok-noerdange-train smp-barefoot pl-sennes vl-motorikpark vg-kaweechelcherspad vg-maerchewee vg-mam-robi vg-joffer-margot vl-ball-run-mullerthal pk-martbusch pk-bech pk-ehnen vg-ansembourg-gardens vg-solar-boat vg-vianden-chairlift vl-copper-mine-museum-stolzembourg pl-ardoise pl-papillons smp-vitarium smp-alpaka vl-haff-om-bechel vl-iesel-an-ponyhaff-op-der-weschheck vl-tourist-center-robbesscheier vl-kalborn-mill vl-aquarium-wasserbillig vg-plomm vg-aquatower vg-tudor-museum smp-kulturhuef ok-pompjees-wiltz ok-matchbox vg-clervaux-models ok-greifvogelpark ok-dinopark ok-toboggan-saarburg`.split(/\s+/));
+const TODDLER=/toddler|\bbab(y|ies)\b(?! carrier)|under[- ]3|under 4|0 to 3|little ones|youngest/i,NOTTOD=/older toddlers|toddlers to storm/gi;  // the listing says it has something for under 3s
+const ALWAYSOPEN=/^always open|day and night|^open all year$|^daily$|^public outdoor space|^freely accessible/i;
+const MUSTBOOK=/appointment|on request|only with a booking|by booking/i;
+// Types that feel alike to a parent, so that never three of them follow each other
+const ALIKE={};Object.entries({museum:'museum|art centre|cultural centre|digital art|casemates|science gallery|industrial heritage|interactive|castle',playground:'playground|park and playground|outdoors',
+ pool:'pool|swimming pool',wheels:'skatepark|skate|bike',play:'indoor play|indoor playground|trampoline park|play café|role-play city'}).forEach(([k,v])=>v.split('|').forEach(s=>ALIKE[s]=k));
+const alike=x=>ALIKE[x.sub]||x.sub||x.sc;
+// 0 when open on arrival with an hour left, more when it opens later, closes soon, needs a booking or gives no hours
+function openCost(x){
+ const tm=x.occ.time||'';
+ if(MUSTBOOK.test(tm))return 20;
+ if(ALWAYSOPEN.test(tm))return 0;
+ const h=x.kind==='place'?ohOf(x.occ):null,w=h?h.win[x.occ.d.getDay()]:wins(tm);
+ if(!w)return 10;
+ const n=key(x.occ.d)===key(TODAY)?nowMin():-1;
+ if(n<0&&st.trAuto)return 0;  // another day, no start time chosen: any opening will do
+ const arr=Math.max(n<0?0:n+x.mins,st.trAuto?0:st.tr[0]*60);
+ if(w.some(([s,e])=>s<=arr&&e-arr>=60))return 0;
+ const next=Math.min(...w.filter(([s,e])=>s>arr&&e-s>=45).map(([s])=>s));
+ return next===Infinity?20:next-arr<=60?5:15}
+function fitCost(x){
+ let n=Math.max(0,Math.ceil(x.mins/10)-1)*10+openCost(x);  // trip time in steps: 4 and 9 minutes count the same
+ if(!ageOpen(x.a)||st.age<36&&TODDLER.test((x.d+' '+x.t).replace(NOTTOD,'')))n-=15;else if(x.a[0]>0)n-=5;  // made for this age; only a minimum age says less
+ if(st.io==='auto'&&WXLIVE){  // only with a real forecast
+  const w=WX[Math.round((x.occ.d-TODAY)/864e5)];
+  if(rainy(x.occ.d)){if(x.io==='out')n+=30}
+  else if(w&&(w[2]==='sun'||w[2]==='part')&&w[0]>=12&&x.io==='in')n+=10}
+ return GEMS.has(x.id)?n-10:n}
+// Gems that score the same swap places every week, so parents who come back see something new
+const gemTurn=id=>{let h=Math.imul(Math.floor((Math.round(TODAY/864e5)+3)/7),2654435761)>>>0;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
+function byFit(list){
+ const L=list.map(x=>({x,d:x.occ.d.getTime(),g:GEMS.has(x.id),n:fitCost(x)}))
+  .sort((p,q)=>p.d-q.d||p.n-q.n||p.x.mins-q.x.mins);
+ for(let i=0,j;i<L.length;i=j){for(j=i+1;j<L.length&&L[j].d===L[i].d&&L[j].n===L[i].n;)j++;  // gems with the same total trade places among themselves
+  const at=[];for(let a=i;a<j;a++)if(L[a].g)at.push(a);
+  const turn=at.map(a=>L[a]).sort((p,q)=>gemTurn(p.x.id)-gemTurn(q.x.id));at.forEach((a,m)=>L[a]=turn[m])}
+ const out=[];
+ while(L.length){  // variety: never three alike in a row, at most two gems in the first five
+  const k=out.length,rep=r=>k>1&&alike(out[k-1].x)===alike(r.x)&&alike(out[k-2].x)===alike(r.x),many=r=>k<5&&r.g&&out.filter(o=>o.g).length>1,day=r=>r.d===L[0].d;
+  let i=L.findIndex(r=>day(r)&&!rep(r)&&!many(r));if(i<0)i=L.findIndex(r=>day(r)&&!many(r));
+  out.push(L.splice(Math.max(i,0),1)[0])}
+ return out.map(o=>o.x)}
 /* Two sections (27 Dec, Bernardo picked design A): activities that are only on for a short time come first, soonest to end
-   at the top; places and regular groups follow, by relevance. Short time = an event, unless it is a regular group
+   at the top; places and regular groups follow, best fit first (byFit). Short time = an event, unless it is a regular group
    (3 or more dates over at least 3 weeks, or a parents'/swimming course running that long) or it runs for over 4 months. */
 const TL={
  en:{h:'Only for a short time',p:'Always there',end:'Ending soonest first',pl:'Places and regular groups',all:n=>'Show all '+n,few:'Show fewer',today:'Today only',last:'Last day',left:n=>n===1?'1 day left':n+' days left',until:d=>'Until '+d,only:d=>'Only '+d,dates:n=>n+' dates left'},
@@ -1102,7 +1145,7 @@ function timeLeft(x){
  return'<span class="tleft'+(hot?' hot':'')+'">'+esc(txt)+'</span>'}
 const TOPN=3;let topAll=false;  // the short-time box shows 3 until "Show all" is tapped
 function sections(ok,extra){
- const W=tl(),top=ok.filter(shortTime),rest=ok.filter(x=>!shortTime(x)).concat(extra);
+ const W=tl(),top=ok.filter(shortTime),rest=byFit(ok.filter(x=>!shortTime(x))).concat(extra);
  if(!top.length)return rest.map(x=>card(x)).join('');
  top.sort((p,q)=>{const a=lastDay(p),b=lastDay(q);return a<b?-1:a>b?1:byTrip(p,q)});
  const fold=top.length>TOPN+1,open=topAll||!fold||top.slice(TOPN).some(x=>x.id===st.sel);  // a pin tapped on the map must find its card
@@ -1135,8 +1178,7 @@ function renderList(){
  if(st.sv){renderSaved();return}
  svSync();
  const R=LAST,h=home();
- let ok=R.filter(x=>x.ok);
- ok.sort(byRel);
+ const ok=R.filter(x=>x.ok);
  const base=x=>x.occ&&x.ioOk;
  const far=R.filter(x=>base(x)&&!x.napHit&&x.ageOk&&!x.near).length,ag=R.filter(x=>base(x)&&!x.ageOk).length,np=R.filter(x=>base(x)&&x.napHit&&x.ageOk).length;
  {const all=R.filter(x=>st.io==='in'?x.okI:x.ok0).length;$('count').textContent=fxOn().length?t('ofN')(ok.length,all):t('ideas')(ok.length)}renderFx(R);$('mShow').textContent=t('see')(ok.length);
