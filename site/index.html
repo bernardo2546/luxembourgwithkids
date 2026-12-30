@@ -245,12 +245,10 @@ footer .browse{margin-bottom:8px;line-height:1.9}
 /* ---------- phone layout ---------- */
 .mfil,.mmenu,.mhead,.mshow,.grab{display:none}
 .lsel{display:none}
-.mloc{position:absolute;top:84px;right:10px;z-index:2;width:30px;height:30px;border-radius:6px;border:0;background:var(--card);box-shadow:0 0 0 2px rgba(0,0,0,.1);display:grid;place-items:center;cursor:pointer;padding:0}
-.mloc svg{width:18px;height:18px}.mloc.busy svg{animation:lpulse 1s ease-in-out infinite}@keyframes lpulse{50%{opacity:.3}}
-.mloc.on{background:#1a73e8}.mloc.on g{stroke:#fff}.mloc.on .dot{fill:#fff}
+@keyframes lpulse{50%{opacity:.3}}
 .me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);position:relative;pointer-events:none}
 .me::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:rgba(26,115,232,.25);animation:mepulse 2s ease-out infinite}@keyframes mepulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
-@media(prefers-reduced-motion:reduce){.me::before,.mloc.busy svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.me::before{animation:none}}
 @media(max-width:760px){
  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
  .wrap{padding:0;max-width:none}
@@ -295,8 +293,6 @@ footer .browse{margin-bottom:8px;line-height:1.9}
  .mtools .grp{display:none}  /* phones always group nearby pins; no toggle */
  .addr{flex:1}.addr input{width:100%!important;min-height:44px;font-size:16px}
  .addrL{min-width:0;right:0}
- .mloc{top:auto;bottom:160px;right:12px;width:48px;height:48px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.25)}
- .mloc svg{width:24px;height:24px}
  .hint{bottom:160px;left:12px;max-width:calc(100% - 90px)}
  .res{position:fixed;left:0;right:0;bottom:0;top:64px;z-index:10;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.2);overflow:hidden;padding:0 12px calc(24px + env(safe-area-inset-bottom));transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform}
  .res.full{overflow:auto;overscroll-behavior:none}  /* none, not contain: no iOS bounce at the top, whose animation swallowed the next pull-down */
@@ -387,7 +383,6 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .lwpanel .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .lang.flang{position:fixed;top:20px;right:20px;z-index:31;box-shadow:0 4px 14px rgba(0,0,0,.15)}
  .maplibregl-ctrl-top-right{top:62px!important}
- .mloc{top:150px}
  .mtools{left:540px;top:22px}
  .hint{left:540px}
  #dgPop{inset:80px auto auto 40px}
@@ -490,8 +485,8 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
  .lwpanel .wxchip{position:absolute;top:16px;right:18px}
 }
 /* not enough room for the address box beside the top-right buttons: drop it below them */
-@media(min-width:761px){.maplibregl-ctrl-top-right{top:76px!important}.mloc{top:164px}}
-@media(min-width:761px) and (max-width:1240px){.mtools{top:76px;right:60px}.maplibregl-ctrl-top-right{top:76px!important}.mloc{top:164px}}
+@media(min-width:761px){.maplibregl-ctrl-top-right{top:76px!important}}
+@media(min-width:761px) and (max-width:1240px){.mtools{top:76px;right:60px}.maplibregl-ctrl-top-right{top:76px!important}}
 .late{display:block;font-weight:800;color:var(--ink);margin-bottom:2px}
 /* quick chips above the list: narrow the results in one tap (19 Dec, design B) */
 .fx{flex:1 0 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px -12px 0;padding:2px 12px 4px;touch-action:pan-x}
@@ -738,9 +733,6 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .card.ended{opacity:.6}
 .svnote{text-align:center;color:var(--mute);font-size:12.5px;font-weight:700;margin:8px 0 20px}
 
-/* 27 Dec (Bernardo): no locate buttons on desktop, where the browser location did not work; phones keep both */
-@media(min-width:761px){.mloc,.mtools .aloc{display:none}.mtools .addr input{padding-right:14px}}
-
 /* Pin card: Save and Add to calendar (27 Dec) */
 /* icon row at the foot of the pin card: Save, Calendar, Maps, Website */
 .pir{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0 -14px -14px;padding:4px 8px 8px;position:sticky;bottom:-14px;background:var(--card);border-top:1px solid var(--line);z-index:1}
@@ -836,7 +828,6 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
    <div class="mapwrap">
     <div id="map" role="region" aria-label="Map of Luxembourg with places you can reach"></div>
     <div class="mtools"><form class="addr" id="addrF" role="search"><input id="addr" type="search" autocomplete="off" aria-label="Address" aria-controls="addrL"><button type="button" class="aloc" id="aLoc" aria-label="Use my location"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g><circle class="dot" cx="12" cy="12" r="3" fill="#1a73e8"/></svg></button><ul class="addrL" id="addrL" role="listbox" hidden></ul></form><button type="button" id="grp" class="grp" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="10" r="5"/><circle cx="16" cy="14" r="4"/></svg><span></span></button></div>
-    <button type="button" class="mloc" id="mLoc" aria-label="Use my location"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g><circle class="dot" cx="12" cy="12" r="3" fill="#1a73e8"/></svg></button>
     <div class="hint" id="hint"></div>
     <div class="load" id="load"><span data-t="loading"></span><i><b id="bar"></b></i></div>
    </div>
