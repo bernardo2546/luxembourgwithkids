@@ -550,7 +550,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .maplibregl-popup-content{width:300px;box-sizing:border-box}
 @media(min-width:761px){.maplibregl-popup-content{max-height:min(600px,calc(100vh - 90px));overflow:auto;overscroll-behavior:contain}}
 @media(min-width:761px) and (max-width:1000px){.maplibregl-popup-content{max-height:min(600px,calc(100vh - 230px))}}  /* no room beside the pin: the card goes above or below it */
-@media(max-width:760px){.pg .sl{height:104px}.pg:not(:has(.sl)){display:none}.pp:not(:has(.sl)) .hcat{padding-right:34px}}
+@media(max-width:760px){.pg .sl{height:104px}.pg:not(:has(.sl)){display:none}.pp:not(:has(.sl)) .hcat{padding-right:44px}}
 @media(max-width:760px) and (max-height:740px){.pg .sl{height:88px}.pp .pd:not(.x){-webkit-line-clamp:2}.pr:first-child small{display:none}.prs{margin-top:7px}.pp .pir{padding:0 8px 4px}.pp .pir>*{min-height:46px;padding:4px 2px}}  /* short screens (iPhone Safari with its bars): photos stay, slightly lower, and the text is cut to 2 lines (tap for all) so the hours still show */
 @media(max-width:760px) and (max-height:600px){.pg .sl{height:68px}}
 .pp .pd.x{-webkit-line-clamp:none}
@@ -747,6 +747,12 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .pir>.psv.on{box-shadow:none}
 .pir svg{width:20px;height:20px;flex:none;fill:none;stroke-width:2}
 .pir .psv svg{color:#1f7a45}.pir .psv.on svg{fill:currentColor}.pir .pcal0 svg{color:#2b53b8}.pir .pgm svg{color:#8a5a00}.pir .pwb svg{color:#c8412f}
+/* Share: one small grey symbol at the end of the category line; its three choices open right below it */
+.hsh{display:flex;align-items:center;justify-content:space-between;gap:8px}.hsh>span{min-width:0}
+.psh{flex:none;display:grid;place-items:center;width:40px;height:36px;margin:-10px -8px -8px 0;padding:0;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer}
+.psh svg{width:18px;height:18px;fill:none;stroke-width:2}.psh:hover,.psh.on{background:var(--soft);color:var(--ink)}
+.pshm{display:flex;gap:6px;margin:8px 0 6px}
+.pshm a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 8px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:13px;text-decoration:none}.pshm a:hover{border-color:var(--ink)}
 .pcal{margin:10px 0 0;padding:10px;border-radius:12px;background:#f3f7ff}
 .pcal small{display:block;font-weight:900;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:0 0 5px}
 .pchs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
