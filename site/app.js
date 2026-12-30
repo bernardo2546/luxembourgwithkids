@@ -159,6 +159,7 @@ const st={from:0,home:null,age:12,age2:null,mode:'car',io:'auto',max:20,when:'0'
 const DEF=Object.assign(JSON.parse(JSON.stringify(st)),{pg:false});  // the default view, for "Reset to default"
 const VIEWK=['from','home','age','age2','mode','io','max','when','cd','nap','off','tr','trAuto','pg','fx','la','lu'];  // what "Save my view" keeps (not language or pin grouping)
 try{Object.assign(st,JSON.parse(localStorage.getItem('lwk4')||'{}'),{sel:null})}catch(e){}
+st.lang=LWKLANG.now;  // picked, or the browser's own (lang.js)
 st.off=(st.off||[]).filter(c=>SUBS.includes(c));  // st.off = hidden types
 if(!st.v){if(st.max===25)st.max=30;st.v=2}
 if(st.v<3){st.nap.on=false;st.v=3}
@@ -816,7 +817,7 @@ const goPanel=(x,open)=>GO!==x.id&&!open?'':'<div class="pcal pgo"><small>'+esc(
 /* Share (30 Dec, Bernardo: discreet, one button): a small symbol beside the category opens WhatsApp, Telegram and email.
    The link opens this activity on the map; dates are written out, because "tomorrow" would be wrong when read later. */
 let SH=null;  // id of the activity whose share choice is open
-const shUrl=x=>'https://luxembourgwithkids.lu/?id='+encodeURIComponent(x.id)+'&lang='+st.lang;
+const shUrl=x=>'https://luxembourgwithkids.lu/?id='+encodeURIComponent(x.id);  // no language: it opens in the reader's own
 function shLinks(x){const T=L(x.t),u=shUrl(x),wh=x.kind==='event'&&x.occ?[fmt(x.occ.d,{weekday:'long',day:'numeric',month:'long'}),L(x.occ.time)].filter(Boolean).join(', '):'',
   at=[x.venue,x.town].filter((p,i,a)=>p&&p!==T&&p!==x.t&&a.indexOf(p)===i).join(', '),txt=[T,wh,at].filter(Boolean).join('\n'),e=encodeURIComponent;
  return[['whatsapp','WhatsApp','https://wa.me/?text='+e(txt+'\n'+u)],['telegram','Telegram','https://t.me/share/url?url='+e(u)+'&text='+e(txt)],['email',pw('shM'),'mailto:?subject='+e(T)+'&body='+e((txt+'\n\n'+u).replace(/\n/g,'\r\n'))]]}
@@ -1184,7 +1185,7 @@ function render(){trLoad();setTimeout(()=>{try{qkSync()}catch(e){}},0);
  $('napOn').checked=st.nap.on;$('napA').value=st.nap.a;$('napB').value=st.nap.b;$('napA').disabled=$('napB').disabled=!st.nap.on;
  for(const g of['mode','io','lang'])for(const btn of $(g).children)btn.setAttribute('aria-pressed',btn.dataset.v===st[g]);if($('langSel'))$('langSel').value=st.lang;
  LAST=compute();renderCats();renderLangs();renderList();drawMap(LAST);
- try{localStorage.setItem('lwk4',JSON.stringify(sharedKeep({from:st.from,home:st.home,age:st.age,age2:st.age2,mode:st.mode,io:st.io,max:st.max,when:st.when,cd:st.cd,v:st.v,lang:st.lang,nap:st.nap,off:st.off,tr:st.tr,trAuto:st.trAuto,pg:st.pg,ng:st.ng,fx:st.fx,la:st.la,lu:st.lu})))}catch(e){}
+ try{localStorage.setItem('lwk4',JSON.stringify(sharedKeep({from:st.from,home:st.home,age:st.age,age2:st.age2,mode:st.mode,io:st.io,max:st.max,when:st.when,cd:st.cd,v:st.v,nap:st.nap,off:st.off,tr:st.tr,trAuto:st.trAuto,pg:st.pg,ng:st.ng,fx:st.fx,la:st.la,lu:st.lu})))}catch(e){}
 }
 function selCard(id){
  st.sel=st.sel===id?null:id;renderList();drawMap(LAST);
@@ -1240,8 +1241,8 @@ for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='
 /* Visitor stats (GoatCounter + Umami, cookieless): count language picks and clicks on a listing's Event page / Website link */
 const gc=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:true})}catch(e){}try{if(window.umami&&window.umami.track)window.umami.track(path.split('/')[0],{id:path,title:(title||path).slice(0,500)})}catch(e){}};
 $('cards').addEventListener('click',e=>{if(e.target.closest('.sugg a'))gc('suggest','Suggest an activity')});
-$('langSel').addEventListener('change',e=>{st.lang=e.target.value;gc('lang-'+st.lang,'Language: '+st.lang);render()});
-for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){if(g==='lang'&&v!==st.lang)gc('lang-'+v,'Language: '+v);st[g]=v;render();if(g==='mode')refit()}});
+$('langSel').addEventListener('change',e=>{st.lang=e.target.value;LWKLANG.pick(st.lang);gc('lang-'+st.lang,'Language: '+st.lang);render()});
+for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){if(g==='lang'){LWKLANG.pick(v);if(v!==st.lang)gc('lang-'+v,'Language: '+v)}st[g]=v;render();if(g==='mode')refit()}});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.go');if(!a)return;const id=a.closest('[data-id]')?.dataset.id,x=id&&ITEMS.find(y=>String(y.id)===id);
  gc((x&&x.kind==='place'?'website':'event-page')+'/'+(id||'?'),(x?x.t+' → ':'')+a.href)},true);
 /* Reset to default (settings themselves are kept in this browser only, localStorage, no account or database) */
@@ -1467,10 +1468,9 @@ document.body.appendChild(PTAB);window.LWK_PT=ptabSync;ptabSync();
 /* desktop: the whole panel scrolls; the chips and the results bar stay on top, with a shadow once the header has scrolled away */
 new IntersectionObserver(es=>{for(const e of es)PANEL.classList.toggle('past',!e.isIntersecting&&!MOB.matches)},{root:PANEL,threshold:0}).observe(document.querySelector('.top'));
 MOB.addEventListener('change',()=>{qpOpen=null;fopen(false);layout();if(map)clusterSync()});addEventListener('resize',()=>{if(MOB.matches)setSheet(sheetI)});layout();
-/* Links from the browse pages: ?lang=xx sets the language, ?id=<listing> opens that listing on the map
+/* Links from the browse pages: ?lang=xx sets the language (read in lang.js), ?id=<listing> opens that listing on the map
    (widening the dates or trip length, or showing hidden results, only when it would otherwise be filtered out). */
 (function(){const q=new URLSearchParams(location.search);if(!q.has('id')&&!q.has('lang'))return;
- const lg=q.get('lang');if(lg&&T[lg])st.lang=lg;
  const id=q.get('id'),x=id&&ITEMS.find(i=>String(i.id)===id);
  const own=x?JSON.parse(JSON.stringify({off:st.off||[],when:st.when,max:st.max,all:!!st.all,io:st.io,fx:st.fx||[],la:st.la})):null;
  if(x&&shortTime(x))topAll=true;  // its card may sit behind "Show all": unfold the list at once, not only when the map has loaded

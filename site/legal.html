@@ -29,6 +29,7 @@ small{color:var(--mute)}
  <section id="privacy"></section>
  <p><small id="upd"></small></p>
 </div>
+<script src="lang.js"></script>
 <script>
 /* Name and contact email. No postal address: non-commercial site (owner's choice, 18 Dec 2026). */
 const NAME='Bernardo',MAIL='<a href="mailto:luxwithkids@gmail.com">luxwithkids@gmail.com</a>';
@@ -223,15 +224,14 @@ priv:`<h1>隐私政策</h1>
 <li><b>访问统计：</b>我们使用 GoatCounter（goatcounter.com）和 Umami（umami.is）统计访问量。它们不设置 Cookie，也不存储 IP 地址或个人数据，只记录访问的页面、来源网站、浏览器类型、屏幕尺寸、国家和语言设置，以及所选语言和活动页面或网站链接点击次数的匿名统计。我们仅用它们了解哪些内容对家长有用。</li></ul>
 <h2>您的权利</h2><p>根据 GDPR，您可以发邮件至 ${MAIL}，询问我们持有您的哪些数据（通常没有）并要求删除。您也可以向卢森堡数据保护机构 CNPD（cnpd.public.lu）投诉。</p>
 <p>如果将来加入订阅功能或其他使用您数据的功能，我们会先更新本页面。</p>`}};
-let lang;try{lang=(JSON.parse(localStorage.getItem('lwk4')||'{}').lang)}catch(e){}
-lang=new URLSearchParams(location.search).get('lang')||lang||'en';if(!L[lang])lang='en';
+let lang=LWKLANG.now;if(!L[lang])lang='en';
 function show(){const T=L[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang==='pt'?'pt-PT':lang;
  document.getElementById('imprint').innerHTML=T.imp;document.getElementById('privacy').innerHTML=T.priv;
  if(lang==='ru'&&!document.getElementById('ruFont'))document.head.insertAdjacentHTML('beforeend','<link id="ruFont" rel="stylesheet" href="fonts/nunito/nunito-ru.css">');
  document.getElementById('back').textContent=T.back;document.getElementById('upd').textContent=T.upd;
  document.getElementById('lang').innerHTML=Object.keys(L).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===lang)+'">'+(k==='zh'?'中文':k==='lb'?'LU':k.toUpperCase())+'</button>').join('');
  if(location.hash){const e=document.querySelector(location.hash);if(e)e.scrollIntoView()}}
-document.getElementById('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.v;show()});
+document.getElementById('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.v;LWKLANG.pick(lang);show()});
 show();
 </script>
 <!-- Cookieless visitor counts (GoatCounter + Umami) -->
