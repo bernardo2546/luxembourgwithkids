@@ -1116,6 +1116,21 @@ let LAST=[];
 let SHARED=null;
 const sharedKeep=o=>{if(SHARED)for(const k in SHARED.own)if(JSON.stringify(st[k])===JSON.stringify(SHARED.wide[k]))o[k]=SHARED.own[k];return o};
 function sharedEnd(){if(!SHARED)return;sharedKeep(st);SHARED=null;render()}
+/* "Missing something? Suggest an activity" (30 Dec, visitor feedback): one quiet line at the end of the list that opens an
+   email with the fields ready to fill in. Every suggestion is checked by hand before it goes on the site. */
+const SUGG_TO='luxwithkids@gmail.com';
+const SG={ // q question, a link, s email subject, f fields: name, place, date, link
+ en:{q:'Missing something?',a:'Suggest an activity',s:'Activity suggestion',f:['Name of the activity','Place','Date and time','Link']},
+ fr:{q:'Il manque quelque chose ?',a:'Proposer une activité',s:'Proposition d’activité',f:['Nom de l’activité','Lieu','Date et heure','Lien']},
+ de:{q:'Fehlt etwas?',a:'Aktivität vorschlagen',s:'Vorschlag für eine Aktivität',f:['Name der Aktivität','Ort','Datum und Uhrzeit','Link']},
+ lb:{q:'Feelt eppes?',a:'Aktivitéit virschloen',s:'Virschlag fir eng Aktivitéit',f:['Numm vun der Aktivitéit','Plaz','Datum an Auerzäit','Link']},
+ pt:{q:'Falta alguma coisa?',a:'Sugerir uma atividade',s:'Sugestão de atividade',f:['Nome da atividade','Local','Data e hora','Link']},
+ es:{q:'¿Falta algo?',a:'Proponer una actividad',s:'Propuesta de actividad',f:['Nombre de la actividad','Lugar','Fecha y hora','Enlace']},
+ it:{q:'Manca qualcosa?',a:'Suggerisci un’attività',s:'Suggerimento di attività',f:['Nome dell’attività','Luogo','Data e ora','Link']},
+ ru:{q:'Чего-то не хватает?',a:'Предложить идею',s:'Предложение для сайта',f:['Название','Место','Дата и время','Ссылка']},
+ zh:{q:'没找到想要的？',a:'推荐一个活动',s:'活动推荐',f:['活动名称','地点','日期和时间','链接']}};
+function suggLine(){const W=SG[st.lang]||SG.en,c=st.lang==='zh'?'：':st.lang==='fr'?' : ':': ';
+ return'<p class="svnote sugg">'+esc(W.q)+' <a href="'+esc('mailto:'+SUGG_TO+'?subject='+encodeURIComponent(W.s)+'&body='+encodeURIComponent(W.f.map(f=>f+c).join('\r\n\r\n')))+'" title="'+SUGG_TO+'">'+esc(W.a)+'</a></p>'}
 function renderList(){
  if(st.sv){renderSaved();return}
  svSync();
@@ -1129,7 +1144,7 @@ function renderList(){
  const late=st.when==='0'&&(nowMin()>=18*60||nowMin()>=16*60&&ok.filter(x=>x.kind==='event'&&/\d:\d\d/.test(x.occ&&x.occ.time||'')).length<3);  // evening: most places close and few timed events are left
  $('hidden').innerHTML=(late?'<span class="late">🌙 '+esc(t('late'))+' · <button class="linkbtn" id="seeTm" type="button">'+esc(t('seeTm'))+'</button></span>':'');
  const extra=st.all?R.filter(x=>!x.ok&&x.occ).sort((p,q)=>p.mins-q.mins):[];
- $('cards').innerHTML=ok.length||extra.length?sections(ok,extra):'<div class="empty">'+t(st.la.length?'laNone':'nothing')+'</div>';
+ $('cards').innerHTML=(ok.length||extra.length?sections(ok,extra):'<div class="empty">'+t(st.la.length?'laNone':'nothing')+'</div>')+suggLine();
  phWatch();
 }
 // Cyrillic letters of the site font: only fetched when the site is shown in Russian
@@ -1225,6 +1240,7 @@ $('napOn').addEventListener('change',e=>{st.nap.on=e.target.checked;render()});
 for(const id of['napA','napB'])$(id).addEventListener('change',e=>{st.nap[id==='napA'?'a':'b']=e.target.value;render()});
 /* Visitor stats (GoatCounter + Umami, cookieless): count language picks and clicks on a listing's Event page / Website link */
 const gc=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:true})}catch(e){}try{if(window.umami&&window.umami.track)window.umami.track(path.split('/')[0],{id:path,title:(title||path).slice(0,500)})}catch(e){}};
+$('cards').addEventListener('click',e=>{if(e.target.closest('.sugg a'))gc('suggest','Suggest an activity')});
 $('langSel').addEventListener('change',e=>{st.lang=e.target.value;gc('lang-'+st.lang,'Language: '+st.lang);render()});
 for(const g of['mode','io','lang'])$(g).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){if(g==='lang'&&v!==st.lang)gc('lang-'+v,'Language: '+v);st[g]=v;render();if(g==='mode')refit()}});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.go');if(!a)return;const id=a.closest('[data-id]')?.dataset.id,x=id&&ITEMS.find(y=>String(y.id)===id);
