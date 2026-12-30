@@ -68,7 +68,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/hap21uluywsqwl57coq196xm.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/mkycnxvv77rho5i89r1remse.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-00a3166c",
@@ -104,7 +105,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-be438ac2",
@@ -146,7 +148,8 @@
   "sub": "parents' meeting",
   "organiser": "Eltereforum (Ministry of Education)",
   "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-0939b004",
@@ -197,7 +200,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/hap21uluywsqwl57coq196xm.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/mkycnxvv77rho5i89r1remse.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-7f40324b",
@@ -268,7 +272,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-3c82c5ca",
@@ -434,7 +439,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-b3b778c5",
@@ -510,7 +516,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/aslcjfjmnjt303k0zfci78os.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/j5p4vtoukr4js15df6k99gwq.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-2c9cb314",
@@ -561,7 +568,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/hap21uluywsqwl57coq196xm.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/mkycnxvv77rho5i89r1remse.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-7e3d2a08",
@@ -597,7 +605,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-9b3171e7",
@@ -674,7 +683,8 @@
   "sub": "play",
   "organiser": "Eltereforum (Ministry of Education)",
   "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-7b637aab",
@@ -835,7 +845,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-be753951",
@@ -1006,7 +1017,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-dea10110",
@@ -1087,7 +1099,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-66fe54d7",
@@ -1133,7 +1146,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-70b2e1ce",
@@ -1169,7 +1183,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-07ca6b7f",
@@ -1305,7 +1320,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-c8e738c1",
@@ -1446,7 +1462,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-4abd0b4e",
@@ -1532,7 +1549,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-2bc41a6e",
@@ -1618,7 +1636,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-f382d7e2",
@@ -1774,7 +1793,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-34727b93",
@@ -1855,7 +1875,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-534016fb",
@@ -1986,7 +2007,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-3bbe7d18",
@@ -2037,7 +2059,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/aslcjfjmnjt303k0zfci78os.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/j5p4vtoukr4js15df6k99gwq.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-d518b5e3",
@@ -2073,7 +2096,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-8c574c28",
@@ -2129,7 +2153,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-f01721a7",
@@ -2180,7 +2205,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-f0f10ed6",
@@ -2216,7 +2242,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-906931d6",
@@ -2258,7 +2285,8 @@
   "sub": "creativity",
   "organiser": "Eltereforum (Ministry of Education)",
   "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-663dbda5",
@@ -2299,7 +2327,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-c54d3470",
@@ -2335,7 +2364,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-d9cab59e",
@@ -2412,7 +2442,8 @@
   "sub": "play",
   "organiser": "Eltereforum (Ministry of Education)",
   "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-446a1c34",
@@ -2448,7 +2479,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-7b94ac1a",
@@ -2489,7 +2521,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-aee4b83e",
@@ -2545,7 +2578,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-4b6307ed",
@@ -2591,7 +2625,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-1339f1a1",
@@ -2637,7 +2672,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-f4821603",
@@ -2673,7 +2709,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-eb186567",
@@ -2709,7 +2746,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-16eb618c",
@@ -2795,7 +2833,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-218bb5f7",
@@ -2831,7 +2870,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/aslcjfjmnjt303k0zfci78os.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/j5p4vtoukr4js15df6k99gwq.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-22eb6cc2",
@@ -2912,7 +2952,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-8d2adbd4",
@@ -2958,7 +2999,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-c737b7e8",
@@ -2994,7 +3036,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-901ba2b5",
@@ -3030,7 +3073,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-cf29d046",
@@ -3066,7 +3110,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-4f49abfc",
@@ -3102,7 +3147,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-1da8e518",
@@ -3143,7 +3189,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-f229ae87",
@@ -3239,7 +3286,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-b4d11cf0",
@@ -3275,7 +3323,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-0d41e456",
@@ -3316,7 +3365,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-623855a7",
@@ -3352,7 +3402,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-d8a5456c",
@@ -3408,7 +3459,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-ed6dd6d9",
@@ -3444,7 +3496,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-d8bf4997",
@@ -3500,7 +3553,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-587f6e07",
@@ -3536,7 +3590,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-52794604",
@@ -3592,7 +3647,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-980306e5",
@@ -3648,7 +3704,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-819c59f7",
@@ -3685,7 +3742,8 @@
   "sub": "parents' meeting",
   "organiser": "Eltereforum (Ministry of Education)",
   "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-b9f4c9b6",
@@ -3721,7 +3779,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-f8299277",
@@ -3762,7 +3821,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-2cec64a8",
@@ -3798,7 +3858,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-c80c9891",
@@ -3834,7 +3895,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/l4355ztndsvqlnw8ynogddvg.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/5f5b64e1-3a80-49db-b4f6-f48c6f4ce3be/yixldng3ejakaauaftx2tfyv.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-6a437245",
@@ -3870,7 +3932,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/aslcjfjmnjt303k0zfci78os.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/10f1f212-a531-4aca-9b0b-3395318f93d3/j5p4vtoukr4js15df6k99gwq.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-7d58d5cf",
@@ -3906,7 +3969,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-68beb419",
@@ -3962,7 +4026,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-c635244d",
@@ -3998,7 +4063,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-adc50def",
@@ -4044,7 +4110,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-9ec73e3d",
@@ -4080,7 +4147,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-2c20a8e1",
@@ -4116,7 +4184,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-2044f1c1",
@@ -4152,7 +4221,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-4f7afc36",
@@ -4188,7 +4258,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-33c2b00a",
@@ -4224,7 +4295,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-d26c6561",
@@ -4270,7 +4342,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-313efec0",
@@ -4306,7 +4379,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/hap21uluywsqwl57coq196xm.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/8cf71832-292e-4121-a2ad-7c05fe1a588c/mkycnxvv77rho5i89r1remse.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-5eeacf87",
@@ -4342,7 +4416,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-17ae4638",
@@ -4378,7 +4453,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-3c5d9dc1",
@@ -4414,7 +4490,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "lc-mudamini",
@@ -5459,7 +5536,8 @@
   "country": "LU",
   "photos": [
    "https://assets.app.luxembourg-city.com/data/thumbs/21c5b160-ee05-11f1-ad90-e3641fa046b6.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "lc-maghreb",
@@ -9227,7 +9305,8 @@
   "photos": [
    "https://medias.supermiro.com/images/good-spots/sq_ins_419_1722351228@2x.jpg",
    "https://medias.supermiro.com/images/good-spots/sq_ins_82_1727360330@2x.jpg"
-  ]
+  ],
+  "book": "some"
  },
  {
   "id": "pl-fdg",
@@ -12148,7 +12227,8 @@
    "https://medias.supermiro.com/images/business/a78d5acb56cd9ca0cde049f0fe054410.webp",
    "https://medias.supermiro.com/images/business/219b0ab0bcf53211b00694fd51c4ca80.webp",
    "https://medias.supermiro.com/images/business/d9f28ff9fbc2713aefbf7756294f50ed.webp"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "smp-belval",
@@ -14897,7 +14977,8 @@
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/stolzembourg_kupfergrube_2026_hires_visit-eislek-101.jpg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/stolzembourg_kupfergrube_2026_hires_visit-eislek-81.jpg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/stolzembourg_kupfergrube_2026_hires_visit-eislek-241.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "vl-gallo-roman-site-echternach",
@@ -15523,7 +15604,8 @@
    "https://www.visitluxembourg.com/images/FWREZF_ByjY/rs:fill:900:0/g:ce/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWx1eC5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9zY2hpZmZsYW5nZV9mZXJyby1mb3J1bV9jb3B5cmlnaHQtcm9tYWluLWdpcnRnZW4tNF80LmpwZw",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/schifflange_ferro-forum_copyright-romain-girtgen-1_4.jpg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/schifflange_ferro-forum_copyright-romain-girtgen-2_4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "vl-vianden-city-history-museum",
@@ -18309,7 +18391,8 @@
   "country": "LU",
   "photos": [
    "https://www.liewensufank.lu/wp-content/uploads/2017/05/Screen-Shot-2016-07-18-at-10.35.52.png"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "lu-pekip",
@@ -18364,7 +18447,8 @@
   "country": "LU",
   "photos": [
    "https://www.liewensufank.lu/wp-content/uploads/2017/05/IMG_7152-782x521.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "lu-pikler",
@@ -18414,7 +18498,8 @@
   "country": "LU",
   "photos": [
    "https://www.liewensufank.lu/wp-content/uploads/2017/05/1-782x599.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "lu-toddleryoga",
@@ -18449,7 +18534,8 @@
   "country": "LU",
   "photos": [
    "https://www.liewensufank.lu/wp-content/uploads/2017/05/2026_04_Toddleryoga-Gemini.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "lu-piklerbewegung",
@@ -18484,7 +18570,8 @@
   "country": "LU",
   "photos": [
    "https://www.liewensufank.lu/wp-content/uploads/2017/05/41-782x521.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "lu-mobile",
@@ -18519,7 +18606,8 @@
   "country": "LU",
   "photos": [
    "https://www.liewensufank.lu/wp-content/uploads/2017/05/Mobile8-782x592.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "coque-babyswim",
@@ -21072,7 +21160,8 @@
   "priceBand": "free",
   "lang": "LU EN",
   "address": "14 rue du Saint-Esprit, L-1475",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-8bbcfec4",
@@ -21109,7 +21198,8 @@
   "sub": "play",
   "organiser": "Eltereforum (Ministry of Education)",
   "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-8550c1c2",
@@ -21141,7 +21231,8 @@
   "sub": "parents' meeting",
   "organiser": "Eltereforum (Ministry of Education)",
   "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-12249776",
@@ -21177,7 +21268,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-95decb8e",
@@ -21233,7 +21325,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-64d2bff4",
@@ -21269,7 +21362,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-1b8d53c1",
@@ -21305,7 +21399,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-af4eeb08",
@@ -21342,7 +21437,8 @@
   "sub": "creativity",
   "organiser": "Eltereforum (Ministry of Education)",
   "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-7c57e04c",
@@ -21383,7 +21479,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-b4f782b2",
@@ -21424,7 +21521,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-e5e28845",
@@ -21461,7 +21559,8 @@
   "sub": "play",
   "organiser": "Eltereforum (Ministry of Education)",
   "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-a2770d07",
@@ -21497,7 +21596,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-1bf64675",
@@ -21533,7 +21633,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-7ddc1f62",
@@ -21569,7 +21670,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-642610ce",
@@ -21605,7 +21707,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-b4f5058b",
@@ -21641,7 +21744,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-19477aad",
@@ -21682,7 +21786,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/wvhn5fsacoj4morlqp3b9tfc.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/cbc87b3d-0a8c-4577-9b12-588aad385ad4/bqsd2wsd8qku5y8max6yqb1n.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-5e1e74e3",
@@ -21718,7 +21823,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-65767e51",
@@ -21754,7 +21860,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-74407b8a",
@@ -21795,7 +21902,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-0acde82e",
@@ -21841,7 +21949,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-fccbdfb0",
@@ -21877,7 +21986,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-cb411b6d",
@@ -21913,7 +22023,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/sc452nm0inhesn9czfn1nx6s.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1bee3fb1-4f3c-4eb8-ad77-a780df40b1fd/g8fy41k5rkxyf02hwdo2kgco.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-1a73ede9",
@@ -21949,7 +22060,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/o5ons57k7202m5wv4xvlutg4.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-ffadaf41",
@@ -21985,7 +22097,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-af8e32ca",
@@ -22021,7 +22134,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/tjujvt42gqokadlwy8j10b0f.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/1a89531a-290f-40ac-bcfe-411fe20fd4c7/i36hszwsb0f4pka7w3oxoeql.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-1408724a",
@@ -22057,7 +22171,8 @@
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg",
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/ub453t8b6gi4ot4aof5tfswe.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "sit-legoprint",
@@ -22718,7 +22833,8 @@
    "https://medias.supermiro.com/images/business/b582027a6877ab1d56118cb4197dba14.webp",
    "https://medias.supermiro.com/images/business/b4f975b0363b101a9524cf219abbba5b.webp",
    "https://medias.supermiro.com/images/business/c2826a571b2e2e481a53abddb1ad3814.webp"
-  ]
+  ],
+  "book": "no"
  },
  {
   "id": "echo-deux-contes-poetiques-du-cinema-francais-cinema-paradiso-4aFx7v",
@@ -23195,7 +23311,8 @@
   "photos": [
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2026_05_21-ort_mullerthal_jour_1-low-029_pk37463-gross.jpg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/2026_05_21-ort_mullerthal_jour_1-low-031_pk37476-gross.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "lwk-strike-howald",
@@ -23300,7 +23417,8 @@
   "country": "LU",
   "photos": [
    "https://luxembourg.lasergame-evolution.lu/wp-content/uploads/sites/101/2026/07/b94a89f6e7551033994f3ae11d3cc67fc7ab00a1.png"
-  ]
+  ],
+  "book": "some"
  },
  {
   "id": "lwk-gamer-bertrange",
@@ -23368,7 +23486,8 @@
   "photos": [
    "https://imxplatform-cust-lux.fsn1.your-objectstorage.com/media/img_20210428_135529.jpg",
    "https://imxplatform-cust-lux.fsn1.your-objectstorage.com/media/img_20210428_125801.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "lwk-minigolf-petrusse",
@@ -24150,7 +24269,8 @@
   "country": "LU",
   "photos": [
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/images/Moselle/princesse-marie-astrid-oliver-raatz.png"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "vg-navitours",
@@ -24220,7 +24340,8 @@
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/dF1E8TeFDSr9k1fhPyEDRw/museum-break-le-lac-magique-Deg6x1/Le-lac-magique_mod_main.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "cm-lutin",
@@ -24255,7 +24376,8 @@
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/dF1E8TeFDSr9k1fhPyEDRw/museum-break-lutin-de-noel-gQac9V/Lutin-de-Noel_main.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "vv-snow-monsters",
@@ -24293,7 +24415,8 @@
   "organiser": "Villa Vauban",
   "address": "18 avenue Émile Reuter, L-2420",
   "country": "LU",
-  "photos": []
+  "photos": [],
+  "book": "yes"
  },
  {
   "id": "vv-perles",
@@ -24326,7 +24449,8 @@
   "organiser": "Villa Vauban",
   "address": "18 avenue Émile Reuter, L-2420",
   "country": "LU",
-  "photos": []
+  "photos": [],
+  "book": "yes"
  },
  {
   "id": "vv-mandala",
@@ -24361,7 +24485,8 @@
   "country": "LU",
   "photos": [
    "https://storage.googleapis.com/lu-echo-prod-experiences/dF1E8TeFDSr9k1fhPyEDRw/villa-noel-frosty-mandala-sdAcpw/Frosty-Mandala_main.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "vv-rois",
@@ -24394,7 +24519,8 @@
   "organiser": "Villa Vauban",
   "address": "18 avenue Émile Reuter, L-2420",
   "country": "LU",
-  "photos": []
+  "photos": [],
+  "book": "yes"
  },
  {
   "id": "sm-mudam-tour",
@@ -24542,7 +24668,8 @@
   "country": "LU",
   "photos": [
    "https://www.mnaha.lu/assets/images/_1200x627_crop_center-center_75_none/Schrainer-Biver.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "mn-ephemeral",
@@ -24587,7 +24714,8 @@
   "country": "LU",
   "photos": [
    "https://www.mnaha.lu/assets/images/_1200x627_crop_center-center_75_none/176400_atmospheres-ephemeres.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "sit-borrowed",
@@ -25871,7 +25999,8 @@
   "country": "LU",
   "photos": [
    "https://medias.supermiro.com/images/events/s/xbs-1790235463-334947.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "sm-melusine",
@@ -25911,7 +26040,8 @@
   "country": "LU",
   "photos": [
    "https://medias.supermiro.com/images/events/s/xbs-1790235465-314549.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "sm-kinn-parents",
@@ -26018,7 +26148,8 @@
   "sub": "health",
   "organiser": "Eltereforum (Ministry of Education)",
   "address": "2 rue John Ernest Dolibois, L-4573",
-  "country": "LU"
+  "country": "LU",
+  "book": "yes"
  },
  {
   "id": "ef-d5687b28",
@@ -26058,7 +26189,8 @@
   "country": "LU",
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/61cb3c5b-0890-4f13-84ec-8174fb94c989/k1mouiz82z8ds8bnva9nccax.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-35fc2635",
@@ -26128,7 +26260,8 @@
   "country": "LU",
   "photos": [
    "https://api.eltereforum.lu/storage/workspaces/c1945251-a11a-469e-aa10-35aab0fbbae9/organisations/77888140-ab1d-4212-875e-66844854d981/ihmzdvoz9j7am6r48o7d31i2.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ef-391a61bb",
@@ -26161,7 +26294,8 @@
   "organiser": "ErwuesseBildung",
   "address": "2 Im Rothfeldchen",
   "country": "LU",
-  "photos": []
+  "photos": [],
+  "book": "yes"
  },
  {
   "id": "vg-plomm",
@@ -26211,7 +26345,8 @@
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/plomm-ouverture-280424-15.jpg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/plomm-ouverture-280424-04.jpg",
    "https://imxplatform-cust-lux.s3.de-west-1.psmanaged.com/media/plomm-ouverture-280424-14.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "vg-pump-junglinster",
@@ -26998,7 +27133,8 @@
   "photos": [
    "https://medias.supermiro.com/images/good-spots/sq_ins_4033_1744380349@2x.jpg"
   ],
-  "priceBand": "€40 and over"
+  "priceBand": "€40 and over",
+  "book": "yes"
  },
  {
   "id": "ing-mini-minimarathon",
@@ -27031,7 +27167,8 @@
   "address": "10 circuit de la Foire Internationale, L-1347",
   "country": "LU",
   "photos": [],
-  "priceBand": "€20 to €40"
+  "priceBand": "€20 to €40",
+  "book": "yes"
  },
  {
   "id": "vg-pool-wiltz",
@@ -27106,7 +27243,8 @@
   "country": "LU",
   "photos": [
    "https://www.iletaitunefois.lu/resources/images/_base_3/1438349224570.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "as-iletait-ru",
@@ -27141,7 +27279,8 @@
   "country": "LU",
   "photos": [
    "https://www.iletaitunefois.lu/resources/images/_base_3/1450960223367.png"
-  ]
+  ],
+  "book": "some"
  },
  {
   "id": "as-iletait-it",
@@ -27478,7 +27617,8 @@
   "country": "LU",
   "photos": [
    "https://www.stadhaus.lu/fileadmin/user_upload/Ludotheque_ephemere__c__Ludoland.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "as-festmigrations",
@@ -27614,7 +27754,8 @@
   "country": "LU",
   "photos": [
    "https://www.naturemweltasbl.lu/wp-content/uploads/2024/08/Photo-Cover-du-Projet-3.png"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "as-cessange",
@@ -28266,7 +28407,8 @@
   "organiser": "LUkraine asbl",
   "address": "276 rue de Rollingergrund, L-2441",
   "country": "LU",
-  "photos": []
+  "photos": [],
+  "book": "yes"
  },
  {
   "id": "as-lukraine-youth",
@@ -28674,7 +28816,8 @@
   "organiser": "Code Club Luxembourg",
   "address": "40 boulevard Pierre Dupong, L-1430",
   "country": "LU",
-  "photos": []
+  "photos": [],
+  "book": "no"
  },
  {
   "id": "ok-coderdojo-differdange",
@@ -28710,7 +28853,8 @@
   "organiser": "Code Club Luxembourg",
   "address": "35 rue du Chemin de Fer, L-4556",
   "country": "LU",
-  "photos": []
+  "photos": [],
+  "book": "no"
  },
  {
   "id": "ok-skatepark-hollerich",
@@ -28782,7 +28926,8 @@
    "https://www.kandelfreres.lu/images/ridingschool/01.jpg",
    "https://www.kandelfreres.lu/images/ridingschool/02.jpg",
    "https://www.kandelfreres.lu/images/ridingschool/03.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ok-archery-echternach",
@@ -28842,7 +28987,8 @@
   "country": "LU",
   "photos": [
    "https://youthhostels.lu/wp-content/uploads/2025/09/echternach-2209-146-1024x768.jpg"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "ok-discgolf-dudelange",
@@ -28980,7 +29126,8 @@
   "organiser": "Gaume Paintball",
   "address": "Saint-Léger",
   "country": "BE",
-  "photos": []
+  "photos": [],
+  "book": "yes"
  },
  {
   "id": "ok-action-center",
@@ -29595,7 +29742,8 @@
    "https://playgroundcafe.lu/wp-content/uploads/2022/09/11.webp",
    "https://playgroundcafe.lu/wp-content/uploads/2022/09/12.webp",
    "https://playgroundcafe.lu/wp-content/uploads/2022/09/13.webp"
-  ]
+  ],
+  "book": "some"
  },
  {
   "id": "in-laborartorium",
@@ -29632,7 +29780,8 @@
    "https://laborartorium.lu/assets/hero-desktop-lu.jpg",
    "https://laborartorium.lu/assets/location-inside-balls.webp",
    "https://laborartorium.lu/assets/location-inside-ant.webp"
-  ]
+  ],
+  "book": "yes"
  },
  {
   "id": "pl-mhsd",
@@ -29705,7 +29854,8 @@
   "organiser": "Crocus Quest",
   "address": "14 rue Robert Stumper, L-2557",
   "country": "LU",
-  "photos": []
+  "photos": [],
+  "book": "yes"
  },
  {
   "id": "ok-battlekart-trier",

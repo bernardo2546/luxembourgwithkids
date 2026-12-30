@@ -498,14 +498,14 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .fxc{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;background:var(--card,#fff);border:1.5px solid var(--line);font-family:inherit;font-weight:800;font-size:14px;line-height:1;color:var(--ink);white-space:nowrap;cursor:pointer}
 .fxc small{font-weight:800;font-size:12px;color:var(--mute)}
 .fxc.on{background:var(--ink);border-color:var(--ink);color:#fff}.fxc.on small{color:#cfe3d3}
-.fxc:disabled,#las button:disabled,#lanPop button:disabled{opacity:.45;cursor:default}
+.fxc:disabled,#las button:disabled{opacity:.45;cursor:default}
 .fxc .car{font-size:11px;margin-left:-1px}
 .fx[data-fit="1"]>.fxc>span:first-child,.fx[data-fit="2"]>.fxc>span:first-child,.fx[data-fit="3"]>.fxc>span:first-child{display:none}
 .fx[data-fit="2"] small,.fx[data-fit="3"] small{display:none}
 .fx[data-fit="2"] .fxc{padding:0 10px}
 .fx[data-fit="2"] .fxc,.fx[data-fit="3"] .fxc{flex:1 0 auto;justify-content:center}
 .fx[data-fit="3"]{gap:4px}.fx[data-fit="3"] .fxc{padding:0 7px;font-size:12.5px;gap:3px}
-.catpop hr{width:auto;margin:4px 10px;border:0;border-top:1px solid var(--line)}#lanPop{max-width:min(320px,calc(100vw - 16px))}#lanPop button{flex:none}
+.catpop hr{width:auto;margin:4px 10px;border:0;border-top:1px solid var(--line)}#bkPop i{border-radius:50%}
 .catpop{position:fixed;z-index:60;background:var(--card,#fff);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:240px;max-width:calc(100vw - 16px);overflow-y:auto;overscroll-behavior:contain}
 .catpop[hidden]{display:none}
 .catpop button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
@@ -628,6 +628,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .hf>span{display:inline-flex;align-items:center;gap:3px}.hf svg{width:15px;height:15px;color:var(--mute)}
 .hf .over{color:var(--coral)}
 .hf b{font-weight:900;color:light-dark(#8a5a00,#ffd98a)}.hf b.b0{color:var(--green)}.hf b.b4{color:var(--mute);font-weight:700}
+.bk{font-weight:900}.bk.yes{color:#a34a00}.bk.no{color:#1f7a45}.hf .bk{white-space:nowrap}.hf .bk svg{color:inherit}  /* booking note, beside the price */
 .hgo{margin-left:auto;font-weight:900;font-size:12.5px;color:var(--coral);text-decoration:none;white-space:nowrap}
 .hgo:hover{text-decoration:underline}
 @media(max-width:640px){.card.hc{grid-template-columns:96px minmax(0,1fr)}.hgo{min-height:32px;display:inline-flex;align-items:center}}
@@ -786,6 +787,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 
 .svb[hidden]{display:none}
 /* Saved chip at the end of the quick chips (27 Dec): bookmark + count, stays whole at every fit level */
+.top .mfil.dot{position:relative}.top .mfil.dot::after{content:"";position:absolute;top:0;right:0;width:11px;height:11px;border-radius:50%;background:var(--coral);border:2px solid var(--card)}  /* phones: a filter behind the button is on (30 Dec, Language has no quick chip any more) */
 .fxc.fxsv{border-color:#2e9e5b;color:#1f7a45;gap:3px;padding:0 9px;flex:0 0 auto}
 .fxc.fxsv svg{width:15px;height:15px;fill:#2e9e5b;stroke:#2e9e5b;stroke-width:2;stroke-linejoin:round;flex:none}
 .fx .fxc.fxsv small{display:inline;color:#1f7a45;font-weight:900}
