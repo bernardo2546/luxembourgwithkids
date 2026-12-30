@@ -100,9 +100,8 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .maplibregl-popup{z-index:10}
 @media(max-width:760px){.maplibregl-popup-content{max-height:calc(100svh - 345px);overflow:auto;overscroll-behavior:contain}}  /* phones: the pin card never runs under the list */  /* an open pin card always sits above every pin, the start pin included */
 .pin{width:44px;height:54px;cursor:pointer;filter:drop-shadow(0 3px 3px rgba(0,0,0,.28))}
-.pin .bd{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#fff;border:4px solid var(--c);display:grid;place-items:center;overflow:hidden;font:900 15px/1 system-ui,sans-serif;color:#fff}
-.pin .bd.tx{background:var(--c)}
-.pin .bd img{width:28px;height:28px;object-fit:contain;border-radius:4px}
+.pin .bd{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#fff center/cover no-repeat;border:4px solid var(--c);overflow:hidden}
+.pin .bd img{display:block;width:100%;height:100%;object-fit:cover}
 .pin .tp{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid var(--c)}
 .pin b{position:absolute;top:-6px;right:-8px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;border-radius:999px;min-width:21px;height:21px;line-height:17px;text-align:center;padding:0 5px;border:2px solid var(--bg)}
 .pin.far{opacity:.45}
@@ -117,10 +116,8 @@ main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;pad
 .pp h4{margin:0;font-size:16px;padding-right:24px}
 .pg{margin:-4px -4px 10px;border-radius:12px;overflow:hidden}
 .pg .sl{height:160px}
-.pg0{display:none;flex:0 0 100%;height:110px;border-radius:12px;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
-.pg:not(:has(.sl)) .pg0{display:flex}
-.pg0 img{width:64px;height:64px;border-radius:50%;background:#fff;object-fit:contain;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.pg0 b{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;font-size:28px}
+.pg0{display:none;flex:0 0 100%;height:110px;border-radius:12px;background:center/cover no-repeat}
+.pg:not(:has(.sl)) .pg0{display:block}
 .pp .tn{color:var(--mute);font-size:13px}
 .pp .it{display:block;width:100%;text-align:left;background:var(--soft);border:0;border-radius:12px;padding:8px 10px;margin-top:6px;cursor:pointer}
 .pp .it b{display:block;font-size:14px;line-height:1.25}
@@ -348,12 +345,11 @@ footer .browse{margin-bottom:8px;line-height:1.9}
  #io,.trip .seg{align-items:stretch}
  .tr{margin-block:5px}
 }
-.bd.pf img{width:100%;height:100%;object-fit:cover;border-radius:0}
 /* ---------- Meadow design (15 Dec): fresh greens, coral accent ---------- */
 :root{--bg:light-dark(#f6fbf4,#17130f);--ink:light-dark(#1f3326,#f6ece3);--mute:light-dark(#5d7266,#b9a99c);--soft:light-dark(#e7f4e4,#2c241d);--line:light-dark(#d5e8d1,#3a3027);--coral:light-dark(#ff6f4e,#ff7d6d);--teal:light-dark(#2a9d8f,#3cc4b8);--shadow:0 10px 30px light-dark(rgba(30,70,40,.14),rgba(0,0,0,.4))}
 body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif}
 .clu{background:#1f3326;box-shadow:0 0 0 6px rgba(31,51,38,.18),0 3px 8px rgba(0,0,0,.25)}
-.pin{width:38px;height:47px}.pin .bd{width:38px;height:38px;font-size:13px}.pin .bd img{width:24px;height:24px}.pin .bd.pf img{width:100%;height:100%}.pin .tp{border-left-width:7px;border-right-width:7px;border-top-width:11px}
+.pin{width:38px;height:47px}.pin .bd{width:38px;height:38px}.pin .tp{border-left-width:7px;border-right-width:7px;border-top-width:11px}
 .qk{display:none}
 @media(min-width:761px){
  body{overflow:hidden}
@@ -851,12 +847,12 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 <script src="lib/maplibre-gl.js?v=__V__"></script>
 <script src="lib/pmtiles.js?v=__V__"></script>
 <script>
-// Listings, organiser logos and card photos live in data/*.json so data updates don't touch code.
+// Listings and card photos live in data/*.json so data updates don't touch code.
 window.LWK_V='__V__';
 // The saved language's listing translations load alongside the data, so cards appear translated at once.
 let lwkLg='en';try{lwkLg=JSON.parse(localStorage.getItem('lwk4')||'{}').lang||'en'}catch(e){}
-Promise.all(['listings','logos','photos','more-photos','small-photos'].concat(['fr','de','lb','zh','pt','es','it','ru'].includes(lwkLg)?['i18n/'+lwkLg]:[]).map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
- .then(([d,l,p,mp,sp,tr])=>{window.LWK_SMALL=sp||{};window.LWK_DATA=d||[];window.LWK_LOGOS=l||{};window.LWK_PHOTOS=p||{};window.LWK_MOREPH=mp||{};if(tr){window.LWK_I18N={};window.LWK_I18N[lwkLg]=tr};const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
+Promise.all(['listings','photos','more-photos','small-photos'].concat(['fr','de','lb','zh','pt','es','it','ru'].includes(lwkLg)?['i18n/'+lwkLg]:[]).map(n=>fetch('data/'+n+'.json?v=__V__',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
+ .then(([d,p,mp,sp,tr])=>{window.LWK_SMALL=sp||{};window.LWK_DATA=d||[];window.LWK_PHOTOS=p||{};window.LWK_MOREPH=mp||{};if(tr){window.LWK_I18N={};window.LWK_I18N[lwkLg]=tr};const s=document.createElement('script');s.src='app.js?v=__V__';document.body.appendChild(s)});
 </script>
 <!-- Cookieless visitor counts (GoatCounter + Umami) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="4ceccd8c-327b-4453-84e9-713bbf9d0961"></script>
