@@ -738,8 +738,8 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-se
 .card.ended{opacity:.6}
 .svnote{text-align:center;color:var(--mute);font-size:12.5px;font-weight:700;margin:8px 0 20px}
 
-/* 27 Dec (Bernardo): no locate buttons on desktop, where the browser location did not work; phones keep both */
-@media(min-width:761px){.mloc,.mtools .aloc{display:none}.mtools .addr input{padding-right:14px}}
+/* 30 Dec (Bernardo): the locate button is back on desktop, only the one in the address field; phones keep both */
+@media(min-width:761px){.mloc{display:none}}
 
 /* Pin card: Save and Add to calendar (27 Dec) */
 /* icon row at the foot of the pin card: Save, Calendar, Maps, Website */
