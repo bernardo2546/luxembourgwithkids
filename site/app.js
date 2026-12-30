@@ -350,7 +350,8 @@ function renderFx(R){
  if($('catPop')&&!$('catPop').hidden)renderCatPop();if($('bkPop')&&!$('bkPop').hidden)renderBkPop(R);
 }
 /* 20 Dec (Bernardo): a Categories ▾ chip in the quick row opens a small checklist of the 9 categories (same st.off as
-   the category chips under More filters), so parents can adjust categories without opening the filters. */
+   the category chips under More filters), so parents can adjust categories without opening the filters.
+   30 Dec (Bernardo): each tick box has the colour of that category's pins on the map (COL), so the list doubles as the map key. */
 const catsOn=()=>CATS.filter(g=>gState(g)!=='off');
 function catChip(){const n=catsOn().length,all=n===CATS.length,o=$('catPop')&&!$('catPop').hidden;
  return '<button type="button" class="fxc fxcat'+(all?'':' on')+'" id="catB" aria-haspopup="true" aria-expanded="'+o+'" aria-controls="catPop"><span aria-hidden="true">🧩</span> '+esc(t('cats'))+(all?'':' <small>'+n+'/'+CATS.length+'</small>')+' <span class="car" aria-hidden="true">▾</span></button>'}
@@ -362,7 +363,7 @@ function renderCatPop(){let p=$('catPop');if(!p){p=document.createElement('div')
  const all=catsOn().length===CATS.length;
  p.setAttribute('aria-label',t('cats'));
  p.innerHTML='<button type="button" class="cpa" data-all="'+(all?'0':'1')+'">'+esc(t(all?'selNone':'selAll'))+'</button>'
-  +CATS.map(g=>{const s=gState(g);return '<button type="button" class="cpr '+s+'" data-g="'+g+'" role="checkbox" aria-checked="'+(s==='on'?'true':s==='mixed'?'mixed':'false')+'"><i aria-hidden="true">'+(s==='on'?'✓':s==='mixed'?'–':'')+'</i><span aria-hidden="true">'+(GE[g]||'')+'</span> '+esc(cn(g))+' <small>'+(GCNT[g]||0)+'</small></button>'}).join('');
+  +CATS.map(g=>{const s=gState(g);return '<button type="button" class="cpr '+s+'" style="--c:'+COL[g]+'" data-g="'+g+'" role="checkbox" aria-checked="'+(s==='on'?'true':s==='mixed'?'mixed':'false')+'"><i aria-hidden="true">'+(s==='on'?'✓':s==='mixed'?'–':'')+'</i><span aria-hidden="true">'+(GE[g]||'')+'</span> '+esc(cn(g))+' <small>'+(GCNT[g]||0)+'</small></button>'}).join('');
  popPlace('cat')}
 /* Booking ▾ chip (30 Dec, Bernardo): all, hide what must be booked, or only that. The pick lives in st.fx as 'bkh' or 'bko'. */
 const bkPick=()=>st.fx.find(k=>k==='bkh'||k==='bko')||'';
