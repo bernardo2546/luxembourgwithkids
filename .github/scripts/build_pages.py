@@ -403,7 +403,11 @@ S = {
 
 # ---------------------------------------------------------------- helpers
 esc = lambda s: html.escape(str(s), quote=True)
+# price not published: same words as BR[lang][4] in site/app.js
+UNKP = {'en': 'Price on website', 'fr': 'Prix sur le site', 'de': 'Preis auf der Webseite', 'lb': 'Präis op der Websäit', 'pt': 'Preço no site', 'es': 'Precio en la web', 'it': 'Prezzo sul sito', 'ru': 'Цена на сайте'}
 def L(lang, s):
+    if s and s.lower() in ('check website', 'check prices on the website'):
+        return UNKP[lang]
     return s if lang == 'en' or not s else TR[lang].get(s, s)
 def slugify(s):
     s = unicodedata.normalize('NFKD', s.replace('’', '').replace("'", '')).encode('ascii', 'ignore').decode().lower()

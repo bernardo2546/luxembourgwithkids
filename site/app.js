@@ -184,7 +184,8 @@ ru:['Язык мероприятия','Язык','Без слов','Показы
 // Listing text in the chosen language: data/i18n/<lang>.json maps the English text to its translation
 // (titles, descriptions, prices, hours). Names stay as they are; anything missing falls back to English.
 const TR=window.LWK_I18N||{};
-const L=s=>{if(!s||st.lang==='en')return s;const d=TR[st.lang];return d&&d[s]||s};
+const UNKP=/^check (?:website|prices on the website)$/i;  // price not published: says "Price on website" everywhere, like the card (30 Dec)
+const L=s=>{if(s&&UNKP.test(s))return BR[st.lang][4];if(!s||st.lang==='en')return s;const d=TR[st.lang];return d&&d[s]||s};
 function trLoad(){const l=st.lang;if(l==='en'||TR[l])return;TR[l]={};fetch('data/i18n/'+l+'.json?v='+(window.LWK_V||''),{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{TR[l]=j;if(st.lang===l)render()}).catch(()=>{delete TR[l]})}
 const LOC={en:'en-GB',fr:'fr-LU',de:'de-LU',lb:'lb',zh:'zh-CN',pt:'pt-PT',es:'es-ES',it:'it-IT',ru:'ru-RU'};
 const fmt=(d,o)=>{try{if(st.lang==='pt'&&o&&o.weekday==='short')return new Intl.DateTimeFormat('pt-PT',o).formatToParts(d).map(p=>p.type==='weekday'?p.value.slice(0,3)+'.':p.value).join('');  // pt-PT short weekdays are full words (quarta): use seg. ter. qua.
@@ -1046,9 +1047,11 @@ function card(x){
  repLink(x,'hrep')+'<div class="hb"><div class="hcat">'+(GE[x.cat]||'')+' '+esc(cn(x.cat))+'</div><h3>'+esc(L(x.t))+'</h3>'+
  '<div class="hl" title="'+esc(x.venue+', '+x.town)+'">'+(x.kind==='place'?'':esc(x.venue)+', ')+esc(x.town)+'</div>'+  // places: town only, the title already names the venue (30 Dec); the pin card shows both
  '<div class="hl hwh" title="'+esc(whenTxt(x))+'">'+CI.clock+'<span>'+esc(x.ended?t('svEnded'):whenTxt(x))+'</span></div>'+
- // one fact line: trip time · inside/out · ages · price, then a small link to the official page
+ // one fact line: trip time · inside/out · ages
  '<div class="hf"><span class="'+(x.near?'':'over')+'" title="'+t(car?'car':'bus')+'">'+CI[car?'car':'bus']+(car?x.tt.car:x.tt.pt)+' '+t('min')+'</span>'+
- '<span>'+t(x.io)+'</span><span>'+ageRange(x.a)+'</span><b class="b'+B+'" title="'+esc(t('priceL')+': '+L(x.price))+'">'+BR[st.lang][B]+'</b>'+bkTag(x)+
+ '<span>'+t(x.io)+'</span><span>'+ageRange(x.a)+'</span></div>'+
+ // bottom row: price always at the left, link at the right; the booking note follows the price, and goes above it when there is no room
+ '<div class="hbt"><div class="hpr"><b class="b'+B+'" title="'+esc(t('priceL')+': '+L(x.price))+'">'+BR[st.lang][B]+'</b>'+bkTag(x)+'</div>'+
  (x.url?'<a class="hgo" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t(x.kind==='place'?'site':'page')+' <span aria-hidden="true">↗</span></a>':'')+'</div></div>'+
  timeLeft(x)+'</article>';
 }
