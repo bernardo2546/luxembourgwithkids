@@ -60,7 +60,9 @@ function classify0(x){
  if(c==='shopping')return 'mall';
  if(c==='parents'){if(s==='play'||s==='baby group')return 'playsess';if(s==="parents' meeting"||s==='parent talk')return 'meet';
   if(/becoming|health|nutrition|sleep|finance|education|transition|media|emotion|well-being/.test(s))return 'talks';return 'classes'}
- if(c==='play'){if(/indoor|play café|baby gym|role-play/.test(s))return 'indoor';if(/trampoline|adventure/.test(s))return 'jump';
+ // 1 Jan (Bernardo): Indoor play is for indoor things only. Disc golf and paintball go to Sport, outdoor places and outings (lift, trains, boats, minigolf, theme parks) to Outdoor play
+ if(c==='play'){if(s==='paintball'||has(/disc golf/))return 'smore';if(x.io==='out'||/^(outdoor activity|boat|train|theme park)$/.test(s))return 'nature';
+  if(/indoor|play café|baby gym|role-play/.test(s))return 'indoor';if(/trampoline|adventure/.test(s))return 'jump';
   if(/bowling|arcade|escape|immersive|laser|minigolf/.test(s)||has(/escape game/))return 'games';return 'plmore'}
  if(c==='animals'){if(/playground/.test(s))return 'playg';if(/farm|animal|butterfly/.test(s)||(s==='outdoors'&&/\b(farm|animals|pony|horses)\b/.test(tt+' '+d)))return 'farm';return 'nature'}
  if(c==='xmas')return 'xmas';
@@ -712,7 +714,6 @@ function whenTxt(x){
 // Activity card ("H, listing style", picked by visitors' vote 17 Dec): photo on the left; category, title, venue;
 // then one icon line each for when, indoor/outdoor, age and trip; the price large at the bottom with the link.
 const GE={parents:'🧸',play:'🤸',out:'🌳',animals:'🐐',water:'🏊',sport:'⚽',culture:'🎭',create:'🎨',season:'🎄',shopping:'🛍️'};  // one emoji per category, shown on cards and filter chips
-const SUBE={};GROUPS.forEach(([g,ss])=>ss.forEach(([k,e])=>SUBE[k]=e));
 const CSV=p=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 // calendar drawing for the phone When chip (the 📅 emoji shows a fixed "July 17" on iPhones, which read oddly next to Today)
 const QCAL='<svg class="qcal" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.5" fill="#fff" stroke="#e0533d" stroke-width="1.8"/><path d="M3 8.5a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 21 8.5V10H3z" fill="#e0533d"/><path d="M8 3v4M16 3v4" stroke="#5c6b7a" stroke-width="2" stroke-linecap="round"/><g fill="#9aa5ad"><circle cx="8" cy="14" r="1.3"/><circle cx="12" cy="14" r="1.3"/><circle cx="16" cy="14" r="1.3"/><circle cx="8" cy="17.6" r="1.3"/><circle cx="12" cy="17.6" r="1.3"/></g></svg> ';
@@ -883,7 +884,7 @@ const priceTxt=x=>{const p=x.book==='yes'?x.price.replace(/, (?:booking|registra
 function popOne(x,n){
  const car=st.mode==='car',W=whenRows(x),row=(ic,l,v,c)=>'<div class="pr'+(c||'')+'">'+ic+'<div><small>'+esc(l)+'</small>'+v+'</div></div>',where=[x.venue,x.town].filter((p,i,a)=>p&&p!==L(x.t)&&p!==x.t&&a.indexOf(p)===i).join(', ');
  return '<div class="pp" style="--c:'+COL[x.cat]+'">'+gallery([x])+(n>1?'<button type="button" class="pbk">‹ '+esc(pw('here')(n))+'</button>':'')+
- '<div class="hcat hsh"><span>'+(SUBE[x.sc]||GE[x.cat]||'')+' '+esc(cn(x.sc)||cn(x.cat))+'</span>'+shBtn(x)+'</div>'+shPanel(x)+'<h4>'+esc(L(x.t))+'</h4>'+(where?'<div class="tn">'+esc(where)+'</div>':'')+
+ '<div class="hcat hsh"><span>'+(GE[x.cat]||'')+' '+esc(cn(x.cat))+'</span>'+shBtn(x)+'</div>'+shPanel(x)+'<h4>'+esc(L(x.t))+'</h4>'+(where?'<div class="tn">'+esc(where)+'</div>':'')+
  (x.d?'<p class="pd">'+esc(L(x.d))+'</p>':'')+
  '<div class="prs">'+row(CI.clock,pw(x.kind==='place'?'hrs':'whn'),
    W.rows.map(([d,v])=>'<div class="pwh'+(v?'':' shut')+'">'+(d?'<span>'+esc(d)+'</span>':'')+'<b>'+esc(v||pw('shut'))+'</b></div>').join('')+(W.notes.length?'<em>'+esc(W.notes.join(' · '))+'</em>':'')+
