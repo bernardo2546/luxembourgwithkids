@@ -6491,8 +6491,8 @@
   "lat": 49.6361,
   "lon": 6.1731,
   "a": [
-   24,
-   144
+   48,
+   216
   ],
   "io": "in",
   "s": [
@@ -6512,17 +6512,18 @@
     "time": "10:00 to 18:00"
    }
   ],
-  "price": "Adults €10, up to age 7 free",
+  "price": "€8 pupils, €10 adults, up to age 7 free",
   "priceBand": "€10 to €20",
-  "d": "Craft fair with hands-on workshops. Good for crafty families.",
-  "url": "https://thebox.lu/en/agenda/creativ-luxembourg",
-  "lang": "",
-  "logo": "thebox.lu",
+  "d": "Craft fair with about 20 hands-on workshops, most of them for children and adults: sewing key rings, making jewellery, painting. Some start at age 6, 8 or 10. Workshops cost about €2.50 to €25 extra. In German, no registration needed.",
+  "url": "https://www.luxkreativ.lu/",
+  "lang": "DE",
+  "logo": "luxkreativ.lu",
   "sub": "fair",
-  "organiser": "Luxexpo The Box",
+  "organiser": "LuxKreativ",
   "address": "10 circuit de la Foire Internationale, L-1347",
   "country": "LU",
-  "photos": []
+  "photos": [],
+  "book": "no"
  },
  {
   "id": "sit-cassenoisette",
@@ -7110,72 +7111,6 @@
   "sub": "walk",
   "organiser": "Minettstrëppeler Bieles-Zolwer",
   "address": "3 rue Jean Anen",
-  "country": "LU",
-  "photos": []
- },
- {
-  "id": "sit-vianden",
-  "cat": "animals",
-  "t": "Vianden mulled wine walk",
-  "kind": "event",
-  "venue": "Centre Culturel Larei",
-  "town": "Vianden",
-  "lat": 49.9349,
-  "lon": 6.2079,
-  "a": [
-   0,
-   144
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-30",
-    "to": "2026-12-30",
-    "time": "12:00 to 17:00"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "IVV walk of 5 or 10 km from the Larei cultural centre.",
-  "url": "https://www.flmp.lu/events/3042045",
-  "lang": "",
-  "logo": "flmp.lu",
-  "sub": "walk",
-  "organiser": "Ourdall Nëssknacker Veianen",
-  "address": "rue Charles Mathias André",
-  "country": "LU",
-  "photos": []
- },
- {
-  "id": "sit-sylvesterlaf",
-  "cat": "party",
-  "t": "Sylvesterlaf Rambrouch, kids’ runs",
-  "kind": "event",
-  "venue": "Centre Culturel Rambrouch",
-  "town": "Rambrouch",
-  "lat": 49.8318,
-  "lon": 5.8448,
-  "a": [
-   60,
-   156
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-31",
-    "to": "2026-12-31",
-    "time": "15:00"
-   }
-  ],
-  "price": "Check website",
-  "priceBand": "unknown",
-  "d": "New Year’s Eve road race with 900 m (5 to 9) and 1,800 m (10 to 13) children’s runs.",
-  "url": "https://rambrouch.lu/events/sylvester-laf/",
-  "lang": "",
-  "logo": "rambrouch.lu",
-  "sub": "sport",
-  "organiser": "Entente Sylvesterlaf ’84",
-  "address": "Rambrouch",
   "country": "LU",
   "photos": []
  },
@@ -7797,39 +7732,6 @@
   ]
  },
  {
-  "id": "sit-triersilv",
-  "cat": "party",
-  "t": "Silvesterlauf Trier, bambini and kids’ races",
-  "kind": "event",
-  "venue": "Trier Hauptmarkt and Domfreihof",
-  "town": "Trier",
-  "lat": 49.7568,
-  "lon": 6.6412,
-  "a": [
-   24,
-   168
-  ],
-  "io": "out",
-  "s": [
-   {
-    "from": "2026-12-31",
-    "to": "2026-12-31",
-    "time": "From 13:00"
-   }
-  ],
-  "price": "Kids’ runs up to age 11: €6",
-  "priceBand": "under €10",
-  "d": "New Year’s Eve run through the old town with bambini and children’s races before the main race.",
-  "url": "https://silvesterlauf.de/event/silvesterlauf/",
-  "lang": "DE",
-  "logo": "silvesterlauf.de",
-  "sub": "sport",
-  "organiser": "Silvesterlauf Trier",
-  "address": "Hauptmarkt",
-  "country": "DE",
-  "photos": []
- },
- {
   "id": "sit-babymacbeth",
   "cat": "music",
   "t": "Baby Macbeth (Shakespeare for toddlers)",
@@ -7871,8 +7773,8 @@
   "kind": "event",
   "venue": "Europahalle Trier",
   "town": "Trier",
-  "lat": 49.7529,
-  "lon": 6.6339,
+  "lat": 49.75209,
+  "lon": 6.63675,
   "a": [
    48,
    144
@@ -7885,18 +7787,18 @@
     "time": "15:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "From €25.50",
+  "priceBand": "€20 to €40",
   "d": "Family musical after Andersen. In German.",
   "url": "https://europahalle-trier.de/eventdetail/?event-name=schneekoenigin",
   "lang": "DE",
   "logo": "europahalle-trier.de",
   "sub": "show",
   "organiser": "Theater Liberi",
-  "address": "Viehmarktplatz",
+  "address": "Viehmarktplatz 15, 54290",
   "country": "DE",
   "photos": [
-   "https://europahalle-trier.de/wp-content/uploads/schneekoenigin-musical-plakat-quer-1920x1080px-theater-liberi-kai-wienen.jpg"
+   "https://www.ccsaar.de/wp-content/uploads/2026/04/schneekoenigin-musical-motiv-1-quer-1920x1080px-theater-liberi-nilz-boehme-1230x600.jpg"
   ]
  },
  {
@@ -8209,8 +8111,8 @@
   "kind": "event",
   "venue": "Europahalle Trier",
   "town": "Trier",
-  "lat": 49.7529,
-  "lon": 6.6339,
+  "lat": 49.75209,
+  "lon": 6.63675,
   "a": [
    48,
    144
@@ -8223,15 +8125,15 @@
     "time": "19:00"
    }
   ],
-  "price": "Check website",
-  "priceBand": "unknown",
+  "price": "From €52.75",
+  "priceBand": "€40 and over",
   "d": "Frozen-themed music show on ice.",
   "url": "https://europahalle-trier.de/eventdetail/?event-name=eiskoenigin-12",
   "lang": "DE",
   "logo": "europahalle-trier.de",
   "sub": "show",
   "organiser": "Europahalle Trier",
-  "address": "Viehmarktplatz",
+  "address": "Viehmarktplatz 15, 54290",
   "country": "DE",
   "photos": [
    "https://europahalle-trier.de/wp-content/uploads/hc-eisknigin-bildergalerie01.jpg"
@@ -11045,45 +10947,6 @@
   "country": "LU",
   "photos": [
    "https://medias.supermiro.com/images/events/s/xbs-1784746553-927745.jpg"
-  ]
- },
- {
-  "id": "sm-dinos",
-  "cat": "museum",
-  "t": "DINOSAURS immersive adventure at GRIDX",
-  "kind": "event",
-  "venue": "GRIDX",
-  "town": "Wickrange (Reckange-sur-Mess)",
-  "lat": 49.5389,
-  "lon": 6.0239,
-  "a": [
-   36,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-14",
-    "to": "2026-12-31",
-    "time": "See website"
-   }
-  ],
-  "price": "€16",
-  "priceBand": "€10 to €20",
-  "d": "Walk among life-size dinosaurs in an immersive prehistoric world.",
-  "url": "https://www.supermiro.lu/en/events/648710-dinosaurs-a-spectacular-and-immersive-adventure-at-gridx",
-  "lang": "",
-  "logo": "supermiro.lu",
-  "sub": "exhibition",
-  "organiser": "GIOLABS",
-  "address": "4-6 rue des Trois Cantons, L-3980",
-  "country": "LU",
-  "photos": [
-   "https://medias.supermiro.com/images/events/s/5e322f805be0d50f7a5d063d2df7d45a.webp",
-   "https://medias.supermiro.com/images/events/g/bb96f0e323939ae737b48adfa46340c0.webp",
-   "https://medias.supermiro.com/images/events/g/366d66afd50471704a2082aab74eb131.webp",
-   "https://medias.supermiro.com/images/events/g/2e0129bdb54e10b04ddb1be0ebabf114.webp",
-   "https://medias.supermiro.com/images/events/g/d62b05dbfc22703465fcf425fab6dbda.webp"
   ]
  },
  {
@@ -22705,38 +22568,6 @@
   ]
  },
  {
-  "id": "echo-bouncy-castle-event-AUx1lI",
-  "cat": "play",
-  "t": "Bouncy castle event",
-  "kind": "event",
-  "venue": "Centre Sportif Niki Bettendorf",
-  "town": "Bertrange",
-  "lat": 49.610355,
-  "lon": 6.049532,
-  "address": "",
-  "country": "LU",
-  "a": [
-   0,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-21",
-    "to": "2026-12-30",
-    "time": "10:00 to 18:00 on selected days, check website"
-   }
-  ],
-  "price": "€12",
-  "priceBand": "€10 to €20",
-  "d": "Lots of bouncy castles for children of all ages, with food and drinks. Children must be supervised by an adult.",
-  "url": "https://www.echo.lu/en/experiences/bouncy-castle-event-AUx1lI",
-  "lang": "",
-  "logo": "echo.lu",
-  "sub": "indoor play",
-  "organiser": "Bertrange"
- },
- {
   "id": "echo-fuhrung-fur-kinder-G2gxO1",
   "cat": "museum",
   "t": "Guided tour for children at the Konschthal",
@@ -24284,40 +24115,6 @@
   "book": "yes"
  },
  {
-  "id": "vv-snow-monsters",
-  "cat": "museum",
-  "t": "Villa Noël: little snow monsters",
-  "kind": "event",
-  "venue": "Villa Vauban",
-  "town": "Luxembourg City",
-  "lat": 49.6130203,
-  "lon": 6.1224732,
-  "a": [
-   72,
-   144
-  ],
-  "io": "in",
-  "s": [
-   {
-    "from": "2026-12-30",
-    "to": "2026-12-30",
-    "time": "10:15 to 12:15 or 14:00 to 16:00"
-   }
-  ],
-  "price": "Free, booking required",
-  "priceBand": "free",
-  "d": "Turn simple blots of paint into little monsters playing in the snow. From age 6. In French on 28 December, in English or French on 30 December.",
-  "url": "https://villavauban.lu/en/#villa-noel",
-  "lang": "FR EN",
-  "logo": "villavauban.lu",
-  "sub": "workshop",
-  "organiser": "Villa Vauban",
-  "address": "18 avenue Émile Reuter, L-2420",
-  "country": "LU",
-  "photos": [],
-  "book": "yes"
- },
- {
   "id": "vv-mandala",
   "cat": "museum",
   "t": "Villa Noël: frosty mandala",
@@ -24871,9 +24668,9 @@
   "price": "€7 children 6 to 12, €10 adults, under 6 free",
   "priceBand": "€10 to €20",
   "d": "Three-day horse show and fair.",
-  "url": "https://www.evous.fr/metz/salons/cheval-expo-metz/",
+  "url": "https://www.metz-expo.com/evenement-95-cheval-expo",
   "lang": "FR",
-  "logo": "evous.fr",
+  "logo": "metz-expo.com",
   "sub": "animals",
   "organiser": "Cheval’Expo",
   "address": "rue de la Grange aux Bois, 57070",
@@ -44649,6 +44446,852 @@
   "sub": "open day",
   "organiser": "Mertert fire station",
   "address": "",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "fh-legoarlon",
+  "cat": "fair",
+  "t": "Brickx Lego Arlon: big LEGO exhibition",
+  "kind": "event",
+  "venue": "Hall Polyvalent and Maison de la Culture",
+  "town": "Arlon",
+  "lat": 49.67992,
+  "lon": 5.8024,
+  "a": [
+   36,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-16",
+    "to": "2027-01-17",
+    "time": "10:00 to 18:00"
+   }
+  ],
+  "price": "€6, under 6 free",
+  "priceBand": "under €10",
+  "d": "Over 3,700 m² of LEGO creations in two halls next to each other. Free building area, a giant mosaic made by visitors, a workshop on motors and a track for remote-controlled vehicles. For charity.",
+  "url": "https://www.legoarlon.com/",
+  "lang": "",
+  "logo": "legoarlon.com",
+  "sub": "fair",
+  "organiser": "Brickx Lego Arlon",
+  "address": "Parc des Expositions 1, 6700",
+  "country": "BE",
+  "photos": []
+ },
+ {
+  "id": "fh-trainmetz",
+  "cat": "fair",
+  "t": "Model train show, Metz",
+  "kind": "event",
+  "venue": "Metz Expo",
+  "town": "Metz",
+  "lat": 49.09032,
+  "lon": 6.23425,
+  "a": [
+   36,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-03",
+    "to": "2027-04-03",
+    "time": "09:30 to 19:00"
+   },
+   {
+    "from": "2027-04-04",
+    "to": "2027-04-04",
+    "time": "09:30 to 18:00"
+   }
+  ],
+  "price": "€10, under 12 free",
+  "priceBand": "€10 to €20",
+  "d": "International show of model trains, with areas on railway trips and railway jobs.",
+  "url": "https://www.metz-expo.com/evenement-100-salon-international-du-train-miniature-du-tourisme-ferroviaire-et-des-metiers-du-rail-",
+  "lang": "",
+  "logo": "metz-expo.com",
+  "sub": "fair",
+  "organiser": "Metz Expo",
+  "address": "rue de la Grange aux Bois, 57070",
+  "country": "FR",
+  "photos": []
+ },
+ {
+  "id": "fh-metztorii",
+  "cat": "fair",
+  "t": "Metz’Torii: manga and Japan convention",
+  "kind": "event",
+  "venue": "Metz Expo",
+  "town": "Metz",
+  "lat": 49.09032,
+  "lon": 6.23425,
+  "a": [
+   96,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-29",
+    "to": "2027-05-30",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Weekend convention about manga, anime and Japanese culture, with exhibitions and activities.",
+  "url": "https://metztorii.fr/",
+  "lang": "",
+  "logo": "metztorii.fr",
+  "sub": "fair",
+  "organiser": "Metz’Torii",
+  "address": "rue de la Grange aux Bois, 57070",
+  "country": "FR",
+  "photos": [
+   "https://www.metz-expo.com/upload/evenement/xl_4559-Des-animations-expositions-et-experiences-immersiv.jpg"
+  ]
+ },
+ {
+  "id": "fh-theplace",
+  "cat": "fair",
+  "t": "Creativa Metz: crafts, chocolate and home fair",
+  "kind": "event",
+  "venue": "Metz Expo",
+  "town": "Metz",
+  "lat": 49.09032,
+  "lon": 6.23425,
+  "a": [
+   72,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-12",
+    "to": "2027-03-14",
+    "time": "10:00 to 18:00"
+   }
+  ],
+  "price": "€5, under 12 free",
+  "priceBand": "under €10",
+  "d": "Craft fair with hands-on workshops in the same halls as a food and chocolate fair and a home and garden fair. One ticket covers them all.",
+  "url": "https://www.creativa-metz.fr/",
+  "lang": "",
+  "logo": "creativa-metz.fr",
+  "sub": "fair",
+  "organiser": "Metz Evénements",
+  "address": "rue de la Grange aux Bois, 57070",
+  "country": "FR",
+  "photos": [
+   "https://www.metz-expo.com/upload/evenement/xl_3832-150-exposants.jpg"
+  ]
+ },
+ {
+  "id": "fh-foiremetz",
+  "cat": "fair",
+  "t": "Foire Internationale de Metz",
+  "kind": "event",
+  "venue": "Metz Expo",
+  "town": "Metz",
+  "lat": 49.09032,
+  "lon": 6.23425,
+  "a": [
+   36,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-09-24",
+    "to": "2027-10-04",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Big autumn fair over 11 days, with a themed exhibition, demonstrations, food and shopping.",
+  "url": "https://www.metz-expo.com/evenement-4-foire-internationale-de-metz",
+  "lang": "",
+  "logo": "metz-expo.com",
+  "sub": "fair",
+  "organiser": "Metz Evénements",
+  "address": "rue de la Grange aux Bois, 57070",
+  "country": "FR",
+  "photos": [
+   "https://www.metz-expo.com/upload/evenement/gal/m_9831-L-exposition-2024-la-Serenissime-a-l-hon.jpg"
+  ]
+ },
+ {
+  "id": "fh-magie",
+  "cat": "music",
+  "t": "World festival of magic, Amnéville",
+  "kind": "event",
+  "venue": "Le Galaxie",
+  "town": "Amnéville",
+  "lat": 49.24557,
+  "lon": 6.12788,
+  "a": [
+   72,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-10",
+    "to": "2027-01-10",
+    "time": "17:30 to 19:30"
+   }
+  ],
+  "price": "From €35 under 12, from €40 adults",
+  "priceBand": "€40 and over",
+  "d": "Two-hour show with magicians from around the world, suitable for families.",
+  "url": "https://www.le-galaxie.com/",
+  "lang": "",
+  "logo": "le-galaxie.com",
+  "sub": "show",
+  "organiser": "Le Galaxie",
+  "address": "rue des Artistes, 57360",
+  "country": "FR",
+  "photos": []
+ },
+ {
+  "id": "fh-rlpausstellung",
+  "cat": "fair",
+  "t": "Rheinland-Pfalz-Ausstellung (consumer fair)",
+  "kind": "event",
+  "venue": "Messepark Trier",
+  "town": "Trier",
+  "lat": 49.7409,
+  "lon": 6.62205,
+  "a": [
+   36,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-07",
+    "to": "2027-04-11",
+    "time": "10:00 to 18:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Large regional fair for shopping, home and leisure, with a stage programme and activities for children.",
+  "url": "https://www.messepark-trier.de/",
+  "lang": "",
+  "logo": "messepark-trier.de",
+  "sub": "fair",
+  "organiser": "expotec",
+  "address": "In den Moselauen 1, 54294",
+  "country": "DE",
+  "photos": []
+ },
+ {
+  "id": "fh-loewen",
+  "cat": "music",
+  "t": "The Lion King: the music live in concert",
+  "kind": "event",
+  "venue": "Congresshalle Saarbrücken",
+  "town": "Saarbrücken",
+  "lat": 49.23771,
+  "lon": 6.98765,
+  "a": [
+   72,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-10",
+    "to": "2027-01-10",
+    "time": "19:00"
+   }
+  ],
+  "price": "From €63.75",
+  "priceBand": "€40 and over",
+  "d": "Songs from The Lion King with soloists, choir, orchestra and animated pictures on a screen.",
+  "url": "https://www.ccsaar.de/events/der-koenig-der-loewenthe-music-live-in-concert/",
+  "lang": "",
+  "logo": "ccsaar.de",
+  "sub": "show",
+  "organiser": "Highlight Concerts",
+  "address": "Hafenstraße 12, 66111",
+  "country": "DE",
+  "photos": [
+   "https://www.ccsaar.de/wp-content/uploads/2026/05/KoenigderLoewen_Pressebild02_1200x630px-1200x600.jpg"
+  ]
+ },
+ {
+  "id": "fh-chinacircus",
+  "cat": "music",
+  "t": "Chinese National Circus: acrobatics show",
+  "kind": "event",
+  "venue": "Saarlandhalle",
+  "town": "Saarbrücken",
+  "lat": 49.24911,
+  "lon": 6.98567,
+  "a": [
+   60,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-01-10",
+    "to": "2027-01-10",
+    "time": "14:30"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Acrobatics from China’s circus schools, with a focus on balance. Sunday afternoon show.",
+  "url": "https://www.ccsaar.de/events/chinesischer-nationalcircus-2/",
+  "lang": "",
+  "logo": "ccsaar.de",
+  "sub": "show",
+  "organiser": "Chinesischer Nationalcircus",
+  "address": "An der Saarlandhalle 1, 66113",
+  "country": "DE",
+  "photos": []
+ },
+ {
+  "id": "fh-schneesb",
+  "cat": "music",
+  "t": "Schneekönigin family musical (Saarbrücken)",
+  "kind": "event",
+  "venue": "Congresshalle Saarbrücken",
+  "town": "Saarbrücken",
+  "lat": 49.23771,
+  "lon": 6.98765,
+  "a": [
+   48,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-02-21",
+    "to": "2027-02-21",
+    "time": "15:00"
+   }
+  ],
+  "price": "From €26.50",
+  "priceBand": "€20 to €40",
+  "d": "Two-hour musical after Andersen’s Snow Queen with a 20-minute break, from age 4. In German.",
+  "url": "https://www.ccsaar.de/events/schneekoenigin-das-musical/",
+  "lang": "DE",
+  "logo": "ccsaar.de",
+  "sub": "show",
+  "organiser": "Theater Liberi",
+  "address": "Hafenstraße 12, 66111",
+  "country": "DE",
+  "photos": [
+   "https://www.ccsaar.de/wp-content/uploads/2026/04/schneekoenigin-musical-motiv-1-quer-1920x1080px-theater-liberi-nilz-boehme-1230x600.jpg"
+  ]
+ },
+ {
+  "id": "fh-eissb",
+  "cat": "music",
+  "t": "Die Eiskönigin 1 and 2: music show on ice (Saarbrücken)",
+  "kind": "event",
+  "venue": "Congresshalle Saarbrücken",
+  "town": "Saarbrücken",
+  "lat": 49.23771,
+  "lon": 6.98765,
+  "a": [
+   48,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-25",
+    "to": "2027-03-25",
+    "time": "19:00"
+   }
+  ],
+  "price": "From €52.75",
+  "priceBand": "€40 and over",
+  "d": "Songs from Frozen with singers, ice dancers and acrobats. Moved from 16 to 25 March.",
+  "url": "https://www.ccsaar.de/events/eiskoenigin-1-2-musik-show-auf-eis/",
+  "lang": "DE",
+  "logo": "ccsaar.de",
+  "sub": "show",
+  "organiser": "Highlight Concerts",
+  "address": "Hafenstraße 12, 66111",
+  "country": "DE",
+  "photos": [
+   "https://www.ccsaar.de/wp-content/uploads/2026/04/HC_Eiskoenigin_Pressebild07-1230x600.jpg"
+  ]
+ },
+ {
+  "id": "fh-ibasho",
+  "cat": "fair",
+  "t": "Ibasho Con: anime and manga convention",
+  "kind": "event",
+  "venue": "Saarlandhalle",
+  "town": "Saarbrücken",
+  "lat": 49.24911,
+  "lon": 6.98567,
+  "a": [
+   96,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-10",
+    "to": "2027-04-10",
+    "time": "10:00 to 20:30"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Cosplay competition, Beyblade tournament, Yu-Gi-Oh! card duels and about 65 stands with handmade things and art.",
+  "url": "https://www.ccsaar.de/events/ibasho-con-anime-mangaconvention/",
+  "lang": "",
+  "logo": "ccsaar.de",
+  "sub": "fair",
+  "organiser": "Ibasho Con",
+  "address": "An der Saarlandhalle 1, 66113",
+  "country": "DE",
+  "photos": []
+ },
+ {
+  "id": "fh-deinefreunde",
+  "cat": "music",
+  "t": "Deine Freunde: hip-hop concert for families",
+  "kind": "event",
+  "venue": "Saarlandhalle",
+  "town": "Saarbrücken",
+  "lat": 49.24911,
+  "lon": 6.98567,
+  "a": [
+   48,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-11-19",
+    "to": "2027-11-19",
+    "time": "17:00"
+   }
+  ],
+  "price": "From €51.55",
+  "priceBand": "€40 and over",
+  "d": "The band plays upbeat songs for children and parents to dance to. In German.",
+  "url": "https://www.ccsaar.de/events/deine-freunde-die-kinder-spielen-verrueckt-tour-2027/",
+  "lang": "DE",
+  "logo": "ccsaar.de",
+  "sub": "show",
+  "organiser": "Deine Freunde",
+  "address": "An der Saarlandhalle 1, 66113",
+  "country": "DE",
+  "photos": [
+   "https://www.ccsaar.de/wp-content/uploads/2026/09/deine_freunde_konzert.jpg"
+  ]
+ },
+ {
+  "id": "fh-princesssb",
+  "cat": "music",
+  "t": "Princess Dreams: fairy-tale concert (Saarbrücken)",
+  "kind": "event",
+  "venue": "Saarlandhalle",
+  "town": "Saarbrücken",
+  "lat": 49.24911,
+  "lon": 6.98567,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-11-20",
+    "to": "2027-11-20",
+    "time": "16:00"
+   }
+  ],
+  "price": "From €20.93",
+  "priceBand": "€20 to €40",
+  "d": "Concert show for the whole family with songs of famous princesses and fairy-tale characters.",
+  "url": "https://www.ccsaar.de/events/princess-dreams-die-grosse-maerchenhafte-konzertshows/",
+  "lang": "",
+  "logo": "ccsaar.de",
+  "sub": "show",
+  "organiser": "DS Entertainment",
+  "address": "An der Saarlandhalle 1, 66113",
+  "country": "DE",
+  "photos": [
+   "https://www.ccsaar.de/wp-content/uploads/2026/08/princess_dreams.jpg"
+  ]
+ },
+ {
+  "id": "fh-princesstr",
+  "cat": "music",
+  "t": "Princess Dreams: fairy-tale concert (Trier)",
+  "kind": "event",
+  "venue": "Europahalle Trier",
+  "town": "Trier",
+  "lat": 49.75209,
+  "lon": 6.63675,
+  "a": [
+   36,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-12-05",
+    "to": "2027-12-05",
+    "time": "15:00"
+   }
+  ],
+  "price": "From €20.93",
+  "priceBand": "€20 to €40",
+  "d": "Concert show for the whole family with songs of famous princesses and fairy-tale characters.",
+  "url": "https://europahalle-trier.de/eventdetail/?event-name=princess-dream",
+  "lang": "",
+  "logo": "europahalle-trier.de",
+  "sub": "show",
+  "organiser": "DS Entertainment",
+  "address": "Viehmarktplatz 15, 54290",
+  "country": "DE",
+  "photos": [
+   "https://europahalle-trier.de/wp-content/uploads/Princess-Dreams-Europahalle-Trier.jpg"
+  ]
+ },
+ {
+  "id": "fh-tobikrell",
+  "cat": "music",
+  "t": "Tobi Krell: riddles, science and adventure",
+  "kind": "event",
+  "venue": "Saarlandhalle",
+  "town": "Saarbrücken",
+  "lat": 49.24911,
+  "lon": 6.98567,
+  "a": [
+   72,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-09-18",
+    "to": "2027-09-18",
+    "time": "17:00"
+   }
+  ],
+  "price": "From €42.45",
+  "priceBand": "€40 and over",
+  "d": "TV presenter Tobi Krell explores an island with the audience: experiments, a quiz and games. Costumes welcome. In German.",
+  "url": "https://www.ccsaar.de/events/",
+  "lang": "DE",
+  "logo": "ccsaar.de",
+  "sub": "show",
+  "organiser": "Tobi Krell",
+  "address": "An der Saarlandhalle 1, 66113",
+  "country": "DE",
+  "photos": []
+ },
+ {
+  "id": "fh-famkonzert2",
+  "cat": "music",
+  "t": "Family concert: a fantastic dance journey",
+  "kind": "event",
+  "venue": "Kulturkirche Heiligkreuz",
+  "town": "Trier",
+  "lat": 49.74118,
+  "lon": 6.64081,
+  "a": [
+   48,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-14",
+    "to": "2027-03-14",
+    "time": "11:00 or 16:00"
+   }
+  ],
+  "price": "From €12",
+  "priceBand": "€10 to €20",
+  "d": "Orchestra and dancers bring to life the strange creatures that wake up at night when children sleep.",
+  "url": "https://www.theater-trier.de/spielplan/index.html",
+  "lang": "",
+  "logo": "theater-trier.de",
+  "sub": "show",
+  "organiser": "Theater Trier",
+  "address": "Arnulfstraße 1, 54295",
+  "country": "DE",
+  "photos": []
+ },
+ {
+  "id": "fh-famkonzert3",
+  "cat": "music",
+  "t": "Family concert: our stage is yours",
+  "kind": "event",
+  "venue": "Europahalle Trier",
+  "town": "Trier",
+  "lat": 49.75209,
+  "lon": 6.63675,
+  "a": [
+   48,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-05-30",
+    "to": "2027-05-30",
+    "time": "11:00 or 16:00"
+   }
+  ],
+  "price": "From €12",
+  "priceBand": "€10 to €20",
+  "d": "Children and teenagers from the region make music and sing on stage, alone or with the orchestra. Activities start one hour before each concert. To perform (ages 6 to 19), sign up by 28 February.",
+  "url": "https://europahalle-trier.de/eventdetail/?event-name=3-familienkonzert",
+  "lang": "",
+  "logo": "europahalle-trier.de",
+  "sub": "show",
+  "organiser": "Theater Trier",
+  "address": "Viehmarktplatz 15, 54290",
+  "country": "DE",
+  "photos": []
+ },
+ {
+  "id": "fh-klassenzimmer",
+  "cat": "music",
+  "t": "The Flying Classroom (musical)",
+  "kind": "event",
+  "venue": "Europahalle Trier",
+  "town": "Trier",
+  "lat": 49.75209,
+  "lon": 6.63675,
+  "a": [
+   72,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-04-11",
+    "to": "2027-04-11",
+    "time": "16:00"
+   },
+   {
+    "from": "2027-04-14",
+    "to": "2027-04-14",
+    "time": "Hours not confirmed, check the website"
+   },
+   {
+    "from": "2027-04-16",
+    "to": "2027-04-16",
+    "time": "Hours not confirmed, check the website"
+   },
+   {
+    "from": "2027-04-17",
+    "to": "2027-04-17",
+    "time": "Hours not confirmed, check the website"
+   },
+   {
+    "from": "2027-04-18",
+    "to": "2027-04-18",
+    "time": "Hours not confirmed, check the website"
+   },
+   {
+    "from": "2027-04-27",
+    "to": "2027-04-27",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Theater Trier’s musical with its children’s and youth choir, after the book by Erich Kästner. In German.",
+  "url": "https://europahalle-trier.de/eventdetail/?event-name=das-fliegende-klassenzimmer",
+  "lang": "DE",
+  "logo": "europahalle-trier.de",
+  "sub": "show",
+  "organiser": "Theater Trier",
+  "address": "Viehmarktplatz 15, 54290",
+  "country": "DE",
+  "photos": []
+ },
+ {
+  "id": "fh-kikaninchen",
+  "cat": "music",
+  "t": "Kikaninchen musical: Dibedibedab!",
+  "kind": "event",
+  "venue": "Europahalle Trier",
+  "town": "Trier",
+  "lat": 49.75209,
+  "lon": 6.63675,
+  "a": [
+   24,
+   144
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2028-01-08",
+    "to": "2028-01-08",
+    "time": "15:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Musical for young children with the TV rabbit Kikaninchen, Anni and Christian: songs, moving and joining in. In German.",
+  "url": "https://europahalle-trier.de/eventdetail/?event-name=dibedibedab",
+  "lang": "DE",
+  "logo": "europahalle-trier.de",
+  "sub": "show",
+  "organiser": "Europahalle Trier",
+  "address": "Viehmarktplatz 15, 54290",
+  "country": "DE",
+  "photos": [
+   "https://europahalle-trier.de/wp-content/uploads/DIBEDIBEDAB-Das-Kikaninchen-Musical-Europahalle-Trier.jpg"
+  ]
+ },
+ {
+  "id": "fh-libramont",
+  "cat": "fair",
+  "t": "Foire de Libramont: farm and forest fair",
+  "kind": "event",
+  "venue": "Libramont Exhibition & Congress",
+  "town": "Libramont",
+  "lat": 49.91303,
+  "lon": 5.37275,
+  "a": [
+   0,
+   216
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-07-23",
+    "to": "2027-07-26",
+    "time": "Hours not confirmed, check the website"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Farm, forest and food fair with animal parades, horse shows, an “enchanted farm” for children, a playground and an escape game.",
+  "url": "https://www.foiredelibramont.com/",
+  "lang": "",
+  "logo": "foiredelibramont.com",
+  "sub": "fair",
+  "organiser": "Foire de Libramont",
+  "address": "Rue des Aubépines 50, 6800",
+  "country": "BE",
+  "photos": [
+   "https://foiredelibramont.com/assets/img/hero/vue-foire-1280.webp"
+  ]
+ },
+ {
+  "id": "fh-foireagricole",
+  "cat": "fair",
+  "t": "Foire Agricole Ettelbruck (farm fair)",
+  "kind": "event",
+  "venue": "Däichhal",
+  "town": "Ettelbruck",
+  "lat": 49.84429,
+  "lon": 6.09431,
+  "a": [
+   0,
+   216
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-07-02",
+    "to": "2027-07-04",
+    "time": "10:00 to 19:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Luxembourg’s largest open-air fair, all about farming.",
+  "url": "https://www.visitluxembourg.com/event/foire-agricole-dettelbruck-1",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "fair",
+  "organiser": "Ville d’Ettelbruck",
+  "address": "6 rue du Deich, L-9012",
+  "country": "LU",
+  "photos": []
+ },
+ {
+  "id": "fh-velosdag",
+  "cat": "fair",
+  "t": "Vëlosdag am Däich: used bike market",
+  "kind": "event",
+  "venue": "Däichhal",
+  "town": "Ettelbruck",
+  "lat": 49.84429,
+  "lon": 6.09431,
+  "a": [
+   36,
+   216
+  ],
+  "io": "in",
+  "s": [
+   {
+    "from": "2027-03-20",
+    "to": "2027-03-20",
+    "time": "10:00 to 16:00"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Market for second-hand bikes, with entertainment and a youth cycling race in front of the hall on the same day.",
+  "url": "https://www.visitluxembourg.com/fr/evenement/velosdag-am-daeich",
+  "lang": "",
+  "logo": "visitluxembourg.com",
+  "sub": "fair",
+  "organiser": "Ville d’Ettelbruck",
+  "address": "6 rue du Deich, L-9012",
+  "country": "LU",
+  "photos": [
+   "https://www.visitluxembourg.com/images/FdBje870dOg/rs:fill:1467:0/cb:/g:ce/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2x1LWVjaG8tcHJvZC1leHBlcmllbmNlcy83N2xQVzFWVzZYdEJRQ2VUb1VCby92ZWxvc2RhZy1hbS1kYWljaC1KS09xR1kvVmVsb3NtYWFydC0yX21haW4uanBn"
+  ]
+ },
+ {
+  "id": "fh-bigtimerush",
+  "cat": "music",
+  "t": "Big Time Rush open-air concert",
+  "kind": "event",
+  "venue": "Luxexpo The Box",
+  "town": "Luxembourg-Kirchberg",
+  "lat": 49.6361,
+  "lon": 6.1731,
+  "a": [
+   60,
+   216
+  ],
+  "io": "out",
+  "s": [
+   {
+    "from": "2027-07-10",
+    "to": "2027-07-10",
+    "time": "Doors 17:30"
+   }
+  ],
+  "price": "Check website",
+  "priceBand": "unknown",
+  "d": "Pop concert by the band from the TV series. Not for under 5s; under 14 only with an adult, and every child needs a ticket.",
+  "url": "https://www.atelier.lu/shows/big-time-rush/",
+  "lang": "EN",
+  "logo": "atelier.lu",
+  "sub": "show",
+  "organiser": "den Atelier",
+  "address": "10 circuit de la Foire Internationale, L-1347",
   "country": "LU",
   "photos": []
  }
